@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
+import { createRequire } from "node:module";
 import { readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -98,6 +99,31 @@ for (const [name, expected] of Object.entries(receipt.files)) {
     .digest("hex");
   if (actual !== expected)
     throw new Error(`Vendored DS differs from its receipt: ${name}`);
+}
+if (command === "check" && receipt.compiler?.svelte) {
+  const expected = receipt.compiler.svelte;
+  for (const name of ["ui", "ui-kit"]) {
+    const consumer = JSON.parse(
+      readFileSync(join(root, "packages", name, "package.json"), "utf8")
+    );
+    if (
+      consumer.devDependencies?.svelte !== expected ||
+      consumer.peerDependencies?.svelte !== expected
+    ) {
+      throw new Error(
+        `${consumer.name} must pin Svelte ${expected}, the compiler recorded by the DS receipt.`
+      );
+    }
+  }
+  const consumerRequire = createRequire(join(root, "packages", "ui", "package.json"));
+  const installed = JSON.parse(
+    readFileSync(consumerRequire.resolve("svelte/package.json"), "utf8")
+  ).version;
+  if (installed !== expected) {
+    throw new Error(
+      `Installed Svelte ${installed} does not match the DS compiler ${expected}. Run pnpm install.`
+    );
+  }
 }
 console.log(
   `DS ${receipt.version} (${receipt.framework}): ${Object.keys(receipt.files).length} files verified.`

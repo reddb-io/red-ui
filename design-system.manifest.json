@@ -1,11 +1,12 @@
 {
   "source": "reddb-io/design-system",
-  "version": "v2026.11.14",
+  "version": "v2026.11.17",
   "framework": "svelte",
   "consumer": "red-ui",
   "kits": ["data"],
   "adapters": ["reddb"],
   "styles": ["application"],
+  "distribution": { "format": "compiled" },
   "dest": "vendor/ds",
   "hosts": ["mcp", "workspace"]
 }

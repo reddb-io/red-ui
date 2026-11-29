@@ -32,108 +32,160 @@
     "./adapters/reddb/uri": "./adapters/reddb/src/uri.ts",
     "./adapters/reddb/vector-results": "./adapters/reddb/src/vector-results.ts",
     "./app": {
-      "svelte": "./kits/app/src/index.ts",
-      "default": "./kits/app/src/index.ts"
+      "types": "./types/kits/app/src/index.d.ts",
+      "browser": "./client/kits/app/src/index.js",
+      "development": "./server-dev/kits/app/src/index.js",
+      "default": "./server/kits/app/src/index.js"
     },
     "./app/ApplicationWorkspace": {
-      "svelte": "./kits/app/src/composites/ApplicationWorkspace.svelte",
-      "default": "./kits/app/src/composites/ApplicationWorkspace.svelte"
+      "types": "./types/kits/app/src/composites/ApplicationWorkspace.svelte.d.ts",
+      "browser": "./client/kits/app/src/composites/ApplicationWorkspace.svelte-component.js",
+      "development": "./server-dev/kits/app/src/composites/ApplicationWorkspace.svelte-component.js",
+      "default": "./server/kits/app/src/composites/ApplicationWorkspace.svelte-component.js"
     },
     "./app/OutcomeScreen": {
-      "svelte": "./kits/app/src/composites/OutcomeScreen.svelte",
-      "default": "./kits/app/src/composites/OutcomeScreen.svelte"
+      "types": "./types/kits/app/src/composites/OutcomeScreen.svelte.d.ts",
+      "browser": "./client/kits/app/src/composites/OutcomeScreen.svelte-component.js",
+      "development": "./server-dev/kits/app/src/composites/OutcomeScreen.svelte-component.js",
+      "default": "./server/kits/app/src/composites/OutcomeScreen.svelte-component.js"
     },
     "./app/recipes": {
-      "types": "./kits/app/src/recipes.ts",
-      "default": "./kits/app/src/recipes.ts"
+      "types": "./types/kits/app/src/recipes.d.ts",
+      "browser": "./client/kits/app/src/recipes.js",
+      "development": "./server-dev/kits/app/src/recipes.js",
+      "default": "./server/kits/app/src/recipes.js"
     },
     "./app/workspace": {
-      "types": "./kits/app/src/core/workspace-session.ts",
-      "default": "./kits/app/src/core/workspace-session.ts"
+      "types": "./types/kits/app/src/core/workspace-session.d.ts",
+      "browser": "./client/kits/app/src/core/workspace-session.js",
+      "development": "./server-dev/kits/app/src/core/workspace-session.js",
+      "default": "./server/kits/app/src/core/workspace-session.js"
     },
     "./app/workspace/changes": {
-      "types": "./kits/app/src/core/workspace-changes.ts",
-      "default": "./kits/app/src/core/workspace-changes.ts"
+      "types": "./types/kits/app/src/core/workspace-changes.d.ts",
+      "browser": "./client/kits/app/src/core/workspace-changes.js",
+      "development": "./server-dev/kits/app/src/core/workspace-changes.js",
+      "default": "./server/kits/app/src/core/workspace-changes.js"
     },
     "./app/workspace/documents": {
-      "types": "./kits/app/src/core/workspace-documents.ts",
-      "default": "./kits/app/src/core/workspace-documents.ts"
+      "types": "./types/kits/app/src/core/workspace-documents.d.ts",
+      "browser": "./client/kits/app/src/core/workspace-documents.js",
+      "development": "./server-dev/kits/app/src/core/workspace-documents.js",
+      "default": "./server/kits/app/src/core/workspace-documents.js"
     },
     "./app/workspace/execution": {
-      "types": "./kits/app/src/core/workspace-execution.ts",
-      "default": "./kits/app/src/core/workspace-execution.ts"
+      "types": "./types/kits/app/src/core/workspace-execution.d.ts",
+      "browser": "./client/kits/app/src/core/workspace-execution.js",
+      "development": "./server-dev/kits/app/src/core/workspace-execution.js",
+      "default": "./server/kits/app/src/core/workspace-execution.js"
     },
     "./app/workspace/renderers": {
-      "types": "./kits/app/src/core/workspace-renderers.ts",
-      "default": "./kits/app/src/core/workspace-renderers.ts"
+      "types": "./types/kits/app/src/core/workspace-renderers.d.ts",
+      "browser": "./client/kits/app/src/core/workspace-renderers.js",
+      "development": "./server-dev/kits/app/src/core/workspace-renderers.js",
+      "default": "./server/kits/app/src/core/workspace-renderers.js"
     },
     "./app/workspace/storage": {
-      "types": "./kits/app/src/core/workspace-storage.ts",
-      "default": "./kits/app/src/core/workspace-storage.ts"
+      "types": "./types/kits/app/src/core/workspace-storage.d.ts",
+      "browser": "./client/kits/app/src/core/workspace-storage.js",
+      "development": "./server-dev/kits/app/src/core/workspace-storage.js",
+      "default": "./server/kits/app/src/core/workspace-storage.js"
     },
     "./base": {
-      "svelte": "./kits/base/src/index.ts",
-      "default": "./kits/base/src/index.ts"
+      "types": "./types/kits/base/src/index.d.ts",
+      "browser": "./client/kits/base/src/index.js",
+      "development": "./server-dev/kits/base/src/index.js",
+      "default": "./server/kits/base/src/index.js"
     },
     "./base/illustrations": {
-      "types": "./kits/base/src/illustrations.ts",
-      "default": "./kits/base/src/illustrations.ts"
+      "types": "./types/kits/base/src/illustrations.d.ts",
+      "browser": "./client/kits/base/src/illustrations.js",
+      "development": "./server-dev/kits/base/src/illustrations.js",
+      "default": "./server/kits/base/src/illustrations.js"
     },
     "./base/interaction": {
-      "types": "./kits/base/src/interaction.ts",
-      "default": "./kits/base/src/interaction.ts"
+      "types": "./types/kits/base/src/interaction.d.ts",
+      "browser": "./client/kits/base/src/interaction.js",
+      "development": "./server-dev/kits/base/src/interaction.js",
+      "default": "./server/kits/base/src/interaction.js"
     },
     "./base/recipes": {
-      "types": "./kits/base/src/recipes.ts",
-      "default": "./kits/base/src/recipes.ts"
+      "types": "./types/kits/base/src/recipes.d.ts",
+      "browser": "./client/kits/base/src/recipes.js",
+      "development": "./server-dev/kits/base/src/recipes.js",
+      "default": "./server/kits/base/src/recipes.js"
     },
     "./data/*": {
-      "svelte": "./kits/data/src/*.svelte",
-      "default": "./kits/data/src/*.svelte"
+      "types": "./types/kits/data/src/*.svelte.d.ts",
+      "browser": "./client/kits/data/src/*.svelte-component.js",
+      "development": "./server-dev/kits/data/src/*.svelte-component.js",
+      "default": "./server/kits/data/src/*.svelte-component.js"
     },
     "./data/diff-explorer": {
-      "types": "./kits/data/src/diff-explorer.ts",
-      "default": "./kits/data/src/diff-explorer.ts"
+      "types": "./types/kits/data/src/diff-explorer.d.ts",
+      "browser": "./client/kits/data/src/diff-explorer.js",
+      "development": "./server-dev/kits/data/src/diff-explorer.js",
+      "default": "./server/kits/data/src/diff-explorer.js"
     },
     "./data/event-series-explorer": {
-      "types": "./kits/data/src/event-series-explorer.ts",
-      "default": "./kits/data/src/event-series-explorer.ts"
+      "types": "./types/kits/data/src/event-series-explorer.d.ts",
+      "browser": "./client/kits/data/src/event-series-explorer.js",
+      "development": "./server-dev/kits/data/src/event-series-explorer.js",
+      "default": "./server/kits/data/src/event-series-explorer.js"
     },
     "./data/graph-explorer": {
-      "types": "./kits/data/src/graph-explorer.ts",
-      "default": "./kits/data/src/graph-explorer.ts"
+      "types": "./types/kits/data/src/graph-explorer.d.ts",
+      "browser": "./client/kits/data/src/graph-explorer.js",
+      "development": "./server-dev/kits/data/src/graph-explorer.js",
+      "default": "./server/kits/data/src/graph-explorer.js"
     },
     "./data/key-value-explorer": {
-      "types": "./kits/data/src/key-value-explorer.ts",
-      "default": "./kits/data/src/key-value-explorer.ts"
+      "types": "./types/kits/data/src/key-value-explorer.d.ts",
+      "browser": "./client/kits/data/src/key-value-explorer.js",
+      "development": "./server-dev/kits/data/src/key-value-explorer.js",
+      "default": "./server/kits/data/src/key-value-explorer.js"
     },
     "./data/queue-explorer": {
-      "types": "./kits/data/src/queue-explorer.ts",
-      "default": "./kits/data/src/queue-explorer.ts"
+      "types": "./types/kits/data/src/queue-explorer.d.ts",
+      "browser": "./client/kits/data/src/queue-explorer.js",
+      "development": "./server-dev/kits/data/src/queue-explorer.js",
+      "default": "./server/kits/data/src/queue-explorer.js"
     },
     "./data/recipes": {
-      "types": "./kits/data/src/recipes.ts",
-      "default": "./kits/data/src/recipes.ts"
+      "types": "./types/kits/data/src/recipes.d.ts",
+      "browser": "./client/kits/data/src/recipes.js",
+      "development": "./server-dev/kits/data/src/recipes.js",
+      "default": "./server/kits/data/src/recipes.js"
     },
     "./data/static": {
-      "types": "./kits/data/src/static.server.ts",
-      "default": "./kits/data/src/static.server.ts"
+      "types": "./types/kits/data/src/static.server.d.ts",
+      "browser": "./client/kits/data/src/static.server.js",
+      "development": "./server-dev/kits/data/src/static.server.js",
+      "default": "./server/kits/data/src/static.server.js"
     },
     "./data/stats-explorer": {
-      "types": "./kits/data/src/stats-explorer.ts",
-      "default": "./kits/data/src/stats-explorer.ts"
+      "types": "./types/kits/data/src/stats-explorer.d.ts",
+      "browser": "./client/kits/data/src/stats-explorer.js",
+      "development": "./server-dev/kits/data/src/stats-explorer.js",
+      "default": "./server/kits/data/src/stats-explorer.js"
     },
     "./data/stream": {
-      "types": "./kits/data/src/chart-stream.ts",
-      "default": "./kits/data/src/chart-stream.ts"
+      "types": "./types/kits/data/src/chart-stream.d.ts",
+      "browser": "./client/kits/data/src/chart-stream.js",
+      "development": "./server-dev/kits/data/src/chart-stream.js",
+      "default": "./server/kits/data/src/chart-stream.js"
     },
     "./data/table-explorer": {
-      "types": "./kits/data/src/table-explorer.ts",
-      "default": "./kits/data/src/table-explorer.ts"
+      "types": "./types/kits/data/src/table-explorer.d.ts",
+      "browser": "./client/kits/data/src/table-explorer.js",
+      "development": "./server-dev/kits/data/src/table-explorer.js",
+      "default": "./server/kits/data/src/table-explorer.js"
     },
     "./data/vector-explorer": {
-      "types": "./kits/data/src/vector-explorer.ts",
-      "default": "./kits/data/src/vector-explorer.ts"
+      "types": "./types/kits/data/src/vector-explorer.d.ts",
+      "browser": "./client/kits/data/src/vector-explorer.js",
+      "development": "./server-dev/kits/data/src/vector-explorer.js",
+      "default": "./server/kits/data/src/vector-explorer.js"
     },
     "./hosts/mcp": "./hosts/mcp/src/index.ts",
     "./hosts/workspace": "./hosts/workspace/src/index.ts",
@@ -177,7 +229,7 @@
     "graphology-layout-forceatlas2": "^0.10.1",
     "layerchart": "^2.5.1",
     "sigma": "^3.0.3",
-    "svelte": "^5.0.0"
+    "svelte": "5.57.1"
   },
   "peerDependenciesMeta": {
     "@aflsolutions/graphology-communities-leiden": {
@@ -207,5 +259,6 @@
     "sigma": {
       "optional": true
     }
-  }
+  },
+  "sideEffects": []
 }

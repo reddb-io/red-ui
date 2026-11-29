@@ -1,0 +1,42 @@
+import * as $ from "svelte/internal/server";
+import { skeleton } from "./skeleton.variants.js";
+import { skeletonGeometry, skeletonSvgMarkup } from "./core/skeleton.js";
+function Skeleton($$renderer, $$props) {
+  $$renderer.component(($$renderer2) => {
+    const {
+      shape = "text",
+      label,
+      rows = 5,
+      columns = 4,
+      animated = true,
+      style,
+      class: className,
+      $$slots,
+      $$events,
+      ...rest
+    } = $$props;
+    const geometry = $.derived(() => skeletonGeometry(shape, rows, columns));
+    const markup = $.derived(() => skeletonSvgMarkup(geometry()));
+    $$renderer2.push(`<div${$.attributes({
+      ...rest,
+      "data-skeleton": true,
+      "data-shape": shape,
+      class: $.clsx(skeleton({ shape, animated, class: className })),
+      style: `${geometry()?.tracks ? `grid-template-rows:${geometry().tracks};` : ""}${style ?? ""}`,
+      role: label ? "status" : void 0,
+      "aria-label": label,
+      "aria-live": label ? "polite" : void 0,
+      "aria-busy": label ? "true" : void 0,
+      "aria-hidden": label ? void 0 : "true"
+    })}>`);
+    if (geometry()) {
+      $$renderer2.push(`<!--[0--><svg data-skeleton-svg=""${$.attr("viewBox", `0 0 ${geometry().width} ${geometry().height}`)}${$.attr("preserveAspectRatio", shape === "pie" || shape === "donut" || shape === "radial" ? "xMidYMid meet" : "none")} aria-hidden="true" focusable="false" class="absolute inset-0 block h-full w-full">${$.html(markup())}</svg>`);
+    } else {
+      $$renderer2.push("<!--[-1-->");
+    }
+    $$renderer2.push(`<!--]--></div>`);
+  });
+}
+export {
+  Skeleton as default
+};
