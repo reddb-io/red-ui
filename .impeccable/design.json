@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-07T22:25:00-03:00",
+  "title": "Design System: RedUI",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Signal Pink",
+        "canonical": "#ff2056",
+        "tonalRamp": ["#4a0015", "#730022", "#a60032", "#d11a46", "#ff2056", "#ff5c7f", "#ff9caf", "#ffe5eb"]
+      },
+      "light-canvas": {
+        "role": "neutral",
+        "displayName": "Workbench White",
+        "canonical": "#ffffff",
+        "tonalRamp": ["#17181b", "#2c2e33", "#4d5058", "#737781", "#a2a6ae", "#d3d6de", "#f4f5f7", "#ffffff"]
+      },
+      "dark-canvas": {
+        "role": "neutral",
+        "displayName": "Deep Console",
+        "canonical": "#07080a",
+        "tonalRamp": ["#07080a", "#12141b", "#252936", "#333949", "#4a5162", "#808797", "#c5c9d1", "#f4f5f7"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Rare product outcomes and entry states." },
+      "body": { "displayName": "Interface Body", "purpose": "Dense labels, guidance, and operational copy." },
+      "mono": { "displayName": "Executable Mono", "purpose": "Queries, identifiers, URLs, JSON, and result values." }
+    },
+    "shadows": [
+      { "name": "sunken", "value": "0 1px 2px color-mix(in srgb, #07080a 12%, transparent)", "purpose": "Recessed work regions." },
+      { "name": "base", "value": "0 2px 8px color-mix(in srgb, #07080a 16%, transparent)", "purpose": "Structurally separated panels." },
+      { "name": "raised", "value": "0 8px 24px color-mix(in srgb, #07080a 20%, transparent)", "purpose": "Floating menus and raised transient surfaces." },
+      { "name": "overlay", "value": "0 16px 48px color-mix(in srgb, #07080a 24%, transparent)", "purpose": "Dialogs and blocking overlays." }
+    ],
+    "motion": [
+      { "name": "fast", "value": "150ms cubic-bezier(0.165, 0.84, 0.44, 1)", "purpose": "Hover and direct state feedback." },
+      { "name": "normal", "value": "250ms cubic-bezier(0.165, 0.84, 0.44, 1)", "purpose": "Panel and disclosure transitions." }
+    ],
+    "breakpoints": [
+      { "name": "coarse-pointer", "value": "(pointer: coarse)" },
+      { "name": "reduced-motion", "value": "(prefers-reduced-motion: reduce)" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The single strongest action in the current task.",
+      "html": "<button class=\"ds-button-primary\">Connect</button>",
+      "css": ".ds-button-primary { background: var(--reddb-color-primary, #ff2056); color: var(--reddb-color-on-primary, #07080a); border: 1px solid transparent; border-radius: var(--reddb-radius-md, 0.375rem); min-height: var(--reddb-spatial-control-height-md, 2rem); padding: 0.5rem 0.75rem; font: 600 0.875rem/1.5 'Space Grotesk', system-ui, sans-serif; transition: background 150ms cubic-bezier(0.165, 0.84, 0.44, 1); } .ds-button-primary:hover { background: var(--reddb-color-primary-active, #d11a46); } .ds-button-primary:focus-visible { outline: 2px solid var(--reddb-color-focus, #07080a); outline-offset: 2px; } .ds-button-primary:active { background: #d11a46; }"
+    },
+    {
+      "name": "Connection Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "A labeled endpoint field with stable operational focus treatment.",
+      "html": "<label class=\"ds-field-label\">Database endpoint<input class=\"ds-field\" value=\"https://database.example\"></label>",
+      "css": ".ds-field-label { display: grid; gap: 0.25rem; color: var(--reddb-color-foreground, #07080a); font: 500 0.75rem/1.5 'Space Grotesk', system-ui, sans-serif; } .ds-field { background: var(--reddb-color-elevation-sunken-surface, #f4f5f7); color: var(--reddb-color-foreground, #07080a); border: 1px solid var(--reddb-color-elevation-sunken-border, #d3d6de); border-radius: var(--reddb-radius-md, 0.375rem); min-height: var(--reddb-spatial-control-height-md, 2rem); padding: 0.5rem 0.75rem; font: 400 0.875rem/1.5 'Space Grotesk', system-ui, sans-serif; } .ds-field:hover { border-color: var(--reddb-color-control-edge, #666d7e); } .ds-field:focus-visible { outline: 2px solid var(--reddb-color-focus, #07080a); outline-offset: 2px; }"
+    },
+    {
+      "name": "Sidebar Destination",
+      "kind": "nav",
+      "refersTo": "navigation",
+      "description": "A compact, keyboard-accessible workspace destination.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Workspace\"><a class=\"ds-nav-item ds-nav-item-active\" href=\"#\">Collections</a><a class=\"ds-nav-item\" href=\"#\">Queries</a></nav>",
+      "css": ".ds-nav { display: grid; gap: 0.25rem; background: var(--reddb-color-navigation-surface, #f4f5f7); padding: 0.5rem; border-radius: var(--reddb-radius-md, 0.375rem); } .ds-nav-item { color: var(--reddb-color-foreground, #07080a); border-radius: var(--reddb-radius-md, 0.375rem); padding: 0.5rem 0.75rem; text-decoration: none; font: 500 0.875rem/1.5 'Space Grotesk', system-ui, sans-serif; } .ds-nav-item:hover { background: var(--reddb-color-muted, rgba(7,8,10,.08)); } .ds-nav-item:focus-visible { outline: 2px solid var(--reddb-color-focus, #07080a); outline-offset: 2px; } .ds-nav-item-active { background: var(--reddb-color-primary, #ff2056); color: var(--reddb-color-on-primary, #07080a); }"
+    },
+    {
+      "name": "Query Tab",
+      "kind": "custom",
+      "description": "A durable document tab that distinguishes the active query without decorative chrome.",
+      "html": "<button class=\"ds-query-tab\" aria-selected=\"true\"><span>Query 1</span><span class=\"ds-query-dirty\" aria-label=\"Unsaved changes\">●</span></button>",
+      "css": ".ds-query-tab { display: inline-flex; align-items: center; gap: 0.5rem; background: var(--reddb-color-elevation-base-surface, #ffffff); color: var(--reddb-color-foreground, #07080a); border: 1px solid var(--reddb-color-elevation-base-border, #d3d6de); border-radius: var(--reddb-radius-md, 0.375rem); padding: 0.5rem 0.75rem; font: 500 0.875rem/1.5 'Space Grotesk', system-ui, sans-serif; } .ds-query-tab:hover { background: var(--reddb-color-muted, rgba(7,8,10,.08)); } .ds-query-tab:focus-visible { outline: 2px solid var(--reddb-color-focus, #07080a); outline-offset: 2px; } .ds-query-tab[aria-selected='true'] { border-color: var(--reddb-color-primary, #ff2056); } .ds-query-dirty { color: var(--reddb-color-primary, #ff2056); font-size: 0.625rem; }"
+    },
+    {
+      "name": "Offline Workspace State",
+      "kind": "custom",
+      "description": "An explicit recovery state that keeps local work available without implying a live database connection.",
+      "html": "<section class=\"ds-outcome\"><p class=\"ds-outcome-kicker\">OFFLINE WORKSPACE</p><h2>Keep working with saved drafts</h2><p>The database is unavailable. Queries will not run until you reconnect.</p><button class=\"ds-outcome-action\">Open saved workspace offline</button></section>",
+      "css": ".ds-outcome { max-width: 34rem; color: var(--reddb-color-foreground, #07080a); font: 400 0.875rem/1.5 'Space Grotesk', system-ui, sans-serif; } .ds-outcome h2 { margin: 0.25rem 0 0.5rem; font-size: 1.5rem; line-height: 1.25; } .ds-outcome-kicker { margin: 0; color: var(--reddb-color-ink-muted, #4a5162); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; } .ds-outcome-action { margin-top: 1rem; background: var(--reddb-color-primary, #ff2056); color: var(--reddb-color-on-primary, #07080a); border: 1px solid transparent; border-radius: var(--reddb-radius-md, 0.375rem); padding: 0.5rem 0.75rem; font: inherit; font-weight: 600; } .ds-outcome-action:hover { background: var(--reddb-color-primary-active, #d11a46); } .ds-outcome-action:focus-visible { outline: 2px solid var(--reddb-color-focus, #07080a); outline-offset: 2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Operational Workbench",
+    "overview": "RedUI is a compact technical workbench rather than a dashboard. Navigation, editors, collection explorers, results, and recovery controls are durable tools arranged around the active database task. The interface stays calm during connection failures and candidly distinguishes remote state from locally recovered work.",
+    "keyCharacteristics": [
+      "Connection-first entry with explicit offline continuation.",
+      "Compact density on precise pointer devices and safe touch targets on coarse pointers.",
+      "Light and dark schemes with the same semantic hierarchy.",
+      "Local work survives outages; remote intent is never replayed automatically.",
+      "Operational evidence and actionable states replace decorative metrics."
+    ],
+    "rules": [
+      { "name": "The Signal Rule", "body": "Signal Pink is semantic, not decorative.", "section": "colors" },
+      { "name": "The Executable Type Rule", "body": "Use mono type only when the value can be copied, executed, queried, or matched exactly.", "section": "typography" },
+      { "name": "The Flat-at-Rest Rule", "body": "A surface stays flat until hierarchy or transient state requires physical separation.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do establish or intentionally bypass the connection before mounting database-dependent chrome.",
+      "Do preserve drafts and workspace documents without replaying queries.",
+      "Do use canonical Design System components through pinned Sync."
+    ],
+    "donts": [
+      "Don't create a generic SaaS dashboard with decorative KPI cards.",
+      "Don't show database chrome before a connection is ready.",
+      "Don't expose credentials or secrets in URLs, history, recovery records, or diagnostics."
+    ]
+  }
+}
