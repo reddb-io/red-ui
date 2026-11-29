@@ -60,6 +60,24 @@
       ]
     },
     "events": [],
+    "guidance": {
+      "family": "Empty and outcome states",
+      "question": "Is there nothing to show, is the content still uncertain, or did an operation just finish?",
+      "related": [
+        "base/EmptyState",
+        "base/ContentState",
+        "app/OutcomeScreen"
+      ],
+      "whenNotToUse": [
+        {
+          "instead": "base/EmptyState",
+          "text": "On its own as the whole message; the words carry the meaning."
+        }
+      ],
+      "whenToUse": [
+        "An empty, error or confirmation state benefits from artwork, composed inside EmptyState or OutcomeScreen."
+      ]
+    },
     "implementations": {
       "react": {
         "api": {

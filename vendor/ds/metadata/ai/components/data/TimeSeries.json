@@ -11,7 +11,7 @@
     "data/ActivityTimeline",
     "data/BarChart",
     "data/BreakdownBar",
-    "data/DeveloperPanel"
+    "data/DataTable"
   ],
   "contract": {
     "category": "Data display",
@@ -125,9 +125,27 @@
           ]
         },
         {
-          "name": "--reddb-font-size-xs",
+          "name": "--reddb-color-state-hover",
           "sources": [
-            "kits/data/src/chart.variants.ts"
+            "kits/base/src/quiet-control.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-state-open",
+          "sources": [
+            "kits/base/src/quiet-control.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-state-pressed",
+          "sources": [
+            "kits/base/src/quiet-control.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-state-selected",
+          "sources": [
+            "kits/base/src/quiet-control.variants.ts"
           ]
         },
         {
@@ -145,9 +163,9 @@
           ]
         },
         {
-          "name": "--reddb-line-height-normal",
+          "name": "--reddb-layer-raised",
           "sources": [
-            "kits/data/src/chart.variants.ts"
+            "kits/data/src/chart-layout.variants.ts"
           ]
         },
         {
@@ -232,7 +250,8 @@
           "sources": [
             "kits/base/src/type-roles.ts",
             "kits/data/react/src/TimeSeries.tsx",
-            "kits/data/src/TimeSeries.svelte"
+            "kits/data/src/TimeSeries.svelte",
+            "kits/data/src/chart.variants.ts"
           ]
         },
         {
@@ -240,7 +259,8 @@
           "sources": [
             "kits/base/src/type-roles.ts",
             "kits/data/react/src/TimeSeries.tsx",
-            "kits/data/src/TimeSeries.svelte"
+            "kits/data/src/TimeSeries.svelte",
+            "kits/data/src/chart.variants.ts"
           ]
         },
         {
@@ -248,7 +268,8 @@
           "sources": [
             "kits/base/src/type-roles.ts",
             "kits/data/react/src/TimeSeries.tsx",
-            "kits/data/src/TimeSeries.svelte"
+            "kits/data/src/TimeSeries.svelte",
+            "kits/data/src/chart.variants.ts"
           ]
         },
         {
@@ -256,7 +277,8 @@
           "sources": [
             "kits/base/src/type-roles.ts",
             "kits/data/react/src/TimeSeries.tsx",
-            "kits/data/src/TimeSeries.svelte"
+            "kits/data/src/TimeSeries.svelte",
+            "kits/data/src/chart.variants.ts"
           ]
         },
         {

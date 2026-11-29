@@ -277,14 +277,12 @@
         {
           "name": "--reddb-color-on-primary",
           "sources": [
-            "kits/base/src/badge.variants.ts",
             "kits/base/src/button.variants.ts"
           ]
         },
         {
           "name": "--reddb-color-primary",
           "sources": [
-            "kits/base/src/badge.variants.ts",
             "kits/base/src/button.variants.ts"
           ]
         },
@@ -295,43 +293,82 @@
           ]
         },
         {
+          "name": "--reddb-color-state-hover",
+          "sources": [
+            "kits/app/src/composites/sidebar-rail.variants.ts",
+            "kits/base/src/quiet-control.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-state-open",
+          "sources": [
+            "kits/base/src/quiet-control.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-state-pressed",
+          "sources": [
+            "kits/base/src/quiet-control.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-state-selected",
+          "sources": [
+            "kits/app/src/composites/sidebar-rail.variants.ts",
+            "kits/base/src/quiet-control.variants.ts"
+          ]
+        },
+        {
           "name": "--reddb-font-size-base",
           "sources": [
             "kits/base/src/button.variants.ts"
           ]
         },
         {
-          "name": "--reddb-font-size-sm",
-          "sources": [
-            "kits/app/src/composites/sidebar-rail.variants.ts",
-            "kits/base/src/button.variants.ts",
-            "kits/base/src/status-indicator.variants.ts"
-          ]
-        },
-        {
-          "name": "--reddb-font-size-xs",
-          "sources": [
-            "kits/base/src/badge.variants.ts",
-            "kits/base/src/tooltip.variants.ts"
-          ]
-        },
-        {
           "name": "--reddb-font-weight-medium",
           "sources": [
-            "kits/app/src/composites/sidebar-rail.variants.ts",
             "kits/base/src/badge.variants.ts",
             "kits/base/src/button.variants.ts",
             "kits/base/src/quiet-control.variants.ts"
           ]
         },
         {
-          "name": "--reddb-line-height-normal",
+          "name": "--reddb-font-weight-regular",
           "sources": [
-            "kits/app/src/composites/sidebar-rail.variants.ts",
+            "kits/base/src/status-indicator.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-glyph-gap",
+          "sources": [
             "kits/base/src/badge.variants.ts",
             "kits/base/src/button.variants.ts",
-            "kits/base/src/status-indicator.variants.ts",
+            "kits/base/src/status-indicator.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-glyph-size",
+          "sources": [
+            "kits/base/src/button.variants.ts",
+            "kits/base/src/core/icon.ts"
+          ]
+        },
+        {
+          "name": "--reddb-layer-raised",
+          "sources": [
+            "kits/base/src/indicator.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-layer-tooltip",
+          "sources": [
             "kits/base/src/tooltip.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-line-height-normal",
+          "sources": [
+            "kits/base/src/button.variants.ts"
           ]
         },
         {
@@ -400,36 +437,20 @@
         {
           "name": "--reddb-spatial-gap-md",
           "sources": [
-            "kits/app/src/composites/sidebar-rail.variants.ts",
-            "kits/base/src/button.variants.ts"
+            "kits/app/src/composites/sidebar-rail.variants.ts"
           ]
         },
         {
           "name": "--reddb-spatial-gap-sm",
           "sources": [
             "kits/app/src/composites/sidebar-rail.variants.ts",
-            "kits/base/src/badge.variants.ts",
-            "kits/base/src/divider.variants.ts",
-            "kits/base/src/status-indicator.variants.ts"
-          ]
-        },
-        {
-          "name": "--reddb-spatial-icon-size-lg",
-          "sources": [
-            "kits/base/src/button.variants.ts"
+            "kits/base/src/divider.variants.ts"
           ]
         },
         {
           "name": "--reddb-spatial-icon-size-md",
           "sources": [
-            "kits/app/src/composites/sidebar-rail.variants.ts",
-            "kits/base/src/button.variants.ts"
-          ]
-        },
-        {
-          "name": "--reddb-spatial-icon-size-sm",
-          "sources": [
-            "kits/base/src/button.variants.ts"
+            "kits/app/src/composites/sidebar-rail.variants.ts"
           ]
         },
         {
@@ -469,6 +490,8 @@
           "name": "--reddb-type-caption-font-size",
           "sources": [
             "kits/app/src/composites/sidebar-rail.variants.ts",
+            "kits/base/src/badge.variants.ts",
+            "kits/base/src/tooltip.variants.ts",
             "kits/base/src/type-roles.ts"
           ]
         },
@@ -476,13 +499,29 @@
           "name": "--reddb-type-caption-font-weight",
           "sources": [
             "kits/app/src/composites/sidebar-rail.variants.ts",
+            "kits/base/src/badge.variants.ts",
+            "kits/base/src/tooltip.variants.ts",
             "kits/base/src/type-roles.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-caption-glyph-gap",
+          "sources": [
+            "kits/base/src/badge.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-caption-glyph-size",
+          "sources": [
+            "kits/base/src/badge.variants.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-letter-spacing",
           "sources": [
             "kits/app/src/composites/sidebar-rail.variants.ts",
+            "kits/base/src/badge.variants.ts",
+            "kits/base/src/tooltip.variants.ts",
             "kits/base/src/type-roles.ts"
           ]
         },
@@ -490,6 +529,8 @@
           "name": "--reddb-type-caption-line-height",
           "sources": [
             "kits/app/src/composites/sidebar-rail.variants.ts",
+            "kits/base/src/badge.variants.ts",
+            "kits/base/src/tooltip.variants.ts",
             "kits/base/src/type-roles.ts"
           ]
         },
@@ -539,6 +580,52 @@
           "name": "--reddb-type-eyebrow-line-height",
           "sources": [
             "kits/base/src/type-roles.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-label-font-size",
+          "sources": [
+            "kits/app/src/composites/sidebar-rail.variants.ts",
+            "kits/base/src/button.variants.ts",
+            "kits/base/src/status-indicator.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-label-font-weight",
+          "sources": [
+            "kits/app/src/composites/sidebar-rail.variants.ts",
+            "kits/base/src/button.variants.ts",
+            "kits/base/src/status-indicator.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-label-glyph-gap",
+          "sources": [
+            "kits/base/src/button.variants.ts",
+            "kits/base/src/status-indicator.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-label-glyph-size",
+          "sources": [
+            "kits/base/src/button.variants.ts",
+            "kits/base/src/status-indicator.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-label-letter-spacing",
+          "sources": [
+            "kits/app/src/composites/sidebar-rail.variants.ts",
+            "kits/base/src/button.variants.ts",
+            "kits/base/src/status-indicator.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-label-line-height",
+          "sources": [
+            "kits/app/src/composites/sidebar-rail.variants.ts",
+            "kits/base/src/button.variants.ts",
+            "kits/base/src/status-indicator.variants.ts"
           ]
         }
       ],
@@ -797,17 +884,6 @@
           "true",
           "false"
         ]
-      },
-      {
-        "bindable": false,
-        "deprecated": {
-          "note": "Renamed `currentId` (ADR 0026); removed next release.",
-          "replacement": "currentId"
-        },
-        "description": "Deprecated alias. Renamed `currentId` (ADR 0026); removed next release.",
-        "name": "selectedId",
-        "required": false,
-        "type": "string"
       },
       {
         "bindable": false,

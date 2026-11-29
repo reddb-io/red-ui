@@ -1,7 +1,7 @@
 {
   "$schema": "./index.schema.json",
   "schemaVersion": 1,
-  "catalogueSha256": "cef928b6bb87a07467659911d4def7c0c6c3d0815359a980376a9eb8423f7cec",
+  "catalogueSha256": "dcb535e409980693c89d0ff30083152f5f77345af38784cb0d787c4821c6c1c9",
   "components": [
     {
       "id": "base/Alert",
@@ -29,7 +29,7 @@
       },
       "required": [],
       "document": "components/base/Alert.json",
-      "sha256": "feb660d9dc2399d022368fd9fb180446846e4243c69073d62ce1ccd5d04a7e81",
+      "sha256": "5550670a2cd2ec5ecfed54ab06c9e21da7dc363e789c155a0b80028a6bc9da99",
       "related": [
         "base/ContentState",
         "base/EmptyState",
@@ -65,7 +65,7 @@
         "confirmLabel"
       ],
       "document": "components/base/AlertDialog.json",
-      "sha256": "926fb5623ec39b8f6da5f4a2d519da827801f9fdad834add07d146b667223612",
+      "sha256": "6d03639d4bdcdb85d08737ddd49de315ba1478a87df25ebf09561a658019c26f",
       "related": [
         "base/AppearanceSwitch",
         "base/Button",
@@ -100,7 +100,7 @@
         "children"
       ],
       "document": "components/base/Badge.json",
-      "sha256": "21423d7dc7390bb9112f6fb8bdb654a25b5c1c6ec102c320588830779e60576f",
+      "sha256": "d3144eb711e8ed132aa601606d3d4f2a0e84e2760d55259113a284eb8cc59cf4",
       "related": [
         "base/Accordion",
         "base/AudioMeter",
@@ -136,7 +136,7 @@
       },
       "required": [],
       "document": "components/base/Button.json",
-      "sha256": "f79c7a4ec70a9612f01af01a27039b7d82e7a1f959178a7cea49317381d9d761",
+      "sha256": "a94d6796839a88559e7454a21a553e0075dfe57d42c65e7f8cca1bd23d4d52bd",
       "related": [
         "base/AlertDialog",
         "base/AppearanceSwitch",
@@ -169,7 +169,7 @@
       },
       "required": [],
       "document": "components/base/Card.json",
-      "sha256": "d137a33741538d0aa2f3e5ea1fe65102f5f4ef441a02e1ba8364dc88efd2902a",
+      "sha256": "1e44f806d6b5440c750d085855d4982aa775f111f1dfe71ba10f6128530d2080",
       "related": [
         "base/Accordion",
         "base/AudioMeter",
@@ -204,7 +204,7 @@
         "label"
       ],
       "document": "components/base/Checkbox.json",
-      "sha256": "d56397dc6486a6153cd47830214219ec91b085c175a88e7eda4f1bb183afb7e6",
+      "sha256": "0250a677d32c9cc91dacca9fabc036f5454f64d57abae21c0e8e58162f5a6647",
       "related": [
         "base/Calendar",
         "base/Combobox",
@@ -242,11 +242,51 @@
         "code"
       ],
       "document": "components/base/CodeBlock.json",
-      "sha256": "03ea512b49f45e0857ff9e96ab9eb6825b4fc7b04ecf09a86a11950f650595c1",
+      "sha256": "ceb5860b47eb5b507eab4ffac048f8ce93ac6f3d942773e198b5dbd672f07178",
       "related": [
         "base/BrowserMockup",
         "base/PhoneMockup",
         "base/WindowMockup"
+      ]
+    },
+    {
+      "id": "base/ContentState",
+      "name": "ContentState",
+      "kit": "base",
+      "purpose": "Caller-owned loading, ready, empty and error regions with predeclared height to prevent layout shifts (CLS), composing Skeleton, EmptyState and Alert around real components.",
+      "category": "Feedback",
+      "topics": [
+        "carregamento dados estado vazio erro skeleton integração",
+        "async content loading boundary fetch empty error ready"
+      ],
+      "imports": {
+        "svelte": {
+          "module": "base",
+          "exports": [
+            "ContentState"
+          ]
+        },
+        "react": {
+          "module": "base/ContentState",
+          "exports": [
+            "ContentState"
+          ]
+        }
+      },
+      "required": [
+        "state",
+        "label",
+        "children"
+      ],
+      "document": "components/base/ContentState.json",
+      "sha256": "697a960f92e96fa39e92eb0e1b95d227eb733d7b7f4b9d34f542a72a761c0c69",
+      "related": [
+        "base/Alert",
+        "base/EmptyState",
+        "base/LoadingIndicator",
+        "base/Notification",
+        "base/Progress",
+        "base/RadialProgress"
       ]
     },
     {
@@ -310,7 +350,7 @@
         "title"
       ],
       "document": "components/base/Dialog.json",
-      "sha256": "c51d04fc15b59b7cbb8d4808680ceebbd156048f90f2cf6c7e9802a52ab0c4a2",
+      "sha256": "d9bc6b1d4185059358551981a427af7dafdb5352ce01f3d2636b1f97b66e222d",
       "related": [
         "base/Button",
         "base/Field",
@@ -345,7 +385,7 @@
         "label"
       ],
       "document": "components/base/Disclosure.json",
-      "sha256": "d789ab0e0932c829e52f68593e011e29ff213bb49173c7b63a89cc05d74402c8",
+      "sha256": "d00182921a5e6e22266c15a9ade2456fb410b37dbe8ee78eb0eed0e185fdad51",
       "related": [
         "base/Accordion",
         "base/AudioMeter",
@@ -389,6 +429,42 @@
       ]
     },
     {
+      "id": "base/DropdownMenu",
+      "name": "DropdownMenu",
+      "kit": "base",
+      "purpose": "A menu on a Button, complete from the keyboard — arrows, typeahead, Escape and Tab-out — over Bits UI's behavior and the DS's own appearance.",
+      "category": "Actions",
+      "topics": [],
+      "imports": {
+        "svelte": {
+          "module": "base",
+          "exports": [
+            "DropdownMenu"
+          ]
+        },
+        "react": {
+          "module": "base/DropdownMenu",
+          "exports": [
+            "DropdownMenu"
+          ]
+        }
+      },
+      "required": [
+        "triggerLabel",
+        "contentLabel"
+      ],
+      "document": "components/base/DropdownMenu.json",
+      "sha256": "a9cdb376736979cc512d26c948155db2a45d38b73956e7a5e0673d00defc7d2d",
+      "related": [
+        "base/AlertDialog",
+        "base/AppearanceSwitch",
+        "base/Button",
+        "base/Dialog",
+        "base/Popover",
+        "base/Swap"
+      ]
+    },
+    {
       "id": "base/EmptyState",
       "name": "EmptyState",
       "kit": "base",
@@ -416,7 +492,7 @@
         "title"
       ],
       "document": "components/base/EmptyState.json",
-      "sha256": "68a74af8be91849672c0e8129ddaaba59f7b316050ef3c185f387c0361052ab2",
+      "sha256": "5b1842f618fa64811f0739ae9ebb08ef8a2bfa878e0a1fdf2dcc076cd8298567",
       "related": [
         "base/StateIllustration",
         "base/Button",
@@ -455,7 +531,7 @@
         "children"
       ],
       "document": "components/base/Field.json",
-      "sha256": "9d758188ee3328d9a443b201dc16dfb54c5159bfd85b967511cbf422b16e6c22",
+      "sha256": "5fec8f07529fbdf8e929d2b95f00fc313a977197f52d4fc59b48746709977002",
       "related": [
         "base/Input",
         "base/Form",
@@ -463,6 +539,41 @@
         "base/Calendar",
         "base/Checkbox",
         "base/Combobox"
+      ]
+    },
+    {
+      "id": "base/Fieldset",
+      "name": "Fieldset",
+      "kit": "base",
+      "purpose": "A native named group whose related controls, disabled state, keyboard access, and legend semantics stay together.",
+      "category": "Data input",
+      "topics": [],
+      "imports": {
+        "svelte": {
+          "module": "base",
+          "exports": [
+            "Fieldset"
+          ]
+        },
+        "react": {
+          "module": "base/Fieldset",
+          "exports": [
+            "Fieldset"
+          ]
+        }
+      },
+      "required": [
+        "legend"
+      ],
+      "document": "components/base/Fieldset.json",
+      "sha256": "951f9aafe486ccf35cb2bd2192fd7a0a9b82245787490d056262eef2b11caff7",
+      "related": [
+        "base/Calendar",
+        "base/Checkbox",
+        "base/Combobox",
+        "base/DateField",
+        "base/DatePicker",
+        "base/DateRangeField"
       ]
     },
     {
@@ -490,7 +601,7 @@
         "children"
       ],
       "document": "components/base/Heading.json",
-      "sha256": "365e06513a80aecd412a54c5f3d9b5cf45d49cb6764f5a1c655cc78c026dc0d8",
+      "sha256": "763c27bff749e47aeb6941d3868c6c983570ec6520a81be6bc1e1a16092512c5",
       "related": [
         "base/Accordion",
         "base/AudioMeter",
@@ -525,7 +636,7 @@
         "icon"
       ],
       "document": "components/base/Icon.json",
-      "sha256": "0f9c665b7e4390dce42e99981b2fb501db60a6cec382bf87192fcf2e97d325ef",
+      "sha256": "43e3b121ca8df9ce6eaa735ba130765b95120c853005d31126125bbdf38d7ba8",
       "related": [
         "base/Accordion",
         "base/AudioMeter",
@@ -600,7 +711,7 @@
         "children"
       ],
       "document": "components/base/Indicator.json",
-      "sha256": "7e9ebe6361124716599b69aec1e5192e457cad777f7f1d3a7fb2d00f88bf1368",
+      "sha256": "97becc7d7e44792510b1fffddf3bc9f6667a85b4a24abc3ec42ef04a0b0cd0b5",
       "related": [
         "base/AspectRatio",
         "base/BulletsSlide",
@@ -636,7 +747,7 @@
       },
       "required": [],
       "document": "components/base/Input.json",
-      "sha256": "574591fdcce40fad02854a028206013698d267611818129bbd24146c33528662",
+      "sha256": "89e13734af54e6cb398b3e2cb296860ae6f60608df7579eda619d74bf5144a96",
       "related": [
         "base/Field",
         "base/Form",
@@ -702,7 +813,7 @@
       },
       "required": [],
       "document": "components/base/Label.json",
-      "sha256": "566ff14bdee04fe623565b5f524c9d6750a4a1b7539f2164acdb59924540737a",
+      "sha256": "2d62d859fde1aa340b3d9da949180d28db7d2245398c709ccd94970908c01737",
       "related": [
         "base/Calendar",
         "base/Checkbox",
@@ -770,7 +881,7 @@
       },
       "required": [],
       "document": "components/base/LoadingIndicator.json",
-      "sha256": "d6e0e0c2046dcc791eca64d9b86e26d2b57757f099b7ec58070c7323606c3791",
+      "sha256": "21d40afefe3342898dc11eaf07416fcbe9a0665013a1dec58fd91c35c07381bb",
       "related": [
         "base/Alert",
         "base/ContentState",
@@ -849,6 +960,44 @@
       ]
     },
     {
+      "id": "base/Pagination",
+      "name": "Pagination",
+      "kit": "base",
+      "purpose": "A page trail whose native destinations carry explicit page names and announce the current page.",
+      "category": "Navigation",
+      "topics": [
+        "paginacao paginas resultados",
+        "pagination results"
+      ],
+      "imports": {
+        "svelte": {
+          "module": "base",
+          "exports": [
+            "Pagination"
+          ]
+        },
+        "react": {
+          "module": "base/Pagination",
+          "exports": [
+            "Pagination"
+          ]
+        }
+      },
+      "required": [
+        "pages"
+      ],
+      "document": "components/base/Pagination.json",
+      "sha256": "33b6c1ebd1f3be41ab6f971f2c4a1dc8aaede4753fe1cdac8a77222fec20f875",
+      "related": [
+        "base/Breadcrumbs",
+        "base/Link",
+        "base/Navbar",
+        "base/NavigationMenu",
+        "base/NavigationScope",
+        "base/SkipLink"
+      ]
+    },
+    {
       "id": "base/Popover",
       "name": "Popover",
       "kit": "base",
@@ -874,7 +1023,7 @@
         "contentLabel"
       ],
       "document": "components/base/Popover.json",
-      "sha256": "42dd55b3a7f223b4ca99178494b136cdfa16479cd41f74a11ae020247ec000d6",
+      "sha256": "084e63d2411136632acc68b4f3cceade2784347c323121e60385318fbdac0b64",
       "related": [
         "base/AlertDialog",
         "base/AppearanceSwitch",
@@ -910,7 +1059,7 @@
       },
       "required": [],
       "document": "components/base/Progress.json",
-      "sha256": "24e9af97bf5975eb408d3da828201421a8313578c0a54a6fd509ee1df57ec02f",
+      "sha256": "abfaeb1f91305d4570eabb7240fc05ea958244af45402deff2a8f669cd3fb4e0",
       "related": [
         "base/Alert",
         "base/ContentState",
@@ -918,6 +1067,41 @@
         "base/LoadingIndicator",
         "base/Notification",
         "base/RadialProgress"
+      ]
+    },
+    {
+      "id": "base/ScrollArea",
+      "name": "ScrollArea",
+      "kit": "base",
+      "purpose": "A named native overflow boundary that keyboard users can focus and scroll in either direction.",
+      "category": "Layout",
+      "topics": [],
+      "imports": {
+        "svelte": {
+          "module": "base",
+          "exports": [
+            "ScrollArea"
+          ]
+        },
+        "react": {
+          "module": "base/ScrollArea",
+          "exports": [
+            "ScrollArea"
+          ]
+        }
+      },
+      "required": [
+        "label"
+      ],
+      "document": "components/base/ScrollArea.json",
+      "sha256": "6acd833c5b69919ff7c18346a42d085e496a91285351bdfb813630e54e875b4a",
+      "related": [
+        "base/AspectRatio",
+        "base/BulletsSlide",
+        "base/Container",
+        "base/ContentMask",
+        "base/ControlGroup",
+        "base/Deck"
       ]
     },
     {
@@ -945,7 +1129,7 @@
         "title"
       ],
       "document": "components/base/SectionHeading.json",
-      "sha256": "b1c448f376b52c1e19a3ac4cdc6d9554ea033b1aaa0ebea49d0fae8af10be8f5",
+      "sha256": "501d8ddb406e898d56c2bf144b5faf0b4fff3badce4fb44293517abac636b159",
       "related": [
         "base/Accordion",
         "base/AudioMeter",
@@ -978,7 +1162,7 @@
       },
       "required": [],
       "document": "components/base/Select.json",
-      "sha256": "6ce7714878a74b995b80592a66212c3494fa1d03c8a307e6bd814c0cccf114e9",
+      "sha256": "a7ace498dd3ea634503d21ff266c89e913cc4889bcfebee14e2144ff63f66099",
       "related": [
         "base/Calendar",
         "base/Checkbox",
@@ -1085,7 +1269,7 @@
         "art"
       ],
       "document": "components/base/StateIllustration.json",
-      "sha256": "2027ef9963290303fb595ef5f3679ffdfaa847d7d245cb7b154d55e2a286274e",
+      "sha256": "7b5383c602e263d36b08057333b7629da0b11b8addbb3a7f0808e8beb6ae4062",
       "related": [
         "base/EmptyState",
         "base/Button",
@@ -1120,7 +1304,7 @@
         "label"
       ],
       "document": "components/base/StatusIndicator.json",
-      "sha256": "74cdda55a206da6c890edb933684bfd2e64e91f7596eaa13f8eec676b41b4f74",
+      "sha256": "ff39e834e8041ca3df872e92a0fc5211a1d8682d2bd77014cd1606c7a7b02e7f",
       "related": [
         "base/Accordion",
         "base/AudioMeter",
@@ -1159,7 +1343,7 @@
         "items"
       ],
       "document": "components/base/Tabs.json",
-      "sha256": "81cf2ce17cb9d9fee3676e4486893e203c59dee92717021de347710d38523931",
+      "sha256": "ef1c467daf984bc273bd5a1403380d07d60eca486c8c2008894fb3390b1f51a0",
       "related": [
         "base/Breadcrumbs",
         "base/Link",
@@ -1227,7 +1411,7 @@
         "items"
       ],
       "document": "components/base/Timeline.json",
-      "sha256": "4b0c4cbf44f0633614494f39286e5099c27faa07d9608f42290fea147227bee0",
+      "sha256": "f2f0e720d94fe251fe549b0ba5ef95b6a2e021242dcae32f11c725cf1e8d8f2d",
       "related": [
         "base/Accordion",
         "base/AudioMeter",
@@ -1262,7 +1446,43 @@
         "label"
       ],
       "document": "components/base/ToggleButton.json",
-      "sha256": "f7a8f41828ffe8cac491a09576629b2f8deea95fd933eb8821b223f72d1ef3bf",
+      "sha256": "80d0fe45e59f448af460633c8e7aeef373face8a05203d8f18577856cf0aef85",
+      "related": [
+        "base/AlertDialog",
+        "base/AppearanceSwitch",
+        "base/Button",
+        "base/Dialog",
+        "base/DropdownMenu",
+        "base/Popover"
+      ]
+    },
+    {
+      "id": "base/ToggleGroup",
+      "name": "ToggleGroup",
+      "kit": "base",
+      "purpose": "A named set of canonical ToggleButtons with exactly one selection and roving keyboard focus.",
+      "category": "Actions",
+      "topics": [],
+      "imports": {
+        "svelte": {
+          "module": "base",
+          "exports": [
+            "ToggleGroup"
+          ]
+        },
+        "react": {
+          "module": "base/ToggleGroup",
+          "exports": [
+            "ToggleGroup"
+          ]
+        }
+      },
+      "required": [
+        "legend",
+        "options"
+      ],
+      "document": "components/base/ToggleGroup.json",
+      "sha256": "a97635d3c9708b191f2a0a2834b1f7dc76cac1cc65f6d7cad6bbadb1407a1005",
       "related": [
         "base/AlertDialog",
         "base/AppearanceSwitch",
@@ -1300,7 +1520,7 @@
         "content"
       ],
       "document": "components/base/Tooltip.json",
-      "sha256": "cb8be296b03c3eda7611b7315d742caafbb51aed6e48aea2369d0581f71fd963",
+      "sha256": "a2ce80392b6e5b153bf5cb91e389c64113d017326d60e7add872490d8c724258",
       "related": [
         "base/Alert",
         "base/ContentState",
@@ -1335,7 +1555,7 @@
         "items"
       ],
       "document": "components/app/ActivityFeed.json",
-      "sha256": "e0f64788da5d2f80b5facc96a314fddd4a08da4b76a0fac49e288d65915d599e",
+      "sha256": "12f38279b709b77d93a89394f8adab7ce276c95719591d39cb531f8555dde5fe",
       "related": [
         "app/CardHeading",
         "app/ChangeReview",
@@ -1370,12 +1590,49 @@
         "label"
       ],
       "document": "components/app/ApplicationWorkspace.json",
-      "sha256": "76e9845d614d8a4218b18b78203235b42e98353ea59131e6a58729d04f67373c",
+      "sha256": "f3ca6a125805a217270968b0f7498a4804961938fe4145772348516ca176c394",
       "related": [
         "app/ApplicationShell",
         "app/MultiColumnLayout",
         "app/SidebarLayout",
         "app/SplitView"
+      ]
+    },
+    {
+      "id": "app/BottomNavigation",
+      "name": "BottomNavigation",
+      "kit": "app",
+      "purpose": "A compact native destination bar whose current page and keyboard order survive consumer-owned placement.",
+      "category": "Navigation",
+      "topics": [],
+      "imports": {
+        "svelte": {
+          "module": "app",
+          "exports": [
+            "BottomNavigation"
+          ]
+        },
+        "react": {
+          "module": "app/BottomNavigation",
+          "exports": [
+            "BottomNavigation"
+          ]
+        }
+      },
+      "required": [
+        "label",
+        "items",
+        "currentId"
+      ],
+      "document": "components/app/BottomNavigation.json",
+      "sha256": "52c65bd6d3f5d0a3fad3cc53ccede2832f1d9e6c995e68a7484824d4e69fc677",
+      "related": [
+        "app/CategoryPreview",
+        "app/CommandPalette",
+        "app/NavItem",
+        "app/ShortcutHelp",
+        "app/SidebarNavigation",
+        "app/SidebarPanel"
       ]
     },
     {
@@ -1404,7 +1661,7 @@
         "items"
       ],
       "document": "components/app/ChangeReview.json",
-      "sha256": "9a6af8926dbb4e919ca84d51856491b21d71d4ad112c78abe8e2545fc1f80bb6",
+      "sha256": "375ff5c1973998f3461813089f1395b6bbbaa161cceed95bcd45492879be97f2",
       "related": [
         "app/ActivityFeed",
         "app/CardHeading",
@@ -1440,7 +1697,7 @@
         "label"
       ],
       "document": "components/app/CommandPalette.json",
-      "sha256": "9cc141e8624adfe3a4582578cc140fbc08786895c92fcd778e6af38d7e9ad4d9",
+      "sha256": "60bff4126231af10ea7c6616f5320f25f98e10313da1fb62fa2bf884a1165eeb",
       "related": [
         "app/BottomNavigation",
         "app/CategoryPreview",
@@ -1473,8 +1730,9 @@
       },
       "required": [],
       "document": "components/app/ErrorBoundary.json",
-      "sha256": "ebfac5a599ca96080147bc7188cd94132522e65672bcc3a580eb57713745c5b3",
+      "sha256": "455abcafaff5d7e73a91b89700eace9807dc977d2f462f72d0d414c06e3e73bf",
       "related": [
+        "app/ApprovalPrompt",
         "app/OutcomeScreen"
       ]
     },
@@ -1501,7 +1759,7 @@
       },
       "required": [],
       "document": "components/app/ListRow.json",
-      "sha256": "f09ae9de1316c4fee7d812218ef44bb9fdf593c4ce1198db56e0876b794bd2b5",
+      "sha256": "24355e5929c547f160a5b4a2175a7768a049ea886e4e28ebcc2a7b80706f1687",
       "related": [
         "app/ActivityFeed",
         "app/CardHeading",
@@ -1534,7 +1792,7 @@
       },
       "required": [],
       "document": "components/app/NavItem.json",
-      "sha256": "c9fe4489272ecc01ca84d5ca6443109afed12eb6241f83ad7566431cb8aa8895",
+      "sha256": "490bece8cc312d201bad83abc71f83fec9da29c498e1e0b6336fa63a3d2730e9",
       "related": [
         "app/BottomNavigation",
         "app/CategoryPreview",
@@ -1570,8 +1828,9 @@
         "title"
       ],
       "document": "components/app/OutcomeScreen.json",
-      "sha256": "88a62d322c7bf8bd445da349af0f67d5e57c6bb3b18d68bf14af70269d42e8b5",
+      "sha256": "50df4f59f4ef0f2203ef85cd6ba31f46cb61c57282ad64e9d2bb055d48ca4b58",
       "related": [
+        "app/ApprovalPrompt",
         "app/ErrorBoundary"
       ]
     },
@@ -1600,7 +1859,7 @@
         "title"
       ],
       "document": "components/app/PageHeading.json",
-      "sha256": "5d0bd7509cc9bccf4bb13b4074bee13287948c6c7b0be595d3afd1397ae2f494",
+      "sha256": "192eb8351f078f25be5663fa09a036f6f64de828c17853d419d58e73f5c3ceed",
       "related": [
         "app/ActivityFeed",
         "app/CardHeading",
@@ -1633,7 +1892,7 @@
       },
       "required": [],
       "document": "components/app/Pill.json",
-      "sha256": "af4ce34cd9821c480df400e2fc7b97c3adf421d3b7e0ca2f048ed6f8cb97f1a4",
+      "sha256": "747bf689dd5bb37c8fbc71f5eab3b79899ca0cde9dac1a497e00bc1e73657573",
       "related": [
         "app/ActivityFeed",
         "app/CardHeading",
@@ -1668,11 +1927,12 @@
         "label"
       ],
       "document": "components/app/SettingsRow.json",
-      "sha256": "d4764ecae0ef13ada7c256ea72b4a3395779a0305eba14170c3a74fbdb53b4c8",
+      "sha256": "40d90233cf5556d41a3b4062f79a3f9fe8c623ff309dbf562e6357a1184dbe7e",
       "related": [
         "app/CategoryFilter",
         "app/CheckoutForm",
         "app/Filter",
+        "app/PromptComposer",
         "app/ShoppingCart"
       ]
     },
@@ -1702,7 +1962,7 @@
         "groups"
       ],
       "document": "components/app/ShortcutHelp.json",
-      "sha256": "882fafcf8da532f8dfa1b7573c5d14d415b5b8e69cf2973c65276b9cf609293c",
+      "sha256": "e142175fa4fd7ea697e3ae5a9ec4969b57f2e2575ea6f29ca3647cf04d8812c5",
       "related": [
         "app/BottomNavigation",
         "app/CategoryPreview",
@@ -1741,7 +2001,7 @@
         "items"
       ],
       "document": "components/app/SidebarRail.json",
-      "sha256": "1cc617dfdd42d450cc9d9f1136b5cf800c2a2f1c78de033ed0d1e753b88f5415",
+      "sha256": "3415a3253a0f902461daf3d2aaf035a2cf73e6d623e855d911339f0486b99402",
       "related": [
         "app/BottomNavigation",
         "app/CategoryPreview",
@@ -1807,7 +2067,7 @@
         "label"
       ],
       "document": "components/app/Toolbar.json",
-      "sha256": "5bd962230d10571a51e6561ed0c7eda1361b337d77f40ec22801d47e286034f2",
+      "sha256": "f69c5fcf4508cfded62984a2968f68d80b08edaa63e6da2d3b2fdc93c2916d1e",
       "related": [
         "app/ActionPanel",
         "app/ContextMenu",
@@ -1842,7 +2102,7 @@
         "items"
       ],
       "document": "components/app/WorkspaceTabs.json",
-      "sha256": "66ee93bcfb2d4ae7d69b62c2365d49a829f25a3c2644b8cd8580a71c97a5c30d",
+      "sha256": "26fe3d9c6b6fbe2c03bd02e21144674524cc2f30e70dd2d25183f9bb9e1e28cb",
       "related": [
         "app/BottomNavigation",
         "app/CategoryPreview",
@@ -1850,6 +2110,43 @@
         "app/NavItem",
         "app/ShortcutHelp",
         "app/SidebarNavigation"
+      ]
+    },
+    {
+      "id": "data/DataTable",
+      "name": "DataTable",
+      "kit": "data",
+      "purpose": "A state-local rich grid with sorting, filtering, paging, column visibility, virtualization, and explicitly staged edits.",
+      "category": "Data display",
+      "topics": [],
+      "imports": {
+        "svelte": {
+          "module": "data/DataTable",
+          "exports": [
+            "default"
+          ]
+        },
+        "react": {
+          "module": "data/DataTable",
+          "exports": [
+            "default"
+          ]
+        }
+      },
+      "required": [
+        "caption",
+        "columns",
+        "rows"
+      ],
+      "document": "components/data/DataTable.json",
+      "sha256": "3748ce610e153d1078064942292bccf230fbbbd29399dca9124bf68bd72de4e4",
+      "related": [
+        "data/ActivityTimeline",
+        "data/BarChart",
+        "data/BreakdownBar",
+        "data/Candlestick",
+        "data/CompositeChart",
+        "data/DeveloperPanel"
       ]
     },
     {
@@ -1875,14 +2172,14 @@
       },
       "required": [],
       "document": "components/data/DeveloperPanel.json",
-      "sha256": "cf345a3f2071341df50e8948334371ab2fce71beb78a594cf75aa557ccb24b81",
+      "sha256": "a00ca2cf68f1f3801fa64b2a3100cab0f7f71abfa843e4256e555faaae422ba6",
       "related": [
         "data/ActivityTimeline",
         "data/BarChart",
         "data/BreakdownBar",
         "data/Candlestick",
         "data/CompositeChart",
-        "data/DeveloperRequestInspector"
+        "data/DataTable"
       ]
     },
     {
@@ -1910,14 +2207,14 @@
         "requests"
       ],
       "document": "components/data/DeveloperRequestInspector.json",
-      "sha256": "e5d919f1dcb7dc5d98283ce56fa8c1c56ae4d2bd4f4775c4fb8a187793097a60",
+      "sha256": "deb5b62e33ef5fa21b987f30b1882e634d0791ef4f2d8507b6a2244be96c380e",
       "related": [
         "data/ActivityTimeline",
         "data/BarChart",
         "data/BreakdownBar",
         "data/Candlestick",
         "data/CompositeChart",
-        "data/DeveloperPanel"
+        "data/DataTable"
       ]
     },
     {
@@ -1945,14 +2242,14 @@
         "data"
       ],
       "document": "components/data/Diagram.json",
-      "sha256": "edb060f5a5f1878541360f9761746a1825ecae204dd777287c454a1f81541ae5",
+      "sha256": "44c37ef313b2d1fd397e9c777f58bdc4684825c4df8e268c80105d1f0bf3c804",
       "related": [
         "data/ActivityTimeline",
         "data/BarChart",
         "data/BreakdownBar",
         "data/Candlestick",
         "data/CompositeChart",
-        "data/DeveloperPanel"
+        "data/DataTable"
       ]
     },
     {
@@ -1981,14 +2278,14 @@
         "entries"
       ],
       "document": "components/data/DiffExplorer.json",
-      "sha256": "b8512af73ea1c863c0e1e15fe2548357793963575180d2aebbc27044715fba68",
+      "sha256": "c63a50205c483a0eac7631ac77eda2f91770dbf7095ffc9fc99620a41ebc8965",
       "related": [
         "data/ActivityTimeline",
         "data/BarChart",
         "data/BreakdownBar",
         "data/Candlestick",
         "data/CompositeChart",
-        "data/DeveloperPanel"
+        "data/DataTable"
       ]
     },
     {
@@ -2016,14 +2313,14 @@
         "documents"
       ],
       "document": "components/data/DocumentViewer.json",
-      "sha256": "ee0624f47d0e12528d7652c8ef57f1166c2c1914b0e6389b9e0913333fe954f3",
+      "sha256": "42500b35e44b4a762450f292fabc10be56526654603977a29ace54a73e9969cd",
       "related": [
         "data/ActivityTimeline",
         "data/BarChart",
         "data/BreakdownBar",
         "data/Candlestick",
         "data/CompositeChart",
-        "data/DeveloperPanel"
+        "data/DataTable"
       ]
     },
     {
@@ -2052,14 +2349,14 @@
         "series"
       ],
       "document": "components/data/EventSeriesExplorer.json",
-      "sha256": "3f9c077e40b4744cbccc954cc10ff8e324c638a6d2d6bd7a61a8ea1810e0b9f1",
+      "sha256": "76454c2d91395087db11651ed8a9193153389c56f29644b1dea2948679052e37",
       "related": [
         "data/ActivityTimeline",
         "data/BarChart",
         "data/BreakdownBar",
         "data/Candlestick",
         "data/CompositeChart",
-        "data/DeveloperPanel"
+        "data/DataTable"
       ]
     },
     {
@@ -2087,14 +2384,14 @@
         "data"
       ],
       "document": "components/data/Graph.json",
-      "sha256": "4bfce3fcbb6f938f9627a014860be49914cd1aeaa6bf9b4a1f86899aa68baef5",
+      "sha256": "a18cb143933d074104d02cb6b8d8c4710504d8eed6076dff9a46bcce2daa3c64",
       "related": [
         "data/ActivityTimeline",
         "data/BarChart",
         "data/BreakdownBar",
         "data/Candlestick",
         "data/CompositeChart",
-        "data/DeveloperPanel"
+        "data/DataTable"
       ]
     },
     {
@@ -2123,14 +2420,14 @@
         "data"
       ],
       "document": "components/data/GraphExplorer.json",
-      "sha256": "4e4dde523d2936dd1def2b3ca81d8415dcf91766a45c65dc2db228a2a4e70dcc",
+      "sha256": "1d1ed906127a3ac4eff223360d54ee0f254494c7781c79bad3e61898c662c540",
       "related": [
         "data/ActivityTimeline",
         "data/BarChart",
         "data/BreakdownBar",
         "data/Candlestick",
         "data/CompositeChart",
-        "data/DeveloperPanel"
+        "data/DataTable"
       ]
     },
     {
@@ -2159,14 +2456,14 @@
         "entries"
       ],
       "document": "components/data/KeyValueExplorer.json",
-      "sha256": "200c0968a551cdf01cb1b9cd5f1c5bcd20e40fef62ef2c262645f6d1289e864e",
+      "sha256": "789cd3fc3b769380fd9437895abf384f7db7dea832f22e454d18f650525e26cd",
       "related": [
         "data/ActivityTimeline",
         "data/BarChart",
         "data/BreakdownBar",
         "data/Candlestick",
         "data/CompositeChart",
-        "data/DeveloperPanel"
+        "data/DataTable"
       ]
     },
     {
@@ -2195,14 +2492,14 @@
         "value"
       ],
       "document": "components/data/KpiCard.json",
-      "sha256": "c783b6547865a48d73c6054959d397ea1dceccf837f1c09cf3010ec258535100",
+      "sha256": "faeef77f5eb064b204de484b9d692d6e97d84770aa380d475b48e5fc7080e517",
       "related": [
         "data/ActivityTimeline",
         "data/BarChart",
         "data/BreakdownBar",
         "data/Candlestick",
         "data/CompositeChart",
-        "data/DeveloperPanel"
+        "data/DataTable"
       ]
     },
     {
@@ -2233,14 +2530,14 @@
         "children"
       ],
       "document": "components/data/PanZoomViewport.json",
-      "sha256": "d63581c66c5e4d2d94ed540c39ed94101902d59960a06f582924cbb897b8c927",
+      "sha256": "9e3d9b20d2dee3df6665da24df29f313bd7d0b4a912b00b1785faeba4f480164",
       "related": [
         "data/ActivityTimeline",
         "data/BarChart",
         "data/BreakdownBar",
         "data/Candlestick",
         "data/CompositeChart",
-        "data/DeveloperPanel"
+        "data/DataTable"
       ]
     },
     {
@@ -2270,14 +2567,14 @@
         "events"
       ],
       "document": "components/data/QueueExplorer.json",
-      "sha256": "46fd84b093598a74dc1ff198929c6576cae9309de1c67bcbee78ed9c22613353",
+      "sha256": "50d24845417efa61f423ce488ff4ebcab656003f09a90e5c6d6610a0de147255",
       "related": [
         "data/ActivityTimeline",
         "data/BarChart",
         "data/BreakdownBar",
         "data/Candlestick",
         "data/CompositeChart",
-        "data/DeveloperPanel"
+        "data/DataTable"
       ]
     },
     {
@@ -2305,14 +2602,14 @@
         "values"
       ],
       "document": "components/data/Sparkline.json",
-      "sha256": "1d8998be4d8ad33ed35b579ff147d4512dd7b18ec7c94a03e090f5bb3d3a48ed",
+      "sha256": "f4ec74f1ee1d8ae9d01a44f1400b8c538467299379fafa249e60ae0620e7676e",
       "related": [
         "data/ActivityTimeline",
         "data/BarChart",
         "data/BreakdownBar",
         "data/Candlestick",
         "data/CompositeChart",
-        "data/DeveloperPanel"
+        "data/DataTable"
       ]
     },
     {
@@ -2341,54 +2638,14 @@
         "metrics"
       ],
       "document": "components/data/StatsExplorer.json",
-      "sha256": "fe9937dd4d12bfe8cfdf717b2ece81b0fcb8a5ebac31336e2cc1a663802d9808",
+      "sha256": "1a18d89136a3e38ee1b1b8fc656f5c868071e362d1eb6ef8a6a58207eeab5947",
       "related": [
         "data/ActivityTimeline",
         "data/BarChart",
         "data/BreakdownBar",
         "data/Candlestick",
         "data/CompositeChart",
-        "data/DeveloperPanel"
-      ]
-    },
-    {
-      "id": "data/Table",
-      "name": "Table",
-      "kit": "data",
-      "purpose": "A state-local rich grid with sorting, filtering, paging, column visibility, virtualization, and explicitly staged edits.",
-      "category": "Data display",
-      "topics": [
-        "tabela dados filtros ordenar paginar",
-        "data table filtering sorting pagination"
-      ],
-      "imports": {
-        "svelte": {
-          "module": "data/Table",
-          "exports": [
-            "default"
-          ]
-        },
-        "react": {
-          "module": "data/Table",
-          "exports": [
-            "default"
-          ]
-        }
-      },
-      "required": [
-        "caption",
-        "columns",
-        "rows"
-      ],
-      "document": "components/data/Table.json",
-      "sha256": "bbd6cb7c02c18ec5f85df0016aae78ce039fb7a9d9174b5df4cbf134f1b49979",
-      "related": [
-        "data/ActivityTimeline",
-        "data/BarChart",
-        "data/BreakdownBar",
-        "data/Candlestick",
-        "data/CompositeChart",
-        "data/DeveloperPanel"
+        "data/DataTable"
       ]
     },
     {
@@ -2419,14 +2676,14 @@
         "rowKey"
       ],
       "document": "components/data/TableExplorer.json",
-      "sha256": "0afd1b0b62b940a6ae506d7c5231019ae8db7ebcf1dc9b1eeaf96b44ccdde450",
+      "sha256": "5f9f97c815c5e95df350e1d989021b5f89d9469b6feca3d2a90f3b33e2999695",
       "related": [
         "data/ActivityTimeline",
         "data/BarChart",
         "data/BreakdownBar",
         "data/Candlestick",
         "data/CompositeChart",
-        "data/DeveloperPanel"
+        "data/DataTable"
       ]
     },
     {
@@ -2457,14 +2714,14 @@
         "data"
       ],
       "document": "components/data/TimeSeries.json",
-      "sha256": "b09acb3638ff1fa864aae995aab67e92747b407e67ef896407f5ff9adf1ed66f",
+      "sha256": "159aeb8753fe82ef2ac098253f97b17864f4f0063c203d923d4b584761d28e57",
       "related": [
         "data/CompositeChart",
         "data/Candlestick",
         "data/ActivityTimeline",
         "data/BarChart",
         "data/BreakdownBar",
-        "data/DeveloperPanel"
+        "data/DataTable"
       ]
     },
     {
@@ -2493,14 +2750,14 @@
         "nodes"
       ],
       "document": "components/data/TreeView.json",
-      "sha256": "182cc1f6c4e183006df7b1e4516fed9503ce731989e0ac6a29318e6b1d045d9f",
+      "sha256": "0f4c8a106f12f93923a837a5cf09b4a0f8580a1aad55551ab0c61550d7ca674a",
       "related": [
         "data/ActivityTimeline",
         "data/BarChart",
         "data/BreakdownBar",
         "data/Candlestick",
         "data/CompositeChart",
-        "data/DeveloperPanel"
+        "data/DataTable"
       ]
     },
     {
@@ -2529,19 +2786,19 @@
         "rows"
       ],
       "document": "components/data/VectorExplorer.json",
-      "sha256": "619f2d274b19e5e3c2a8d2b6d42dea139227ec6d2150e42ceef6f2f2a50d997b",
+      "sha256": "d34d97997f6c4bf31a85d2816e7e09a0574a086c55183586200145c864cda663",
       "related": [
         "data/ActivityTimeline",
         "data/BarChart",
         "data/BreakdownBar",
         "data/Candlestick",
         "data/CompositeChart",
-        "data/DeveloperPanel"
+        "data/DataTable"
       ]
     }
   ],
   "release": {
-    "version": "v2026.11.21",
-    "revision": "26a78470769aa08ec30485f62912e6315cc8d081"
+    "version": "v2026.12.11",
+    "revision": "98d8d737eed59de1066e5d04527ab94aca081ca2"
   }
 }

@@ -169,6 +169,24 @@
     "forwardsAttributesTo": [
       "native element"
     ],
+    "guidance": {
+      "family": "Headings",
+      "question": "Is it the page's one heading, a section, a card's heading, or a heading anywhere else?",
+      "related": [
+        "app/PageHeading",
+        "base/SectionHeading",
+        "app/CardHeading"
+      ],
+      "whenNotToUse": [
+        {
+          "instead": "base/SectionHeading",
+          "text": "A heading that also carries actions or a description."
+        }
+      ],
+      "whenToUse": [
+        "Any other heading: pick its outline level and its type role separately."
+      ]
+    },
     "implementations": {
       "react": {
         "api": {

@@ -103,6 +103,12 @@
       "development": "./server-dev/kits/base/src/recipes.js",
       "default": "./server/kits/base/src/recipes.js"
     },
+    "./data/DataTable": {
+      "types": "./types/kits/data/src/DataTable.svelte.d.ts",
+      "browser": "./client/kits/data/src/DataTable.svelte-component.js",
+      "development": "./server-dev/kits/data/src/DataTable.svelte-component.js",
+      "default": "./server/kits/data/src/DataTable.svelte-component.js"
+    },
     "./data/DeveloperPanel": {
       "types": "./types/kits/data/src/DeveloperPanel.svelte.d.ts",
       "browser": "./client/kits/data/src/DeveloperPanel.svelte-component.js",

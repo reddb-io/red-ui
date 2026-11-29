@@ -34,11 +34,11 @@ that routes `data` also receives `app` and `base` through Kit inheritance.
 Components are imported through individual subpaths:
 
 ```ts
-import Table, {
+import DataTable, {
   applyChanges,
   type TableChange,
   type TableColumn,
-} from "@reddb-io/design-system/data/Table";
+} from "@reddb-io/design-system/data/DataTable";
 ```
 
 There is intentionally no Data barrel. Optional engines belong only to the
@@ -143,9 +143,9 @@ puts signed delta, direction arrow and visible comparison context below them.
 Neutral cards use the raised surface without a default shadow, and polarity
 continues to determine whether a delta means improvement or regression.
 
-## Table
+## DataTable
 
-`Table` accepts caller-owned `rows` and a column model. Sorting, per-column
+`DataTable` (formerly `Table`, ADR 0007) accepts caller-owned `rows` and a column model. Sorting, per-column
 filters, pagination, fixed-row virtualization, column visibility, and roving
 keyboard cell focus are local view state. Set `editable` to opt into the
 columns marked `editable: true`; each edit stages an immutable `TableChange[]`
@@ -227,9 +227,9 @@ digits, and bytes outside printable ASCII show as `.`. The pure `hexBytes` and
 `formatHex` helpers are exported beside it and throw a `RangeError` on
 out-of-range bytes or a non-positive `bytesPerRow`.
 
-## Diff
+## RecordDiff
 
-`Diff` computes the comparison itself, unlike the Application Kit's `Diff`,
+`RecordDiff` (formerly `Diff`, ADR 0007) computes the comparison itself, unlike the Application Kit's `Diff`,
 which renders rows the caller already computed. Pass `before` and `after`:
 
 - `mode="fields"` (default) flattens both values to dotted leaf paths and
@@ -244,7 +244,7 @@ danger, and warning feedback roles are never the only cue. `showUnchanged`
 `diffLines`, and `formatDiffValue` are exported beside it.
 
 ```ts
-import Diff, { diffFields } from "@reddb-io/design-system/data/Diff";
+import RecordDiff, { diffFields } from "@reddb-io/design-system/data/RecordDiff";
 ```
 
 ## CodeField

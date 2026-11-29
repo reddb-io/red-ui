@@ -1,14 +1,23 @@
 {
-  "source": "reddb-io/design-system",
-  "version": "v2026.11.21",
+  "source": "/tmp/claude-1000/-home-cyber-Work-reddb-io-design-system/91050108-9b7c-4f79-b7fa-a48885969eac/scratchpad/redui/ds-src",
+  "version": "v2026.12.11",
   "framework": "svelte",
   "consumer": "red-ui",
-  "kits": ["data"],
-  "adapters": ["reddb"],
-  "styles": ["application"],
+  "kits": [
+    "data"
+  ],
+  "adapters": [
+    "reddb"
+  ],
+  "styles": [
+    "application"
+  ],
   "fontLoading": "ui",
   "dest": "vendor/ds",
-  "hosts": ["mcp", "workspace"],
+  "hosts": [
+    "mcp",
+    "workspace"
+  ],
   "distribution": {
     "format": "compiled",
     "minify": true,
@@ -29,8 +38,13 @@
         "SplitView",
         "WorkspaceTabs"
       ],
-      "app/ApplicationWorkspace": ["default"],
-      "app/workspace": ["WorkspaceSession", "createWorkspaceSession"],
+      "app/ApplicationWorkspace": [
+        "default"
+      ],
+      "app/workspace": [
+        "WorkspaceSession",
+        "createWorkspaceSession"
+      ],
       "app/workspace/changes": [
         "reconcileWorkspaceChanges",
         "stageWorkspaceChange"
@@ -43,8 +57,12 @@
         "openWorkspaceDocument",
         "updateWorkspaceDocument"
       ],
-      "app/workspace/execution": ["createWorkspaceExecution"],
-      "app/workspace/renderers": ["WorkspaceRendererRegistry"],
+      "app/workspace/execution": [
+        "createWorkspaceExecution"
+      ],
+      "app/workspace/renderers": [
+        "WorkspaceRendererRegistry"
+      ],
       "app/workspace/storage": [
         "MemoryStorage",
         "WorkspaceSnapshotStore",
@@ -97,28 +115,67 @@
         "searchEmpty",
         "sessionExpired"
       ],
-      "base/interaction": ["isEventFromModal"],
-      "base/recipes": ["tokenColor"],
-      "data/DeveloperPanel": ["default"],
-      "data/DeveloperRequestInspector": ["default"],
-      "data/Diagram": ["DiagramData", "default"],
-      "data/DiffExplorer": ["default"],
+      "base/interaction": [
+        "isEventFromModal"
+      ],
+      "base/recipes": [
+        "tokenColor"
+      ],
+      "data/DeveloperPanel": [
+        "default"
+      ],
+      "data/DeveloperRequestInspector": [
+        "default"
+      ],
+      "data/Diagram": [
+        "DiagramData",
+        "default"
+      ],
+      "data/DiffExplorer": [
+        "default"
+      ],
       "data/DocumentViewer": [
         "DocumentPresentation",
         "DocumentValue",
         "default"
       ],
-      "data/EventSeriesExplorer": ["default"],
-      "data/GraphExplorer": ["default"],
-      "data/KeyValueExplorer": ["default"],
-      "data/KpiCard": ["default"],
-      "data/PanZoomViewport": ["default"],
-      "data/QueueExplorer": ["default"],
-      "data/StatsExplorer": ["default"],
-      "data/Table": ["TableChange", "TableColumn", "TableRow", "default"],
-      "data/TableExplorer": ["default"],
-      "data/TimeSeries": ["TimeSeriesDataset", "default"],
-      "data/VectorExplorer": ["default"],
+      "data/EventSeriesExplorer": [
+        "default"
+      ],
+      "data/GraphExplorer": [
+        "default"
+      ],
+      "data/KeyValueExplorer": [
+        "default"
+      ],
+      "data/KpiCard": [
+        "default"
+      ],
+      "data/PanZoomViewport": [
+        "default"
+      ],
+      "data/QueueExplorer": [
+        "default"
+      ],
+      "data/StatsExplorer": [
+        "default"
+      ],
+      "data/Table": [
+        "TableChange",
+        "TableColumn",
+        "TableRow",
+        "default"
+      ],
+      "data/TableExplorer": [
+        "default"
+      ],
+      "data/TimeSeries": [
+        "TimeSeriesDataset",
+        "default"
+      ],
+      "data/VectorExplorer": [
+        "default"
+      ],
       "data/diff-explorer": [
         "DiffExplorerEntry",
         "DiffExplorerField",
@@ -126,7 +183,10 @@
         "formatExplorerValue",
         "summarizeExplorerEntries"
       ],
-      "data/event-series-explorer": ["*", "renderEventSeriesSnapshot"],
+      "data/event-series-explorer": [
+        "*",
+        "renderEventSeriesSnapshot"
+      ],
       "data/graph-explorer": [
         "GraphData",
         "GraphEdge",
@@ -140,10 +200,20 @@
         "graphNodeIsOrphan",
         "renderGraphSnapshot"
       ],
-      "data/key-value-explorer": ["*", "renderKvSnapshot"],
-      "data/recipes": ["CHART_PALETTE_40"],
-      "data/stats-explorer": ["formatStatsMetric"],
-      "data/table-explorer": ["TableQueryRequest", "renderTableSnapshot"],
+      "data/key-value-explorer": [
+        "*",
+        "renderKvSnapshot"
+      ],
+      "data/recipes": [
+        "CHART_PALETTE_40"
+      ],
+      "data/stats-explorer": [
+        "formatStatsMetric"
+      ],
+      "data/table-explorer": [
+        "TableQueryRequest",
+        "renderTableSnapshot"
+      ],
       "data/vector-explorer": [
         "VectorSearchRequest",
         "compactValue",

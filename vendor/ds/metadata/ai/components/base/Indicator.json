@@ -14,7 +14,14 @@
     "category": "Layout",
     "documentation": {
       "cssVariablePatterns": [],
-      "cssVariables": [],
+      "cssVariables": [
+        {
+          "name": "--reddb-layer-raised",
+          "sources": [
+            "kits/base/src/indicator.variants.ts"
+          ]
+        }
+      ],
       "types": [
         {
           "declaration": "export type IndicatorPosition = (typeof INDICATOR_POSITIONS)[number];",
