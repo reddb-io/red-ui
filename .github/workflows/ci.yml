@@ -163,6 +163,9 @@ jobs:
           node-version: 22
           cache: pnpm
       - uses: dtolnay/rust-toolchain@1.100.0
+      - name: Set display resolution for native interaction captures
+        shell: pwsh
+        run: Set-DisplayResolution -Width 1920 -Height 1080 -Force
       - name: Install locked web dependencies
         run: pnpm install --frozen-lockfile
       - name: Build and verify the installer and native app
