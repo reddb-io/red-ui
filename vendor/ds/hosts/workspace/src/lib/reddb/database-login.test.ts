@@ -53,7 +53,7 @@ describe("database password sign-in", () => {
     expect(fetcher).not.toHaveBeenCalled();
   });
 
-  it("does not expose a server failure body in the error", async () => {
+  it("reports rejected credentials without exposing the response body", async () => {
     const fetcher = vi.fn(
       async () => new Response("reflected-password-secret", { status: 401 })
     );
@@ -64,6 +64,22 @@ describe("database password sign-in", () => {
       )
     ).rejects.toThrow(
       "Database sign-in failed. Check your credentials and try again."
+    );
+  });
+
+  it("reports an unavailable database without exposing the response body", async () => {
+    const fetcher = vi.fn(
+      async () => new Response("private-error-detail", { status: 503 })
+    );
+    await expect(
+      new RedClient("https://bank.example", { fetch: fetcher }).login(
+        "alice",
+        "password-secret"
+      )
+    ).rejects.toEqual(
+      new Error(
+        "The database is currently unavailable (HTTP 503). Try again in a moment."
+      )
     );
   });
 

@@ -541,6 +541,11 @@ export class RedClient {
       redirect: "error",
       body: JSON.stringify({ username, password }),
     });
+    if (response.status === 503) {
+      throw new Error(
+        "The database is currently unavailable (HTTP 503). Try again in a moment."
+      );
+    }
     if (!response.ok)
       throw new Error(
         "Database sign-in failed. Check your credentials and try again."
