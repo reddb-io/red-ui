@@ -18,6 +18,7 @@ if (!$ServerTargetDirectory) { $ServerTargetDirectory = Join-Path $cache 'reddb-
 $ServerTargetDirectory = [IO.Path]::GetFullPath($ServerTargetDirectory)
 
 node (Join-Path $PSScriptRoot 'prepare-reddb.mjs')
+$env:PROTOC = & (Join-Path $PSScriptRoot 'get-build-tool.ps1') -Tool protoc
 cargo build --locked --jobs 2 --manifest-path (Join-Path $redSource 'Cargo.toml') --target-dir $ServerTargetDirectory --bin red
 
 if ($DesktopBuildDirectory) {
@@ -28,7 +29,7 @@ cargo build --locked --jobs 2 --manifest-path (Join-Path $pilot 'Cargo.toml') --
 
 $desktop = Join-Path $desktopTarget 'debug/reddb-gpui-sql.exe'
 $installer = Join-Path $artifact 'red-ui-gpui-pilot-windows-x64-setup.exe'
-$compiler = & (Join-Path $PSScriptRoot 'get-nsis.ps1')
+$compiler = & (Join-Path $PSScriptRoot 'get-build-tool.ps1') -Tool nsis
 New-Item -ItemType Directory -Path $artifact -Force | Out-Null
 & $compiler "/DDesktopExe=$desktop" "/DInstallerExe=$installer" (Join-Path $pilot 'installer/pilot.nsi')
 

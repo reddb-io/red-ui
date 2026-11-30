@@ -12,7 +12,7 @@ Compare instalação e atualização, reconexão, edição com revisão e os exp
 
 ## Compilar e verificar
 
-Use Windows x64 com PowerShell 7, Rust `1.100.0`, MSVC com C++ Desktop, Windows SDK, CMake, Node 22, pnpm conforme `packageManager`, OpenSSL e Edge. O script prepara a versão do SDK e do servidor a partir de `v1.43.10`, aplica os patches do piloto e confere a árvore resultante. Ele baixa o NSIS `3.13` e verifica o SHA-256 antes de extraí-lo no cache de build.
+Use Windows x64 com PowerShell 7, Rust `1.100.0`, MSVC com C++ Desktop, Windows SDK, CMake, Node 22, pnpm conforme `packageManager`, OpenSSL e Edge. O script prepara a versão do SDK e do servidor a partir de `v1.43.10`, aplica os patches do piloto e confere a árvore resultante. Ele baixa `protoc` `36.2` e NSIS `3.13` e verifica o SHA-256 antes de extrair cada ferramenta no cache de build.
 
 ```powershell
 pnpm install --frozen-lockfile

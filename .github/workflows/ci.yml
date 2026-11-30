@@ -149,6 +149,8 @@ jobs:
     if: inputs.gpui_pilot == true
     runs-on: windows-2025
     timeout-minutes: 60
+    env:
+      CARGO_INCREMENTAL: "0"
     permissions:
       contents: read
     steps:
