@@ -7,6 +7,10 @@ on:
         type: boolean
         description: Qualify the reviewed ARC web lane without desktop builds or publication
         default: false
+      gpui_pilot:
+        type: boolean
+        description: Build and verify the Windows GPUI pilot installer
+        default: false
 
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
@@ -14,6 +18,7 @@ concurrency:
 
 jobs:
   check:
+    if: inputs.gpui_pilot != true
     # Reviewed main workflow only; other refs retain hosted execution.
     runs-on: ${{ fromJSON((github.repository == 'reddb-io/red-ui' && (github.ref == 'refs/heads/main' || inputs.runner_qualification == true)) && '"reddb-public-linux-x64"' || '"ubuntu-latest"') }}
     timeout-minutes: 20
@@ -22,7 +27,7 @@ jobs:
       - uses: ./.github/actions/setup-runner
         if: runner.environment == 'self-hosted'
         with:
-          node-version: '22'
+          node-version: "22"
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: pnpm }
@@ -85,7 +90,7 @@ jobs:
     # Cost policy (July 2026, Blacksmith bill): the slowest job runs
     # POST-MERGE on push to main only — never on an open PR. Rust shell
     # breakage surfaces after merge; release.yml still hard-gates on tags.
-    if: github.event_name != 'pull_request' && inputs.runner_qualification != true
+    if: github.event_name != 'pull_request' && inputs.runner_qualification != true && inputs.gpui_pilot != true
     # Public repo: the post-merge compile check is free on GitHub-hosted Linux.
     runs-on: ubuntu-latest
     env:
@@ -139,3 +144,37 @@ jobs:
       - name: sccache stats
         if: always()
         run: sccache --show-stats
+
+  gpui-pilot:
+    if: inputs.gpui_pilot == true
+    runs-on: windows-2025
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - uses: dtolnay/rust-toolchain@1.100.0
+      - name: Install locked web dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Build and verify the installer and native app
+        shell: pwsh
+        run: |
+          $env:REDBB_PROTOTYPE_OPENSSL = Join-Path $env:ProgramFiles 'Git\usr\bin\openssl.exe'
+          ./apps/desktop-gpui/scripts/build-pilot.ps1 -Verify
+      - uses: actions/upload-artifact@v4
+        with:
+          name: red-ui-gpui-pilot-windows-x64
+          path: apps/desktop-gpui/dist/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: red-ui-gpui-parity-evidence
+          path: apps/desktop-gpui/evidence/local-server/
+          if-no-files-found: error

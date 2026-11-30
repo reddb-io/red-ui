@@ -1,0 +1,500 @@
+From 0d7219895b28917c244e6525b57a3d5e25ae9123 Mon Sep 17 00:00:00 2001
+From: filipeforattini <filipeforattini1@gmail.com>
+Date: Sun, 29 Nov 2026 21:58:00 -0300
+Subject: [PATCH 3/5] fix(vectors): apply guarded edits atomically
+
+---
+ crates/reddb-server/src/application/entity.rs |  44 ++++++
+ .../src/application/ports_impls_entity.rs     | 147 +++++++++++-------
+ .../src/presentation/entity_json.rs           |   4 +
+ .../src/server/handlers_entity.rs             |  19 ++-
+ .../reddb-server/src/server/patch_support.rs  |  60 +++++--
+ .../src/server/routes/collections.route.rs    |  21 ++-
+ 6 files changed, 215 insertions(+), 80 deletions(-)
+
+diff --git a/crates/reddb-server/src/application/entity.rs b/crates/reddb-server/src/application/entity.rs
+index bb34a2e55..9a764c173 100644
+--- a/crates/reddb-server/src/application/entity.rs
++++ b/crates/reddb-server/src/application/entity.rs
+@@ -295,6 +295,50 @@ pub struct PatchEntityInput {
+     pub operations: Vec<PatchEntityOperation>,
+ }
+ 
++pub(crate) enum VectorPatchTest {
++    Dense(Vec<f32>),
++    Content(Option<String>),
++    Sparse(Option<SparseVector>),
++}
++
++impl VectorPatchTest {
++    pub(crate) fn parse(path: &[String], value: &JsonValue) -> RedDBResult<Self> {
++        match path {
++            [root, field] if root == "fields" => match field.as_str() {
++                "dense" => parse_patch_f32_vector(value, "dense").map(Self::Dense),
++                "content" => match value {
++                    JsonValue::Null => Ok(Self::Content(None)),
++                    JsonValue::String(text) => Ok(Self::Content(Some(text.clone()))),
++                    _ => Err(RedDBError::Query(
++                        "field 'content' must be a string or null".into(),
++                    )),
++                },
++                "sparse" => parse_sparse_vector_value(value).map(Self::Sparse),
++                _ => Err(RedDBError::Query("test requires a vector field".into())),
++            },
++            _ => Err(RedDBError::Query(
++                "test requires a whole field under /fields".into(),
++            )),
++        }
++    }
++
++    pub(crate) fn matches(&self, vector: &VectorData) -> bool {
++        match self {
++            Self::Dense(expected) => expected == &vector.dense,
++            Self::Content(expected) => expected == &vector.content,
++            Self::Sparse(expected) => match (expected, &vector.sparse) {
++                (None, None) => true,
++                (Some(expected), Some(current)) => {
++                    expected.dimension == current.dimension
++                        && expected.indices == current.indices
++                        && expected.values == current.values
++                }
++                _ => false,
++            },
++        }
++    }
++}
++
+ #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+ pub struct DeleteEntityOutput {
+     pub deleted: bool,
+diff --git a/crates/reddb-server/src/application/ports_impls_entity.rs b/crates/reddb-server/src/application/ports_impls_entity.rs
+index 9dd1d96c8..37f8fdfb9 100644
+--- a/crates/reddb-server/src/application/ports_impls_entity.rs
++++ b/crates/reddb-server/src/application/ports_impls_entity.rs
+@@ -5,7 +5,7 @@ use crate::application::collection_contract_enforcer::{
+ };
+ use crate::application::entity::{
+     AppliedEntityMutation, CreateDocumentInput, CreateKvInput, CreateTimeSeriesPointInput,
+-    RowUpdateColumnRule, RowUpdateContractPlan,
++    RowUpdateColumnRule, RowUpdateContractPlan, VectorPatchTest,
+ };
+ use crate::application::ttl_payload::{
+     normalize_ttl_patch_operations, parse_top_level_ttl_metadata_entries,
+@@ -460,6 +460,92 @@ fn collect_document_json_merge_patch_operations(
+ }
+ 
+ impl RedDBRuntime {
++    pub(crate) fn patch_entity_checked(
++        &self,
++        input: PatchEntityInput,
++        condition: Option<&VectorPatchTest>,
++    ) -> RedDBResult<Option<CreateEntityOutput>> {
++        self.check_write(crate::runtime::write_gate::WriteKind::Dml)?;
++        let _indexed_mutation = self
++            .index_store_ref()
++            .begin_indexed_mutation(&input.collection);
++        self.check_collection_privilege(reddb_rql::ast::PolicyAction::Update, &input.collection)?;
++        let db = self.db();
++        let store = db.store();
++        let branch_publication = (self.vcs_is_versioned(&input.collection)?
++            || self.has_graph_contract(&input.collection))
++        .then(|| store.vault_publication_lock.lock());
++        let constraint_lock = crate::application::collection_contract_enforcer::row_constraint_lock(
++            self,
++            &input.collection,
++        );
++        let _constraint_guard = constraint_lock.as_ref().map(|lock| lock.lock());
++        let topology_lock = self
++            .index_store_ref()
++            .collection_topology_lock(&input.collection);
++        let topology_guard = topology_lock.read();
++        let PatchEntityInput {
++            collection,
++            id,
++            payload,
++            operations,
++        } = input;
++        if store.get_collection(&collection).is_none() {
++            return Err(crate::RedDBError::NotFound(format!(
++                "collection not found: {collection}"
++            )));
++        }
++        let is_vector = db
++            .collection_contract_arc(&collection)
++            .is_some_and(|contract| {
++                contract.declared_model == crate::catalog::CollectionModel::Vector
++            });
++        // Fence the snapshot and write against other PATCH requests and deletion.
++        // The store takes this same publication lock for the underlying update.
++        let _vector_publication = (is_vector && branch_publication.is_none())
++            .then(|| store.vault_publication_lock.lock());
++        let (snapshot, _retention) = self.native_read_snapshot()?;
++        let _snapshot = crate::runtime::impl_core::CurrentSnapshotGuard::install(snapshot);
++        let Some(entity) = self.get_collection_entity_for_action(
++            &collection,
++            id,
++            reddb_rql::ast::PolicyAction::Update,
++        )?
++        else {
++            return Err(crate::RedDBError::NotFound(format!(
++                "entity not found: {}",
++                id.raw()
++            )));
++        };
++        if !crate::runtime::rls_injection::entity_passes_rls_action(
++            self,
++            &collection,
++            reddb_rql::ast::PolicyAction::Update,
++            &entity,
++        ) {
++            return Err(crate::RedDBError::NotFound(format!(
++                "entity not found: {}",
++                id.raw()
++            )));
++        }
++        if let Some(condition) = condition {
++            match &entity.data {
++                crate::storage::EntityData::Vector(vector) if is_vector => {
++                    if !condition.matches(vector) {
++                        return Ok(None);
++                    }
++                }
++                _ => {
++                    return Err(crate::RedDBError::InvalidOperation(
++                        "PATCH test requires a vector collection".into(),
++                    ))
++                }
++            }
++        }
++        self.apply_loaded_patch_entity(collection, entity, payload, operations, topology_guard)
++            .map(Some)
++    }
++
+     pub(crate) fn apply_loaded_patch_entity_core(
+         &self,
+         collection: String,
+@@ -2704,62 +2790,9 @@ impl RuntimeEntityPort for RedDBRuntime {
+     }
+ 
+     fn patch_entity(&self, input: PatchEntityInput) -> RedDBResult<CreateEntityOutput> {
+-        self.check_write(crate::runtime::write_gate::WriteKind::Dml)?;
+-        let _indexed_mutation = self
+-            .index_store_ref()
+-            .begin_indexed_mutation(&input.collection);
+-        self.check_collection_privilege(reddb_rql::ast::PolicyAction::Update, &input.collection)?;
+-        let branch_store = self.db().store();
+-        let _branch_publication = (self.vcs_is_versioned(&input.collection)?
+-            || self.has_graph_contract(&input.collection))
+-        .then(|| branch_store.vault_publication_lock.lock());
+-        let constraint_lock = crate::application::collection_contract_enforcer::row_constraint_lock(
+-            self,
+-            &input.collection,
+-        );
+-        let _constraint_guard = constraint_lock.as_ref().map(|lock| lock.lock());
+-        let topology_lock = self
+-            .index_store_ref()
+-            .collection_topology_lock(&input.collection);
+-        let topology_guard = topology_lock.read();
+-        let PatchEntityInput {
+-            collection,
+-            id,
+-            payload,
+-            operations,
+-        } = input;
+-        let db = self.db();
+-        let store = db.store();
+-        let Some(_) = store.get_collection(&collection) else {
+-            return Err(crate::RedDBError::NotFound(format!(
+-                "collection not found: {collection}"
+-            )));
+-        };
+-        let (snapshot, _retention) = self.native_read_snapshot()?;
+-        let _snapshot = crate::runtime::impl_core::CurrentSnapshotGuard::install(snapshot);
+-        let Some(entity) = self.get_collection_entity_for_action(
+-            &collection,
+-            id,
+-            reddb_rql::ast::PolicyAction::Update,
+-        )?
+-        else {
+-            return Err(crate::RedDBError::NotFound(format!(
+-                "entity not found: {}",
+-                id.raw()
+-            )));
+-        };
+-        if !crate::runtime::rls_injection::entity_passes_rls_action(
+-            self,
+-            &collection,
+-            reddb_rql::ast::PolicyAction::Update,
+-            &entity,
+-        ) {
+-            return Err(crate::RedDBError::NotFound(format!(
+-                "entity not found: {}",
+-                id.raw()
+-            )));
+-        }
+-        self.apply_loaded_patch_entity(collection, entity, payload, operations, topology_guard)
++        Ok(self
++            .patch_entity_checked(input, None)?
++            .expect("unconditional entity patch always attempts the mutation"))
+     }
+ 
+     fn delete_entity(&self, input: DeleteEntityInput) -> RedDBResult<DeleteEntityOutput> {
+diff --git a/crates/reddb-server/src/presentation/entity_json.rs b/crates/reddb-server/src/presentation/entity_json.rs
+index 82cac2d3e..1e8342205 100644
+--- a/crates/reddb-server/src/presentation/entity_json.rs
++++ b/crates/reddb-server/src/presentation/entity_json.rs
+@@ -163,6 +163,10 @@ fn entity_data_json(data: &EntityData) -> JsonValue {
+                 match &vector.sparse {
+                     Some(sparse) => {
+                         let mut sparse_object = Map::new();
++                        sparse_object.insert(
++                            "dimension".to_string(),
++                            exact_u64_to_json(sparse.dimension as u64),
++                        );
+                         sparse_object.insert(
+                             "indices".to_string(),
+                             JsonValue::Array(
+diff --git a/crates/reddb-server/src/server/handlers_entity.rs b/crates/reddb-server/src/server/handlers_entity.rs
+index 1b3a1176f..535b82cb0 100644
+--- a/crates/reddb-server/src/server/handlers_entity.rs
++++ b/crates/reddb-server/src/server/handlers_entity.rs
+@@ -409,7 +409,7 @@ impl RedDBServer {
+             Err(response) => return response,
+         };
+ 
+-        let parsed = match parse_patch_payload(&payload) {
++        let parsed = match parse_patch_payload(&payload, true) {
+             Ok(parsed) => parsed,
+             Err(err) => return patch_error_response(400, &err),
+         };
+@@ -418,7 +418,9 @@ impl RedDBServer {
+         // never reaches the engine; #751 needs Red UI to surface patch errors
+         // before sending a mutation.
+         if parsed.dry_run {
+-            return patch_dry_run_response(parsed.operations.len());
++            return patch_dry_run_response(
++                parsed.operations.len() + usize::from(parsed.vector_test.is_some()),
++            );
+         }
+ 
+         let operations: Vec<PatchEntityOperation> = parsed
+@@ -435,16 +437,21 @@ impl RedDBServer {
+             })
+             .collect();
+ 
+-        match self.entity_use_cases().patch(PatchEntityInput {
++        let input = PatchEntityInput {
+             collection: collection.to_string(),
+             id: EntityId::new(id),
+             payload,
+             operations,
+-        }) {
+-            Ok(output) => json_response(
++        };
++        match self
++            .runtime
++            .patch_entity_checked(input, parsed.vector_test.as_ref())
++        {
++            Ok(Some(output)) => json_response(
+                 200,
+                 crate::presentation::entity_json::created_entity_output_json(&output),
+             ),
++            Ok(None) => json_error_code(409, "PATCH_TEST_FAILED", "the vector field has changed"),
+             Err(err @ RedDBError::NotFound(_)) => {
+                 json_error_code(404, "NOT_FOUND", err.to_string())
+             }
+@@ -505,7 +512,7 @@ impl RedDBServer {
+             Err(response) => return response,
+         };
+ 
+-        let parsed = match parse_patch_payload(&payload) {
++        let parsed = match parse_patch_payload(&payload, false) {
+             Ok(parsed) => parsed,
+             Err(err) => return patch_error_response(400, &err),
+         };
+diff --git a/crates/reddb-server/src/server/patch_support.rs b/crates/reddb-server/src/server/patch_support.rs
+index d72ea10c5..a3d94810e 100644
+--- a/crates/reddb-server/src/server/patch_support.rs
++++ b/crates/reddb-server/src/server/patch_support.rs
+@@ -21,6 +21,7 @@ use super::*;
+ 
+ pub(crate) struct ParsedPatchPayload {
+     pub operations: Vec<PatchOperation>,
++    pub vector_test: Option<crate::application::entity::VectorPatchTest>,
+     pub dry_run: bool,
+ }
+ 
+@@ -74,6 +75,7 @@ pub(crate) fn pointer_string(path: &[String]) -> String {
+ 
+ pub(crate) fn parse_patch_payload(
+     payload: &JsonValue,
++    allow_vector_test: bool,
+ ) -> Result<ParsedPatchPayload, PatchValidationError> {
+     let dry_run = match payload.get("dry_run") {
+         Some(JsonValue::Bool(value)) => *value,
+@@ -86,9 +88,10 @@ pub(crate) fn parse_patch_payload(
+         }
+     };
+ 
+-    let operations = parse_patch_operations_inner(payload)?;
++    let (operations, vector_test) = parse_patch_operations_inner(payload, allow_vector_test)?;
+     Ok(ParsedPatchPayload {
+         operations,
++        vector_test,
+         dry_run,
+     })
+ }
+@@ -100,18 +103,27 @@ pub(crate) fn parse_patch_payload(
+ pub(crate) fn parse_patch_operations(
+     payload: &JsonValue,
+ ) -> Result<Vec<PatchOperation>, HttpResponse> {
+-    parse_patch_operations_inner(payload).map_err(|err| patch_error_response(400, &err))
++    parse_patch_operations_inner(payload, false)
++        .map(|(operations, _)| operations)
++        .map_err(|err| patch_error_response(400, &err))
+ }
+ 
+ fn parse_patch_operations_inner(
+     payload: &JsonValue,
+-) -> Result<Vec<PatchOperation>, PatchValidationError> {
++    allow_vector_test: bool,
++) -> Result<
++    (
++        Vec<PatchOperation>,
++        Option<crate::application::entity::VectorPatchTest>,
++    ),
++    PatchValidationError,
++> {
+     let Some(value) = payload.get("operations") else {
+-        return Ok(Vec::new());
++        return Ok((Vec::new(), None));
+     };
+ 
+     let operations = match value {
+-        JsonValue::Null => return Ok(Vec::new()),
++        JsonValue::Null => return Ok((Vec::new(), None)),
+         JsonValue::Array(operations) => operations,
+         _ => {
+             return Err(PatchValidationError::new(
+@@ -121,11 +133,8 @@ fn parse_patch_operations_inner(
+         }
+     };
+ 
+-    if operations.is_empty() {
+-        return Ok(Vec::new());
+-    }
+-
+     let mut parsed = Vec::with_capacity(operations.len());
++    let mut vector_test = None;
+     for (index, operation) in operations.iter().enumerate() {
+         let JsonValue::Object(operation) = operation else {
+             return Err(PatchValidationError::new(
+@@ -145,8 +154,13 @@ fn parse_patch_operations_inner(
+                 )
+                 .at(index)
+             })?;
+-        let op = parse_patch_operation_type(op_raw).map_err(|err| err.at(index))?;
+-
++        let is_vector_test =
++            allow_vector_test && index == 0 && op_raw.trim().eq_ignore_ascii_case("test");
++        let op = if is_vector_test {
++            None
++        } else {
++            Some(parse_patch_operation_type(op_raw).map_err(|err| err.at(index))?)
++        };
+         let path_raw = operation
+             .get("path")
+             .and_then(JsonValue::as_str)
+@@ -160,6 +174,21 @@ fn parse_patch_operations_inner(
+         let path = parse_patch_path(path_raw).map_err(|err| err.at(index))?;
+         let pointer = pointer_string(&path);
+ 
++        let Some(op) = op else {
++            let invalid = |message: String| {
++                PatchValidationError::new("PATCH_OP_INVALID", message)
++                    .at(index)
++                    .with_pointer(pointer.clone())
++            };
++            let value = operation
++                .get("value")
++                .ok_or_else(|| invalid("test requires a 'value' field".into()))?;
++            vector_test = Some(
++                crate::application::entity::VectorPatchTest::parse(&path, value)
++                    .map_err(|error| invalid(error.to_string()))?,
++            );
++            continue;
++        };
+         match op {
+             PatchOperationType::Set | PatchOperationType::Replace => {
+                 let value = operation.get("value").cloned().ok_or_else(|| {
+@@ -194,7 +223,14 @@ fn parse_patch_operations_inner(
+         }
+     }
+ 
+-    Ok(parsed)
++    if vector_test.is_some() && parsed.is_empty() {
++        return Err(PatchValidationError::new(
++            "PATCH_OP_INVALID",
++            "test requires a subsequent mutation",
++        )
++        .at(0));
++    }
++    Ok((parsed, vector_test))
+ }
+ 
+ fn parse_patch_operation_type(raw: &str) -> Result<PatchOperationType, PatchValidationError> {
+diff --git a/crates/reddb-server/src/server/routes/collections.route.rs b/crates/reddb-server/src/server/routes/collections.route.rs
+index 2c73f8ad4..584ebf2f1 100644
+--- a/crates/reddb-server/src/server/routes/collections.route.rs
++++ b/crates/reddb-server/src/server/routes/collections.route.rs
+@@ -316,7 +316,10 @@ pub(crate) fn register(registry: &mut RouteRegistry) {
+ // declared route always has a live handler behind it.
+ 
+ fn collections_list(server: &RedDBServer, _req: &RouteRequest<'_>) -> Option<HttpResponse> {
+-    let values = server.runtime.db().collections()
++    let values = server
++        .runtime
++        .db()
++        .collections()
+         .into_iter()
+         .map(JsonValue::String)
+         .collect();
+@@ -357,11 +360,15 @@ fn collections_chain_tip(server: &RedDBServer, req: &RouteRequest<'_>) -> Option
+ 
+ fn collections_entities_get(server: &RedDBServer, req: &RouteRequest<'_>) -> Option<HttpResponse> {
+     let collection = req.matched.params.get("collection")?;
++    let collection = match percent_decode_path_segment(collection) {
++        Ok(value) => value,
++        Err(error) => return Some(json_error(400, error)),
++    };
+     let id = req.matched.params.get("id")?.parse::<u64>().ok()?;
+-    if let Some(deny) = server.check_collection_http_policy(req.headers, "select", collection) {
++    if let Some(deny) = server.check_collection_http_policy(req.headers, "select", &collection) {
+         return Some(deny);
+     }
+-    Some(server.handle_get_entity(collection, id))
++    Some(server.handle_get_entity(&collection, id))
+ }
+ 
+ fn collections_entities_patch(
+@@ -369,11 +376,15 @@ fn collections_entities_patch(
+     req: &RouteRequest<'_>,
+ ) -> Option<HttpResponse> {
+     let collection = req.matched.params.get("collection")?;
++    let collection = match percent_decode_path_segment(collection) {
++        Ok(value) => value,
++        Err(error) => return Some(json_error(400, error)),
++    };
+     let id = req.matched.params.get("id")?.parse::<u64>().ok()?;
+-    if let Some(deny) = server.check_collection_http_policy(req.headers, "update", collection) {
++    if let Some(deny) = server.check_collection_http_policy(req.headers, "update", &collection) {
+         return Some(deny);
+     }
+-    Some(server.handle_patch_entity(collection, id, req.body.to_vec()))
++    Some(server.handle_patch_entity(&collection, id, req.body.to_vec()))
+ }
+ 
+ fn collections_entities_put(server: &RedDBServer, req: &RouteRequest<'_>) -> Option<HttpResponse> {
+-- 
+2.55.0.windows.5
+

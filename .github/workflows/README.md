@@ -29,13 +29,15 @@ identity and version requirements; this policy does not publish anything itself.
 
 ## Available workflows
 
-| File | Events |
-| --- | --- |
-| `changesets.yml` | workflow_dispatch |
-| `ci.yml` | workflow_dispatch |
-| `pages.yml` | workflow_dispatch |
-| `red-issues-needs-triage.yml` | issues |
-| `release.yml` | push, workflow_dispatch |
+| File                          | Events                  |
+| ----------------------------- | ----------------------- |
+| `changesets.yml`              | workflow_dispatch       |
+| `ci.yml`                      | workflow_dispatch       |
+| `pages.yml`                   | workflow_dispatch       |
+| `red-issues-needs-triage.yml` | issues                  |
+| `release.yml`                 | push, workflow_dispatch |
+
+Dispatch `ci.yml` with `gpui_pilot=true` to build the Windows x64 pilot and verify its installer and PWA parity. The job uploads the installer, checksums and comparison report as Actions artifacts.
 
 ## Platform switches
 
@@ -43,16 +45,16 @@ Multiplatform workflows declare `ENABLE_*` variables in their top-level `env`.
 Values must be `true` or `false`. Repository Actions variables with the same
 names override the workflow defaults, so platforms can be changed without a commit.
 
-| Variable | Default |
-| --- | --- |
-| `ENABLE_LINUX_X64` | `true` |
-| `ENABLE_LINUX_ARM64` | `true` |
-| `ENABLE_WINDOWS_X64` | `true` |
+| Variable               | Default |
+| ---------------------- | ------- |
+| `ENABLE_LINUX_X64`     | `true`  |
+| `ENABLE_LINUX_ARM64`   | `true`  |
+| `ENABLE_WINDOWS_X64`   | `true`  |
 | `ENABLE_WINDOWS_ARM64` | `false` |
-| `ENABLE_MACOS_X64` | `false` |
-| `ENABLE_MACOS_ARM64` | `false` |
-| `ENABLE_LINUX_ARMV7` | `false` |
-| `ENABLE_LINUX_X86` | `false` |
+| `ENABLE_MACOS_X64`     | `false` |
+| `ENABLE_MACOS_ARM64`   | `false` |
+| `ENABLE_LINUX_ARMV7`   | `false` |
+| `ENABLE_LINUX_X86`     | `false` |
 
 `x64` means x86_64; `ARM64` means aarch64. glibc/musl and baseline variants
 follow their OS/architecture switch. A flag only enables targets already supported
@@ -76,7 +78,6 @@ Inspect the `Select platforms` job summary to see the effective selection.
 
 Select `preview_platforms: true` in Run workflow to execute only the lightweight
 platform selector. Builds, tests and publication are all skipped in this mode.
-
 
 ## Bounded company workers
 

@@ -11,6 +11,11 @@ apps/desktop/src-tauri/target/
 apps/desktop/src-tauri/gen/
 apps/desktop/src-tauri/WixTools/
 
+# Windows GPUI pilot
+/apps/desktop-gpui/.pilot-cache/
+/apps/desktop-gpui/evidence/
+/apps/desktop-gpui/target/
+
 # env
 .env
 .env.local

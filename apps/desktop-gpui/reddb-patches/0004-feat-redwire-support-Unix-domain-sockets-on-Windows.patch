@@ -1,0 +1,545 @@
+From e3aed978be1af6409c22189321ce6719949fb46f Mon Sep 17 00:00:00 2001
+From: filipeforattini <filipeforattini1@gmail.com>
+Date: Sun, 29 Nov 2026 21:58:00 -0300
+Subject: [PATCH 4/5] feat(redwire): support Unix-domain sockets on Windows
+
+---
+ Cargo.lock                                    | 67 ++++++++++++++++++
+ crates/reddb-client/Cargo.toml                |  2 +-
+ crates/reddb-client/src/redwire/mod.rs        | 35 +++++++++-
+ crates/reddb-server/Cargo.toml                |  2 +-
+ .../src/service_cli/server_bootstrap.rs       | 55 ++++++++-------
+ .../reddb-server/src/wire/redwire/listener.rs | 55 +++++++++++----
+ crates/reddb-server/src/wire/redwire/mod.rs   |  2 +-
+ crates/reddb-wire/Cargo.toml                  |  8 +++
+ crates/reddb-wire/src/lib.rs                  |  2 +
+ crates/reddb-wire/src/windows_unix.rs         | 69 +++++++++++++++++++
+ 10 files changed, 256 insertions(+), 41 deletions(-)
+ create mode 100644 crates/reddb-wire/src/windows_unix.rs
+
+diff --git a/Cargo.lock b/Cargo.lock
+index 4b47e5439..e3b88a771 100644
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -238,6 +238,24 @@ dependencies = [
+  "syn 2.0.117",
+ ]
+ 
++[[package]]
++name = "async-io"
++version = "2.6.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "456b8a8feb6f42d237746d4b3e9a178494627745c3c56c6ea55d92ba50d026fc"
++dependencies = [
++ "autocfg",
++ "cfg-if",
++ "concurrent-queue",
++ "futures-io",
++ "futures-lite",
++ "parking",
++ "polling",
++ "rustix",
++ "slab",
++ "windows-sys 0.61.2",
++]
++
+ [[package]]
+ name = "async-trait"
+ version = "0.1.92"
+@@ -614,6 +632,15 @@ version = "1.0.5"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "1d07550c9036bf2ae0c684c4297d503f838287c83c53686d05370d0e139ae570"
+ 
++[[package]]
++name = "concurrent-queue"
++version = "2.5.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "4ca0197aee26d1ae37445ee532fefce43251d24cc7c166799f4d46817f1d3973"
++dependencies = [
++ "crossbeam-utils",
++]
++
+ [[package]]
+ name = "console"
+ version = "0.16.3"
+@@ -1303,6 +1330,16 @@ version = "0.3.32"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "cecba35d7ad927e23624b22ad55235f2239cfa44fd10428eecbeba6d6a717718"
+ 
++[[package]]
++name = "futures-lite"
++version = "2.6.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "f78e10609fe0e0b3f4157ffab1876319b5b0db102a2c60dc4626306dc46b44ad"
++dependencies = [
++ "futures-core",
++ "pin-project-lite",
++]
++
+ [[package]]
+ name = "futures-macro"
+ version = "0.3.32"
+@@ -1580,6 +1617,12 @@ version = "0.5.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "2304e00983f87ffb38b55b444b5e3b60a884b5d30c0fca7d82fe33449bbe55ea"
+ 
++[[package]]
++name = "hermit-abi"
++version = "0.5.3"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "e17592d60ebacc7d5e169f4663c5f84f9161cc90328abcfe8456f41e4dfcb284"
++
+ [[package]]
+ name = "hex"
+ version = "0.4.3"
+@@ -2364,6 +2407,12 @@ dependencies = [
+  "winapi",
+ ]
+ 
++[[package]]
++name = "parking"
++version = "2.2.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "f38d5652c16fde515bb1ecef450ab0f6a219d619a7274976324d5e377f7dceba"
++
+ [[package]]
+ name = "parking_lot"
+ version = "0.12.5"
+@@ -2505,6 +2554,20 @@ dependencies = [
+  "plotters-backend",
+ ]
+ 
++[[package]]
++name = "polling"
++version = "3.11.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "5d0e4f59085d47d8241c88ead0f274e8a0cb551f3625263c05eb8dd897c34218"
++dependencies = [
++ "cfg-if",
++ "concurrent-queue",
++ "hermit-abi",
++ "pin-project-lite",
++ "rustix",
++ "windows-sys 0.61.2",
++]
++
+ [[package]]
+ name = "polyval"
+ version = "0.7.1"
+@@ -3204,6 +3267,7 @@ dependencies = [
+ name = "reddb-io-wire"
+ version = "1.43.10"
+ dependencies = [
++ "async-io",
+  "hmac",
+  "insta",
+  "proptest",
+@@ -3213,7 +3277,9 @@ dependencies = [
+  "regex",
+  "serde_json",
+  "sha2",
++ "socket2",
+  "tokio",
++ "tokio-util",
+  "url",
+  "wasm-bindgen",
+  "zstd",
+@@ -4196,6 +4262,7 @@ checksum = "9ae9cec805b01e8fc3fd2fe289f89149a9b66dd16786abd8b19cfa7b48cb0098"
+ dependencies = [
+  "bytes",
+  "futures-core",
++ "futures-io",
+  "futures-sink",
+  "pin-project-lite",
+  "tokio",
+diff --git a/crates/reddb-client/Cargo.toml b/crates/reddb-client/Cargo.toml
+index ce1c49e88..253b1185d 100644
+--- a/crates/reddb-client/Cargo.toml
++++ b/crates/reddb-client/Cargo.toml
+@@ -27,7 +27,7 @@ embedded = ["dep:reddb-server"]
+ grpc = []
+ # RedWire native TCP client. No engine dep — speaks the wire
+ # protocol directly. See ADR 0001.
+-redwire = []
++redwire = ["reddb-wire/windows-unix"]
+ redwire-websocket = ["redwire", "redwire-tls", "dep:tokio-tungstenite"]
+ # HTTP / HTTPS transport using reqwest. Parity with the JS
+ # driver's HttpRpcClient — talks REST endpoints directly.
+diff --git a/crates/reddb-client/src/redwire/mod.rs b/crates/reddb-client/src/redwire/mod.rs
+index 709a95622..e5b47367a 100644
+--- a/crates/reddb-client/src/redwire/mod.rs
++++ b/crates/reddb-client/src/redwire/mod.rs
+@@ -248,7 +248,7 @@ impl RedWireClient {
+             .await
+             .map_err(|e| ClientError::new(ErrorCode::Network, format!("{addr}: {e}")))?;
+ 
+-        let mut stream: Stream = match () {
++        let stream: Stream = match () {
+             #[cfg(feature = "redwire-tls")]
+             _ if opts.tls.is_some() => {
+                 let tls_cfg = opts.tls.as_ref().unwrap();
+@@ -257,7 +257,40 @@ impl RedWireClient {
+             }
+             _ => Box::pin(tcp),
+         };
++        Self::connect_stream(stream, opts).await
++    }
++
++    /// Open a RedWire session over a local Unix-domain socket.
++    #[cfg(any(unix, windows))]
++    pub async fn connect_unix(path: &std::path::Path, opts: ConnectOptions) -> Result<Self> {
++        #[cfg(feature = "redwire-tls")]
++        if opts.tls.is_some() {
++            return Err(ClientError::new(
++                ErrorCode::InvalidArgument,
++                "TLS is unsupported for Unix-domain sockets",
++            ));
++        }
++        #[cfg(unix)]
++        let stream = tokio::net::UnixStream::connect(path)
++            .await
++            .map_err(io_err)?;
++        #[cfg(windows)]
++        let stream = {
++            let path = path.to_owned();
++            tokio::task::spawn_blocking(move || {
++                reddb_wire::windows_unix::UnixStream::connect(
++                    &path,
++                    std::time::Duration::from_secs(5),
++                )
++            })
++            .await
++            .map_err(|error| ClientError::new(ErrorCode::Network, error.to_string()))?
++            .map_err(io_err)?
++        };
++        Self::connect_stream(Box::pin(stream), opts).await
++    }
+ 
++    async fn connect_stream(mut stream: Stream, opts: ConnectOptions) -> Result<Self> {
+         // Discriminator + minor-version byte.
+         stream
+             .write_all(&supported_client_preface())
+diff --git a/crates/reddb-server/Cargo.toml b/crates/reddb-server/Cargo.toml
+index 95ba06e7c..e1a232f7e 100644
+--- a/crates/reddb-server/Cargo.toml
++++ b/crates/reddb-server/Cargo.toml
+@@ -26,7 +26,7 @@ reddb-types = { workspace = true }
+ # dev-depends back on the
+ # server for its conformance harness — a dev-only edge, so no build cycle.)
+ reddb-rql = { workspace = true }
+-reddb-wire = { workspace = true }
++reddb-wire = { workspace = true, features = ["windows-unix"] }
+ reddb-grpc-proto = { workspace = true }
+ reddb-file = { workspace = true }
+ # Canonical per-page encryption-at-rest envelope + params (#1053, ADR 0054).
+diff --git a/crates/reddb-server/src/service_cli/server_bootstrap.rs b/crates/reddb-server/src/service_cli/server_bootstrap.rs
+index 59b89ce49..a1027dc78 100644
+--- a/crates/reddb-server/src/service_cli/server_bootstrap.rs
++++ b/crates/reddb-server/src/service_cli/server_bootstrap.rs
+@@ -78,6 +78,8 @@ enum BindPolicy {
+ /// Per-transport TLS material resolved before the bind.
+ enum PreparedTransport {
+     Plain,
++    #[cfg(any(unix, windows))]
++    WireUnix(crate::wire::redwire::listener::BoundUnixListener),
+     HttpTls {
+         server_config: Arc<rustls::ServerConfig>,
+         mtls: bool,
+@@ -89,12 +91,18 @@ enum PreparedTransport {
+ 
+ struct BoundTransport {
+     descriptor: TransportDescriptor,
+-    /// `None` only for the Unix-socket RedWire descriptor, whose listener
+-    /// binds the socket itself.
++    /// `None` for a Unix-domain socket carried by `prepared`.
+     listener: Option<TcpListener>,
+     prepared: PreparedTransport,
+ }
+ 
++fn is_unix_wire(descriptor: &TransportDescriptor) -> bool {
++    cfg!(any(unix, windows))
++        && descriptor.kind == TransportKind::Wire
++        && (descriptor.bind_addr.starts_with("unix://")
++            || std::path::Path::new(&descriptor.bind_addr).is_absolute())
++}
++
+ /// Everything a transport's serve future needs from the booted node.
+ struct ServeContext {
+     config: ServerCommandConfig,
+@@ -572,17 +580,20 @@ fn bind_deferred_transport(
+         _ => PreparedTransport::Plain,
+     };
+ 
+-    // A `unix://` or absolute-path RedWire address is a Unix socket; that
+-    // listener binds the socket itself.
+-    #[cfg(unix)]
+-    if descriptor.kind == TransportKind::Wire
+-        && (descriptor.bind_addr.starts_with("unix://") || descriptor.bind_addr.starts_with('/'))
+-    {
++    #[cfg(any(unix, windows))]
++    if is_unix_wire(&descriptor) {
++        let listener = crate::wire::redwire::listener::bind_redwire_unix(&descriptor.bind_addr)
++            .map_err(|error| {
++                format!(
++                    "cannot bind RedWire Unix socket {}: {error}",
++                    descriptor.bind_addr
++                )
++            })?;
+         readiness.active(transport, &descriptor.bind_addr, descriptor.explicit);
+         return Ok(Some(BoundTransport {
+             descriptor,
+             listener: None,
+-            prepared,
++            prepared: PreparedTransport::WireUnix(listener),
+         }));
+     }
+ 
+@@ -818,23 +829,21 @@ fn serve_transport(
+                     .map_err(|err| err.to_string())
+             }))
+         }
+-        (TransportKind::Wire, listener, PreparedTransport::Plain) => {
++        #[cfg(any(unix, windows))]
++        (TransportKind::Wire, None, PreparedTransport::WireUnix(listener)) => {
++            let wire_runtime = Arc::new(runtime.clone());
++            Ok(Box::pin(async move {
++                crate::wire::redwire::listener::serve_redwire_unix(listener, wire_runtime)
++                    .await
++                    .map_err(|err| err.to_string())
++            }))
++        }
++        (TransportKind::Wire, Some(listener), PreparedTransport::Plain) => {
+             let wire_runtime = Arc::new(runtime.clone());
+             Ok(Box::pin(async move {
+                 // `start_redwire_listener_on` never logged itself online; the
+                 // #545 readiness record is this transport's only signal.
+-                #[cfg(unix)]
+-                if listener.is_none() {
+-                    return crate::wire::redwire::listener::start_redwire_unix_listener(
+-                        &bind_addr,
+-                        wire_runtime,
+-                    )
+-                    .await
+-                    .map_err(|err| err.to_string());
+-                }
+-                let listener = into_tokio_listener(
+-                    listener.expect("TCP wire descriptor carries a bound listener"),
+-                )?;
++                let listener = into_tokio_listener(listener)?;
+                 crate::wire::redwire::listener::start_redwire_listener_on(listener, wire_runtime)
+                     .await
+                     .map_err(|err| err.to_string())
+@@ -931,7 +940,7 @@ fn warn_plaintext_listeners(config: &ServerCommandConfig, transports: &Transport
+             TransportKind::Router => http_tls || grpc_tls || wire_tls,
+             TransportKind::Https | TransportKind::GrpcTls | TransportKind::WireTls => true,
+         };
+-        if tls_configured || is_loopback_bind(&descriptor.bind_addr) {
++        if tls_configured || is_loopback_bind(&descriptor.bind_addr) || is_unix_wire(descriptor) {
+             continue;
+         }
+         let message = format!(
+diff --git a/crates/reddb-server/src/wire/redwire/listener.rs b/crates/reddb-server/src/wire/redwire/listener.rs
+index 61fa8f7c6..347622371 100644
+--- a/crates/reddb-server/src/wire/redwire/listener.rs
++++ b/crates/reddb-server/src/wire/redwire/listener.rs
+@@ -119,24 +119,51 @@ async fn serve_redwire_tcp(
+     }
+ }
+ 
+-/// Start a RedWire listener on a Unix domain socket.
+-///
+-/// Accepts connections from `unix://path` URLs or plain filesystem paths.
+-/// Existing socket files are removed before bind.
+ #[cfg(unix)]
++pub(crate) type BoundUnixListener = std::os::unix::net::UnixListener;
++#[cfg(windows)]
++pub(crate) type BoundUnixListener = reddb_wire::windows_unix::UnixListener;
++
++#[cfg(any(unix, windows))]
++pub(crate) fn bind_redwire_unix(path: &str) -> io::Result<BoundUnixListener> {
++    use std::path::Path;
++    let path = path.strip_prefix("unix://").unwrap_or(path);
++    #[cfg(windows)]
++    let path = path
++        .strip_prefix('/')
++        .filter(|path| Path::new(path).is_absolute())
++        .unwrap_or(path);
++    let path = Path::new(path);
++    let listener = BoundUnixListener::bind(path)?;
++    #[cfg(unix)]
++    listener.set_nonblocking(true)?;
++    Ok(listener)
++}
++
++/// Start a RedWire listener on a Unix-domain socket at the supplied path.
++#[cfg(any(unix, windows))]
+ pub async fn start_redwire_unix_listener(
+     socket_path: &str,
+     runtime: Arc<RedDBRuntime>,
+ ) -> Result<(), Box<dyn std::error::Error>> {
+-    use tokio::net::UnixListener;
++    let listener = bind_redwire_unix(socket_path)?;
++    tracing::info!(transport = "redwire-unix", bind = %socket_path, "listener online");
++    serve_redwire_unix(listener, runtime).await
++}
+ 
+-    let path: &str = socket_path.strip_prefix("unix://").unwrap_or(socket_path);
+-    let _ = std::fs::remove_file(path);
+-    let listener = UnixListener::bind(path)?;
+-    tracing::info!(transport = "redwire-unix", bind = %path, "listener online");
++#[cfg(any(unix, windows))]
++pub(crate) async fn serve_redwire_unix(
++    listener: BoundUnixListener,
++    runtime: Arc<RedDBRuntime>,
++) -> Result<(), Box<dyn std::error::Error>> {
++    #[cfg(unix)]
++    let listener = tokio::net::UnixListener::from_std(listener)?;
+     let admission = crate::wire::admission::ConnectionAdmission::new("redwire-unix");
+     loop {
++        #[cfg(unix)]
+         let (stream, _addr) = listener.accept().await?;
++        #[cfg(windows)]
++        let stream = listener.accept().await?;
+         let Some(_permit) = admission.try_admit() else {
+             continue;
+         };
+@@ -274,11 +301,11 @@ async fn handle_standalone(
+     handle_session_consume_magic(stream, runtime, auth_store, oauth).await
+ }
+ 
+-#[cfg(unix)]
+-async fn handle_standalone_unix(
+-    mut stream: tokio::net::UnixStream,
+-    runtime: Arc<RedDBRuntime>,
+-) -> io::Result<()> {
++#[cfg(any(unix, windows))]
++async fn handle_standalone_unix<S>(mut stream: S, runtime: Arc<RedDBRuntime>) -> io::Result<()>
++where
++    S: tokio::io::AsyncRead + tokio::io::AsyncWrite + Unpin + Send + 'static,
++{
+     let mut magic = [0u8; 1];
+     crate::wire::admission::with_handshake_deadline(stream.read_exact(&mut magic)).await??;
+     validate_startup_magic(magic[0]).map_err(io::Error::other)?;
+diff --git a/crates/reddb-server/src/wire/redwire/mod.rs b/crates/reddb-server/src/wire/redwire/mod.rs
+index 2fd24f455..7494dbc3f 100644
+--- a/crates/reddb-server/src/wire/redwire/mod.rs
++++ b/crates/reddb-server/src/wire/redwire/mod.rs
+@@ -19,7 +19,7 @@ pub mod output_stream;
+ pub mod queue_wait;
+ pub mod session;
+ 
+-#[cfg(unix)]
++#[cfg(any(unix, windows))]
+ pub use listener::start_redwire_unix_listener;
+ pub use listener::{
+     start_redwire_listener, start_redwire_listener_on, start_redwire_tls_listener,
+diff --git a/crates/reddb-wire/Cargo.toml b/crates/reddb-wire/Cargo.toml
+index 7e1f37007..914bc861b 100644
+--- a/crates/reddb-wire/Cargo.toml
++++ b/crates/reddb-wire/Cargo.toml
+@@ -28,6 +28,14 @@ tokio = { version = "1.53.3", default-features = false, features = ["io-util"] }
+ url = "2"
+ zstd = { version = "0.14.3", default-features = false }
+ 
++[features]
++windows-unix = ["dep:async-io", "dep:socket2", "dep:tokio-util"]
++
++[target.'cfg(windows)'.dependencies]
++async-io = { version = "2.6", optional = true }
++socket2 = { version = "0.6", optional = true }
++tokio-util = { version = "0.7", features = ["compat"], optional = true }
++
+ # Issue #90: parser-hardening test suite mirrors the SQL parser
+ # coverage (#87). Property tests via proptest, pinned error-message
+ # snapshots via insta. The `filters` feature (issue #98) lets the
+diff --git a/crates/reddb-wire/src/lib.rs b/crates/reddb-wire/src/lib.rs
+index 41b08e35e..f50f38941 100644
+--- a/crates/reddb-wire/src/lib.rs
++++ b/crates/reddb-wire/src/lib.rs
+@@ -30,6 +30,8 @@ pub mod routing;
+ pub mod sanitizer;
+ pub mod sql_routing;
+ pub mod topology;
++#[cfg(all(windows, feature = "windows-unix"))]
++pub mod windows_unix;
+ 
+ pub use conn_string::{
+     is_embedded_connection_uri, parse, parse_with_auth, parse_with_limits, ConnStringLimits,
+diff --git a/crates/reddb-wire/src/windows_unix.rs b/crates/reddb-wire/src/windows_unix.rs
+new file mode 100644
+index 000000000..716daaba6
+--- /dev/null
++++ b/crates/reddb-wire/src/windows_unix.rs
+@@ -0,0 +1,69 @@
++//! AF_UNIX sockets on Windows, adapted to the RedWire Tokio I/O interface.
++
++use std::io;
++use std::net::Shutdown;
++use std::path::{Path, PathBuf};
++use std::pin::Pin;
++use std::task::{Context, Poll};
++use std::time::Duration;
++
++use async_io::Async;
++use socket2::{Domain, SockAddr, Socket, Type};
++use tokio::io::{AsyncRead, AsyncWrite, ReadBuf};
++use tokio_util::compat::FuturesAsyncReadCompatExt;
++
++pub struct UnixListener(Async<Socket>);
++
++impl UnixListener {
++    pub fn bind(path: &Path) -> io::Result<Self> {
++        let address = SockAddr::unix(path.components().collect::<PathBuf>())?;
++        let socket = Socket::new(Domain::UNIX, Type::STREAM, None)?;
++        socket.bind(&address)?;
++        socket.listen(128)?;
++        Ok(Self(Async::new(socket)?))
++    }
++
++    pub async fn accept(&self) -> io::Result<UnixStream> {
++        let (socket, _) = self.0.read_with(Socket::accept).await?;
++        Ok(UnixStream(Async::new(socket)?))
++    }
++}
++
++pub struct UnixStream(Async<Socket>);
++
++impl UnixStream {
++    pub fn connect(path: &Path, timeout: Duration) -> io::Result<Self> {
++        let address = SockAddr::unix(path.components().collect::<PathBuf>())?;
++        let socket = Socket::new(Domain::UNIX, Type::STREAM, None)?;
++        socket.connect_timeout(&address, timeout)?;
++        Ok(Self(Async::new(socket)?))
++    }
++}
++
++impl AsyncRead for UnixStream {
++    fn poll_read(
++        self: Pin<&mut Self>,
++        cx: &mut Context<'_>,
++        buffer: &mut ReadBuf<'_>,
++    ) -> Poll<io::Result<()>> {
++        Pin::new(&mut (&self.0).compat()).poll_read(cx, buffer)
++    }
++}
++
++impl AsyncWrite for UnixStream {
++    fn poll_write(
++        self: Pin<&mut Self>,
++        cx: &mut Context<'_>,
++        buffer: &[u8],
++    ) -> Poll<io::Result<usize>> {
++        Pin::new(&mut (&self.0).compat()).poll_write(cx, buffer)
++    }
++
++    fn poll_flush(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<io::Result<()>> {
++        Pin::new(&mut (&self.0).compat()).poll_flush(cx)
++    }
++
++    fn poll_shutdown(self: Pin<&mut Self>, _: &mut Context<'_>) -> Poll<io::Result<()>> {
++        Poll::Ready(self.0.get_ref().shutdown(Shutdown::Write))
++    }
++}
+-- 
+2.55.0.windows.5
+

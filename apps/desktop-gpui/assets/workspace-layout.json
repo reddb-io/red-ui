@@ -1,0 +1,19 @@
+{
+  "capture_width": 1440,
+  "capture_height": 900,
+  "nav": 48,
+  "status": 38,
+  "rail": 78,
+  "schema": 285,
+  "section": 36,
+  "tabs": 39,
+  "toolbar": 40,
+  "editor": 216,
+  "editor_inset": 9,
+  "results": 36,
+  "filters": 40,
+  "fields": 63,
+  "footer": 34,
+  "inset": 12,
+  "table_inset": 9
+}

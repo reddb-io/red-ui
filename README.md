@@ -27,6 +27,10 @@ Detects your platform, downloads the matching release asset, and verifies its sh
 
 Releases carry Linux x86_64 and aarch64, a universal macOS build, and Windows x86_64.
 
+## Windows GPUI pilot
+
+The [GPUI pilot](apps/desktop-gpui/README.md) installs alongside the Tauri desktop app and connects to the same RedDB server as the PWA. Its Windows CI job tests the native app and the installer and publishes an opt-in Actions artifact.
+
 ## Stack
 
 - **SvelteKit** + `adapter-static` — single bundle, deployable as PWA or wrapped by Tauri.

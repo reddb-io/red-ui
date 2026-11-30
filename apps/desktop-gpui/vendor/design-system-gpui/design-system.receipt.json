@@ -1,0 +1,57 @@
+{
+  "version": "v2026.11.29",
+  "revision": "b3ac4c0616a53b4c3258905c5ec81d035dedbeb8",
+  "distribution": {
+    "format": "source",
+    "minify": false,
+    "sourcemaps": false
+  },
+  "framework": "gpui",
+  "kits": [
+    "base",
+    "app",
+    "data"
+  ],
+  "layers": [],
+  "cargo": {
+    "package": "reddb-io-design-system-gpui",
+    "path": "vendor/design-system-gpui/rust/reddb-io-design-system-gpui"
+  },
+  "files": {
+    "rust/reddb-io-design-system-gpui/Cargo.toml": "781d7c34608eb42a9920f702c7090d68883130a866e2ad9f141a6d0e6e228644",
+    "rust/reddb-io-design-system-gpui/README.md": "d900f0fa2a9bee12d33977e485864deaf399d85ed0077322900aa16775488907",
+    "rust/reddb-io-design-system-gpui/assets/JetBrainsMono-OFL.txt": "30f0c136e3c88e422d0791acd97238870f9054a9729bc34cf2ff0d4ed8cac4ad",
+    "rust/reddb-io-design-system-gpui/assets/JetBrainsMono.ttf": "662a196d58f1183bf2d77428b6d5283fe3f45161ab021bea4036bc98e5cac016",
+    "rust/reddb-io-design-system-gpui/assets/LICENSE-LUCIDE": "b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57",
+    "rust/reddb-io-design-system-gpui/assets/LICENSE-assets.md": "ce6c001b63dd743682a94a0b824987d5bccf6e6c42c8373bb5747b47299342c5",
+    "rust/reddb-io-design-system-gpui/assets/SpaceGrotesk-OFL.txt": "564ce565c371c5e5bbf286006565a7c9aa55a9f56e7ca58d56e05d649dd61a72",
+    "rust/reddb-io-design-system-gpui/assets/SpaceGrotesk.ttf": "94f4af82871f6de575a33981e6609ebba43d9201c0a8b6275f4d6647ea527a3b",
+    "rust/reddb-io-design-system-gpui/assets/TRADEMARK.md": "b443fcdf0817649ade439df034aafe19149cc7a195ec1310ef64c06d0697549c",
+    "rust/reddb-io-design-system-gpui/assets/icons/code.svg": "83235d4a0352d74234f949c9fc23f89c65ff165f1b6d54a90e5f0ea5bfc2c3d7",
+    "rust/reddb-io-design-system-gpui/assets/icons/database.svg": "471eb14bc8d144896a82dfc4aa9daf350f769f0896f4bef33e50aabdbb51130d",
+    "rust/reddb-io-design-system-gpui/assets/icons/play.svg": "d7c34786135922a92b6896f6c2384ceeb0346afbf6041dc79982011411409833",
+    "rust/reddb-io-design-system-gpui/assets/icons/plug.svg": "11ba780e4b6f15d37906a8a73537144b59720333d7a9fc8048a437d0389422f8",
+    "rust/reddb-io-design-system-gpui/assets/reddb-horizontal-color-h32.png": "aa80d07972e626ab63721497e663dc4161aa09ace314196e51e1170cedad3045",
+    "rust/reddb-io-design-system-gpui/assets/reddb-horizontal-inverse-h32.png": "a13f06e8bfcebddea4d1dc959833a788a453993f9e6f999db9ffd2e0c3ef822f",
+    "rust/reddb-io-design-system-gpui/assets/tokens.json": "8ed3e63d91d29aa2771c2113ef6231910d3abcee755e31d4d9950620bfdd19f8",
+    "rust/reddb-io-design-system-gpui/examples/gallery.rs": "36d6c6b11d151dd85574ae6ca43ccb59bcea83eda59e74f96620571e4d304ac2",
+    "rust/reddb-io-design-system-gpui/src/app/application_workspace.rs": "015424a871b527f65fda4be7baae76822c71d3744c73cde3f5034745aa975cda",
+    "rust/reddb-io-design-system-gpui/src/app/mod.rs": "2838b734deac128030d7ff22fecc13ed083e3b1de6ff2096afd3465a45f3a596",
+    "rust/reddb-io-design-system-gpui/src/app/roving.rs": "795de1055634b1e01e368d59b9cec168038a2c89ef0a9887fcfb4dba56cd2e6f",
+    "rust/reddb-io-design-system-gpui/src/app/sidebar.rs": "cbbe424561ec574b557c3479dc4d457e75e657d6963e106822e8cb0f63f511f4",
+    "rust/reddb-io-design-system-gpui/src/app/split_view.rs": "a0657d51d4f005a38b3886fa79bef655d152f102f2c6a6526b08709492adc91d",
+    "rust/reddb-io-design-system-gpui/src/app/toolbar.rs": "001dc0c22366c5f59a0e03492d0770dde08b1ce2ae8b88e961f9544451af807c",
+    "rust/reddb-io-design-system-gpui/src/app/workspace_tabs.rs": "132c5b3d181aa05777f0521d15aa8d66bbb8a7fef3a37ea58d75a40ee5020bed",
+    "rust/reddb-io-design-system-gpui/src/data/json_tree.rs": "3f394124b9313db39c82841f8369316cae2809d342062071837806214b612127",
+    "rust/reddb-io-design-system-gpui/src/data/mod.rs": "9236130200a9c40b1e5cbcce5a16cc36eefbab068bc3472f446ed11d48c82002",
+    "rust/reddb-io-design-system-gpui/src/data/table.rs": "4cd1b03dc9f542ba2eb8c57c10f472d3a42d8402452a50f11952cd85d35c84be",
+    "rust/reddb-io-design-system-gpui/src/data/table_explorer.rs": "ebf719c7d64801aea172e40a01d2362647dbaf82f51758342c0edeff3c0fbe95",
+    "rust/reddb-io-design-system-gpui/src/data/tree.rs": "cd811637495f0e088c901f7d10059d6d0917c628f30869fce46cb8d5f8ed14c8",
+    "rust/reddb-io-design-system-gpui/src/design_system.rs": "d6cd0818a3a3a908f3f063a6be12b6ba9c34dcc08aaff07be118bc71c9bd4bc4",
+    "rust/reddb-io-design-system-gpui/src/kits.rs": "fb8a7cbf92f20c2aa1dad0b996af34e67a6719e6b72a46db5c4c21a0a60a5aa4",
+    "rust/reddb-io-design-system-gpui/src/lib.rs": "3e83ec3bb20d3caec4a2ec554a3b10fe8df1a56950a792f81c25766c235c9b9e",
+    "rust/reddb-io-design-system-gpui/src/table.rs": "c6da9ae8e36e3024bcd986be24863905c8801913f36aaca8bcb69220f5c24c75",
+    "rust/reddb-io-design-system-gpui/src/tokens.rs": "72ed2932a310fbe84cde0e9a04c3d88175e9df196e36432240dd544cba929f43",
+    "rust/reddb-io-design-system-gpui/tests/contracts.rs": "969bfb3f0e3ebecd9200f14f15e6b894b80dcdc490025b63feb320e420021f39"
+  }
+}

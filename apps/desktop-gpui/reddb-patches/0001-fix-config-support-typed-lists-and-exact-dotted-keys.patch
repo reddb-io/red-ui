@@ -1,0 +1,296 @@
+From 0157c418e8d1783ecb1c5a3065485f3789d42fc2 Mon Sep 17 00:00:00 2001
+From: filipeforattini <filipeforattini1@gmail.com>
+Date: Sun, 29 Nov 2026 15:11:19 -0300
+Subject: [PATCH 1/5] fix(config): support typed lists and exact dotted keys
+
+---
+ crates/reddb-rql/src/parser/config.rs        | 74 +++++++++++++++++---
+ crates/reddb-server/src/runtime/impl_core.rs | 48 ++++++++-----
+ tests/grouped/config_tier/e2e_config_crud.rs | 56 +++++++++++++++
+ 3 files changed, 154 insertions(+), 24 deletions(-)
+
+diff --git a/crates/reddb-rql/src/parser/config.rs b/crates/reddb-rql/src/parser/config.rs
+index 4c2523243..97c4936e8 100644
+--- a/crates/reddb-rql/src/parser/config.rs
++++ b/crates/reddb-rql/src/parser/config.rs
+@@ -56,7 +56,7 @@ impl<'a> Parser<'a> {
+         {
+             None
+         } else if !matches!(self.peek(), Token::Eof) {
+-            Some(self.expect_ident_or_keyword()?.to_ascii_lowercase())
++            Some(self.parse_config_key()?)
+         } else {
+             None
+         };
+@@ -156,7 +156,7 @@ impl<'a> Parser<'a> {
+             }
+             "WATCH" => {
+                 let (key, prefix) = if self.consume_ident_ci("PREFIX")? {
+-                    (self.expect_ident_or_keyword()?.to_ascii_lowercase(), true)
++                    (self.parse_config_key()?, true)
+                 } else {
+                     (
+                         key.ok_or_else(|| {
+@@ -232,11 +232,8 @@ impl<'a> Parser<'a> {
+             ));
+         }
+         let collection = self.parse_config_collection_name()?;
+-        let (key, prefix) = if self.consume_ident_ci("PREFIX")? {
+-            (self.expect_ident_or_keyword()?.to_ascii_lowercase(), true)
+-        } else {
+-            (self.expect_ident_or_keyword()?.to_ascii_lowercase(), false)
+-        };
++        let prefix = self.consume_ident_ci("PREFIX")?;
++        let key = self.parse_config_key()?;
+         let from_lsn = if self.consume(&Token::From)? || self.consume_ident_ci("FROM")? {
+             if !self.consume_ident_ci("LSN")? {
+                 return Err(ParseError::expected(
+@@ -265,7 +262,7 @@ impl<'a> Parser<'a> {
+         let mut offset = 0usize;
+         loop {
+             if self.consume_ident_ci("PREFIX")? {
+-                prefix = Some(self.expect_ident_or_keyword()?.to_ascii_lowercase());
++                prefix = Some(self.parse_config_key()?);
+             } else if self.consume(&Token::Limit)? || self.consume_ident_ci("LIMIT")? {
+                 limit = Some(self.parse_float()?.round().max(0.0) as usize);
+             } else if self.consume(&Token::Offset)? || self.consume_ident_ci("OFFSET")? {
+@@ -283,6 +280,17 @@ impl<'a> Parser<'a> {
+             .map(|name| name.to_ascii_lowercase())
+     }
+ 
++    fn parse_config_key(&mut self) -> Result<String, ParseError> {
++        // CONFIG keys, like collection names, are flat names even when they contain dots.
++        let head = if matches!(self.peek(), Token::QuotedIdent(name) if name.contains('.')) {
++            self.collection_name_segment(true)?
++        } else {
++            self.expect_ident_or_keyword()?
++        };
++        self.finish_collection_name(head, false)
++            .map(|key| key.to_ascii_lowercase())
++    }
++
+     fn parse_optional_config_tags(&mut self) -> Result<Vec<String>, ParseError> {
+         if self.consume_ident_ci("TAGS")? {
+             self.parse_kv_tag_list()
+@@ -401,6 +409,48 @@ mod tests {
+         ));
+     }
+ 
++    #[test]
++    fn config_commands_keep_dotted_keys_in_the_selected_collection() {
++        let command = r#"PUT CONFIG Red.Config "Client.Rules" = ["first", 2, false] TYPE array"#;
++        let QueryExpr::ConfigCommand(ConfigCommand::Put {
++            collection,
++            key,
++            value,
++            value_type,
++            ..
++        }) = crate::sql::parse_frontend(command)
++            .expect("typed CONFIG list")
++            .into_query_expr()
++        else {
++            panic!("expected config put");
++        };
++        assert_eq!(collection, "red.config");
++        assert_eq!(key, "client.rules");
++        assert_eq!(
++            value,
++            Value::Array(vec![
++                Value::text("first"),
++                Value::Integer(2),
++                Value::Boolean(false)
++            ])
++        );
++        assert_eq!(value_type, Some(ConfigValueType::Array));
++        assert!(matches!(
++            crate::sql::parse_frontend(r#"DELETE CONFIG red.config "Client".rules"#)
++                .expect("dotted CONFIG delete")
++                .into_query_expr(),
++            QueryExpr::ConfigCommand(ConfigCommand::Delete { collection, key })
++                if collection == "red.config" && key == "client.rules"
++        ));
++        assert!(matches!(
++            crate::sql::parse_frontend("LIST CONFIG red.config PREFIX client.rules LIMIT 1")
++                .expect("dotted CONFIG prefix")
++                .into_query_expr(),
++            QueryExpr::ConfigCommand(ConfigCommand::List { prefix: Some(prefix), limit: Some(1), .. })
++                if prefix == "client.rules"
++        ));
++    }
++
+     #[test]
+     fn config_errors_are_reported_before_construction() {
+         for sql in [
+@@ -416,5 +466,13 @@ mod tests {
+             assert!(expr(sql).is_err(), "{sql}");
+         }
+         assert!(crate::sql::parse_frontend("LIST CONFIG app key").is_err());
++        for sql in [
++            "DELETE CONFIG red.config client..rules",
++            "DELETE CONFIG red.config client.",
++            "DELETE CONFIG red.config client.*",
++            r#"DELETE CONFIG red.config "client..rules""#,
++        ] {
++            assert!(crate::sql::parse_frontend(sql).is_err(), "{sql}");
++        }
+     }
+ }
+diff --git a/crates/reddb-server/src/runtime/impl_core.rs b/crates/reddb-server/src/runtime/impl_core.rs
+index b0da84069..e5628bdbe 100644
+--- a/crates/reddb-server/src/runtime/impl_core.rs
++++ b/crates/reddb-server/src/runtime/impl_core.rs
+@@ -1183,17 +1183,27 @@ impl RedDBRuntime {
+                     Err(err) => Err(err),
+                     Ok(()) => {
+                         self.check_config_write_privilege(key)?;
+-                        let store = self.inner.db.store();
+-                        let json_val = match value {
+-                            Value::Text(s) => crate::serde_json::Value::String(s.to_string()),
+-                            Value::Integer(n) => crate::serde_json::Value::Number(*n as f64),
+-                            Value::Float(n) => crate::serde_json::Value::Number(*n),
+-                            Value::Boolean(b) => crate::serde_json::Value::Bool(*b),
+-                            _ => crate::serde_json::Value::String(value.to_string()),
+-                        };
+-                        store
+-                            .try_set_config_tree(key, &json_val)
+-                            .map_err(RedDBError::from)?;
++                        if matches!(value, Value::Array(_)) {
++                            self.execute_config_command(
++                                query,
++                                &reddb_rql::ast::ConfigCommand::Put {
++                                    collection: "red.config".to_string(),
++                                    key: key.clone(),
++                                    value: value.clone(),
++                                    value_type: Some(reddb_rql::ast::ConfigValueType::Array),
++                                    tags: Vec::new(),
++                                },
++                            )?;
++                        } else {
++                            let json_val = match value {
++                                Value::Text(s) => crate::serde_json::Value::String(s.to_string()),
++                                Value::Integer(n) => crate::serde_json::Value::Number(*n as f64),
++                                Value::Float(n) => crate::serde_json::Value::Number(*n),
++                                Value::Boolean(b) => crate::serde_json::Value::Bool(*b),
++                                _ => crate::serde_json::Value::String(value.to_string()),
++                            };
++                            self.inner.db.store().try_set_config_tree(key, &json_val)?;
++                        }
+                         update_current_config_value(key, value.clone());
+                         if control_events_retention {
+                             self.apply_control_events_retention()?;
+@@ -1368,7 +1378,8 @@ impl RedDBRuntime {
+                 let manager = store
+                     .get_collection("red.config")
+                     .ok_or_else(|| RedDBError::NotFound("red.config".to_string()))?;
+-                let mut latest = std::collections::BTreeMap::<String, (u64, Value, Value)>::new();
++                let mut latest =
++                    std::collections::BTreeMap::<String, (u64, Value, Value, bool)>::new();
+                 // Under bounded disk residency a checkpointed row is on disk,
+                 // and `query_all` only walks the resident ones: a value set
+                 // before the last restart was missing from this listing while
+@@ -1396,18 +1407,23 @@ impl RedDBRuntime {
+                             }
+                         }
+                         let entity_id = entity.id.raw();
++                        let tombstone = named.get("tombstone") == Some(&Value::Boolean(true));
+                         match latest.get(key_str) {
+-                            Some((prev_id, _, _)) if *prev_id > entity_id => {}
++                            Some((prev_id, _, _, _)) if *prev_id > entity_id => {}
+                             _ => {
+-                                latest.insert(key_str.to_string(), (entity_id, key_val, val));
++                                latest.insert(
++                                    key_str.to_string(),
++                                    (entity_id, key_val, val, tombstone),
++                                );
+                             }
+                         }
+                         true
+                     })
+                     .map_err(RedDBError::from)?;
++                latest.retain(|_, (_, _, _, tombstone)| !*tombstone);
+                 if as_json {
+                     let mut tree = crate::serde_json::Value::Object(crate::serde_json::Map::new());
+-                    for (key, (_, _, val)) in latest {
++                    for (key, (_, _, val, _)) in latest {
+                         let relative = match prefix {
+                             Some(pfx) if key == *pfx => "",
+                             Some(pfx) => key
+@@ -1421,7 +1437,7 @@ impl RedDBRuntime {
+                     return Ok(show_config_json_result(query, mode, prefix, tree));
+                 }
+                 let mut result = UnifiedResult::with_columns(vec!["key".into(), "value".into()]);
+-                for (_, key_val, val) in latest.into_values() {
++                for (_, key_val, val, _) in latest.into_values() {
+                     let mut record = UnifiedRecord::new();
+                     record.set("key", key_val);
+                     record.set("value", val);
+diff --git a/tests/grouped/config_tier/e2e_config_crud.rs b/tests/grouped/config_tier/e2e_config_crud.rs
+index eac5bfaf2..e8e88c816 100644
+--- a/tests/grouped/config_tier/e2e_config_crud.rs
++++ b/tests/grouped/config_tier/e2e_config_crud.rs
+@@ -113,6 +113,62 @@ fn config_create_update_rotate_history_and_tombstone_delete() {
+     assert_eq!(text(tombstone, "op"), "delete");
+ }
+ 
++#[test]
++fn red_config_writes_arrays_and_deletes_only_the_exact_dotted_key() {
++    let runtime = rt();
++    runtime
++        .execute_query("SET CONFIG client.rules_backup = 'keep'")
++        .expect("create a sibling config key");
++    runtime
++        .execute_query(r#"SET CONFIG client.rules = ["initial", 9007199254740993, false]"#)
++        .expect("store a list through SET CONFIG");
++    let current = runtime
++        .execute_query("GET CONFIG red.config client.rules")
++        .expect("read the typed list");
++    let row = &current.result.records[0];
++    assert_eq!(text(row, "key"), "client.rules");
++    assert_eq!(text(row, "value_type"), "array");
++    assert_eq!(
++        field(row, "value"),
++        &Value::Array(vec![
++            Value::text("initial"),
++            Value::Integer(9_007_199_254_740_993),
++            Value::Boolean(false)
++        ])
++    );
++
++    runtime
++        .execute_query(r#"PUT CONFIG red.config client.rules = ["updated"] TYPE array"#)
++        .expect("update the exact typed key");
++    let shown = runtime
++        .execute_query("SHOW CONFIG client.rules")
++        .expect("list current config");
++    let updated = shown
++        .result
++        .records
++        .iter()
++        .find(|row| text(row, "key") == "client.rules")
++        .expect("updated key");
++    assert_eq!(
++        field(updated, "value"),
++        &Value::Array(vec![Value::text("updated")])
++    );
++    runtime
++        .execute_query("DELETE CONFIG red.config client.rules")
++        .expect("remove the exact dotted key");
++    let deleted = runtime
++        .execute_query("GET CONFIG red.config client.rules")
++        .expect("read the tombstone");
++    assert!(boolean(&deleted.result.records[0], "tombstone"));
++    let shown = runtime
++        .execute_query("SHOW CONFIG client.rules")
++        .expect("list the surviving sibling");
++    assert_eq!(shown.result.records.len(), 1);
++    let sibling = &shown.result.records[0];
++    assert_eq!(text(sibling, "key"), "client.rules_backup");
++    assert_eq!(text(sibling, "value"), "keep");
++}
++
+ #[test]
+ fn config_schema_type_is_validated_and_versioned() {
+     let rt = rt();
+-- 
+2.55.0.windows.5
+

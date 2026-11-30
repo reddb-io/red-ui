@@ -1,0 +1,120 @@
+From 2b22bcb954487562ecee54ce32cb478d593eb404 Mon Sep 17 00:00:00 2001
+From: filipeforattini <filipeforattini1@gmail.com>
+Date: Sun, 29 Nov 2026 22:07:02 -0300
+Subject: [PATCH 5/5] fix(vectors): avoid waiting for publication under
+ topology lock
+
+---
+ .../src/application/ports_impls_entity.rs     | 51 +++++++++++--------
+ 1 file changed, 30 insertions(+), 21 deletions(-)
+
+diff --git a/crates/reddb-server/src/application/ports_impls_entity.rs b/crates/reddb-server/src/application/ports_impls_entity.rs
+index 37f8fdfb9..c6ae70664 100644
+--- a/crates/reddb-server/src/application/ports_impls_entity.rs
++++ b/crates/reddb-server/src/application/ports_impls_entity.rs
+@@ -1,7 +1,7 @@
+ use std::collections::HashMap;
+ 
+ use crate::application::collection_contract_enforcer::{
+-    normalize_row_update_assignment_with_plan, CollectionContractWriteEnforcer,
++    CollectionContractWriteEnforcer, normalize_row_update_assignment_with_plan,
+ };
+ use crate::application::entity::{
+     AppliedEntityMutation, CreateDocumentInput, CreateKvInput, CreateTimeSeriesPointInput,
+@@ -10,7 +10,7 @@ use crate::application::entity::{
+ use crate::application::ttl_payload::{
+     normalize_ttl_patch_operations, parse_top_level_ttl_metadata_entries,
+ };
+-use crate::json::{to_vec as json_to_vec, Value as JsonValue};
++use crate::json::{Value as JsonValue, to_vec as json_to_vec};
+ use crate::storage::unified::MetadataValue;
+ use reddb_types::Value;
+ 
+@@ -479,31 +479,40 @@ impl RedDBRuntime {
+             self,
+             &input.collection,
+         );
+-        let _constraint_guard = constraint_lock.as_ref().map(|lock| lock.lock());
+         let topology_lock = self
+             .index_store_ref()
+             .collection_topology_lock(&input.collection);
+-        let topology_guard = topology_lock.read();
+         let PatchEntityInput {
+             collection,
+             id,
+             payload,
+             operations,
+         } = input;
+-        if store.get_collection(&collection).is_none() {
+-            return Err(crate::RedDBError::NotFound(format!(
+-                "collection not found: {collection}"
+-            )));
+-        }
+-        let is_vector = db
+-            .collection_contract_arc(&collection)
+-            .is_some_and(|contract| {
+-                contract.declared_model == crate::catalog::CollectionModel::Vector
+-            });
+-        // Fence the snapshot and write against other PATCH requests and deletion.
+-        // The store takes this same publication lock for the underlying update.
+-        let _vector_publication = (is_vector && branch_publication.is_none())
+-            .then(|| store.vault_publication_lock.lock());
++        let (_constraint_guard, topology_guard, is_vector, _vector_publication) = loop {
++            let constraint_guard = constraint_lock.as_ref().map(|lock| lock.lock());
++            let topology_guard = topology_lock.read();
++            if store.get_collection(&collection).is_none() {
++                return Err(crate::RedDBError::NotFound(format!(
++                    "collection not found: {collection}"
++                )));
++            }
++            let is_vector = db
++                .collection_contract_arc(&collection)
++                .is_some_and(|contract| {
++                    contract.declared_model == crate::catalog::CollectionModel::Vector
++                });
++            if !is_vector || branch_publication.is_some() {
++                break (constraint_guard, topology_guard, is_vector, None);
++            }
++            if let Some(guard) = store.vault_publication_lock.try_lock() {
++                break (constraint_guard, topology_guard, is_vector, Some(guard));
++            }
++            // DROP holds the publication lock while waiting for topology.
++            // Give it a chance to finish, then read the contract again.
++            drop(topology_guard);
++            drop(constraint_guard);
++            drop(store.vault_publication_lock.lock());
++        };
+         let (snapshot, _retention) = self.native_read_snapshot()?;
+         let _snapshot = crate::runtime::impl_core::CurrentSnapshotGuard::install(snapshot);
+         let Some(entity) = self.get_collection_entity_for_action(
+@@ -538,7 +547,7 @@ impl RedDBRuntime {
+                 _ => {
+                     return Err(crate::RedDBError::InvalidOperation(
+                         "PATCH test requires a vector collection".into(),
+-                    ))
++                    ));
+                 }
+             }
+         }
+@@ -2061,8 +2070,8 @@ fn create_rows_batch_prevalidated_columnar_with_outputs(
+     rows: Vec<Vec<reddb_types::Value>>,
+ ) -> RedDBResult<Vec<CreateEntityOutput>> {
+     use crate::storage::{
+-        unified::{EntityData, EntityKind, RowData},
+         EntityId, UnifiedEntity,
++        unified::{EntityData, EntityKind, RowData},
+     };
+     use std::sync::Arc;
+ 
+@@ -2546,7 +2555,7 @@ impl RuntimeEntityPort for RedDBRuntime {
+                 // own.
+                 state.ensure_populated(&db.store(), &input.collection)?;
+                 // Issue #694 — named crash boundaries for #673.
+-                use crate::runtime::turbo_crash_inject::{fire, injected_io_error, InjectionPoint};
++                use crate::runtime::turbo_crash_inject::{InjectionPoint, fire, injected_io_error};
+                 fire(InjectionPoint::BeforeWalFsync);
+                 let wal_result = injected_io_error(InjectionPoint::BeforeWalFsync).map_or_else(
+                     || {
+-- 
+2.55.0.windows.5
+

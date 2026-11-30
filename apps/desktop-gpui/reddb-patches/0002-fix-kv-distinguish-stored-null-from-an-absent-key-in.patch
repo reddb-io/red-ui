@@ -1,0 +1,91 @@
+From 9fb8079679f8a92c7deccc92ca7df94768fd52d7 Mon Sep 17 00:00:00 2001
+From: filipeforattini <filipeforattini1@gmail.com>
+Date: Sun, 29 Nov 2026 15:20:06 -0300
+Subject: [PATCH 2/5] fix(kv): distinguish stored null from an absent key in
+ CAS
+
+---
+ crates/reddb-rql/src/parser/kv.rs          | 15 +++++++++++++
+ crates/reddb-server/src/runtime/impl_kv.rs | 26 ++++++++++++++++++++++
+ 2 files changed, 41 insertions(+)
+
+diff --git a/crates/reddb-rql/src/parser/kv.rs b/crates/reddb-rql/src/parser/kv.rs
+index 86959ab63..33c6c2113 100644
+--- a/crates/reddb-rql/src/parser/kv.rs
++++ b/crates/reddb-rql/src/parser/kv.rs
+@@ -12,6 +12,7 @@
+ //! KV INCR <key> [BY <n>] [EXPIRE <n> [unit]]
+ //! KV DECR <key> [BY <n>] [EXPIRE <n> [unit]]   -- sugar for INCR BY -n
+ //! KV CAS  <key> EXPECT <value|NULL> SET <value> [EXPIRE <n> [unit]]
++//! Use `EXPECT NULL` for an absent key and `EXPECT (NULL)` for a stored null.
+ //! ```
+ //!
+ //! Key forms:
+@@ -670,6 +671,10 @@ impl<'a> Parser<'a> {
+         let expected = if matches!(self.peek(), Token::Null) {
+             self.advance()?;
+             None
++        } else if self.consume(&Token::LParen)? {
++            let value = self.parse_value()?;
++            self.expect(Token::RParen)?;
++            Some(value)
+         } else {
+             Some(self.parse_value()?)
+         };
+@@ -873,6 +878,16 @@ mod tests {
+         assert_eq!(new_value, Value::text("on"));
+         assert_eq!(ttl_ms, Some(120_000));
+ 
++        assert!(matches!(
++            crate::sql::parse_frontend("KV CAS settings.feature EXPECT (NULL) SET 'on'")
++                .expect("CAS against a stored null")
++                .into_query_expr(),
++            QueryExpr::KvCommand(KvCommand::Cas {
++                expected: Some(Value::Null),
++                ..
++            })
++        ));
++
+         assert!(matches!(
+             parser("DELETE VAULT secrets.api_key")
+                 .parse_frontend_statement()
+diff --git a/crates/reddb-server/src/runtime/impl_kv.rs b/crates/reddb-server/src/runtime/impl_kv.rs
+index 672dda571..b9be5f969 100644
+--- a/crates/reddb-server/src/runtime/impl_kv.rs
++++ b/crates/reddb-server/src/runtime/impl_kv.rs
+@@ -5002,6 +5002,32 @@ mod tests {
+         assert_eq!(row2.get("ok"), Some(&reddb_types::Value::Boolean(false)));
+     }
+ 
++    #[test]
++    fn cas_expect_stored_null_does_not_match_absence_or_another_value() {
++        let runtime = rt();
++        let swap = || {
++            runtime
++                .execute_query("KV CAS singleton EXPECT (NULL) SET 'changed'")
++                .expect("compare with the stored null")
++        };
++        assert_eq!(swap().affected_rows, 0);
++        runtime
++            .execute_query("KV PUT singleton = NULL")
++            .expect("store null");
++        assert_eq!(swap().affected_rows, 1);
++        runtime
++            .execute_query("KV PUT singleton = 'other writer'")
++            .expect("change the value");
++        assert_eq!(swap().affected_rows, 0);
++        let current = runtime
++            .execute_query("KV GET singleton")
++            .expect("read the surviving value");
++        assert_eq!(
++            current.result.records[0].get("value"),
++            Some(&reddb_types::Value::text("other writer"))
++        );
++    }
++
+     #[test]
+     fn incr_via_sql_roundtrip() {
+         let r = rt();
+-- 
+2.55.0.windows.5
+
