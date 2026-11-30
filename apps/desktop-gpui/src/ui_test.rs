@@ -36,6 +36,16 @@ pub(crate) fn wait_for_workspace(
     }
 }
 
+pub(crate) fn select_scheme(window: &mut gpui_kit::Window, cx: &mut gpui_kit::App, scheme: Scheme) {
+    window.render_frame(cx);
+    assert!(window.try_find(scheme.key()).is_none());
+    window.click("application-settings", cx);
+    assert!(window.has_active_dialog(cx));
+    window.click(scheme.key(), cx);
+    window.close_dialog(cx);
+    window.render_frame(cx);
+}
+
 fn open_test_workspace() -> (HeadlessAppContext, AnyWindowHandle, Entity<SqlWorkspace>) {
     let address = std::env::var("REDBB_GPUI_TEST_ADDRESS").expect("RedDB test address");
     let (mut context, window, view) =
@@ -74,8 +84,8 @@ fn command_palette_and_local_workspace_survive_reopening() {
         assert!(!window.has_active_dialog(cx));
         let editor = view.read(cx).active_document().unwrap().editor.clone();
         editor.update(cx, |field, cx| field.set_value("SELECT 777", window, cx));
+        select_scheme(window, cx, Scheme::Dark);
         view.update(cx, |workspace, cx| {
-            workspace.appearance.set_scheme(Scheme::Dark, cx);
             workspace.table_density = Some(Density::Compact);
             workspace.schedule_persistence(cx);
         });
@@ -132,6 +142,27 @@ pub(crate) fn open_test_workspace_with_store(
 }
 
 #[test]
+fn connection_form_toggles_credential_storage_from_the_keyboard() {
+    let (mut app, handle, _) = open_test_workspace_with_store(Ok(super::ProfileStore::memory()));
+    app.update_window(handle, |_, window, cx| {
+        crate::connections::open_manager_from_ui(window, cx);
+        window.click("new-connection", cx);
+        window.render_frame(cx);
+        let checkbox = "remember-connection";
+        assert_eq!(window.find(checkbox).role(), Some(Role::CheckBox));
+        assert_eq!(window.find(checkbox).checked(), Some(false));
+
+        window.click("connection-password", cx);
+        window.press("tab", cx);
+        assert_eq!(window.find(checkbox).focused(), Some(true));
+        window.press("space", cx);
+        window.render_frame(cx);
+        assert_eq!(window.find(checkbox).checked(), Some(true));
+    })
+    .unwrap();
+}
+
+#[test]
 fn both_themes_render_all_four_table_densities_without_changing_neighboring_regions() {
     let (mut app, handle, view) = open_test_workspace();
     app.update_window(handle, |_, window, cx| {
@@ -144,7 +175,7 @@ fn both_themes_render_all_four_table_densities_without_changing_neighboring_regi
         let invariant_controls = ["execute", "sql-editor", "results-toolbar", "result-summary"];
         let original_bounds = invariant_controls.map(|id| window.find(id).bounds());
         for (scheme, expected_rgba) in Scheme::ALL.into_iter().zip([0xffffffff, 0x12141bff]) {
-            window.click(scheme.key(), cx);
+            select_scheme(window, cx, scheme);
             assert_eq!(view.read(cx).appearance.scheme(), scheme);
             let expected_fill = rgba(expected_rgba).into();
             assert_eq!(cx.theme().background, expected_fill);
@@ -295,7 +326,7 @@ fn controls_match_the_html_sizes_in_both_schemes() {
     app.update_window(handle, |_, window, cx| {
         window.render_frame(cx);
         for scheme in Scheme::ALL {
-            window.click(scheme.key(), cx);
+            select_scheme(window, cx, scheme);
             let execute = window.find("execute");
             assert_eq!(execute.role(), Some(Role::Button));
             assert_eq!(execute.label(), Some("Executar"));
@@ -362,7 +393,7 @@ fn application_workspace_restores_focus_when_the_last_document_closes() {
     app.update_window(handle, |_, window, cx| {
         window.render_frame(cx);
         for scheme in Scheme::ALL {
-            window.click(scheme.key(), cx);
+            select_scheme(window, cx, scheme);
             assert_eq!(
                 window.find("application-workspace").role(),
                 Some(Role::Region)

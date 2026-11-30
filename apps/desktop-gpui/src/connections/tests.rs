@@ -1,5 +1,5 @@
-use super::{EXPLORER_ID, ProfileDraft, ProfileStore};
-use crate::ui_test::{open_test_workspace_with_store, wait_for_workspace};
+use super::{EXPLORER_ID, ProfileDraft, ProfileStore, open_manager_from_ui};
+use crate::ui_test::{open_test_workspace_with_store, select_scheme, wait_for_workspace};
 use gpui_kit::Role;
 use gpui_kit::component::WindowExt as _;
 use gpui_kit::test::{TestQueryExt as _, TestWindowExt as _};
@@ -41,9 +41,12 @@ fn manages_and_uses_a_real_reddb_server_in_both_schemes() {
         let (mut app, handle, view) = open_test_workspace_with_store(Ok(ProfileStore::memory()));
         app.update_window(handle, |_, window, cx| {
             window.render_frame(cx);
-            window.click(scheme.key(), cx);
+            select_scheme(window, cx, scheme);
             assert_eq!(view.read(cx).appearance.scheme(), scheme);
             assert!(view.read(cx).show_connections);
+            assert!(window.try_find("connection-entry-address").is_some());
+            assert!(window.try_find("workspace-rail").is_none());
+            open_manager_from_ui(window, cx);
             window.click("new-connection", cx);
             assert!(window.has_active_dialog(cx));
             window.click("save-connection", cx);
@@ -83,7 +86,12 @@ fn manages_and_uses_a_real_reddb_server_in_both_schemes() {
             window.render_frame(cx);
             assert_eq!(window.find("connections-notice").role(), Some(Role::Status));
             assert!(view.read(cx).connections.active().is_none());
-            window.click("use-connection", cx);
+            let id = view.read(cx).connections.selected().unwrap().id;
+            window.click("back-to-connect", cx);
+            window.click(("saved-connection", id as usize), cx);
+            window.render_frame(cx);
+            assert_eq!(window.find("connection-opening").role(), Some(Role::Status));
+            assert!(window.try_find("workspace-rail").is_none());
         })
         .unwrap();
         wait_for_workspace(&mut app, handle, &view, |workspace| {
@@ -93,6 +101,11 @@ fn manages_and_uses_a_real_reddb_server_in_both_schemes() {
             window.render_frame(cx);
             let workspace = view.read(cx);
             assert!(!workspace.show_connections);
+            assert_eq!(
+                window.find("connection-session-state").label().as_deref(),
+                Some("Conectado")
+            );
+            assert!(window.try_find(("rail-destination", 2_usize)).is_none());
             assert_eq!(workspace.connections.active().unwrap().name, "RedDB local");
             assert_eq!(workspace.schema[0].name, "database_instances");
             assert!(
@@ -119,7 +132,7 @@ fn manages_and_uses_a_real_reddb_server_in_both_schemes() {
         app.update_window(handle, |_, window, cx| {
             window.render_frame(cx);
             assert_eq!(window.find_by_label("sandbox").role(), Some(Role::Cell));
-            window.click(("rail-destination", 2_usize), cx);
+            open_manager_from_ui(window, cx);
             window.click(TableExplorer::search_id(EXPLORER_ID), cx);
             window.press("ctrl-a", cx);
             window.press("backspace", cx);
@@ -153,11 +166,32 @@ fn manages_and_uses_a_real_reddb_server_in_both_schemes() {
 fn an_unavailable_reddb_does_not_appear_connected() {
     let store = ProfileStore::memory();
     let draft = ProfileDraft::validate("RedDB indisponível", "red://127.0.0.1:1", "").unwrap();
-    store.save(None, &draft).unwrap();
+    let id = store.save(None, &draft).unwrap().id;
     let (mut app, handle, view) = open_test_workspace_with_store(Ok(store));
     app.update_window(handle, |_, window, cx| {
         window.render_frame(cx);
-        window.click("use-connection", cx);
+        window.click("connection-entry-address", cx);
+        window.input("endereço inválido", cx);
+        window.press("enter", cx);
+    })
+    .unwrap();
+    app.run_until_parked();
+    app.update_window(handle, |_, window, cx| {
+        window.render_frame(cx);
+        assert_eq!(window.find("connections-notice").role(), Some(Role::Alert));
+        window.press("ctrl-a", cx);
+        window.input("red://127.0.0.1:2", cx);
+        window.press("enter", cx);
+    })
+    .unwrap();
+    wait_for_workspace(&mut app, handle, &view, |workspace| {
+        workspace.connections.pending.is_none()
+    });
+    app.update_window(handle, |_, window, cx| {
+        window.render_frame(cx);
+        assert_eq!(window.find("connections-notice").role(), Some(Role::Alert));
+        assert_eq!(view.read(cx).connections.profiles.len(), 1);
+        window.click(("saved-connection", id as usize), cx);
     })
     .unwrap();
     wait_for_workspace(&mut app, handle, &view, |workspace| {

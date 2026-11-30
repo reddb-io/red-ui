@@ -227,9 +227,8 @@ pub(super) fn render(
                         None,
                     )
                     .w(px(142.))
-                    .on_click(cx.listener(move |view, _, _, cx| {
-                        view.select_cluster_profile(id);
-                        cx.notify();
+                    .on_click(cx.listener(move |view, _, window, cx| {
+                        view.select_cluster_profile(id, window, cx);
                     })),
                 )
                 .child(

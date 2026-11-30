@@ -1,11 +1,10 @@
 //! RedDB tokens, brand assets and application components for GPUI.
 
+/// Scoped observation and input for GPUI test fixtures.
+#[cfg(feature = "test-support")]
+pub mod automation;
 /// Semantic controls and typography used by the App and Data kits.
-pub mod base {
-    pub use crate::{
-        Appearance, ButtonStyle, Color, Density, IconName, Palette, Scheme, Spacing, TextRole,
-    };
-}
+pub mod base;
 mod design_system;
 include!("kits.rs");
 mod tokens;
@@ -32,6 +31,21 @@ use gpui_kit::{
     StyledImage, TestSupportExt, Window, div, img, px, relative, transparent_black,
 };
 use std::{cell::Cell, rc::Rc, sync::Arc};
+
+/// Runs a desktop application with the bundled Design System and GPUI Kit assets.
+///
+/// The launch callback receives the installed appearance before opening windows.
+/// Use [Appearance::initialize] with a custom GPUI application builder when the
+/// application supplies its own asset source or platform configuration.
+#[cfg(not(any(target_os = "ios", target_os = "android")))]
+pub fn run(initial_scheme: Scheme, launch: impl FnOnce(&mut App, Appearance) + 'static) {
+    gpui::application()
+        .with_assets(gpui::assets::Assets)
+        .run(move |cx| {
+            let appearance = Appearance::initialize(cx, initial_scheme);
+            launch(cx, appearance);
+        });
+}
 
 struct DesignSystem {
     scheme: Cell<Scheme>,
@@ -83,6 +97,12 @@ pub enum IconName {
 }
 
 impl IconName {
+    fn check(size: Pixels) -> Icon {
+        Icon::default()
+            .data(include_bytes!("../assets/icons/check.svg"))
+            .with_size(size)
+    }
+
     pub fn render(self, size: Pixels) -> Icon {
         let data: &[u8] = match self {
             Self::Code => include_bytes!("../assets/icons/code.svg"),

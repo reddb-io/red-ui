@@ -18,14 +18,14 @@
     <meta name="theme-color" content="#ffffff" />
     <script>
       // Apply the persisted Color Scheme before paint to avoid a flash of the
-      // wrong one. Default is light; dark is opt-in via the topbar toggle /
-      // Cmd-K command. The DS reads `data-theme` as its Theme direction
+      // wrong one. Default is light; Application settings lets users opt in
+      // to dark. The DS reads `data-theme` as its Theme direction
       // (always "application" here) and `data-color-scheme` as light/dark.
       (function () {
         var root = document.documentElement;
         root.dataset.theme = "application";
         try {
-          var t = localStorage.getItem("red-ui-theme");
+          var t = localStorage.getItem("red-ui-app-color-scheme") ?? localStorage.getItem("red-ui-theme");
           root.dataset.colorScheme = t === "dark" ? "dark" : "light";
         } catch (_) {
           root.dataset.colorScheme = "light";

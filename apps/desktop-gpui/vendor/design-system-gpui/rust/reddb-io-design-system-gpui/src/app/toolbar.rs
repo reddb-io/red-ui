@@ -1,5 +1,5 @@
-use super::roving::RovingFocus;
 use crate::Appearance;
+use crate::base::roving::RovingFocus;
 use gpui_kit::component::{Disableable as _, button::Button};
 use gpui_kit::prelude::FluentBuilder as _;
 use gpui_kit::{

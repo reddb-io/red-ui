@@ -21,6 +21,7 @@ export function colorSchemeOf(el?: HTMLElement | null): Theme {
 }
 
 const STORAGE_KEY = "red-ui-theme";
+export const APPLICATION_COLOR_SCHEME_KEY = "red-ui-app-color-scheme";
 const DEFAULT: Theme = "light";
 
 interface ThemeInitOptions {

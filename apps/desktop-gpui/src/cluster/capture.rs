@@ -1,7 +1,8 @@
 use super::{Fleet, Page, Snapshot};
 use crate::SqlWorkspace;
 use gpui_kit::{
-    AnyWindowHandle, AsyncApp, Entity, ScrollDelta, Window, point, px, test::TestWindowExt as _,
+    AnyWindowHandle, AsyncApp, Entity, Role, ScrollDelta, Window, point, px,
+    test::TestWindowExt as _,
 };
 use serde::Deserialize;
 use serde_json::{Value, json};
@@ -65,7 +66,7 @@ pub(crate) async fn run(
     };
 
     if !fixtures.is_empty() {
-        report["topology"] = check_topology(handle, view, cx, output, primary);
+        report["topology"] = check_topology(handle, view, cx, output, primary).await;
     }
 
     handle
@@ -122,14 +123,14 @@ fn fleet(view: &SqlWorkspace) -> Option<&Fleet> {
     Some(fleet)
 }
 
-fn check_topology(
+async fn check_topology(
     handle: AnyWindowHandle,
     view: &Entity<SqlWorkspace>,
     cx: &mut AsyncApp,
     output: &Path,
     primary: u64,
 ) -> Value {
-    handle
+    let offline = handle
         .update(cx, |_, window, cx| {
             let fleet = fleet(view.read(cx)).unwrap();
             let replica = fleet
@@ -172,6 +173,14 @@ fn check_topology(
             window.render_frame(cx);
             window.click(("cluster-node", replica as usize), cx);
             assert_eq!(view.read(cx).cluster_profile, Some(replica));
+            assert_eq!(
+                view.read(cx)
+                    .cluster_profile_picker
+                    .selection()
+                    .value(cx)
+                    .map(|value| value.as_str().parse::<u64>().unwrap()),
+                Some(replica)
+            );
             assert_eq!(view.read(cx).connections.active().unwrap().id, primary);
             screenshot(window, cx, output, "gpui-cluster-topology.png");
 
@@ -194,15 +203,58 @@ fn check_topology(
             assert_eq!(view.read(cx).cluster_viewport.pan.x, px(0.));
             assert_eq!(view.read(cx).cluster_viewport.pan.y, px(0.));
 
-            window.click(("cluster-profile", offline as usize), cx);
+            assert_eq!(window.find("cluster-profile").role(), Some(Role::ComboBox));
+            window.within("cluster-profile").click("input", cx);
+            window.input("Perfil indispon", cx);
+            offline
+        })
+        .unwrap();
+    let deadline = Instant::now() + Duration::from_secs(5);
+    let offline_key = offline.to_string();
+    let primary_key = primary.to_string();
+    loop {
+        let filtered = handle
+            .update(cx, |_, window, cx| {
+                window.render_frame(cx);
+                let menu = window.within("cluster-profile");
+                menu.try_find(offline_key.clone()).is_some()
+                    && menu.try_find(primary_key.clone()).is_none()
+            })
+            .unwrap();
+        if filtered {
+            break;
+        }
+        assert!(
+            Instant::now() < deadline,
+            "cluster profile search did not filter the menu"
+        );
+        cx.background_executor()
+            .timer(Duration::from_millis(50))
+            .await;
+    }
+    handle
+        .update(cx, |_, window, cx| {
+            screenshot(window, cx, output, "gpui-cluster-profile-picker.png");
+            window.press("down", cx);
+            window.press("enter", cx);
+        })
+        .unwrap();
+    handle
+        .update(cx, |_, window, cx| {
             assert_eq!(view.read(cx).cluster_profile, Some(offline));
             assert_eq!(view.read(cx).connections.active().unwrap().id, primary);
-            window.click(("cluster-profile", primary as usize), cx);
+            window.within("cluster-profile").click("input", cx);
+            window.within("cluster-profile").click(primary_key, cx);
+        })
+        .unwrap();
+    handle
+        .update(cx, |_, _, cx| {
             assert_eq!(view.read(cx).cluster_profile, Some(primary));
         })
         .unwrap();
     json!({ "profiles": 3, "reachable": 2, "edges": 1, "selectedReplicaProfile": true,
-        "offlineProfile": true, "pan": true, "wheelZoom": true, "zoomButtons": true,
+        "offlineProfile": true, "profileSearchAndKeyboard": true, "pan": true,
+        "wheelZoom": true, "zoomButtons": true,
         "reset": true, "activeConnectionUnchanged": true })
 }
 

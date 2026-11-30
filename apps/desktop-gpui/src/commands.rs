@@ -7,13 +7,13 @@ use gpui_kit::{
     AppContext, Context, Entity, Focusable, InteractiveElement, IntoElement, ParentElement, Render,
     StatefulInteractiveElement, Styled, Subscription, TestSupportExt, WeakEntity, Window, div, px,
 };
-use reddb_gpui::{Appearance, ButtonStyle, Scheme, TextRole};
+use reddb_gpui::{Appearance, ButtonStyle, TextRole};
 
 #[derive(Clone, Copy)]
 enum Action {
     Destination(usize),
     NewQuery,
-    ChangeTheme,
+    ApplicationSettings,
     Requests,
     Changes,
 }
@@ -37,9 +37,9 @@ const COMMANDS: [(&str, &str, Action); 12] = [
         Action::Destination(7),
     ),
     (
-        "Alternar tema",
+        "Configurações do aplicativo",
         "claro escuro aparência",
-        Action::ChangeTheme,
+        Action::ApplicationSettings,
     ),
     (
         "Inspecionar requisições",
@@ -122,16 +122,7 @@ impl Palette {
                 workspace.open_query_screen(window, cx);
                 workspace.new_document(window, cx);
             }
-            Action::ChangeTheme => {
-                let next = if workspace.appearance.scheme() == Scheme::Light {
-                    Scheme::Dark
-                } else {
-                    Scheme::Light
-                };
-                workspace.appearance.set_scheme(next, cx);
-                workspace.schedule_persistence(cx);
-                cx.notify();
-            }
+            Action::ApplicationSettings => workspace.open_application_settings(window, cx),
             Action::Requests => {
                 crate::requests::Inspector::open(workspace.appearance.clone(), window, cx)
             }

@@ -8,6 +8,7 @@ use gpui_kit::{
     ParentElement, Render, Role, StatefulInteractiveElement, Styled, TestSupportExt, WeakEntity,
     Window, div,
 };
+use reddb_gpui::base::{Checkbox, CheckboxState};
 use reddb_gpui::{Appearance, ButtonStyle, TextRole};
 
 pub(super) struct ProfileForm {
@@ -206,6 +207,7 @@ impl Render for ProfileForm {
     fn render(&mut self, _: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
         let a = &self.appearance;
         let s = a.spacing();
+        let form = cx.entity().downgrade();
         let field = |id, label, input: &Entity<InputState>| {
             div()
                 .flex()
@@ -252,19 +254,23 @@ impl Render for ProfileForm {
             ))
             .child(field("connection-password", "Senha", &self.password))
             .child(
-                a.button(
+                Checkbox::new(
+                    a,
                     "remember-connection",
                     "Guardar credencial no cofre do Windows",
-                    ButtonStyle::Segment {
-                        selected: self.remember,
+                    if self.remember {
+                        CheckboxState::Checked
+                    } else {
+                        CheckboxState::Unchecked
                     },
-                    None,
                 )
                 .disabled(self.saving)
-                .on_click(cx.listener(|view, _, _, cx| {
-                    view.remember = !view.remember;
-                    cx.notify();
-                })),
+                .on_change(move |state, _, cx| {
+                    let _ = form.update(cx, |view, cx| {
+                        view.remember = *state == CheckboxState::Checked;
+                        cx.notify();
+                    });
+                }),
             )
             .when_some(self.error.as_ref(), |form, error| {
                 form.child(

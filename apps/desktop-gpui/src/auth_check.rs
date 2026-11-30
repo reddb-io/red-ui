@@ -1,7 +1,7 @@
 use crate::{Administration, SqlWorkspace};
 use gpui_kit::component::WindowExt as _;
 use gpui_kit::test::TestWindowExt as _;
-use gpui_kit::{AnyWindowHandle, App, AsyncApp, Entity, px, size};
+use gpui_kit::{AnyWindowHandle, App, AsyncApp, Entity, Role, px, size};
 use serde::Deserialize;
 use serde_json::json;
 use std::path::PathBuf;
@@ -46,6 +46,18 @@ pub(crate) fn capture(
         }
         handle.update(cx, |_, window, cx| {
             window.render_frame(cx);
+            assert!(window.try_find("workspace-rail").is_none());
+            window.render_to_image().unwrap().save(output.join("gpui-connection-entry.png")).unwrap();
+            assert!(window.try_find("dark").is_none());
+            window.click("application-settings", cx);
+            assert!(window.has_active_dialog(cx));
+            window.click("dark", cx);
+            assert_eq!(view.read(cx).appearance.scheme(), reddb_gpui::Scheme::Dark);
+            window.render_frame(cx);
+            window.render_to_image().unwrap().save(output.join("gpui-application-settings.png")).unwrap();
+            window.click("light", cx);
+            window.close_dialog(cx);
+            crate::connections::open_manager_from_ui(window, cx);
             window.click("new-connection", cx);
             window.render_frame(cx);
             for (id, text) in [
@@ -58,7 +70,10 @@ pub(crate) fn capture(
                 window.click(id, cx);
                 window.input(text, cx);
             }
-            window.click("remember-connection", cx);
+            assert_eq!(window.find("remember-connection").role(), Some(Role::CheckBox));
+            window.press("tab", cx);
+            assert_eq!(window.find("remember-connection").focused(), Some(true));
+            window.press("space", cx);
             window.click("save-connection", cx);
         }).expect("submit credentials through the connection form");
         wait_until(cx, || "the login dialog did not close", |cx| {
@@ -90,7 +105,12 @@ pub(crate) fn capture(
         }).expect("save private CA through the connection form");
         handle.update(cx, |_, window, cx| {
             window.render_frame(cx);
-            window.click("use-connection", cx);
+            let id = view.read(cx).connections.selected().unwrap().id;
+            window.click("back-to-connect", cx);
+            window.click(("saved-connection", id as usize), cx);
+            window.render_frame(cx);
+            assert_eq!(window.find("connection-opening").role(), Some(Role::Status));
+            window.render_to_image().unwrap().save(output.join("gpui-connection-opening.png")).unwrap();
         }).expect("use the resulting session over RedWire");
         wait_until(cx, || "the RedWire session did not connect", |cx| {
             handle.update(cx, |_, _, cx| view.read(cx).connections.active().is_some()).expect("check session").then_some(())
@@ -99,6 +119,7 @@ pub(crate) fn capture(
             assert_eq!(view.read(cx).connections.active().unwrap().tls_ca.as_deref(),
                 Some(std::path::Path::new(&fixture.ca)));
             window.render_frame(cx);
+            assert_eq!(window.find("connection-session-state").label().as_deref(), Some("Conectado"));
             window.render_to_image().unwrap().save(output.join("gpui-redwire-tls.png")).unwrap();
         }).unwrap();
         select_page(handle, cx, 2);
@@ -397,9 +418,13 @@ fn select_page(handle: AnyWindowHandle, cx: &mut AsyncApp, destination: usize) {
     handle
         .update(cx, |_, window, cx| {
             window.render_frame(cx);
-            window
-                .within("workspace-rail")
-                .click(("rail-destination", destination), cx);
+            if destination == 2 {
+                crate::connections::open_manager_from_ui(window, cx);
+            } else {
+                window
+                    .within("workspace-rail")
+                    .click(("rail-destination", destination), cx);
+            }
         })
         .expect("navigate the authenticated workspace");
 }

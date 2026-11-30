@@ -694,10 +694,7 @@ pub(crate) async fn run_link(
     screenshot(handle, cx, output, "graph-svg-link");
     handle
         .update(cx, |_, window, cx| {
-            window.render_frame(cx);
-            window
-                .within("workspace-rail")
-                .click(("rail-destination", 2_usize), cx);
+            crate::connections::open_manager_from_ui(window, cx);
         })
         .unwrap();
     frame(handle, cx, "connection-capabilities");
@@ -750,9 +747,12 @@ pub(crate) async fn run_link(
     handle
         .update(cx, |_, window, cx| {
             window.render_frame(cx);
-            assert!(window.find("connection-link-error").visible());
+            assert_eq!(
+                window.find("connections-notice").role(),
+                Some(gpui_kit::Role::Alert)
+            );
             assert_eq!(view.read(cx).connections.active().unwrap().id, profile);
-            window.close_dialog(cx);
+            window.click("return-to-workspace", cx);
         })
         .unwrap();
     json!({"connection": true, "collection": "verification_documents", "renderer": "json", "svg_route": true,
@@ -861,15 +861,15 @@ fn submit_connection_link(handle: AnyWindowHandle, cx: &mut AsyncApp, link: &str
     handle
         .update(cx, |_, window, cx| {
             window.render_frame(cx);
-            window
-                .within("workspace-rail")
-                .click(("rail-destination", 2_usize), cx);
-            window.render_frame(cx);
-            window.click("connection-open-link", cx);
-            window.render_frame(cx);
-            window.click("connection-link", cx);
+            if window.try_find("open-connection-entry").is_some() {
+                window.click("open-connection-entry", cx);
+            } else if window.try_find("back-to-connect").is_some() {
+                window.click("back-to-connect", cx);
+            }
+            window.click("connection-entry-address", cx);
+            window.press("ctrl-a", cx);
             window.input(link, cx);
-            window.click("open-connection-link", cx);
+            window.press("enter", cx);
         })
         .unwrap();
 }

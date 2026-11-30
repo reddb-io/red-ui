@@ -177,6 +177,25 @@ async function captureWeb(webUrl, api, sql, output) {
     page.setDefaultTimeout(12_000);
     const errors = [];
     page.on("pageerror", (error) => errors.push(error.message));
+    await page.goto(new URL("/", webUrl).href);
+    await page
+      .getByRole("heading", { name: "Connect to your database" })
+      .waitFor();
+    const preferences = page.getByRole("button", {
+      name: "Application settings",
+      exact: true,
+    });
+    await preferences.waitFor();
+    assert.equal(
+      await page
+        .getByRole("button", { name: /Switch to (dark|light) theme/ })
+        .count(),
+      0
+    );
+    await page.screenshot({
+      path: join(output, "web-connection-entry.png"),
+      animations: "disabled",
+    });
     await page.goto(webUrl.href);
     await page.getByRole("button", { name: "New query" }).click();
     await page.getByRole("textbox", { name: "SQL query" }).fill(sql);
@@ -197,7 +216,23 @@ async function captureWeb(webUrl, api, sql, output) {
       path: join(output, "web-light.png"),
       animations: "disabled",
     });
-    await page.getByRole("button", { name: "Switch to dark theme" }).click();
+    await preferences.click();
+    const dialog = page.getByRole("dialog", {
+      name: "Application settings",
+      exact: true,
+    });
+    await dialog
+      .getByRole("combobox", { name: "Color scheme" })
+      .selectOption("dark");
+    await page.waitForFunction(
+      () => localStorage.getItem("red-ui-app-color-scheme") === "dark"
+    );
+    await page.screenshot({
+      path: join(output, "web-application-settings.png"),
+      animations: "disabled",
+    });
+    await page.keyboard.press("Escape");
+    await dialog.waitFor({ state: "hidden" });
     assert.equal(
       await page.locator("html").getAttribute("data-color-scheme"),
       "dark"
@@ -346,11 +381,16 @@ export async function verifyPrototype({
   webVersion,
 }) {
   const expectServerFixes = true;
-  const vendor = join(root, "vendor/design-system-gpui");
+  const designSystem = JSON.parse(
+    await readFile(join(root, "design-system.manifest.json"), "utf8")
+  );
+  const vendor = join(root, designSystem.dest);
   const receipt = JSON.parse(
     await readFile(join(vendor, "design-system.receipt.json"), "utf8")
   );
-  assert.equal(receipt.version, "v2026.11.29");
+  assert.equal(receipt.version, designSystem.version);
+  assert.equal(receipt.framework, "gpui");
+  assert.equal(receipt.framework, designSystem.framework);
   for (const [file, hash] of Object.entries(receipt.files)) {
     assert.equal(
       createHash("sha256")
@@ -554,6 +594,7 @@ export async function verifyPrototype({
     edges: 1,
     selectedReplicaProfile: true,
     offlineProfile: true,
+    profileSearchAndKeyboard: true,
     pan: true,
     wheelZoom: true,
     zoomButtons: true,

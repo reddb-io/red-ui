@@ -1,7 +1,6 @@
 //! RedDB Application Kit components for desktop workspaces.
 
 mod application_workspace;
-mod roving;
 mod sidebar;
 mod split_view;
 mod toolbar;

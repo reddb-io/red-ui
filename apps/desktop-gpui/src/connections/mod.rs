@@ -1,4 +1,5 @@
 mod discovery;
+mod entry;
 mod form;
 mod links;
 mod store;
@@ -8,11 +9,15 @@ mod vault;
 
 use crate::{SqlWorkspace, bar, query};
 use form::ProfileForm;
-use gpui_kit::component::{Disableable, WindowExt as _};
+use gpui_kit::component::{
+    Disableable, WindowExt as _,
+    input::{InputEvent, InputState},
+};
 use gpui_kit::prelude::FluentBuilder as _;
 use gpui_kit::{
-    AnyElement, Context, Focusable, InteractiveElement, ParentElement, Role, SharedString,
-    StatefulInteractiveElement, Styled, Subscription, TestSupportExt, Window, div, px,
+    AnyElement, AppContext, Context, Entity, Focusable, InteractiveElement, ParentElement, Role,
+    SharedString, StatefulInteractiveElement, Styled, Subscription, TestSupportExt, Window, div,
+    px,
 };
 use reddb_gpui::{
     Appearance, ButtonStyle, Density, TextRole,
@@ -43,7 +48,27 @@ enum Action {
     Remove,
 }
 
+struct LinkIntent {
+    destination: links::Destination,
+    credential: Option<vault::Credential>,
+    draft: Option<ProfileDraft>,
+}
+
 pub(crate) const EXPLORER_ID: &str = "connections-explorer";
+
+#[cfg(any(test, feature = "visual-check"))]
+pub(crate) fn open_manager_from_ui(window: &mut Window, cx: &mut gpui_kit::App) {
+    use gpui_kit::test::TestWindowExt as _;
+
+    window.render_frame(cx);
+    if window.try_find("new-connection").is_some() {
+        return;
+    }
+    if window.try_find("open-connection-entry").is_some() {
+        window.click("open-connection-entry", cx);
+    }
+    window.click("manage-connections", cx);
+}
 
 pub(crate) struct Connections {
     workspace: ApplicationWorkspace,
@@ -57,6 +82,9 @@ pub(crate) struct Connections {
     notice: Option<(String, bool)>,
     pending: Option<u64>,
     active: Option<u64>,
+    entry_address: Entity<InputState>,
+    _entry_events: Subscription,
+    pub(super) managing: bool,
 }
 
 impl Connections {
@@ -85,6 +113,18 @@ impl Connections {
                 .set_search(search.read(cx).value().as_str());
             cx.notify();
         });
+        let entry_address =
+            cx.new(|cx| InputState::new(window, cx).placeholder("red://localhost:5050"));
+        let entry_events =
+            cx.subscribe_in(
+                &entry_address,
+                window,
+                |view, _, event, window, cx| match event {
+                    InputEvent::Change => cx.notify(),
+                    InputEvent::PressEnter { .. } => view.submit_connection_entry(window, cx),
+                    _ => {}
+                },
+            );
         let mut state = Self {
             workspace: ApplicationWorkspace::new(
                 "connections-workspace",
@@ -102,6 +142,9 @@ impl Connections {
             notice: None,
             pending: None,
             active: None,
+            entry_address,
+            _entry_events: entry_events,
+            managing: false,
         };
         state.refresh_rows();
         if let Some(profile) = state.profiles.first() {
@@ -185,7 +228,7 @@ impl Connections {
             .focus(window, cx);
     }
 
-    fn selected(&self) -> Option<&Profile> {
+    pub(super) fn selected(&self) -> Option<&Profile> {
         let id: u64 = self.explorer.active_record()?.key.as_str().parse().ok()?;
         self.profiles.iter().find(|profile| profile.id == id)
     }
@@ -229,7 +272,6 @@ impl Connections {
     pub(crate) fn render(
         &mut self,
         a: &Appearance,
-        rail: AnyElement,
         window: &Window,
         cx: &mut Context<SqlWorkspace>,
     ) -> AnyElement {
@@ -312,7 +354,17 @@ impl Connections {
             .flex()
             .flex_col()
             .bg(p.sunken.gpui())
-            .child(bar(a, 36., 12., true).child(a.text(TextRole::Caption).child("Conexões")))
+            .child(
+                bar(a, 36., 12., true)
+                    .child(a.text(TextRole::Heading).child("Gerenciar conexões"))
+                    .child(
+                        tiny.button("back-to-connect", "Voltar", ButtonStyle::Outline, None)
+                            .disabled(self.pending.is_some())
+                            .on_click(cx.listener(|view, _, window, cx| {
+                                view.open_connection_entry(window, cx);
+                            })),
+                    ),
+            )
             .child(
                 div()
                     .px(inset)
@@ -509,7 +561,6 @@ impl Connections {
 
         self.workspace
             .frame(a)
-            .rail(rail)
             .navigation("Detalhes da conexão", px(260.), sidebar)
             .toolbar(toolbar)
             .content(content)
@@ -674,23 +725,24 @@ impl SqlWorkspace {
                 }
             })
             .cloned();
-        let profile = match profile {
-            Some(profile) => profile,
+        let (profile, draft) = match profile {
+            Some(profile) => (profile, None),
             None => {
+                self.connections.store.as_ref().map_err(Clone::clone)?;
                 let host = link.wire.host_str().unwrap_or("RedDB");
                 let name: String = host.chars().take(80).collect();
                 let draft = ProfileDraft::validate(&name, wire, "")?.with_http(http)?;
-                self.save_profile(None, draft, cx)?;
-                self.connections
-                    .selected()
-                    .cloned()
-                    .ok_or_else(|| "A conexão importada não pôde ser selecionada.".to_owned())?
+                (Profile::from_draft(0, &draft), Some(draft))
             }
         };
         self.probe_with_intent(
             profile,
             true,
-            Some((link.destination, link.credential)),
+            Some(LinkIntent {
+                destination: link.destination,
+                credential: link.credential,
+                draft,
+            }),
             window,
             cx,
         );
@@ -701,7 +753,7 @@ impl SqlWorkspace {
         &mut self,
         profile: Profile,
         activate: bool,
-        intent: Option<(links::Destination, Option<vault::Credential>)>,
+        intent: Option<LinkIntent>,
         window: &mut Window,
         cx: &mut Context<Self>,
     ) {
@@ -711,10 +763,9 @@ impl SqlWorkspace {
         cx.notify();
         let token = self.connections.session_tokens.get(&profile.id).cloned();
         let attempt = profile.clone();
-        let (destination, credentials) = intent
-            .map_or((None, None), |(destination, credentials)| {
-                (Some(destination), credentials)
-            });
+        let (destination, credentials, draft) = intent.map_or((None, None, None), |intent| {
+            (Some(intent.destination), intent.credential, intent.draft)
+        });
         let task = query::worker().spawn(async move {
             let stored = match credentials {
                 Some(credential) => Some(credential),
@@ -760,12 +811,31 @@ impl SqlWorkspace {
                     view.connections.pending = None;
                     match result {
                         Ok((database, token)) => {
+                            let profile = if let Some(draft) = draft {
+                                match view.save_profile(None, draft, cx).and_then(|_| {
+                                    view.connections.selected().cloned().ok_or_else(|| {
+                                        "A conexão importada não pôde ser selecionada.".to_owned()
+                                    })
+                                }) {
+                                    Ok(profile) => profile,
+                                    Err(error) => {
+                                        view.connections.notice = Some((error, false));
+                                        cx.notify();
+                                        return;
+                                    }
+                                }
+                            } else {
+                                profile
+                            };
                             if let Some(token) = token {
                                 view.connections.session_tokens.insert(profile.id, token);
                             }
                             view.connections.health.insert(profile.id, Ok(()));
                             let mut history_error = None;
                             if activate {
+                                view.connections
+                                    .entry_address
+                                    .update(cx, |input, cx| input.set_value("", window, cx));
                                 if let Ok(store) = &view.connections.store {
                                     let time = std::time::SystemTime::now()
                                         .duration_since(std::time::UNIX_EPOCH)
@@ -799,6 +869,7 @@ impl SqlWorkspace {
                                     ),
                                     false,
                                 ),
+                                None if activate => (format!("{} conectada.", profile.name), true),
                                 None => (format!("{} verificada.", profile.name), true),
                             });
                             match destination {
@@ -820,9 +891,11 @@ impl SqlWorkspace {
                             }
                         }
                         Err(error) => {
-                            view.connections
-                                .health
-                                .insert(profile.id, Err(error.clone()));
+                            if draft.is_none() {
+                                view.connections
+                                    .health
+                                    .insert(profile.id, Err(error.clone()));
+                            }
                             view.connections.notice =
                                 Some((format!("{} · {error}", profile.name), false));
                         }

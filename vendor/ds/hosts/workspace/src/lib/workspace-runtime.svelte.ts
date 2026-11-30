@@ -17,7 +17,7 @@ import {
   SecureStoreSvc,
   secureStore as legacySecureStore,
 } from "./secureStore.svelte";
-import { ThemeStore, theme as legacyTheme } from "./theme.svelte";
+import { APPLICATION_COLOR_SCHEME_KEY, ThemeStore, theme as legacyTheme } from "./theme.svelte";
 import { SkinStore, skins as legacySkins } from "./skins/skins.svelte";
 import {
   WorkspaceSession,
@@ -53,6 +53,7 @@ import type { KeyValueStorage } from "./connection-history";
 export type WorkspaceCommand =
   | "red:open-connect"
   | "red:open-palette"
+  | "red:open-application-settings"
   | "red:open-shortcuts"
   | "red:new-query"
   | "red:open-pending-changes"
@@ -127,6 +128,7 @@ export function createWorkspaceRuntime(
   const persistenceStatus = $state<{ state: PersistenceState; error: string | null }>({ state: "legacy", error: null });
   const id = `workspace-${globalThis.crypto?.randomUUID?.() ?? Math.random().toString(36).slice(2)}`;
   const legacy = options.persistenceKey === "default";
+  const standaloneAppearance = legacy && surface !== "embedded";
   const prefix = `red-ui:workspace:${encodeURIComponent(options.persistenceKey ?? id)}:`;
   const journalKey = `red-ui:journal:${encodeURIComponent(options.persistenceKey ?? id)}:v1`;
   const keys = legacy
@@ -149,18 +151,23 @@ export function createWorkspaceRuntime(
         skin: `${prefix}skin`,
       };
   let storage: KeyValueStorage = new MemoryStorage();
+  let applicationAppearance: KeyValueStorage = new MemoryStorage();
   if (options.persistenceKey) {
     try {
       const backing =
         options.storage ??
         (typeof localStorage !== "undefined" ? localStorage : undefined);
-      if (backing)
+      if (backing) {
+        if (standaloneAppearance) {
+          applicationAppearance = scopedStorage(backing, (key) => key === APPLICATION_COLOR_SCHEME_KEY);
+        }
         storage = scopedStorage(backing, (key) =>
           key === journalKey || (legacy
             ? Object.values(keys).includes(key) ||
               key.startsWith(`${keys.secure}:`)
             : key.startsWith(prefix))
         );
+      }
     } catch {
       /* Restricted storage keeps this mount in memory. */
     }
@@ -241,7 +248,17 @@ export function createWorkspaceRuntime(
   });
   // Entry decisions need the whole local picture, including saved profile
   // labels and Vault availability. Explicit handoffs still connect independently.
-  const ready = Promise.all([metadataReady, profilesReady, secureStore.ready]).then(() => {});
+  const appearanceReady = metadataReady.then(() => {
+    if (!standaloneAppearance) return;
+    try {
+      if (applicationAppearance.getItem(APPLICATION_COLOR_SCHEME_KEY) !== null) return;
+      const previous = storage.getItem(keys.theme) ?? legacyStorage.getItem(keys.theme);
+      if (previous === "light" || previous === "dark") {
+        applicationAppearance.setItem(APPLICATION_COLOR_SCHEME_KEY, previous);
+      }
+    } catch { /* Keep the host's pre-paint scheme if storage is unavailable. */ }
+  });
+  const ready = Promise.all([appearanceReady, profilesReady, secureStore.ready]).then(() => {});
   const devConsole = new DevConsoleStore();
   const connections = createConnections({
     secureStore,
@@ -277,7 +294,9 @@ export function createWorkspaceRuntime(
       resumeStorage,
       Boolean(persistence)
     ),
-    theme: new ThemeStore(keys.theme, storage, false),
+    theme: standaloneAppearance
+      ? new ThemeStore(APPLICATION_COLOR_SCHEME_KEY, applicationAppearance, false)
+      : new ThemeStore(keys.theme, storage, false),
     skins: new SkinStore(
       options.persistenceKey ? keys.skin : null,
       storage,

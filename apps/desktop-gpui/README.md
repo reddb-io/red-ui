@@ -1,6 +1,8 @@
 # Red UI GPUI Pilot
 
-O piloto para Windows x64 usa a crate oficial `reddb-io-design-system-gpui` **v2026.11.29**. A PWA é compilada do mesmo checkout. A [matriz de paridade](PARIDADE.md) descreve os fluxos verificados.
+O piloto para Windows x64 usa a crate oficial `reddb-io-design-system-gpui` **v2026.11.33**. A PWA é compilada do mesmo checkout. A [matriz de paridade](PARIDADE.md) descreve os fluxos verificados.
+
+A entrega GPUI inclui `Select` e `Combobox` com navegação por teclado, controles de escolha e progresso e o runner opcional `agent-automation`. Os exemplos e as instruções acompanham a crate. [Documentação da entrega GPUI vendorizada](vendor/design-system-gpui/rust/reddb-io-design-system-gpui/README.md)
 
 ## Instalar e testar lado a lado
 

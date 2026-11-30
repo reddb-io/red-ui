@@ -6,12 +6,12 @@ use std::{
 };
 
 #[derive(Default)]
-pub(super) struct RovingFocus {
+pub(crate) struct RovingFocus {
     handles: RefCell<HashMap<usize, FocusHandle>>,
     current: Rc<Cell<Option<usize>>>,
 }
 
-pub(super) struct FocusSet {
+pub(crate) struct FocusSet {
     items: Vec<(usize, FocusHandle)>,
     current: Rc<Cell<Option<usize>>>,
 }
@@ -67,14 +67,9 @@ impl FocusSet {
         event: &KeyDownEvent,
         window: &mut Window,
         cx: &mut App,
-    ) -> bool {
-        let Some(index) = self
-            .items
-            .iter()
-            .position(|(_, focus)| focus.is_focused(window))
-        else {
-            return false;
-        };
+    ) -> Option<usize> {
+        let focused = self.focused_id(window)?;
+        let index = self.items.iter().position(|(id, _)| *id == focused)?;
         let last = self.items.len() - 1;
         let next = match (axis, event.keystroke.key.as_str()) {
             (Axis::Horizontal, "left") | (Axis::Vertical, "up") => {
@@ -93,13 +88,13 @@ impl FocusSet {
             }
             (_, "home") => 0,
             (_, "end") => last,
-            _ => return false,
+            _ => return None,
         };
         let (id, focus) = &self.items[next];
         self.current.set(Some(*id));
         focus.focus(window, cx);
         window.refresh();
         cx.stop_propagation();
-        true
+        Some(*id)
     }
 }

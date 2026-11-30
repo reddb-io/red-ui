@@ -35,6 +35,7 @@ use reddb_gpui::app::{
     ApplicationWorkspace, SidebarPanel, SidebarRail, SidebarRailItem, SplitView, Toolbar,
     ToolbarItem, WorkspaceDocuments, WorkspaceTab, WorkspaceTabEvent,
 };
+use reddb_gpui::base::{Combobox, SelectOption};
 use reddb_gpui::data::{JsonTree, TreeNode, TreeView};
 use reddb_gpui::{Appearance, ButtonStyle, Density, IconName, Scheme, TextRole};
 use serde::Deserialize;
@@ -121,6 +122,8 @@ struct SqlWorkspace {
     cluster_live: bool,
     cluster_node: Option<String>,
     cluster_profile: Option<u64>,
+    cluster_profile_picker: Combobox,
+    _cluster_profile_selection: Subscription,
     cluster_viewport: cluster::Viewport,
     workspace: ApplicationWorkspace,
     new_query_focus: FocusHandle,
@@ -208,6 +211,15 @@ impl SqlWorkspace {
         let restored_navigation = saved.and_then(|state| state.navigation.clone());
         let edits = cx.new(|_| edits::Queue::default());
         let edits_observer = cx.observe(&edits, |view, _, cx| view.refresh_edit_previews(cx));
+        let cluster_profile_picker = Combobox::new(&appearance, [], window, cx);
+        let cluster_profile_selection =
+            cluster_profile_picker
+                .selection()
+                .on_change(window, cx, |view, value, window, cx| {
+                    if let Some(id) = value.and_then(|value| value.parse::<u64>().ok()) {
+                        view.select_cluster_profile(id, window, cx);
+                    }
+                });
         Self {
             appearance,
             table_density,
@@ -224,6 +236,8 @@ impl SqlWorkspace {
             cluster_live: false,
             cluster_node: None,
             cluster_profile: None,
+            cluster_profile_picker,
+            _cluster_profile_selection: cluster_profile_selection,
             cluster_viewport: cluster::Viewport::default(),
             workspace: ApplicationWorkspace::new(
                 "application-workspace",
@@ -346,6 +360,7 @@ impl SqlWorkspace {
 
     fn open_query_screen(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         self.show_connections = false;
+        self.connections.managing = false;
         self.cluster = None;
         self.administration = None;
         if let Some(doc) = self.active_document() {
@@ -356,9 +371,50 @@ impl SqlWorkspace {
         cx.notify();
     }
 
-    fn select_cluster_profile(&mut self, id: u64) {
+    fn select_cluster_profile(&mut self, id: u64, window: &mut Window, cx: &mut Context<Self>) {
         self.cluster_profile = Some(id);
         self.cluster_node = None;
+        self.sync_cluster_profile_picker(window, cx);
+        cx.notify();
+    }
+
+    fn sync_cluster_profile_picker(&self, window: &mut Window, cx: &mut Context<Self>) {
+        let selection = self.cluster_profile_picker.selection();
+        let value = self.cluster_profile.map(|id| id.to_string());
+        if selection.value(cx).map(SharedString::as_str) != value.as_deref() {
+            selection.set_value(value.as_deref(), window, cx);
+        }
+    }
+
+    fn apply_cluster_fleet(
+        &mut self,
+        fleet: cluster::Fleet,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) {
+        let choices_unchanged = match &self.cluster {
+            Some(cluster::Page::Ready(previous)) => {
+                previous.profile_choices().eq(fleet.profile_choices())
+            }
+            _ => false,
+        };
+        if !choices_unchanged {
+            self.cluster_profile_picker.selection().set_options(
+                fleet.profile_choices().map(|(id, name, status)| {
+                    SelectOption::new(id.to_string(), format!("{name} · {status}"))
+                }),
+                window,
+                cx,
+            );
+        }
+        let selected = fleet.selection(self.cluster_profile);
+        if selected != self.cluster_profile {
+            self.cluster_node = None;
+        }
+        self.cluster_profile = selected;
+        self.sync_cluster_profile_picker(window, cx);
+        self.cluster = Some(cluster::Page::Ready(fleet));
+        cx.notify();
     }
 
     fn open_cluster(&mut self, window: &mut Window, cx: &mut Context<Self>) {
@@ -388,15 +444,17 @@ impl SqlWorkspace {
         let task = query::worker().spawn(cluster::load(endpoints));
         cx.spawn_in(window, async move |owner, cx| {
             let Ok(result) = task.await else { return };
-            let live = owner
-                .update(cx, |view, cx| {
-                    if view.cluster_request == request && view.cluster.is_some() {
-                        view.cluster_profile = result.selection(view.cluster_profile);
-                        view.cluster = Some(cluster::Page::Ready(result));
-                        cx.notify();
-                        return view.cluster_live;
-                    }
-                    false
+            let live = cx
+                .update(|window, cx| {
+                    owner
+                        .update(cx, |view, cx| {
+                            if view.cluster_request != request || view.cluster.is_none() {
+                                return false;
+                            }
+                            view.apply_cluster_fleet(result, window, cx);
+                            view.cluster_live
+                        })
+                        .unwrap_or(false)
                 })
                 .unwrap_or(false);
             if live {
@@ -962,22 +1020,6 @@ impl SqlWorkspace {
         let p = a.palette();
         let l = &self.layout;
         let controls = self.control_appearance();
-        let buttons = Scheme::ALL.map(|scheme| {
-            let selected = a.scheme() == scheme;
-            controls
-                .button(
-                    scheme.key(),
-                    scheme.label(),
-                    ButtonStyle::Segment { selected },
-                    None,
-                )
-                .min_w(px(if scheme == Scheme::Light { 42. } else { 51. }))
-                .on_click(cx.listener(move |view, _, _, cx| {
-                    view.appearance.set_scheme(scheme, cx);
-                    view.schedule_persistence(cx);
-                    cx.notify();
-                }))
-        });
         bar(a, l.nav, l.inset, false)
             .child(
                 div()
@@ -996,21 +1038,81 @@ impl SqlWorkspace {
                             .rounded(a.radius()),
                     ),
             )
+            .children((!self.show_connections).then(|| {
+                controls
+                    .button(
+                        "open-connection-entry",
+                        if self.db.is_some() {
+                            "Trocar conexão"
+                        } else {
+                            "Conectar"
+                        },
+                        ButtonStyle::Outline,
+                        None,
+                    )
+                    .on_click(
+                        cx.listener(|view, _, window, cx| view.open_connection_entry(window, cx)),
+                    )
+            }))
             .child(
-                a.segments()
-                    .id("appearance")
-                    .role(Role::Group)
-                    .aria_label("Tema")
-                    .children(buttons),
+                controls
+                    .button(
+                        "application-settings",
+                        "Configurações do app",
+                        ButtonStyle::Outline,
+                        None,
+                    )
+                    .on_click(cx.listener(|view, _, window, cx| {
+                        view.open_application_settings(window, cx)
+                    })),
             )
             .bg(p.canvas.gpui())
     }
 
+    fn open_application_settings(&self, window: &mut Window, cx: &mut Context<Self>) {
+        if window.has_active_dialog(cx) {
+            return;
+        }
+        let owner = cx.entity().downgrade();
+        self.appearance
+            .open_dialog(window, cx, "Configurações do aplicativo", move |a| {
+                let buttons = Scheme::ALL.map(|scheme| {
+                    let owner = owner.clone();
+                    a.button(
+                        scheme.key(),
+                        scheme.label(),
+                        ButtonStyle::Segment {
+                            selected: a.scheme() == scheme,
+                        },
+                        None,
+                    )
+                    .on_click(move |_, _, cx| {
+                        let _ = owner.update(cx, |view, cx| {
+                            view.appearance.set_scheme(scheme, cx);
+                            view.schedule_persistence(cx);
+                            cx.notify();
+                        });
+                        cx.refresh_windows();
+                    })
+                });
+                div()
+                    .flex()
+                    .flex_col()
+                    .gap(a.spacing().layout_gap())
+                    .child(a.text(TextRole::Body).child("Aparência"))
+                    .child(
+                        a.segments()
+                            .id("appearance")
+                            .role(Role::Group)
+                            .aria_label("Tema")
+                            .children(buttons),
+                    )
+            });
+    }
+
     fn rail(&self, cx: &mut Context<Self>) -> AnyElement {
         let doc = self.active_document();
-        let selected = if self.show_connections {
-            Some(2)
-        } else if self.cluster.is_some() {
+        let selected = if self.cluster.is_some() {
             Some(3)
         } else if let Some(view) = &self.administration {
             Some(view.destination())
@@ -1023,7 +1125,6 @@ impl SqlWorkspace {
             SidebarRailItem::new(0, "Consulta", IconName::Code.render(px(14.))),
             SidebarRailItem::new(1, "Resultados", IconName::Database.render(px(14.)))
                 .disabled(doc.is_none_or(|doc| doc.explorer.is_none())),
-            SidebarRailItem::new(2, "Conexões", IconName::Plug.render(px(14.))),
             SidebarRailItem::new(3, "Cluster", IconName::Database.render(px(14.))),
             SidebarRailItem::new(4, "Segurança", IconName::Plug.render(px(14.))),
             SidebarRailItem::new(5, "Analytics", IconName::Database.render(px(14.))),
@@ -1046,6 +1147,7 @@ impl SqlWorkspace {
         match destination {
             2 => {
                 self.show_connections = true;
+                self.connections.managing = true;
                 self.cluster = None;
                 self.administration = None;
                 self.connections.focus_search(window, cx);
@@ -1123,13 +1225,22 @@ impl SqlWorkspace {
             .size_full()
             .overflow_y_scroll()
             .p(a.spacing().section_inset())
-            .child(page.render(
-                a,
-                self.cluster_profile,
-                self.cluster_node.as_deref(),
-                &self.cluster_viewport,
-                cx,
-            ));
+            .child(
+                page.render(
+                    a,
+                    self.cluster_profile,
+                    self.cluster_node.as_deref(),
+                    &self.cluster_viewport,
+                    div()
+                        .max_w(px(360.))
+                        .child(self.cluster_profile_picker.render(
+                            a,
+                            "cluster-profile",
+                            "Perfil do cluster",
+                        )),
+                    cx,
+                ),
+            );
         self.workspace
             .frame(a)
             .rail(rail)
@@ -1953,9 +2064,11 @@ impl SqlWorkspace {
 
 impl Render for SqlWorkspace {
     fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
-        let workspace = if self.show_connections {
-            let rail = self.rail(cx);
-            self.connections.render(&self.appearance, rail, window, cx)
+        let entry = self.show_connections && !self.connections.managing;
+        let workspace = if entry {
+            self.connections.render_entry(&self.appearance, cx)
+        } else if self.show_connections {
+            self.connections.render(&self.appearance, window, cx)
         } else if self.cluster.is_some() {
             self.render_cluster(cx)
         } else if self.administration.is_some() {
@@ -1970,9 +2083,11 @@ impl Render for SqlWorkspace {
             .id("sql-workspace")
             .key_context("SqlWorkspace")
             .on_action(cx.listener(|view, _: &ExecuteQuery, window, cx| view.execute(window, cx)))
-            .on_action(
-                cx.listener(|view, _: &OpenCommands, window, cx| view.open_commands(window, cx)),
-            )
+            .on_action(cx.listener(|view, _: &OpenCommands, window, cx| {
+                if !view.show_connections {
+                    view.open_commands(window, cx);
+                }
+            }))
             .size_full()
             .flex()
             .flex_col()
@@ -1983,7 +2098,7 @@ impl Render for SqlWorkspace {
                     .p(a.spacing().gap())
                     .child(format!("Rascunhos locais · {error}"))
             }))
-            .child(
+            .children((!entry).then(|| {
                 bar(a, l.status, l.inset, true)
                     .child(
                         div()
@@ -2003,13 +2118,23 @@ impl Render for SqlWorkspace {
                                         |profile| profile.name.clone(),
                                     )),
                             )
-                            .child(a.text(TextRole::Caption).text_color(p.muted.gpui()).child(
-                                if self.db.is_some() {
-                                    "Conectado"
-                                } else {
-                                    "RedDB"
-                                },
-                            )),
+                            .child(
+                                a.text(TextRole::Caption)
+                                    .id("connection-session-state")
+                                    .test_support()
+                                    .role(Role::Status)
+                                    .aria_label(if self.db.is_some() {
+                                        "Conectado"
+                                    } else {
+                                        "Sem conexão"
+                                    })
+                                    .text_color(p.muted.gpui())
+                                    .child(if self.db.is_some() {
+                                        "Conectado"
+                                    } else {
+                                        "Sem conexão"
+                                    }),
+                            ),
                     )
                     .child(a.text(TextRole::Caption).text_color(p.muted.gpui()).child(
                         if self.show_connections {
@@ -2021,8 +2146,8 @@ impl Render for SqlWorkspace {
                         } else {
                             "Console"
                         },
-                    )),
-            )
+                    ))
+            }))
             .child(div().flex_1().min_h_0().min_w_0().child(workspace))
     }
 }
@@ -2222,7 +2347,10 @@ fn main() {
             } else {
                 handle
                     .update(cx, |_, window, cx| {
-                        view.update(cx, |workspace, cx| workspace.reopen_workspace(window, cx))
+                        view.update(cx, |workspace, cx| {
+                            workspace.open_connection_entry(window, cx);
+                            workspace.reopen_workspace(window, cx);
+                        })
                     })
                     .expect("restore the previous workspace");
             }

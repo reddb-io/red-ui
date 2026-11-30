@@ -1,4 +1,4 @@
-use super::roving::RovingFocus;
+use crate::base::roving::RovingFocus;
 use crate::{Appearance, TextRole};
 use gpui_kit::component::Icon;
 use gpui_kit::prelude::FluentBuilder as _;
@@ -154,10 +154,8 @@ impl SidebarRail {
                     on_select(id, window, cx);
                     return;
                 }
-                if focus.move_focus(Axis::Vertical, event, window, cx)
-                    && let Some(index) = focus
-                        .focused_id(window)
-                        .and_then(|id| order.iter().position(|item| *item == id))
+                if let Some(id) = focus.move_focus(Axis::Vertical, event, window, cx)
+                    && let Some(index) = order.iter().position(|item| *item == id)
                 {
                     scroll.scroll_to_item(index);
                 }

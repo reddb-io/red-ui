@@ -113,6 +113,17 @@ pub struct Type {
     pub title: f32,
     pub radius: f32,
     pub panel_radius: f32,
+    pub(crate) label: Option<f32>,
+    pub(crate) choice_radius: Option<f32>,
+}
+
+#[derive(Clone, Copy, Deserialize)]
+pub(crate) struct ChoiceSpacing {
+    pub target: f32,
+    pub glyph: f32,
+    pub gap: f32,
+    pub switch_track: f32,
+    pub switch_thumb: f32,
 }
 
 #[derive(Clone, Copy, Deserialize)]
@@ -148,6 +159,19 @@ struct Palettes {
     dark: Palette,
 }
 
+#[derive(Clone, Copy, Deserialize)]
+pub(crate) struct MeasureColors {
+    pub muted_surface: Color,
+    pub info: Color,
+    pub warning: Color,
+}
+
+#[derive(Deserialize)]
+struct MeasurePalettes {
+    light: MeasureColors,
+    dark: MeasureColors,
+}
+
 #[derive(Deserialize)]
 struct Densities<T> {
     tiny: T,
@@ -172,7 +196,9 @@ pub(crate) struct Tokens {
     #[serde(rename = "type")]
     typography: Type,
     palettes: Palettes,
+    measure_colors: Option<MeasurePalettes>,
     spacing: Densities<Spacing>,
+    choice_spacing: Option<Densities<ChoiceSpacing>>,
     control_insets: Densities<f32>,
 }
 
@@ -185,12 +211,16 @@ impl Tokens {
             || ![t.radius, t.panel_radius]
                 .into_iter()
                 .all(|radius| radius.is_finite() && radius >= 0.)
+            || t.label.is_some_and(|size| !size.is_finite() || size <= 0.)
+            || t.choice_radius
+                .is_some_and(|radius| !radius.is_finite() || radius < 0.)
         {
             return Err("type contains invalid font sizes or radii".into());
         }
         for density in Density::ALL {
             let s = self.spacing(density);
             let control = self.control_insets.get(density);
+            let choice = self.choice_spacing(density);
             if ![
                 s.row,
                 s.cell_inset,
@@ -203,6 +233,19 @@ impl Tokens {
             .all(|size| size.is_finite() && size >= 0.)
                 || s.row == 0.
                 || control < s.gap / 2.
+                || ![
+                    choice.target,
+                    choice.glyph,
+                    choice.switch_track,
+                    choice.switch_thumb,
+                ]
+                .into_iter()
+                .all(|size| size.is_finite() && size > 0.)
+                || !choice.gap.is_finite()
+                || choice.gap < 0.
+                || choice.glyph > choice.target
+                || choice.switch_track > choice.target
+                || choice.switch_thumb >= choice.switch_track
             {
                 return Err(format!(
                     "invalid spacing or control inset at density {}",
@@ -213,6 +256,20 @@ impl Tokens {
         Ok(())
     }
 
+    pub(crate) fn choice_spacing(&self, density: Density) -> ChoiceSpacing {
+        if let Some(spacing) = &self.choice_spacing {
+            return spacing.get(density);
+        }
+        let spacing = self.spacing(density);
+        ChoiceSpacing {
+            target: spacing.row,
+            glyph: spacing.row / 2.,
+            gap: spacing.gap / 2.,
+            switch_track: spacing.row * 0.75,
+            switch_thumb: spacing.row / 2.,
+        }
+    }
+
     pub fn typography(&self) -> &Type {
         &self.typography
     }
@@ -221,6 +278,21 @@ impl Tokens {
         match scheme {
             Scheme::Light => &self.palettes.light,
             Scheme::Dark => &self.palettes.dark,
+        }
+    }
+
+    pub(crate) fn measure_colors(&self, scheme: Scheme) -> MeasureColors {
+        if let Some(colors) = &self.measure_colors {
+            return match scheme {
+                Scheme::Light => colors.light,
+                Scheme::Dark => colors.dark,
+            };
+        }
+        let palette = self.palette(scheme);
+        MeasureColors {
+            muted_surface: palette.border,
+            info: palette.ink,
+            warning: palette.ink,
         }
     }
 

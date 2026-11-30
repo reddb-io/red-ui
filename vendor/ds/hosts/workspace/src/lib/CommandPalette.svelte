@@ -1,12 +1,11 @@
 <script lang="ts">
   import { useWorkspace, workspaceKeyboardTarget } from './workspace-context'
-  import { onMount } from 'svelte'
+  import { onMount, tick } from 'svelte'
   import { CommandPalette as Palette } from '@reddb-io/design-system/app'
   import { isEventFromModal } from '@reddb-io/design-system/base/interaction'
   import { useRouter, type RouteTarget } from './router.svelte'
 
   const workspace = useWorkspace()
-  const { theme } = workspace
 
   const router = useRouter()
 
@@ -32,7 +31,6 @@
     { id: 'security', group: 'navigate', label: 'Open security', hint: '/security', run: () => navigate({ view: 'security' }) },
     { id: 'analytics', group: 'navigate', label: 'Open analytics', hint: '/analytics', run: () => navigate({ view: 'analytics' }) },
     { id: 'settings', group: 'navigate', label: 'Open settings', hint: '/settings', run: () => navigate({ view: 'settings' }) },
-    { id: 'appearance', group: 'navigate', label: 'Open appearance', hint: '/appearance', run: () => navigate({ view: 'appearance' }) },
 
     { id: 'live-changes', group: 'data', label: 'Open live changes', run: () => { workspace.tabs.open({ kind: 'live-changes', label: 'live · global', key: 'global' }); if (router.view !== 'collections' || router.collection) router.go({ view: 'collections' }); close() } },
     { id: 'new-query', group: 'data', label: 'New query', shortcut: '⌘T', run: () => { fire('red:new-query'); close() } },
@@ -41,8 +39,11 @@
     { id: 'apply-pending', group: 'actions', label: 'Review pending changes', run: () => { fire('red:apply-pending'); close() } },
     { id: 'discard-pending', group: 'actions', label: 'Review changes to discard', run: () => { fire('red:discard-pending'); close() } },
 
-    { id: 'toggle-theme', group: 'view', label: 'Toggle theme (light / dark)', hint: 'theme', run: () => { theme.toggle(); close() } },
     { id: 'toggle-dev-console', group: 'view', label: 'Toggle developer panel', hint: 'requests', run: () => { close(); fire('red:toggle-dev-console') } },
+    { id: 'appearance', group: 'view', label: 'Open application settings', hint: 'appearance · theme', run: () => {
+      close()
+      void tick().then(() => fire('red:open-application-settings'))
+    } },
     { id: 'show-shortcuts', group: 'view', label: 'Show keyboard shortcuts', shortcut: '?', run: () => { close(); fire('red:open-shortcuts') } },
   ]
 

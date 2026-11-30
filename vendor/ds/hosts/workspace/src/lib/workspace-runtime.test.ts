@@ -5,6 +5,8 @@ import {
   type WorkspaceRuntime,
 } from "./workspace-runtime.svelte";
 import { MemoryStorage } from "./workspace-storage";
+import { APPLICATION_COLOR_SCHEME_KEY } from "./theme.svelte";
+import type { WorkspacePersistence } from "./workspace-persistence";
 import type { WorkspaceSnapshot } from "./workspace-session";
 
 const runtimes: WorkspaceRuntime[] = [];
@@ -92,7 +94,7 @@ describe("isolated workspace runtime", () => {
   it("scopes persistence, vault wipes and delayed saves, including the legacy profile", () => {
     vi.useFakeTimers();
     const storage = new MemoryStorage();
-    const first = runtime({ persistenceKey: "default", storage });
+    const first = runtime({ persistenceKey: "default", surface: "web", storage });
     const second = runtime({ persistenceKey: "other", storage });
     first.workspaceSession.flush(snapshot("query"));
     second.workspaceSession.flush(snapshot("settings"));
@@ -110,6 +112,7 @@ describe("isolated workspace runtime", () => {
     ).toBe("settings");
     first.secureStore.wipe();
     expect(storage.getItem("red-ui-theme")).toBeNull();
+    expect(storage.getItem(APPLICATION_COLOR_SCHEME_KEY)).toBe("dark");
     expect(storage.getItem("red-ui-skin")).toBeNull();
     expect(storage.getItem("red-ui:workspace:other:theme")).toBe("light");
     expect(storage.getItem("red-ui:workspace:other:skin")).toBeTruthy();
@@ -120,6 +123,36 @@ describe("isolated workspace runtime", () => {
     vi.runAllTimers();
     expect(first.workspaceSession.restore()).toBeNull();
     expect(second.workspaceSession.restore()?.view).toBe("cluster");
+  });
+
+  it("migrates the standalone scheme from workspace metadata once", async () => {
+    const storage = new MemoryStorage();
+    storage.setItem("red-ui-theme", "light");
+    const persistence: WorkspacePersistence = {
+      read: async () => ({ "red-ui-theme": "dark" }),
+      commit: async () => {},
+      vault: {
+        status: async () => ({ initialized: false, locked: true }),
+        unlock: async () => {},
+        lock: async () => {},
+        keys: async () => [],
+        get: async () => null,
+        put: async () => {},
+        delete: async () => {},
+      },
+      dispose: async () => {},
+    };
+    const options = { persistenceKey: "default", surface: "web" as const, storage, persistence };
+    const first = runtime(options);
+    await first.ready;
+    first.theme.init();
+    expect(first.theme.current).toBe("dark");
+    expect(storage.getItem(APPLICATION_COLOR_SCHEME_KEY)).toBe("dark");
+    first.theme.set("light");
+    const reopened = runtime(options);
+    await reopened.ready;
+    reopened.theme.init();
+    expect(reopened.theme.current).toBe("light");
   });
 
   it("aborts only owned HTTP work and preserves the supplied host client", async () => {

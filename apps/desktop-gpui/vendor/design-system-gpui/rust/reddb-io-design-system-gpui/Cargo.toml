@@ -14,6 +14,11 @@ name = "reddb_design_system_gpui"
 
 [features]
 test-support = ["gpui-kit/test-support"]
+agent-automation = ["test-support"]
+
+[[example]]
+name = "agent_counter"
+required-features = ["agent-automation"]
 
 [dependencies]
 gpui-kit = "=0.11.0"

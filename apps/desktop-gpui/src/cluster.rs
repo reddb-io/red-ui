@@ -139,6 +139,15 @@ pub(crate) async fn load(profiles: Vec<ProfileEndpoint>) -> Fleet {
 }
 
 impl Fleet {
+    pub(crate) fn profile_choices(&self) -> impl Iterator<Item = (u64, &str, &str)> {
+        self.profiles.iter().map(|profile| {
+            let status = profile.result.as_ref().map_or("Indisponível", |snapshot| {
+                role_name(&snapshot.replication.role)
+            });
+            (profile.id, profile.name.as_str(), status)
+        })
+    }
+
     #[cfg(feature = "visual-check")]
     pub(crate) fn snapshot(&self, id: u64) -> Option<&Snapshot> {
         self.profiles
@@ -210,33 +219,11 @@ impl Fleet {
         selected: Option<u64>,
         replica: Option<&str>,
         viewport: &Viewport,
+        picker: Div,
         cx: &Context<SqlWorkspace>,
     ) -> Div {
         let selected = self.selection(selected);
         let reachable = self.reachable().count();
-        let controls =
-            div()
-                .flex()
-                .flex_wrap()
-                .gap(a.spacing().gap())
-                .children(self.profiles.iter().map(|profile| {
-                    let id = profile.id;
-                    let status = profile.result.as_ref().map_or("Indisponível", |snapshot| {
-                        role_name(&snapshot.replication.role)
-                    });
-                    a.button(
-                        ("cluster-profile", id as usize),
-                        format!("{} · {status}", profile.name),
-                        ButtonStyle::Segment {
-                            selected: selected == Some(id),
-                        },
-                        None,
-                    )
-                    .on_click(cx.listener(move |view, _, _, cx| {
-                        view.select_cluster_profile(id);
-                        cx.notify();
-                    }))
-                }));
         let edges = self.edges();
         let name = |id| {
             self.profiles
@@ -274,6 +261,7 @@ impl Fleet {
                 "{reachable} de {} perfis acessíveis",
                 self.profiles.len()
             )))
+            .child(picker)
             .child(diagram::render(
                 a,
                 self,
@@ -282,7 +270,6 @@ impl Fleet {
                 cx,
             ))
             .child(relationships)
-            .child(controls)
             .children(selected.map(|profile| {
                 div()
                     .flex()
@@ -339,6 +326,7 @@ impl Page {
         selected: Option<u64>,
         replica: Option<&str>,
         viewport: &Viewport,
+        picker: Div,
         cx: &Context<SqlWorkspace>,
     ) -> AnyElement {
         match self {
@@ -351,7 +339,7 @@ impl Page {
                 .child("Consultando os perfis do cluster…")
                 .into_any_element(),
             Self::Ready(fleet) => fleet
-                .render(a, selected, replica, viewport, cx)
+                .render(a, selected, replica, viewport, picker, cx)
                 .into_any_element(),
         }
     }
@@ -500,4 +488,75 @@ fn details(a: &Appearance, title: &str, data: &Value) -> Div {
                         .child(a.text(TextRole::Code).child(display))
                 }),
         )
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::{ProfileStore, ui_test::open_test_workspace_with_store};
+    use gpui_kit::test::TestWindowExt as _;
+    use std::time::Duration;
+
+    #[test]
+    fn profile_picker_keeps_keyboard_selection_when_profiles_are_reordered() {
+        let fleet = |profiles: [(u64, &str); 2]| Fleet {
+            profiles: profiles
+                .into_iter()
+                .map(|(id, name)| ProfileSnapshot {
+                    id,
+                    name: name.to_owned(),
+                    address: "http://127.0.0.1:5050".to_owned(),
+                    result: Err("Indisponível".to_owned()),
+                })
+                .collect(),
+        };
+        let (mut app, handle, view) = open_test_workspace_with_store(Ok(ProfileStore::memory()));
+        app.update_window(handle, |_, window, cx| {
+            view.update(cx, |workspace, cx| {
+                workspace.show_connections = false;
+                workspace.apply_cluster_fleet(
+                    fleet([(7, "Produção"), (11, "Homologação")]),
+                    window,
+                    cx,
+                );
+            });
+            window.render_frame(cx);
+            window.within("cluster-profile").click("input", cx);
+            window.input("Homolog", cx);
+        })
+        .unwrap();
+        app.advance_clock(Duration::from_secs(1));
+        app.run_until_parked();
+        app.update_window(handle, |_, window, cx| {
+            window.render_frame(cx);
+            let menu = window.within("cluster-profile");
+            assert!(menu.try_find("11").is_some());
+            assert!(menu.try_find("7").is_none());
+            window.press("down", cx);
+            window.press("enter", cx);
+        })
+        .unwrap();
+        app.run_until_parked();
+        app.update_window(handle, |_, window, cx| {
+            assert_eq!(view.read(cx).cluster_profile, Some(11));
+            view.update(cx, |workspace, cx| {
+                workspace.apply_cluster_fleet(
+                    fleet([(11, "Homologação SP"), (7, "Produção")]),
+                    window,
+                    cx,
+                );
+            });
+            let workspace = view.read(cx);
+            assert_eq!(workspace.cluster_profile, Some(11));
+            assert_eq!(
+                workspace
+                    .cluster_profile_picker
+                    .selection()
+                    .value(cx)
+                    .map(|id| id.as_str()),
+                Some("11"),
+            );
+        })
+        .unwrap();
+    }
 }

@@ -1,16 +1,18 @@
 <script lang="ts">
+  import { onMount } from 'svelte'
   import { useWorkspace } from './workspace-context'
-  import { Button, Icon, Kbd, Logo } from '@reddb-io/design-system/base'
+  import { Button, Dialog, Icon, Kbd, Logo } from '@reddb-io/design-system/base'
+  import Appearance from './Appearance.svelte'
   import ConnectDropdown from './ConnectDropdown.svelte'
   import StatusBar from './StatusBar.svelte'
   import Search from '@lucide/svelte/icons/search'
-  import Sun from '@lucide/svelte/icons/sun'
-  import Moon from '@lucide/svelte/icons/moon'
+  import Settings from '@lucide/svelte/icons/settings'
 
   import { useRouter } from './router.svelte'
 
   const workspace = useWorkspace()
   const { theme } = workspace
+  let settingsOpen = $state(false)
 
   let { showConnect = true, showCommands = true, showStatus = false }: {
     showConnect?: boolean
@@ -20,6 +22,7 @@
   } = $props()
 
   const router = useRouter()
+  onMount(() => workspace.on('red:open-application-settings', () => { settingsOpen = true }))
 
   function openPalette() {
     workspace.dispatch('red:open-palette')
@@ -51,15 +54,12 @@
     <Button
       size="sm"
       type="button"
-      onclick={() => theme.toggle()}
-      title={theme.current === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-      aria-label={theme.current === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+      onclick={() => settingsOpen = true}
+      aria-haspopup="dialog"
+      aria-expanded={settingsOpen}
+      aria-label="Application settings"
     >
-      {#if theme.current === 'dark'}
-        <Icon icon={Sun} size="sm" />
-      {:else}
-        <Icon icon={Moon} size="sm" />
-      {/if}
+      <Icon icon={Settings} size="sm" />
     </Button>
     {#if showCommands}
     <Button
@@ -77,3 +77,7 @@
     {/if}
   </div>
 </header>
+
+<Dialog bind:open={settingsOpen} title="Application settings" size="sm">
+  <Appearance embedded />
+</Dialog>

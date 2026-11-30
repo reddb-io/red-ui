@@ -25,6 +25,19 @@ pub(crate) struct Profile {
 }
 
 impl Profile {
+    pub(super) fn from_draft(id: u64, draft: &ProfileDraft) -> Self {
+        Self {
+            id,
+            name: draft.name.clone(),
+            address: draft.address.clone(),
+            http_address: draft.http_address.clone(),
+            http_tls_ca: draft.http_tls_ca.clone(),
+            tls_ca: draft.tls_ca.clone(),
+            last_used_ms: None,
+            protected_credential: None,
+        }
+    }
+
     pub(super) fn remembered(&self) -> bool {
         self.protected_credential.is_some()
     }
@@ -227,16 +240,8 @@ impl ProfileStore {
                 .last_id
                 .checked_add(1)
                 .ok_or_else(|| "O catálogo atingiu o limite de perfis.".to_owned())?;
-            let profile = Profile {
-                id: catalog.last_id,
-                name: draft.name.clone(),
-                address: draft.address.clone(),
-                http_address: draft.http_address.clone(),
-                http_tls_ca: draft.http_tls_ca.clone(),
-                tls_ca: draft.tls_ca.clone(),
-                last_used_ms: None,
-                protected_credential: protected,
-            };
+            let mut profile = Profile::from_draft(catalog.last_id, draft);
+            profile.protected_credential = protected;
             catalog.profiles.push(profile.clone());
             Ok(profile)
         })
