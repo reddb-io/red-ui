@@ -21,6 +21,7 @@ export { default as Label } from "./Label.svelte";
 export { default as Link } from "./Link.svelte";
 export { default as LoadingIndicator } from "./LoadingIndicator.svelte";
 export { default as Logo } from "./Logo.svelte";
+export { default as Navbar } from "./Navbar.svelte";
 export { default as NavigationScope } from "./NavigationScope.svelte";
 export { collectionView, type CollectionStateContract } from "./core/collection-state";
 export { default as Pagination } from "./Pagination.svelte";

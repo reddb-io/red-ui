@@ -2,9 +2,9 @@ import { type VariantProps } from "tailwind-variants";
 export declare const navbar: import("tailwind-variants").TVReturnType<{
     align: {
         readonly start: {
-            readonly brand: "shrink-0";
+            readonly brand: "shrink-0 empty:hidden";
             readonly links: "grow justify-start";
-            readonly actions: "ms-auto shrink-0 justify-end";
+            readonly actions: "ms-auto shrink-0 justify-end empty:hidden";
         };
         readonly center: {
             readonly brand: "min-w-max grow basis-0 justify-start";
@@ -37,11 +37,16 @@ export declare const navbar: import("tailwind-variants").TVReturnType<{
             readonly panel: "hidden";
         };
     };
+    leading: {
+        true: {};
+    };
 }, {
     root: string;
     rail: string;
     compact: string;
     brand: string;
+    logo: string;
+    leading: string;
     links: string;
     item: string;
     actions: string;
@@ -53,9 +58,9 @@ export declare const navbar: import("tailwind-variants").TVReturnType<{
 }, undefined, {
     align: {
         readonly start: {
-            readonly brand: "shrink-0";
+            readonly brand: "shrink-0 empty:hidden";
             readonly links: "grow justify-start";
-            readonly actions: "ms-auto shrink-0 justify-end";
+            readonly actions: "ms-auto shrink-0 justify-end empty:hidden";
         };
         readonly center: {
             readonly brand: "min-w-max grow basis-0 justify-start";
@@ -88,11 +93,16 @@ export declare const navbar: import("tailwind-variants").TVReturnType<{
             readonly panel: "hidden";
         };
     };
+    leading: {
+        true: {};
+    };
 }, {
     root: string;
     rail: string;
     compact: string;
     brand: string;
+    logo: string;
+    leading: string;
     links: string;
     item: string;
     actions: string;
@@ -104,9 +114,9 @@ export declare const navbar: import("tailwind-variants").TVReturnType<{
 }, import("tailwind-variants").TVReturnTypeLike<{
     align: {
         readonly start: {
-            readonly brand: "shrink-0";
+            readonly brand: "shrink-0 empty:hidden";
             readonly links: "grow justify-start";
-            readonly actions: "ms-auto shrink-0 justify-end";
+            readonly actions: "ms-auto shrink-0 justify-end empty:hidden";
         };
         readonly center: {
             readonly brand: "min-w-max grow basis-0 justify-start";
@@ -139,11 +149,16 @@ export declare const navbar: import("tailwind-variants").TVReturnType<{
             readonly panel: "hidden";
         };
     };
+    leading: {
+        true: {};
+    };
 }, {
     root: string;
     rail: string;
     compact: string;
     brand: string;
+    logo: string;
+    leading: string;
     links: string;
     item: string;
     actions: string;

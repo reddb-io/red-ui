@@ -1,1 +1,1 @@
-const a=["start","center"],r=["responsive","expanded","collapsed"];function t(e){return{rail:e!=="collapsed",compact:e!=="expanded"}}export{a as NAVBAR_ALIGNMENTS,r as NAVBAR_COLLAPSE,t as arrangements};
+const a=["start","center"],o=["responsive","expanded","collapsed"];function r(e){return{rail:e!=="collapsed",compact:e!=="expanded"}}const t=20;function n(e){return e===!0?{}:e||void 0}export{a as NAVBAR_ALIGNMENTS,o as NAVBAR_COLLAPSE,t as NAVBAR_LOGO_SYMBOL_PX,r as arrangements,n as navbarLogo};
