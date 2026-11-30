@@ -6,6 +6,7 @@
 !determinate
 !focused
 !grid
+!hasMenu
 !incoming
 !interacted
 !label
@@ -477,6 +478,7 @@ accessibility
 accessible
 accessible-name
 accordion
+account
 accumulators
 acquisition
 across
@@ -726,6 +728,7 @@ around
 arrange
 arrangement
 arrangements
+arranges
 array
 arrays
 arrive
@@ -1132,6 +1135,7 @@ cellWidth
 cells
 center
 centered
+centers
 centrality
 centrality-based
 centrality-forest
@@ -1349,6 +1353,7 @@ conditional
 conditionally
 config
 configured
+configures
 confirm
 confirmLabel
 confirmation
@@ -1738,6 +1743,15 @@ data-maximized
 data-menu-item-icon
 data-native-navigation
 data-nav-item
+data-navbar
+data-navbar-align
+data-navbar-arrangement
+data-navbar-collapse
+data-navbar-leading
+data-navbar-link
+data-navbar-panel
+data-navbar-region
+data-navbar-toggle
 data-navigation-active
 data-navigation-item
 data-navigation-scope
@@ -2016,6 +2030,7 @@ dialogProps
 dialogs
 diamond
 dictionaries
+differs
 digit
 dimension
 dimensions
@@ -2203,6 +2218,7 @@ emphasis
 empty
 empty-state
 empty-value
+empty:hidden
 emptyLabel
 emptyMessage
 emptyReason
@@ -2434,6 +2450,7 @@ flattened
 flex
 flex-1
 flex-[1_1_12ch]
+flex-[1_1_12rem]
 flex-[1_1_16rem]
 flex-[1_1_20rem]
 flex-[1_1_24ch]
@@ -2752,6 +2769,7 @@ hasHeader
 hasIcons
 hasLegend
 hasMedia
+hasMenu
 hasValue
 hash
 hashchange
@@ -3473,6 +3491,7 @@ member-sized
 memberIds
 members
 menu
+menuLabel
 menus
 merely
 merge
@@ -3655,8 +3674,10 @@ natural
 nav
 navItem
 navbar
+navbarLogo
 navigate
 navigation
+navigationDisclosure
 navigationItems
 navigationLabel
 navigationMarkerLabel

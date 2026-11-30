@@ -1,6 +1,6 @@
 {
-  "version": "v2026.11.36",
-  "revision": "1c95bc3c4cd1831d67f589480ea57563225fb567",
+  "version": "v2026.11.38",
+  "revision": "0eae5d4290d312174652072518f220529ac294cc",
   "distribution": {
     "format": "compiled",
     "minify": true,
@@ -72,6 +72,7 @@
         "Kbd",
         "LoadingIndicator",
         "Logo",
+        "Navbar",
         "NavigationScope",
         "Popover",
         "Progress",
@@ -278,6 +279,7 @@
         "Kbd",
         "LoadingIndicator",
         "Logo",
+        "Navbar",
         "NavigationScope",
         "Popover",
         "Progress",
@@ -879,6 +881,7 @@
           "import:kits/base/src/ContentState.svelte",
           "import:kits/base/src/Disclosure.svelte",
           "import:kits/base/src/DropdownMenu.svelte",
+          "import:kits/base/src/Navbar.svelte",
           "import:kits/base/src/Popover.svelte",
           "import:kits/base/src/Tabs.svelte",
           "import:kits/base/src/ToggleButton.svelte",
@@ -972,6 +975,7 @@
           "import:kits/base/src/Card.svelte",
           "import:kits/base/src/Disclosure.svelte",
           "import:kits/base/src/DropdownMenu.svelte",
+          "import:kits/base/src/Navbar.svelte",
           "import:kits/base/src/dropdown-menu.behavior.ts",
           "import:kits/base/src/index.ts"
         ]
@@ -1011,6 +1015,7 @@
       {
         "path": "kits/base/src/Link.svelte",
         "reasons": [
+          "import:kits/base/src/Navbar.svelte",
           "import:kits/base/src/Pagination.svelte",
           "import:kits/base/src/Timeline.svelte",
           "import:kits/base/src/index.ts"
@@ -1025,6 +1030,13 @@
       },
       {
         "path": "kits/base/src/Logo.svelte",
+        "reasons": [
+          "import:kits/base/src/Navbar.svelte",
+          "import:kits/base/src/index.ts"
+        ]
+      },
+      {
+        "path": "kits/base/src/Navbar.svelte",
         "reasons": [
           "import:kits/base/src/index.ts"
         ]
@@ -1347,6 +1359,12 @@
         ]
       },
       {
+        "path": "kits/base/src/core/contracts/navbar.ts",
+        "reasons": [
+          "import:kits/base/src/Navbar.svelte"
+        ]
+      },
+      {
         "path": "kits/base/src/core/contracts/popover.ts",
         "reasons": [
           "import:kits/base/src/Popover.svelte"
@@ -1474,6 +1492,8 @@
       {
         "path": "kits/base/src/core/navbar.ts",
         "reasons": [
+          "import:kits/base/src/Navbar.svelte",
+          "import:kits/base/src/core/contracts/navbar.ts",
           "import:kits/base/src/navbar.variants.ts"
         ]
       },
@@ -1993,6 +2013,7 @@
         "path": "kits/base/src/logo.marks.ts",
         "reasons": [
           "import:kits/base/src/Logo.svelte",
+          "import:kits/base/src/core/navbar.ts",
           "import:kits/base/src/logo.box.ts",
           "import:kits/base/src/logo.surface.ts"
         ]
@@ -2098,6 +2119,7 @@
       {
         "path": "kits/base/src/navbar.variants.ts",
         "reasons": [
+          "import:kits/base/src/Navbar.svelte",
           "import:kits/base/src/recipes.ts"
         ]
       },
@@ -2110,6 +2132,7 @@
       {
         "path": "kits/base/src/navigation.ts",
         "reasons": [
+          "import:kits/base/src/Navbar.svelte",
           "import:kits/base/src/NavigationScope.svelte"
         ]
       },
@@ -2196,6 +2219,7 @@
       {
         "path": "kits/base/src/quiet-control.variants.ts",
         "reasons": [
+          "import:kits/base/src/Navbar.svelte",
           "import:kits/base/src/Pagination.svelte",
           "import:kits/base/src/button.variants.ts",
           "import:kits/base/src/index.ts",
@@ -3287,8 +3311,8 @@
     "hosts/workspace/src/lib/Splash.svelte": "8b0feb0061306a8162d1f6fc33f097bf2e456d2c437fe1d8627d26029ed3ff5a",
     "hosts/workspace/src/lib/StatusBar.svelte": "02b1f1574bfc99d745ac3a83f2380e013eea8e3f18013fecf37616a792197b93",
     "hosts/workspace/src/lib/SubNav.svelte": "23814af5e6356b704e917547d0861553644d18250c496da29dcf58d078a6f292",
-    "hosts/workspace/src/lib/Topbar.svelte": "06be43f6663b48f74521624f124113ee4fd3c62857844e48f3e9079b345de87d",
-    "hosts/workspace/src/lib/Workspace.svelte": "be42d2f442a830439bfa57572720e761bdb88f3c7240789864c7b1efd5678a28",
+    "hosts/workspace/src/lib/Topbar.svelte": "ed7207a239410146b3cf26eb077f586d1d9bd8cb5f8c2c27d187caf880eb2bbc",
+    "hosts/workspace/src/lib/Workspace.svelte": "9dfc9e85db6496966bc37e52b62220474c43e797464386bbb87606c06d4d063a",
     "hosts/workspace/src/lib/WorkspaceContent.svelte": "8748ef000065aae3dbd666fa8e424c79bde96386ff3243e9c47bc5089c94b31e",
     "hosts/workspace/src/lib/WorkspaceEntry.svelte": "e622d6f3bd874de8b15e77acf3fd6f94a9e1df80f22c8fe618e105fb4343a119",
     "hosts/workspace/src/lib/WorkspaceNavigation.svelte": "51bb19e72835bb8f2d1a19b06b36c81440bc056dc75ce05413621543753daab6",
@@ -3593,6 +3617,7 @@
     "client/kits/base/src/Link.svelte-component.js": "5824e1d36ca696de8b479a6b0207cf724266e38257370fc6c8560ed43043247c",
     "client/kits/base/src/LoadingIndicator.svelte-component.js": "5f8597f9b184f511a132f92ecb30848a67535c78e5bf7c3fec09679b0368bced",
     "client/kits/base/src/Logo.svelte-component.js": "8428973d310a3f5010c20f4eddc0a86d5efe181d0a0060d51ceccd3a776ca62f",
+    "client/kits/base/src/Navbar.svelte-component.js": "8a959d5fb24e98b5822bdf39434eabbda2934d4a78379be8264705e38f02a572",
     "client/kits/base/src/NavigationScope.svelte-component.js": "791ccbb9abde80465014058d1adda12f90b98bcef50970aecfcad95cd5765b53",
     "client/kits/base/src/Pagination.svelte-component.js": "0eff9f2df5153b590c86a992ee0eb24e14909b56bd9797c418826e01f50fe643",
     "client/kits/base/src/Popover.svelte-component.js": "f75a0574a2a877ce449a0fcbcf0a3669cef1e81bd1c39cce08fc6858d54761ee",
@@ -3641,6 +3666,7 @@
     "client/kits/base/src/core/contracts/contentstate.js": "0b85f1da059425a9527e9b7020d81fd483b3654f7c5989f0bc5c60d71aab9489",
     "client/kits/base/src/core/contracts/dialog.js": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "client/kits/base/src/core/contracts/disclosure.js": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "client/kits/base/src/core/contracts/navbar.js": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "client/kits/base/src/core/contracts/popover.js": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "client/kits/base/src/core/contracts/skeleton.js": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "client/kits/base/src/core/contracts/stateillustration.js": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -3660,7 +3686,7 @@
     "client/kits/base/src/core/json-code.js": "a250f8c29ef08d84d4140edf6a57c3c3fffd31dfbd213a541a131988ca95c735",
     "client/kits/base/src/core/modal.js": "76838aef7eb82139e15be1462c59deba47f2654ee70896ba8f5ec056359ff622",
     "client/kits/base/src/core/native-controls.js": "aec5c83848426cf8b92c3fe238e13d78929b3121b3b389b4b08d479b82f054be",
-    "client/kits/base/src/core/navbar.js": "c688b106f5d465811840788866fef9586bc66d0bf7abd0a7067782f7c220e8e5",
+    "client/kits/base/src/core/navbar.js": "4b4a66bdefcd07e77f8d82efb8fbb3c76fe70a0ac2e8eade1ac535a65fb988dc",
     "client/kits/base/src/core/navigation-disclosures.js": "0f39eec1d08a2f1249f8982d1d8dcd744c8addef438db75ab4429cfefce52bc8",
     "client/kits/base/src/core/navigation.js": "f0cafeb49c4c4bf7faeeb1d95fb1b0bac31ae884c3080915f4e827ecf1de2e03",
     "client/kits/base/src/core/overflow.js": "60b13f4a4119300cef7b3649415e03f5b308534976d219f26e22f88a404fd9c8",
@@ -3717,7 +3743,7 @@
     "client/kits/base/src/illustrations/table-empty-compact.js": "67fbea41bbca8de01a0d7e0f89dc1c4042eb18292096ba7712ce36e4be5a531f",
     "client/kits/base/src/illustrations.js": "1ca8c0da7e2fab9268ceed5c34336b4e47f2d1dbdd98b22030f1b74fd02b1153",
     "client/kits/base/src/image.variants.js": "ce5ac40f96c7c6ce6b6c2cc3e27d7540016478792f0182e4c0022ba140292db4",
-    "client/kits/base/src/index.js": "11a1d4f027f5211550b6d8daa924bc5c357e9a33b16058d8072a643f8bd40e66",
+    "client/kits/base/src/index.js": "f2fedd21a1ebfeaa8913e50fc80d3983b5787f2ada0a580a4008c33d17d25f57",
     "client/kits/base/src/indicator.variants.js": "360afc158b54318d9fb0de3e5ef0afa00ba8290315fd676efb2857f42dd8174c",
     "client/kits/base/src/inline-edit.variants.js": "e7bcfb0c76aa2f1b8c5087e4df2014cc343e78955ea2c869af62402dfe1d84fd",
     "client/kits/base/src/input.variants.js": "0c25848c73b5bac66d3a17686614eefffc8a7d7fb8955440f0716f2e5300f38d",
@@ -3746,7 +3772,7 @@
     "client/kits/base/src/math-expression.variants.js": "ca3fcd3799c942592f4016c1f2829eba5fa10884e4e98bbb7b5676185e7dea3b",
     "client/kits/base/src/media-object.variants.js": "01275e606a90574879e6cef23f929be482411e650c2ab0ab78c89d8e58e482b4",
     "client/kits/base/src/meter.variants.js": "900e07908ebf098c2a39ce59fcd8f2410348f15a5d1c43a320c5c16eb69cb8ac",
-    "client/kits/base/src/navbar.variants.js": "d83bde4d07cd0464ea3648d93948feca55f22d5ea2ecd8dde07c538a74a736e1",
+    "client/kits/base/src/navbar.variants.js": "ec902d02b278bf04e1c6afdfe9890c6867ea04f57f95a673f7cb9bb9fbb77001",
     "client/kits/base/src/navigation-menu.variants.js": "7f6fe3fb15de5a2ef030bdf48b7ba40d24f2283ddc0484b29b1f4a7216c1d762",
     "client/kits/base/src/navigation.js": "5f0646d8ca99a0527abfc6c65edcc92c137b184d63339a59797f0c033acd9109",
     "client/kits/base/src/notification.variants.js": "f8c77346419074d2cd1d13c6cc021f998f55b5491c51f7143fbb95899fffb40d",
@@ -3981,6 +4007,7 @@
     "server/kits/base/src/Link.svelte-component.js": "820dacc5abaf018a267c08ea40fe8f72783881b19c3f642e5c6672a69e46b1b6",
     "server/kits/base/src/LoadingIndicator.svelte-component.js": "fa33ab9a25c383eb5c4f4bbcbcbde2477a724c632b1846a83bf8e96bf2b9f10c",
     "server/kits/base/src/Logo.svelte-component.js": "197a6184d84462a387de011b124ef7a8ff1fad5032045b3089d8da50a39cc66c",
+    "server/kits/base/src/Navbar.svelte-component.js": "85994947f61301a08d0a56817259eb72eb51083d277eb231dd1adfd256a89f72",
     "server/kits/base/src/NavigationScope.svelte-component.js": "884cb69bface956e56b53ed3550ee531d1177f2f9794f1fcccf2bfa2baeac890",
     "server/kits/base/src/Pagination.svelte-component.js": "96fab3a03b07963798478507fd6bd293ba4b4aefdca33973af7f091a0f4174f8",
     "server/kits/base/src/Popover.svelte-component.js": "e1481937ec88dc8fb8a2c061a9922590b59b9c56b62bd49b76834152a74638ab",
@@ -4029,6 +4056,7 @@
     "server/kits/base/src/core/contracts/contentstate.js": "0b85f1da059425a9527e9b7020d81fd483b3654f7c5989f0bc5c60d71aab9489",
     "server/kits/base/src/core/contracts/dialog.js": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "server/kits/base/src/core/contracts/disclosure.js": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "server/kits/base/src/core/contracts/navbar.js": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "server/kits/base/src/core/contracts/popover.js": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "server/kits/base/src/core/contracts/skeleton.js": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "server/kits/base/src/core/contracts/stateillustration.js": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -4048,7 +4076,7 @@
     "server/kits/base/src/core/json-code.js": "a250f8c29ef08d84d4140edf6a57c3c3fffd31dfbd213a541a131988ca95c735",
     "server/kits/base/src/core/modal.js": "76838aef7eb82139e15be1462c59deba47f2654ee70896ba8f5ec056359ff622",
     "server/kits/base/src/core/native-controls.js": "aec5c83848426cf8b92c3fe238e13d78929b3121b3b389b4b08d479b82f054be",
-    "server/kits/base/src/core/navbar.js": "c688b106f5d465811840788866fef9586bc66d0bf7abd0a7067782f7c220e8e5",
+    "server/kits/base/src/core/navbar.js": "4b4a66bdefcd07e77f8d82efb8fbb3c76fe70a0ac2e8eade1ac535a65fb988dc",
     "server/kits/base/src/core/navigation-disclosures.js": "0f39eec1d08a2f1249f8982d1d8dcd744c8addef438db75ab4429cfefce52bc8",
     "server/kits/base/src/core/navigation.js": "f0cafeb49c4c4bf7faeeb1d95fb1b0bac31ae884c3080915f4e827ecf1de2e03",
     "server/kits/base/src/core/overflow.js": "60b13f4a4119300cef7b3649415e03f5b308534976d219f26e22f88a404fd9c8",
@@ -4105,7 +4133,7 @@
     "server/kits/base/src/illustrations/table-empty-compact.js": "67fbea41bbca8de01a0d7e0f89dc1c4042eb18292096ba7712ce36e4be5a531f",
     "server/kits/base/src/illustrations.js": "1ca8c0da7e2fab9268ceed5c34336b4e47f2d1dbdd98b22030f1b74fd02b1153",
     "server/kits/base/src/image.variants.js": "ce5ac40f96c7c6ce6b6c2cc3e27d7540016478792f0182e4c0022ba140292db4",
-    "server/kits/base/src/index.js": "11a1d4f027f5211550b6d8daa924bc5c357e9a33b16058d8072a643f8bd40e66",
+    "server/kits/base/src/index.js": "f2fedd21a1ebfeaa8913e50fc80d3983b5787f2ada0a580a4008c33d17d25f57",
     "server/kits/base/src/indicator.variants.js": "360afc158b54318d9fb0de3e5ef0afa00ba8290315fd676efb2857f42dd8174c",
     "server/kits/base/src/inline-edit.variants.js": "e7bcfb0c76aa2f1b8c5087e4df2014cc343e78955ea2c869af62402dfe1d84fd",
     "server/kits/base/src/input.variants.js": "0c25848c73b5bac66d3a17686614eefffc8a7d7fb8955440f0716f2e5300f38d",
@@ -4134,7 +4162,7 @@
     "server/kits/base/src/math-expression.variants.js": "ca3fcd3799c942592f4016c1f2829eba5fa10884e4e98bbb7b5676185e7dea3b",
     "server/kits/base/src/media-object.variants.js": "01275e606a90574879e6cef23f929be482411e650c2ab0ab78c89d8e58e482b4",
     "server/kits/base/src/meter.variants.js": "900e07908ebf098c2a39ce59fcd8f2410348f15a5d1c43a320c5c16eb69cb8ac",
-    "server/kits/base/src/navbar.variants.js": "d83bde4d07cd0464ea3648d93948feca55f22d5ea2ecd8dde07c538a74a736e1",
+    "server/kits/base/src/navbar.variants.js": "ec902d02b278bf04e1c6afdfe9890c6867ea04f57f95a673f7cb9bb9fbb77001",
     "server/kits/base/src/navigation-menu.variants.js": "7f6fe3fb15de5a2ef030bdf48b7ba40d24f2283ddc0484b29b1f4a7216c1d762",
     "server/kits/base/src/navigation.js": "5f0646d8ca99a0527abfc6c65edcc92c137b184d63339a59797f0c033acd9109",
     "server/kits/base/src/notification.variants.js": "f8c77346419074d2cd1d13c6cc021f998f55b5491c51f7143fbb95899fffb40d",
@@ -4369,6 +4397,7 @@
     "server-dev/kits/base/src/Link.svelte-component.js": "d27e3c4b46b3472ade89b0d3a0e26c0c86221ec721f11c85cf0fe56c5913c48d",
     "server-dev/kits/base/src/LoadingIndicator.svelte-component.js": "913f62420a28ffaa92bb9e3da273158be64fda74c79aa46499eb31260a190b3b",
     "server-dev/kits/base/src/Logo.svelte-component.js": "244f39acf66447d9db1ef487a62ebb799ddc51239dbad981e286b7162a7504fd",
+    "server-dev/kits/base/src/Navbar.svelte-component.js": "59e16663523ae43e26e6d9e8bb0b8b85fc621d9d817464ef80ee1b422947d913",
     "server-dev/kits/base/src/NavigationScope.svelte-component.js": "3fe24977f18014abbdd873dd66e254f097e8044f23f8a1ec75829e2ea5280756",
     "server-dev/kits/base/src/Pagination.svelte-component.js": "9d1bf29d191122add5143a70cbae9c36b4ce0445a21c96bb25848c77cc636880",
     "server-dev/kits/base/src/Popover.svelte-component.js": "a74c137a9cfb1dc63f8b7e2d11df9640ce10c4b762f6de06501a11ba4bcaa2bf",
@@ -4417,6 +4446,7 @@
     "server-dev/kits/base/src/core/contracts/contentstate.js": "0b85f1da059425a9527e9b7020d81fd483b3654f7c5989f0bc5c60d71aab9489",
     "server-dev/kits/base/src/core/contracts/dialog.js": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "server-dev/kits/base/src/core/contracts/disclosure.js": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "server-dev/kits/base/src/core/contracts/navbar.js": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "server-dev/kits/base/src/core/contracts/popover.js": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "server-dev/kits/base/src/core/contracts/skeleton.js": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "server-dev/kits/base/src/core/contracts/stateillustration.js": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -4436,7 +4466,7 @@
     "server-dev/kits/base/src/core/json-code.js": "a250f8c29ef08d84d4140edf6a57c3c3fffd31dfbd213a541a131988ca95c735",
     "server-dev/kits/base/src/core/modal.js": "76838aef7eb82139e15be1462c59deba47f2654ee70896ba8f5ec056359ff622",
     "server-dev/kits/base/src/core/native-controls.js": "aec5c83848426cf8b92c3fe238e13d78929b3121b3b389b4b08d479b82f054be",
-    "server-dev/kits/base/src/core/navbar.js": "c688b106f5d465811840788866fef9586bc66d0bf7abd0a7067782f7c220e8e5",
+    "server-dev/kits/base/src/core/navbar.js": "4b4a66bdefcd07e77f8d82efb8fbb3c76fe70a0ac2e8eade1ac535a65fb988dc",
     "server-dev/kits/base/src/core/navigation-disclosures.js": "0f39eec1d08a2f1249f8982d1d8dcd744c8addef438db75ab4429cfefce52bc8",
     "server-dev/kits/base/src/core/navigation.js": "f0cafeb49c4c4bf7faeeb1d95fb1b0bac31ae884c3080915f4e827ecf1de2e03",
     "server-dev/kits/base/src/core/overflow.js": "60b13f4a4119300cef7b3649415e03f5b308534976d219f26e22f88a404fd9c8",
@@ -4493,7 +4523,7 @@
     "server-dev/kits/base/src/illustrations/table-empty-compact.js": "67fbea41bbca8de01a0d7e0f89dc1c4042eb18292096ba7712ce36e4be5a531f",
     "server-dev/kits/base/src/illustrations.js": "1ca8c0da7e2fab9268ceed5c34336b4e47f2d1dbdd98b22030f1b74fd02b1153",
     "server-dev/kits/base/src/image.variants.js": "ce5ac40f96c7c6ce6b6c2cc3e27d7540016478792f0182e4c0022ba140292db4",
-    "server-dev/kits/base/src/index.js": "11a1d4f027f5211550b6d8daa924bc5c357e9a33b16058d8072a643f8bd40e66",
+    "server-dev/kits/base/src/index.js": "f2fedd21a1ebfeaa8913e50fc80d3983b5787f2ada0a580a4008c33d17d25f57",
     "server-dev/kits/base/src/indicator.variants.js": "360afc158b54318d9fb0de3e5ef0afa00ba8290315fd676efb2857f42dd8174c",
     "server-dev/kits/base/src/inline-edit.variants.js": "e7bcfb0c76aa2f1b8c5087e4df2014cc343e78955ea2c869af62402dfe1d84fd",
     "server-dev/kits/base/src/input.variants.js": "0c25848c73b5bac66d3a17686614eefffc8a7d7fb8955440f0716f2e5300f38d",
@@ -4522,7 +4552,7 @@
     "server-dev/kits/base/src/math-expression.variants.js": "ca3fcd3799c942592f4016c1f2829eba5fa10884e4e98bbb7b5676185e7dea3b",
     "server-dev/kits/base/src/media-object.variants.js": "01275e606a90574879e6cef23f929be482411e650c2ab0ab78c89d8e58e482b4",
     "server-dev/kits/base/src/meter.variants.js": "900e07908ebf098c2a39ce59fcd8f2410348f15a5d1c43a320c5c16eb69cb8ac",
-    "server-dev/kits/base/src/navbar.variants.js": "d83bde4d07cd0464ea3648d93948feca55f22d5ea2ecd8dde07c538a74a736e1",
+    "server-dev/kits/base/src/navbar.variants.js": "ec902d02b278bf04e1c6afdfe9890c6867ea04f57f95a673f7cb9bb9fbb77001",
     "server-dev/kits/base/src/navigation-menu.variants.js": "7f6fe3fb15de5a2ef030bdf48b7ba40d24f2283ddc0484b29b1f4a7216c1d762",
     "server-dev/kits/base/src/navigation.js": "5f0646d8ca99a0527abfc6c65edcc92c137b184d63339a59797f0c033acd9109",
     "server-dev/kits/base/src/notification.variants.js": "f8c77346419074d2cd1d13c6cc021f998f55b5491c51f7143fbb95899fffb40d",
@@ -4757,6 +4787,7 @@
     "types/kits/base/src/Link.svelte.d.ts": "e7dddddcad55e4d2af4e9dc4e627d163cd09daafebba1ec645e4e834f6d74e28",
     "types/kits/base/src/LoadingIndicator.svelte.d.ts": "0a33e8b61a617aff658baf350f3acd7e9924cf63b5cdd4b1c9b9fd7fe0500749",
     "types/kits/base/src/Logo.svelte.d.ts": "165fe7ec8fcd9767f2f9e79b04d98acd504c280fe08de9846acd003f11af4ce8",
+    "types/kits/base/src/Navbar.svelte.d.ts": "5bf4bbce3bc2fd093b1b3fe723ca44db6f833644704586b6aee7a8f8a24fb342",
     "types/kits/base/src/NavigationScope.svelte.d.ts": "42bed9d36d0c5570ab4f4df005441256bde4c58c3848907d3a61c92a0e0738e1",
     "types/kits/base/src/Pagination.svelte.d.ts": "a7a50e9df3b0eb42ebf60a57621136de2967f520f57cc744b83e918db7dbed1d",
     "types/kits/base/src/Popover.svelte.d.ts": "4f441b057d90ef8f0aba5c5f75fbbf188d85c48b852ca48ef5e5b42927ca663c",
@@ -4805,6 +4836,7 @@
     "types/kits/base/src/core/contracts/contentstate.d.ts": "96942574967a26f440f00693ea9f98a2bd5645b2139d5157dc4ddee28abd1547",
     "types/kits/base/src/core/contracts/dialog.d.ts": "649de17754f30b7d9a66550516e9b6ea99a745d7527bd398b362ffa952329fa5",
     "types/kits/base/src/core/contracts/disclosure.d.ts": "35f925bdaf12eb81a9a366db1d80b426a1618e1da21b1a5dd7464597eeb01713",
+    "types/kits/base/src/core/contracts/navbar.d.ts": "53b78a98f1e7e8d77c9ff501b9edc0d814b294d11fe74aeff129958640cf9170",
     "types/kits/base/src/core/contracts/popover.d.ts": "ba27c10827568c20c8fa0948f3d018d4e903a86074a7839c312345ccf6b8dc1c",
     "types/kits/base/src/core/contracts/skeleton.d.ts": "a386a479b2a5dae460342492119abe9bcea6aeef38f7606f07581346460fd668",
     "types/kits/base/src/core/contracts/stateillustration.d.ts": "0e2007c11c8466997d077c522d2a592120f89e121c117fdce85c6f07661cb02f",
@@ -4824,7 +4856,7 @@
     "types/kits/base/src/core/json-code.d.ts": "47a5a30d59f75d67b35178b6d4295977e4c03523a923494e3d8b8288cc57d0ca",
     "types/kits/base/src/core/modal.d.ts": "e48c259a6b026302160b0c619fde3c02c8992483d463593a4f84463bfb8cbcb9",
     "types/kits/base/src/core/native-controls.d.ts": "05cd73619e45c44856fe15e3ea67ec31d961a502c2625ddaf5f753eb8ba4ad07",
-    "types/kits/base/src/core/navbar.d.ts": "78a87c200b0ca2d4fd3f939e094acb21bca9d89a72481b55d302d3f805b70ddf",
+    "types/kits/base/src/core/navbar.d.ts": "da28df4e8a1847006bac6628b1de2802c4fb21a7260988a28d4dc9cfb5b07278",
     "types/kits/base/src/core/navigation-disclosures.d.ts": "fbb3ed1d7a746c915055d6a5f5261908d57d81656d5c8d370e35b80dccdfdc25",
     "types/kits/base/src/core/navigation.d.ts": "b8674664a7c48c7127236fcdd9dff43913cf57339f3f821cdf951454b2c70409",
     "types/kits/base/src/core/overflow.d.ts": "1b58fe9755c421d3a23dd91266dc073baff5a08c2f611bca1ba60fb5d1d29d39",
@@ -4881,7 +4913,7 @@
     "types/kits/base/src/illustrations/table-empty-compact.d.ts": "ee9518315311d555f081cefb09e581160433b663d4a2f334c61e843f1539f2ad",
     "types/kits/base/src/illustrations.d.ts": "9d1d7b7f0fdf51e4336b1229b3cc160f6f880299777a75de5916fdeb6d4b751a",
     "types/kits/base/src/image.variants.d.ts": "03a2f9727ad6a50ef8795d2a56274e345af7ff0006c2419c7747d995d61ddb22",
-    "types/kits/base/src/index.d.ts": "29a05b77fb3ea3b21cea67596499e1d7196e1126fc7bbf9e4b4902ee9bf3a6c8",
+    "types/kits/base/src/index.d.ts": "fdc9979325b887b02d4995ff3151c33c2a1452a606c7eda92191536473af0774",
     "types/kits/base/src/indicator.variants.d.ts": "f6f6dd8ae35d089f8ffe19ebc3e394a8b042123857c9cefdf76bf8e6102e1f2d",
     "types/kits/base/src/inline-edit.variants.d.ts": "f3362c17ef35c26fca96a0c59e0761f1abbf30e95e509768e23b0525f03777a1",
     "types/kits/base/src/input.variants.d.ts": "77cc92dcaa1a9360dc62c1eacafa5c31bba64fe2ed3aa25501c77ed4e5a8d6a8",
@@ -4899,7 +4931,7 @@
     "types/kits/base/src/math-expression.variants.d.ts": "89f79ca6efa4b2382c095b987d62055e29db3eabe878455cc3d6b429d29fce00",
     "types/kits/base/src/media-object.variants.d.ts": "90e99104119d8be843103dc7a0721037ec87270d75b7843b6a61f2edba413f05",
     "types/kits/base/src/meter.variants.d.ts": "3b6deee168d556ed34cf48f49ef8243ce728e7f0a0e9ba082a82b81ef2f9ac8a",
-    "types/kits/base/src/navbar.variants.d.ts": "4fbb10f2b680a30d2062d0ec5f586c93493b7cc6c4cca0045c46fd63cf3a4859",
+    "types/kits/base/src/navbar.variants.d.ts": "28faf467b14b8e3881347f69d6a5f0dd5fdd64dae156c0f0152d268c1ea6a7b2",
     "types/kits/base/src/navigation-menu.variants.d.ts": "4cc06988610079def170a6a1aa9517a744635aa6331b1bf3ce533c662095081d",
     "types/kits/base/src/navigation.d.ts": "2370810301f7e3c6f11d7d5bde4b3210a84051ea090707e4793427e06b3b2aa3",
     "types/kits/base/src/notification.variants.d.ts": "cad5f746c390f9f5243520bf4e7725303e1ed339913c5708e4224be2df534897",
@@ -5059,7 +5091,7 @@
     "styles/all.css": "27a2634552ee9f9d097866adf6dcaf23407a08e7f2a3e262388f6ebbacf6e5c9",
     "styles/application.css": "27a2634552ee9f9d097866adf6dcaf23407a08e7f2a3e262388f6ebbacf6e5c9",
     "styles/base.css": "0bf04af8d3b0a6ec3625fb730d5e04d028cefb8385d75f3c6b519cc45d6cf9c7",
-    "styles/candidates.txt": "b736a6921f0219d7d7fa617c889a40aa86f8ac6ab7a2c6cb3d520c8c72a21073",
+    "styles/candidates.txt": "810edab5c0c202ffd27c457757653905c4af99eb7307d3a163262f52b2eef834",
     "metadata/ai/components/app/ActivityFeed.json": "bdb4325fdad9a1730e1877156ce6ec299ab2aa99dca07508a837653950d74cfb",
     "metadata/ai/components/app/ApplicationWorkspace.json": "a8070def410914026b833421f3e3522b4433b1afd07697e3271edb09bb5efc76",
     "metadata/ai/components/app/BottomNavigation.json": "099a30d839c8b6ca87a9de28db94efd3287f1e5751e51d81f3bfdd4b26b74a8d",
@@ -5103,6 +5135,7 @@
     "metadata/ai/components/base/Link.json": "b81e3e4c09374cc75ff674bd102d3e74a52b0c6455292ab69afdac7232396d3d",
     "metadata/ai/components/base/LoadingIndicator.json": "db5a91e78ea7409e998513826a2fa0b3663895a676c7ab5aa05854613134f372",
     "metadata/ai/components/base/Logo.json": "2875222a5999f19481396a2da50e361c2426a5fabf9f903b3f6ae1433d09087d",
+    "metadata/ai/components/base/Navbar.json": "7404a26027c730aa1b0d54aa67c94255d9bdd1f0d271e6fc8535288d026f98c7",
     "metadata/ai/components/base/NavigationScope.json": "22fba4f230757d57137a1f0eb460d4d237fa2686616c25568aa4ba8ec2bfc3db",
     "metadata/ai/components/base/Pagination.json": "0c7e54656904d6b4f438e8366e70c222202361febc0d02f4b8820a1b170c3bf5",
     "metadata/ai/components/base/Popover.json": "8609c85bf6c4248b192447de73d56c2b4d54092be57745706e40c5923c83f550",
@@ -5139,8 +5172,8 @@
     "metadata/ai/components/data/TimeSeries.json": "3c49c859ff4cbeb0aa37aa4f9bb329f6c725e8734ab01fba5da701d130e441e0",
     "metadata/ai/components/data/TreeView.json": "cc886b020987007685bd398d418fc0f6eea6bc9ebdd8eceda25190e859b0c2a9",
     "metadata/ai/components/data/VectorExplorer.json": "6c5f678249f9910ad4fed789502bb0ddd6690158edfcafd4e1aaaea59b0906e0",
-    "metadata/ai/index.json": "30e600df338c83341c3cf716fc0146d6c78dea3b1c4500c2295364a0a7bacb8c",
-    "metadata/ai/index.schema.json": "bf4c9036cf9e61e106242f8a315f59fcba4d8bbe27fc17945e8b8f041623e61f",
+    "metadata/ai/index.json": "54074d89aa2fa69e98a72d49e71ffe15e56c633bda97cc82b6a806b52194f366",
+    "metadata/ai/index.schema.json": "2e498ac59215e274baef2d05d0d0d34b36ccefc63d15e21276e59ce08773ffae",
     "package.json": "717d7c8c462d267d91a9e9ea97bda1e75c45c6f512bd9f081e7802730be60fc1"
   }
 }

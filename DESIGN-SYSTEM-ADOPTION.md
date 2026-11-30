@@ -67,10 +67,6 @@ The Core uses the native Svelte implementation of the Design System through
 release pinned and verify its receipt with `pnpm ds:check`. The full font profile
 is intentional; a subset plus unsupported glyphs can download both font files.
 
-The Red UI snapshot of v2026.11.36 includes a local HTTP 503 message for
-database sign-in. When updating the pin, verify that the new adapter preserves
-this behavior before replacing the snapshot.
-
 ## Shared contracts adopted in this wave
 
 | Core composition           | DS contract                             | Responsibilities retained in red-ui                                              |

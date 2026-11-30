@@ -38,6 +38,7 @@
     portalTarget: injectedPortalTarget,
     connectionProvider,
     showConnect = true,
+    showLogo = true,
     initialRoute,
     themeTarget,
     persistTheme = true,
@@ -51,6 +52,8 @@
     portalTarget?: HTMLElement
     connectionProvider?: ConnectionProvider
     showConnect?: boolean
+    /** Show the canonical Logo in the workspace masthead. */
+    showLogo?: boolean
     initialRoute?: string
     themeTarget?: HTMLElement | null
     persistTheme?: boolean
@@ -433,7 +436,7 @@
 {#if enteredWorkspace}
   <div bind:this={shell} class="app relative grid min-w-0 grid-cols-[minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)_auto_auto] h-screen">
     <GlobalProgressBar />
-    <Topbar showConnect={showConnect} showStatus />
+    <Topbar {showConnect} {showLogo} showStatus />
     <WorkspaceContent label={label ?? connection.active.label} />
     <!-- The developer panel docks absolutely at the shell's bottom edge and its
          spacer reserves the last row, so the narrow navigation dock sits above it
@@ -447,7 +450,7 @@
   </div>
   {:else}
     <div class="flex h-full min-h-[inherit] flex-col bg-background">
-      <Topbar showConnect={false} showCommands={false} />
+      <Topbar showConnect={false} showCommands={false} {showLogo} />
       <WorkspaceEntry {restored} resolved={bootstrapResolved} {showConnect} onopendrafts={() => enteredWorkspace = true} />
     </div>
     <MasterPasswordDialog />

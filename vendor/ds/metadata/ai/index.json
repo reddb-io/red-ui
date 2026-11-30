@@ -1,7 +1,7 @@
 {
   "$schema": "./index.schema.json",
   "schemaVersion": 1,
-  "catalogueSha256": "8946408f6cce974257504db75aa4dea0def455a49222ec26afedb974d07faccf",
+  "catalogueSha256": "c3633f4a9dc6dee4bcb907965aaf4e20bfe34ce599bbbdc0be2be55992e15bd6",
   "components": [
     {
       "id": "base/Alert",
@@ -922,6 +922,39 @@
         "base/Badge",
         "base/Card",
         "base/Carousel"
+      ]
+    },
+    {
+      "id": "base/Navbar",
+      "name": "Navbar",
+      "kit": "base",
+      "purpose": "A product masthead as three named regions — brand, links, actions — collapsing into a hamburger at the breakpoint, in CSS rather than in JavaScript.",
+      "category": "Navigation",
+      "topics": [],
+      "imports": {
+        "svelte": {
+          "module": "base",
+          "exports": [
+            "Navbar"
+          ]
+        },
+        "react": {
+          "module": "base/Navbar",
+          "exports": [
+            "Navbar"
+          ]
+        }
+      },
+      "required": [],
+      "document": "components/base/Navbar.json",
+      "sha256": "7404a26027c730aa1b0d54aa67c94255d9bdd1f0d271e6fc8535288d026f98c7",
+      "related": [
+        "base/Breadcrumbs",
+        "base/Link",
+        "base/NavigationMenu",
+        "base/NavigationScope",
+        "base/Pagination",
+        "base/SkipLink"
       ]
     },
     {
@@ -2798,7 +2831,7 @@
     }
   ],
   "release": {
-    "version": "v2026.11.36",
-    "revision": "1c95bc3c4cd1831d67f589480ea57563225fb567"
+    "version": "v2026.11.38",
+    "revision": "0eae5d4290d312174652072518f220529ac294cc"
   }
 }

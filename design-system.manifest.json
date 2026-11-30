@@ -1,6 +1,6 @@
 {
   "source": "reddb-io/design-system",
-  "version": "v2026.11.36",
+  "version": "v2026.11.38",
   "framework": "svelte",
   "consumer": "red-ui",
   "kits": ["data"],
@@ -70,6 +70,7 @@
         "Kbd",
         "LoadingIndicator",
         "Logo",
+        "Navbar",
         "NavigationScope",
         "Popover",
         "Progress",

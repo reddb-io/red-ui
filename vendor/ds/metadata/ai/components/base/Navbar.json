@@ -1,0 +1,847 @@
+{
+  "schemaVersion": 1,
+  "id": "base/Navbar",
+  "topics": [],
+  "related": [
+    "base/Breadcrumbs",
+    "base/Link",
+    "base/NavigationMenu",
+    "base/NavigationScope",
+    "base/Pagination",
+    "base/SkipLink"
+  ],
+  "contract": {
+    "category": "Navigation",
+    "documentation": {
+      "cssVariablePatterns": [
+        {
+          "name": "--reddb-color-${role}",
+          "sources": [
+            "kits/base/src/core/icon.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-icon-size-${size}",
+          "sources": [
+            "kits/base/src/core/icon.ts"
+          ]
+        }
+      ],
+      "cssVariables": [
+        {
+          "name": "--reddb-color-control-edge",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-danger-border",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-danger-fill",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-danger-fill-active",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-danger-foreground",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-danger-on-fill",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-danger-surface",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-info-border",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-info-fill",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-info-fill-active",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-info-foreground",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-info-on-fill",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-info-surface",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-success-border",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-success-fill",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-success-fill-active",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-success-foreground",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-success-on-fill",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-success-surface",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-warning-border",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-warning-fill",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-warning-fill-active",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-warning-foreground",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-warning-on-fill",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-warning-surface",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-focus",
+          "sources": [
+            "kits/base/src/button.variants.ts",
+            "kits/base/src/link.variants.ts",
+            "kits/base/src/logo.variants.ts",
+            "kits/base/src/quiet-control.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-foreground",
+          "sources": [
+            "kits/base/src/button.variants.ts",
+            "kits/base/src/link.variants.ts",
+            "kits/base/src/navbar.variants.ts",
+            "kits/base/src/quiet-control.variants.ts",
+            "kits/base/src/type-roles.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-ink-muted",
+          "sources": [
+            "kits/base/src/button.variants.ts",
+            "kits/base/src/navbar.variants.ts",
+            "kits/base/src/quiet-control.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-muted",
+          "sources": [
+            "kits/base/src/navbar.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-navigation-surface",
+          "sources": [
+            "kits/base/src/navbar.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-on-primary",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-primary",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-primary-active",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-state-hover",
+          "sources": [
+            "kits/base/src/quiet-control.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-state-open",
+          "sources": [
+            "kits/base/src/quiet-control.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-state-pressed",
+          "sources": [
+            "kits/base/src/quiet-control.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-state-selected",
+          "sources": [
+            "kits/base/src/navbar.variants.ts",
+            "kits/base/src/quiet-control.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-font-family-sans",
+          "sources": [
+            "kits/base/src/navbar.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-font-size-base",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-font-weight-medium",
+          "sources": [
+            "kits/base/src/button.variants.ts",
+            "kits/base/src/navbar.variants.ts",
+            "kits/base/src/quiet-control.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-glyph-gap",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-glyph-size",
+          "sources": [
+            "kits/base/src/button.variants.ts",
+            "kits/base/src/core/icon.ts"
+          ]
+        },
+        {
+          "name": "--reddb-line-height-normal",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-line-height-tight",
+          "sources": [
+            "kits/base/src/button.variants.ts",
+            "kits/base/src/navbar.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-radius-md",
+          "sources": [
+            "kits/base/src/button.variants.ts",
+            "kits/base/src/logo.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-radius-none",
+          "sources": [
+            "kits/base/src/navbar.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-radius-sm",
+          "sources": [
+            "kits/base/src/link.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-lg",
+          "sources": [
+            "kits/base/src/button.variants.ts",
+            "kits/base/src/navbar.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-md",
+          "sources": [
+            "kits/base/src/button.variants.ts",
+            "kits/base/src/navbar.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-sm",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-gap-lg",
+          "sources": [
+            "kits/base/src/navbar.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-gap-md",
+          "sources": [
+            "kits/base/src/navbar.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-gap-sm",
+          "sources": [
+            "kits/base/src/link.variants.ts",
+            "kits/base/src/logo.variants.ts",
+            "kits/base/src/navbar.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-inset-lg",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-inset-md",
+          "sources": [
+            "kits/base/src/button.variants.ts",
+            "kits/base/src/navbar.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-inset-sm",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-target-min",
+          "sources": [
+            "kits/base/src/button.variants.ts",
+            "kits/base/src/hit-area.variants.ts",
+            "kits/base/src/link.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-body-font-size",
+          "sources": [
+            "kits/base/src/navbar.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-body-font-weight",
+          "sources": [
+            "kits/base/src/navbar.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-body-letter-spacing",
+          "sources": [
+            "kits/base/src/navbar.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-body-line-height",
+          "sources": [
+            "kits/base/src/navbar.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-caption-font-size",
+          "sources": [
+            "kits/base/src/type-roles.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-caption-font-weight",
+          "sources": [
+            "kits/base/src/type-roles.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-caption-letter-spacing",
+          "sources": [
+            "kits/base/src/type-roles.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-caption-line-height",
+          "sources": [
+            "kits/base/src/type-roles.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-display-font-size",
+          "sources": [
+            "kits/base/src/type-roles.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-display-font-weight",
+          "sources": [
+            "kits/base/src/type-roles.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-display-letter-spacing",
+          "sources": [
+            "kits/base/src/type-roles.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-display-line-height",
+          "sources": [
+            "kits/base/src/type-roles.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-eyebrow-font-size",
+          "sources": [
+            "kits/base/src/type-roles.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-eyebrow-font-weight",
+          "sources": [
+            "kits/base/src/type-roles.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-eyebrow-letter-spacing",
+          "sources": [
+            "kits/base/src/type-roles.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-eyebrow-line-height",
+          "sources": [
+            "kits/base/src/type-roles.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-label-font-size",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-label-font-weight",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-label-glyph-gap",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-label-glyph-size",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-label-letter-spacing",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-label-line-height",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        }
+      ],
+      "types": [
+        {
+          "declaration": "export type LogoSurface = (typeof LOGO_SURFACES)[number];",
+          "name": "LogoSurface",
+          "source": "kits/base/src/logo.marks.ts"
+        },
+        {
+          "declaration": "export type NavbarAlign = \"start\" | \"center\";",
+          "name": "NavbarAlign",
+          "source": "kits/base/src/core/navbar.ts"
+        },
+        {
+          "declaration": "export type NavbarCollapse = \"responsive\" | \"expanded\" | \"collapsed\";",
+          "name": "NavbarCollapse",
+          "source": "kits/base/src/core/navbar.ts"
+        },
+        {
+          "declaration": "export interface NavbarLink {\n  id: string;\n  label: string;\n  href?: string;\n  current?: boolean | \"page\" | \"step\" | \"location\" | \"date\" | \"time\" | \"true\";\n  active?: boolean;\n  disabled?: boolean;\n  onselect?: () => void;\n}",
+          "name": "NavbarLink",
+          "source": "kits/base/src/core/navbar.ts"
+        },
+        {
+          "declaration": "/** Destination and local surface for the Navbar's standard Logo. */\nexport interface NavbarLogo {\n  /** Destination of the Logo link. Omit to show a static Mark. */\n  href?: string;\n  /** Accessible name for a linked Logo. Defaults to the Logo's home label. */\n  label?: string;\n  /** Surface behind the Mark when it differs from the document Color Scheme. */\n  on?: LogoSurface;\n  /** Application routing handler for a linked Logo. */\n  onselect?: (event: MouseEvent) => void;\n}",
+          "name": "NavbarLogo",
+          "source": "kits/base/src/core/navbar.ts"
+        }
+      ]
+    },
+    "events": [
+      {
+        "description": "Called with the next open state (ADR 0026's open dialect).",
+        "dialect": "open",
+        "name": "onopenchange",
+        "type": "(open: boolean) => void"
+      }
+    ],
+    "implementations": {
+      "react": {
+        "api": {
+          "forwardsNativeProps": false,
+          "kind": "Composite",
+          "kit": "base",
+          "name": "Navbar",
+          "nativeAttributes": [],
+          "props": [
+            {
+              "default": "false",
+              "description": "Shows the standard RedDB Logo with `true`, configures a Logo with an object, or omits it with `false` (default). Custom brand content takes precedence.",
+              "name": "logo",
+              "required": false,
+              "type": "boolean | NavbarLogo"
+            },
+            {
+              "default": "[]",
+              "description": "The destinations, in order; shown in the rail and repeated in the compact menu panel. Each entry with an `href` renders a link, one without renders a ghost Button that calls its `onselect`.",
+              "name": "links",
+              "required": false,
+              "type": "readonly NavbarLink[]"
+            },
+            {
+              "default": "\"responsive\"",
+              "description": "How the bar arranges itself: `responsive` follows the bar's own width, `expanded` always shows the rail, `collapsed` always shows the compact menu. Defaults to `responsive`.",
+              "name": "collapse",
+              "required": false,
+              "type": "NavbarCollapse",
+              "vocabulary": [
+                "responsive",
+                "expanded",
+                "collapsed"
+              ]
+            },
+            {
+              "default": "\"start\"",
+              "description": "Where the links sit between the brand and the actions: `start` keeps them beside the brand, `center` centers them. Defaults to `start`.",
+              "name": "align",
+              "required": false,
+              "type": "NavbarAlign",
+              "vocabulary": [
+                "start",
+                "center"
+              ]
+            },
+            {
+              "default": "false",
+              "description": "Whether the compact menu panel is open; bindable. Escape closes it and returns focus to the menu button.",
+              "name": "open",
+              "required": false,
+              "type": "boolean",
+              "vocabulary": [
+                "true",
+                "false"
+              ]
+            },
+            {
+              "default": "\"Main\"",
+              "description": "Accessible name of the navigation landmark; defaults to `Main`.",
+              "name": "label",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "default": "\"Menu\"",
+              "description": "Text and accessible name of the button that opens the compact menu; defaults to `Menu`.",
+              "name": "menuLabel",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "Custom identity rendered in place of the standard Logo in both arrangements.",
+              "name": "brand",
+              "required": false,
+              "type": "ReactNode"
+            },
+            {
+              "description": "Inline controls alongside the identity, present in both arrangements.",
+              "name": "leading",
+              "required": false,
+              "type": "ReactNode"
+            },
+            {
+              "description": "Trailing controls in the rail and compact panel.",
+              "name": "actions",
+              "required": false,
+              "type": "ReactNode"
+            },
+            {
+              "description": "Reports changes to the compact panel's open state.",
+              "name": "onOpenChange",
+              "required": false,
+              "type": "(open: boolean) => void"
+            },
+            {
+              "description": "Additional landmark classes.",
+              "name": "className",
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "source": "kits/base/react/src/Navbar.tsx",
+          "specifier": "@reddb-io/design-system/base/Navbar"
+        },
+        "readiness": {
+          "adoptionReadiness": "ready",
+          "baselineDisposition": "implemented",
+          "capability": "navbar"
+        },
+        "source": "kits/base/react/src/Navbar.tsx",
+        "specifier": "@reddb-io/design-system/base/Navbar",
+        "status": "available"
+      },
+      "svelte": {
+        "readiness": {
+          "adoptionReadiness": "ready",
+          "baselineDisposition": "implemented",
+          "capability": "navbar"
+        },
+        "source": "kits/base/src/Navbar.svelte",
+        "specifier": "@reddb-io/design-system/base",
+        "status": "available"
+      }
+    },
+    "kind": "Composite",
+    "kit": "base",
+    "name": "Navbar",
+    "props": [
+      {
+        "bindable": false,
+        "default": "false",
+        "description": "Shows the standard RedDB Logo with `true`, configures a Logo with an object, or omits it with `false` (default). Custom brand content takes precedence.",
+        "name": "logo",
+        "required": false,
+        "type": "boolean | NavbarLogo"
+      },
+      {
+        "bindable": false,
+        "default": "[]",
+        "description": "The destinations, in order; shown in the rail and repeated in the compact menu panel. Each entry with an `href` renders a link, one without renders a ghost Button that calls its `onselect`.",
+        "name": "links",
+        "required": false,
+        "type": "readonly NavbarLink[]"
+      },
+      {
+        "bindable": false,
+        "default": "\"responsive\"",
+        "description": "How the bar arranges itself: `responsive` follows the bar's own width, `expanded` always shows the rail, `collapsed` always shows the compact menu. Defaults to `responsive`.",
+        "name": "collapse",
+        "required": false,
+        "type": "NavbarCollapse",
+        "vocabulary": [
+          "responsive",
+          "expanded",
+          "collapsed"
+        ]
+      },
+      {
+        "bindable": false,
+        "default": "\"start\"",
+        "description": "Where the links sit between the brand and the actions: `start` keeps them beside the brand, `center` centers them. Defaults to `start`.",
+        "name": "align",
+        "required": false,
+        "type": "NavbarAlign",
+        "vocabulary": [
+          "start",
+          "center"
+        ]
+      },
+      {
+        "bindable": true,
+        "default": "false",
+        "description": "Whether the compact menu panel is open; bindable. Escape closes it and returns focus to the menu button.",
+        "name": "open",
+        "required": false,
+        "type": "boolean",
+        "vocabulary": [
+          "true",
+          "false"
+        ]
+      },
+      {
+        "bindable": false,
+        "default": "\"Main\"",
+        "description": "Accessible name of the navigation landmark; defaults to `Main`.",
+        "name": "label",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "bindable": false,
+        "default": "\"Menu\"",
+        "description": "Text and accessible name of the button that opens the compact menu; defaults to `Menu`.",
+        "name": "menuLabel",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "bindable": false,
+        "description": "Called with the next open state (ADR 0026's open dialect).",
+        "name": "onopenchange",
+        "required": false,
+        "type": "(open: boolean) => void"
+      },
+      {
+        "bindable": false,
+        "description": "Custom identity rendered in place of the standard Logo in both arrangements.",
+        "name": "brand",
+        "required": false,
+        "type": "Snippet"
+      },
+      {
+        "bindable": false,
+        "description": "Inline controls alongside the identity, present in both arrangements.",
+        "name": "leading",
+        "required": false,
+        "type": "Snippet"
+      },
+      {
+        "bindable": false,
+        "description": "Trailing slot for controls such as a search field or account menu, rendered in the rail and in the compact panel.",
+        "name": "actions",
+        "required": false,
+        "type": "Snippet"
+      },
+      {
+        "bindable": false,
+        "description": "Extra classes, merged over the root slot's own.",
+        "name": "class",
+        "required": false,
+        "type": "string"
+      }
+    ],
+    "purpose": "A product masthead as three named regions — brand, links, actions — collapsing into a hamburger at the breakpoint, in CSS rather than in JavaScript.",
+    "readiness": {
+      "adoptionReadiness": "ready",
+      "baselineDisposition": "implemented",
+      "capability": "navbar"
+    },
+    "sharedContract": {
+      "core": [
+        "kits/base/src/core/contracts/navbar.ts"
+      ],
+      "tests": [
+        "kits/base/test/framework-managed.test.ts"
+      ],
+      "typeMappings": {
+        "actions": {
+          "react": "ReactNode",
+          "reason": "The native render callback receives the same canonical context; shared adapter scenarios exercise its rendered content and associations.",
+          "svelte": "Snippet"
+        },
+        "brand": {
+          "react": "ReactNode",
+          "reason": "Caller-owned content is a Svelte Snippet or a ReactNode in the native adapter; SSR and shared interaction scenarios retain its semantics and accessible naming.",
+          "svelte": "Snippet"
+        }
+      }
+    },
+    "snippets": [
+      {
+        "description": "Custom identity rendered in place of the standard Logo in both arrangements.",
+        "name": "brand",
+        "required": false,
+        "type": "Snippet"
+      },
+      {
+        "description": "Inline controls alongside the identity, present in both arrangements.",
+        "name": "leading",
+        "required": false,
+        "type": "Snippet"
+      },
+      {
+        "description": "Trailing slot for controls such as a search field or account menu, rendered in the rail and in the compact panel.",
+        "name": "actions",
+        "required": false,
+        "type": "Snippet"
+      }
+    ],
+    "source": "kits/base/src/Navbar.svelte",
+    "specifier": "@reddb-io/design-system/base"
+  }
+}
