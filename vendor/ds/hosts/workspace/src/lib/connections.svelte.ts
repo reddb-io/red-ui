@@ -19,6 +19,7 @@ import {
   LocalUrlProvider,
   RedClient,
   DEFAULT_PERSISTED_CONNECTION_KEY,
+  UnreachableConnectionError,
   isUrlReachable,
   parseBootParams,
   resolveConnectionBootstrap,
@@ -121,7 +122,14 @@ export interface ConnectionServices {
   launchBootstrap?: ConnectionBootstrapPayload;
   persistenceReady?: Promise<void>;
   optInCredentials?: boolean;
+  readSavedPassword?: (
+    profileId: string,
+    endpoint: string
+  ) => Promise<ConnectionCredentials | null>;
 }
+
+const SESSION_REJECTED =
+  "The database no longer accepts this session (HTTP 401). Sign in again or choose a saved connection.";
 
 /** Create connection state, provider and history for one workspace. */
 export function createConnections(services: ConnectionServices = {}) {
@@ -547,10 +555,11 @@ export function createConnections(services: ConnectionServices = {}) {
         }
         if (sameTarget && saved) {
           if (saved.managed) markManagedWebHandoff();
-          await this.tryConnect(
-            makeCustomConnection(saved.target),
-            saved.token
-          );
+          const preset = makeCustomConnection(saved.target);
+          if (saved.needsSignIn) {
+            this.active = preset;
+            this.probe = { reachable: false, error: SESSION_REJECTED };
+          } else await this.tryConnect(preset, saved.token);
         } else await this.connectString(boot.target);
         return route;
       }
@@ -628,7 +637,8 @@ export function createConnections(services: ConnectionServices = {}) {
     async login(
       preset: ConnectionPreset,
       username: string,
-      password: string
+      password: string,
+      profileId?: string
     ): Promise<boolean> {
       if (this.disposed || services.signal?.aborted) return false;
       const epoch = ++this.epoch;
@@ -652,7 +662,7 @@ export function createConnections(services: ConnectionServices = {}) {
           }).login(username, password)
         );
         if (this.disposed || epoch !== this.epoch) return false;
-        return await this.open(preset, token, true);
+        return await this.open(preset, token, true, profileId);
       } catch (error) {
         if (this.disposed || epoch !== this.epoch) return false;
         this.probe = {
@@ -667,20 +677,56 @@ export function createConnections(services: ConnectionServices = {}) {
 
     async tryConnect(
       preset: ConnectionPreset,
-      token?: string
+      token?: string,
+      profileId?: string
     ): Promise<boolean> {
-      return this.open(preset, token);
+      return this.open(preset, token, false, profileId);
+    }
+
+    associateSavedProfile(endpoint: string, profileId: string, token: string | null) {
+      const saved = canResume() ? resume.read() : null;
+      if (
+        token &&
+        this.tokenForSaving() === token &&
+        saved?.token === token &&
+        saved.target === endpoint
+      ) {
+        resume.write({ ...saved, profileId });
+      }
+    }
+
+    async renewSavedSession(): Promise<boolean> {
+      if (this.connected || this.disposed || services.signal?.aborted || !canResume())
+        return false;
+      const saved = resume.read();
+      if (!saved?.needsSignIn || !saved.profileId || saved.target !== this.active.url)
+        return false;
+      const epoch = this.epoch;
+      const credentials = await services.readSavedPassword?.(
+        saved.profileId,
+        saved.target
+      ).catch(() => null);
+      if (!credentials || this.disposed || services.signal?.aborted || epoch !== this.epoch)
+        return false;
+      return this.login(
+        makeCustomConnection(saved.target),
+        credentials.username,
+        credentials.password,
+        saved.profileId
+      );
     }
 
     private async open(
       preset: ConnectionPreset,
       token?: string,
-      continuingSignIn = false
+      continuingSignIn = false,
+      selectedProfileId?: string
     ): Promise<boolean> {
       if (this.disposed || services.signal?.aborted) return false;
       const epoch = ++this.epoch;
       const saved = canResume() ? resume.read() : null;
       const recovering = saved?.target === preset.url && saved?.token === token;
+      const profileId = selectedProfileId ?? (recovering ? saved?.profileId : undefined);
       if (!recovering) resume.clear();
       this.active = preset;
       this.#client = null;
@@ -749,6 +795,7 @@ export function createConnections(services: ConnectionServices = {}) {
           resume.write({
             target: preset.url,
             ...(token ? { token } : {}),
+            ...(profileId ? { profileId } : {}),
             ...(hasManagedWebHandoff() ? { managed: true } : {}),
           });
         loading.succeed();
@@ -757,10 +804,26 @@ export function createConnections(services: ConnectionServices = {}) {
         if (this.disposed || epoch !== this.epoch) return false;
         // An offline launch is not a sign-out. Retain a known session so it
         // can reconnect when the network returns; discard server-rejected auth.
-        if (/HTTP (401|403)|→ (401|403)\b/.test((e as Error).message))
-          resume.clear();
-        this.probe = { reachable: false, error: (e as Error).message };
-        loading.fail((e as Error).message);
+        const message = (e as Error).message;
+        const reason = e instanceof UnreachableConnectionError ? e.reason : message;
+        const unauthorized = reason.startsWith(
+          "Database credentials required (HTTP 401)."
+        );
+        const rejectedSession = Boolean(token && unauthorized);
+        if (recovering && saved && rejectedSession) {
+          resume.write({
+            target: saved.target,
+            managed: saved.managed,
+            profileId,
+            needsSignIn: true,
+          });
+          if (await this.renewSavedSession()) return true;
+          if (this.disposed || services.signal?.aborted || epoch !== this.epoch)
+            return false;
+        } else if (unauthorized || /^GET \/stats → 403\b/.test(reason)) resume.clear();
+        const error = rejectedSession ? SESSION_REJECTED : message;
+        this.probe = { reachable: false, error };
+        loading.fail(error);
         return false;
       }
     }

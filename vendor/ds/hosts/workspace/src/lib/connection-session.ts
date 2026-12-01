@@ -6,6 +6,8 @@ export interface ConnectionSession {
   target: string;
   token?: string;
   managed?: boolean;
+  profileId?: string;
+  needsSignIn?: boolean;
 }
 
 /** A caller-scoped sessionStorage backend, separate from durable history. */
@@ -27,6 +29,8 @@ export class ConnectionSessionStore {
         target: parsed.url,
         ...(value.token ? { token: value.token } : {}),
         ...(value.managed === true ? { managed: true } : {}),
+        ...(typeof value.profileId === "string" && value.profileId ? { profileId: value.profileId } : {}),
+        ...(value.needsSignIn === true && !value.token ? { needsSignIn: true } : {}),
       };
     } catch {
       return null;

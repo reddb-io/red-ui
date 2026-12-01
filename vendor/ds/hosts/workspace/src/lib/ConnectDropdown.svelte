@@ -88,7 +88,9 @@
       rtt = connection.probe.rtt_ms ?? null
       if (remember && credentials && localConnections) {
         try {
-          await localConnections.save(parsed.url, savedConnectionName.trim() || `${credentials.username} @ ${preset.label}`, credentials)
+          const token = connection.tokenForSaving()
+          const profile = await localConnections.save(parsed.url, savedConnectionName.trim() || `${credentials.username} @ ${preset.label}`, credentials)
+          connection.associateSavedProfile(parsed.url, profile.id, token)
           savedMessage = 'Credentials saved on this device'
         } catch {
           error = 'Connected, but credentials could not be saved. Unlock the local Vault and retry.'
@@ -109,8 +111,8 @@
       const credentials = await localConnections!.credentials(profile)
       const preset = makeCustomConnection(profile.endpoint)
       const ok = 'token' in credentials
-        ? await connection.tryConnect(preset, credentials.token)
-        : await connection.login(preset, credentials.username, credentials.password)
+        ? await connection.tryConnect(preset, credentials.token, profile.id)
+        : await connection.login(preset, credentials.username, credentials.password, profile.id)
       if (ok) open = false
       else { status = 'error'; error = connection.probe.error ?? 'Sign in again to renew this saved connection.' }
     } catch { status = 'error'; error = 'Could not open this saved connection. Unlock the local Vault and retry.' }

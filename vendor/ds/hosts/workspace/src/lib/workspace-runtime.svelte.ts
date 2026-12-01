@@ -276,6 +276,14 @@ export function createWorkspaceRuntime(
     launchBootstrap: launch,
     persistenceReady: metadataReady,
     optInCredentials: Boolean(persistence),
+    async readSavedPassword(profileId, endpoint) {
+      await Promise.all([profilesReady, secureStore.ready]);
+      if (secureStore.locked || !localConnections) return null;
+      const profile = localConnections.profiles.find(item => item.id === profileId && item.endpoint === endpoint);
+      if (!profile) return null;
+      const credential = await localConnections.credentials(profile);
+      return "password" in credential ? credential : null;
+    },
   });
   const services: WorkspaceServices = {
     connection: connections.connection,

@@ -123,6 +123,11 @@
   // Enter data surfaces only after local recovery and a successful connection.
   // Once entered, preserve open editors through switches and network loss.
   $effect(() => { if (restored && bootstrapResolved && connection.connected && !connection.connecting) enteredWorkspace = true })
+  $effect(() => {
+    // Unlocking the Vault can make the explicitly associated password available.
+    if (bootstrapResolved && !secureStore.locked && !connection.connected && !connection.connecting)
+      untrack(() => void connection.renewSavedSession())
+  })
   onMount(() => {
     // Restore documents before any route effect can mint an empty query tab.
     void workspace.ready.then(() => {

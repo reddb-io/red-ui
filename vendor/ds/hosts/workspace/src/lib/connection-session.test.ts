@@ -5,6 +5,7 @@ import {
 } from "./workspace-runtime.svelte";
 import { MemoryStorage } from "./workspace-storage";
 import { ConnectionSessionStore } from "./connection-session";
+import { createConnections } from "./connections.svelte";
 const instances: WorkspaceRuntime[] = [];
 const durable = new MemoryStorage(),
   transient = new MemoryStorage();
@@ -27,6 +28,7 @@ afterEach(() => {
 function api() {
   const calls: { path: string; auth: string | null }[] = [];
   let reject = false;
+  let logins = 0;
   vi.stubGlobal(
     "fetch",
     vi.fn(async (input, init) => {
@@ -35,9 +37,10 @@ function api() {
         path,
         auth: new Headers(init?.headers).get("Authorization"),
       });
-      if (reject) return new Response("expired", { status: 401 });
+      if (reject && new Headers(init?.headers).get("Authorization") === "Bearer tab-token")
+        return new Response("expired", { status: 401 });
       return Response.json(
-        path === "/auth/login" ? { ok: true, token: "tab-token" } : { ok: true }
+        path === "/auth/login" ? { ok: true, token: ++logins === 1 ? "tab-token" : "renewed-token" } : { ok: true }
       );
     })
   );
@@ -110,8 +113,51 @@ describe("connection reload recovery", () => {
     const second = create();
     await second.connection.bootstrap();
     expect(second.connection.connected).toBe(false);
-    expect(second.connection.probe.error).toContain("401");
-    expect(transient.getItem("red-ui:connection-session")).toBeNull();
+    expect(second.connection.probe.error).toContain("no longer accepts this session");
+    expect(new ConnectionSessionStore(transient, "red-ui:connection-session").read()).toEqual({
+      target: "https://bank.example",
+      needsSignIn: true,
+    });
+    second.dispose();
+    const count = fixture.calls.length;
+    const third = create();
+    await third.connection.bootstrap();
+    expect(third.connection.active.url).toBe("https://bank.example");
+    expect(third.connection.probe.error).toContain("no longer accepts this session");
+    expect(fixture.calls).toHaveLength(count);
+  });
+  it("renews a rejected session once using the explicitly associated password profile", async () => {
+    const fixture = api();
+    const first = create();
+    await first.connection.connectString("https://alice:secret@bank.example");
+    first.connection.associateSavedProfile("https://bank.example", "saved-alice", first.connection.tokenForSaving());
+    first.dispose();
+    fixture.expire();
+    const readSavedPassword = vi.fn(async () => ({ username: "alice", password: "secret" }));
+    const { connection } = createConnections({ storage: durable, resumeStorage: transient, readSavedPassword });
+    await connection.bootstrap();
+    expect(readSavedPassword).toHaveBeenCalledTimes(1);
+    expect(readSavedPassword).toHaveBeenCalledWith("saved-alice", "https://bank.example");
+    expect(connection.connected).toBe(true);
+    expect(fixture.calls.filter(call => call.path === "/auth/login")).toHaveLength(2);
+    expect(fixture.calls.at(-1)?.auth).toBe("Bearer renewed-token");
+  });
+  it("can resume the rejected session after the password profile becomes available", async () => {
+    const fixture = api();
+    const first = create();
+    await first.connection.connectString("https://alice:secret@bank.example");
+    first.connection.associateSavedProfile("https://bank.example", "saved-alice", first.connection.tokenForSaving());
+    first.dispose();
+    fixture.expire();
+    const readSavedPassword = vi.fn<() => Promise<{ username: string; password: string } | null>>()
+      .mockResolvedValueOnce(null)
+      .mockResolvedValueOnce({ username: "alice", password: "secret" });
+    const { connection } = createConnections({ storage: durable, resumeStorage: transient, readSavedPassword });
+    await connection.bootstrap();
+    expect(connection.connected).toBe(false);
+    expect(await connection.renewSavedSession()).toBe(true);
+    expect(fixture.calls.filter(call => call.path === "/auth/login")).toHaveLength(2);
+    expect(fixture.calls.at(-1)?.auth).toBe("Bearer renewed-token");
   });
   it("ignores malformed storage and refuses stored passwords", () => {
     const store = new ConnectionSessionStore(transient, "session");
@@ -139,7 +185,7 @@ it("wipes reload recovery only for the selected workspace", async () => {
   expect(transient.getItem("red-ui:connection-session")).toBeNull();
   expect(
     transient.getItem("red-ui:workspace:other:connection-session")
-  ).toContain("tab-token");
+  ).toContain("renewed-token");
 });
 
 it("resumes the same sanitized URL without sending its token to another browser tab", async () => {

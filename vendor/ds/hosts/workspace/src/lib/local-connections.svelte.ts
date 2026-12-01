@@ -65,6 +65,7 @@ export class LocalConnections {
       [profile.credentialRef]: JSON.stringify(credentials),
     });
     await this.load();
+    return profile;
   }
 
   async credentials(profile: LocalConnectionProfile): Promise<{ token: string } | { username: string; password: string }> {
