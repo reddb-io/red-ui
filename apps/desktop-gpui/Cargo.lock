@@ -6129,9 +6129,13 @@ dependencies = [
 name = "reddb-io-design-system-gpui"
 version = "0.2.0"
 dependencies = [
+ "getrandom 0.4.3",
  "gpui-kit",
+ "jiff 1.0.3",
  "serde",
  "serde_json",
+ "subtle",
+ "tokio",
 ]
 
 [[package]]

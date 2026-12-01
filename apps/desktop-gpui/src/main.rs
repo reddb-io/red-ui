@@ -1,5 +1,6 @@
 #![cfg_attr(windows, windows_subsystem = "windows")]
 
+mod agent_mode;
 mod analytics;
 mod api;
 mod ask;
@@ -108,6 +109,7 @@ impl Layout {
 
 struct SqlWorkspace {
     appearance: Appearance,
+    agent_mode: agent_mode::Mode,
     table_density: Option<Density>,
     documents: Vec<SqlDocument>,
     edits: Entity<edits::Queue>,
@@ -222,6 +224,7 @@ impl SqlWorkspace {
                 });
         Self {
             appearance,
+            agent_mode: agent_mode::Mode::default(),
             table_density,
             documents,
             edits,
@@ -1055,16 +1058,23 @@ impl SqlWorkspace {
                     )
             }))
             .child(
-                controls
-                    .button(
-                        "application-settings",
-                        "Configurações do app",
-                        ButtonStyle::Outline,
-                        None,
-                    )
-                    .on_click(cx.listener(|view, _, window, cx| {
-                        view.open_application_settings(window, cx)
-                    })),
+                div()
+                    .flex()
+                    .items_center()
+                    .gap(controls.spacing().gap())
+                    .child(self.agent_mode.controls(&controls, cx))
+                    .child(
+                        controls
+                            .button(
+                                "application-settings",
+                                "Configurações do app",
+                                ButtonStyle::Outline,
+                                None,
+                            )
+                            .on_click(cx.listener(|view, _, window, cx| {
+                                view.open_application_settings(window, cx)
+                            })),
+                    ),
             )
             .bg(p.canvas.gpui())
     }
@@ -2080,7 +2090,8 @@ impl Render for SqlWorkspace {
         let p = a.palette();
         let l = &self.layout;
         a.canvas()
-            .id("sql-workspace")
+            .id(agent_mode::WORKSPACE_SCOPE)
+            .test_support()
             .key_context("SqlWorkspace")
             .on_action(cx.listener(|view, _: &ExecuteQuery, window, cx| view.execute(window, cx)))
             .on_action(cx.listener(|view, _: &OpenCommands, window, cx| {

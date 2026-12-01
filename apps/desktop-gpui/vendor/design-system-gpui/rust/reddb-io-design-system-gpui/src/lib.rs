@@ -1,6 +1,6 @@
 //! RedDB tokens, brand assets and application components for GPUI.
 
-/// Scoped observation and input for GPUI test fixtures.
+/// Scoped observation and input for opted-in GPUI windows.
 #[cfg(feature = "test-support")]
 pub mod automation;
 /// Semantic controls and typography used by the App and Data kits.
@@ -90,6 +90,10 @@ pub enum ButtonStyle {
 /// Bundled Lucide icons used by the RedDB components.
 #[derive(Clone, Copy)]
 pub enum IconName {
+    ChevronDown,
+    ChevronLeft,
+    ChevronRight,
+    ChevronUp,
     Code,
     Database,
     Play,
@@ -105,6 +109,10 @@ impl IconName {
 
     pub fn render(self, size: Pixels) -> Icon {
         let data: &[u8] = match self {
+            Self::ChevronDown => include_bytes!("../assets/icons/chevron-down.svg"),
+            Self::ChevronLeft => include_bytes!("../assets/icons/chevron-left.svg"),
+            Self::ChevronRight => include_bytes!("../assets/icons/chevron-right.svg"),
+            Self::ChevronUp => include_bytes!("../assets/icons/chevron-up.svg"),
             Self::Code => include_bytes!("../assets/icons/code.svg"),
             Self::Database => include_bytes!("../assets/icons/database.svg"),
             Self::Play => include_bytes!("../assets/icons/play.svg"),
@@ -271,10 +279,14 @@ impl Appearance {
 
     /// Renders the horizontal mark for the active scheme at its standard 64 × 16 size.
     pub fn brand_mark(&self) -> impl IntoElement {
+        self.brand_mark_at(px(16.))
+    }
+
+    pub(crate) fn brand_mark_at(&self, symbol: Pixels) -> impl IntoElement {
         let mark = self.system.marks[usize::from(self.scheme() == Scheme::Dark)].clone();
         img(mark)
-            .w(px(64.))
-            .h(px(16.))
+            .w(symbol * 4.)
+            .h(symbol)
             .object_fit(ObjectFit::Contain)
     }
 

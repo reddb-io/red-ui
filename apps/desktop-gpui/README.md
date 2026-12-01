@@ -1,8 +1,14 @@
 # Red UI GPUI Pilot
 
-O piloto para Windows x64 usa a crate oficial `reddb-io-design-system-gpui` **v2026.11.33**. A PWA é compilada do mesmo checkout. A [matriz de paridade](PARIDADE.md) descreve os fluxos verificados.
+O piloto para Windows x64 usa a crate oficial `reddb-io-design-system-gpui` **v2026.11.41**. A PWA é compilada do mesmo checkout. A [matriz de paridade](PARIDADE.md) descreve os fluxos verificados.
 
-A entrega GPUI inclui `Select` e `Combobox` com navegação por teclado, controles de escolha e progresso e o runner opcional `agent-automation`. Os exemplos e as instruções acompanham a crate. [Documentação da entrega GPUI vendorizada](vendor/design-system-gpui/rust/reddb-io-design-system-gpui/README.md)
+A entrega GPUI inclui `Select` e `Combobox` com navegação por teclado e controles de escolha e progresso.
+
+## Modo agente na janela aberta
+
+Abra o piloto normalmente e clique em **Ativar modo agente** na barra superior. **Copiar acesso** fornece o endereço local, a porta e o token temporário para o cliente enviar comandos JSON Lines pela conexão TCP. O cliente pode abrir **Gerenciar conexões** na tela inicial e usar a navegação lateral quando o workspace estiver aberto. A lista de ações do agente fica restrita a controles de navegação.
+
+**Desativar modo agente** encerra a conexão e mantém a janela aberta. Para conectar um cliente e usar `observe` e `click`, siga o [protocolo da crate GPUI](vendor/design-system-gpui/rust/reddb-io-design-system-gpui/README.md#modo-agente-na-janela-aberta).
 
 ## Instalar e testar lado a lado
 

@@ -1,17 +1,54 @@
-//! Scoped observation and input for a GPUI test window.
+//! Scoped observation and input for opted-in GPUI windows.
 
+#[cfg(feature = "live-agent")]
+mod live;
+#[cfg(feature = "agent-automation")]
+mod runner;
 #[cfg(feature = "agent-automation")]
 mod stdio;
+#[cfg(feature = "live-agent")]
+pub use live::LiveSession;
 #[cfg(feature = "agent-automation")]
-pub use stdio::Runner;
+pub use runner::Runner;
 
 use crate::gpui::{
-    AnyWindowHandle, App, Bounds, ElementId, MouseButton, Pixels, Role, Window,
+    AnyWindowHandle, App, Bounds, ElementId, FocusHandle, Global, MouseButton, Pixels, Role,
+    WeakFocusHandle, Window,
     test::{TestEventExt, TestQueryExt, TestWindowExt},
 };
-use std::sync::atomic::{AtomicU64, Ordering};
+use std::{
+    collections::HashMap,
+    sync::atomic::{AtomicU64, Ordering},
+};
 
 static NEXT_REVISION: AtomicU64 = AtomicU64::new(1);
+
+// Installed on first observation. The weak handles follow GPUI's element lifetime.
+#[derive(Default)]
+struct SliderBindings(HashMap<(AnyWindowHandle, Vec<ElementId>), WeakFocusHandle>);
+
+impl Global for SliderBindings {}
+
+pub(crate) fn bind_slider(
+    window: &Window,
+    cx: &mut App,
+    path: &[ElementId],
+    focus: &WeakFocusHandle,
+) {
+    if cx.try_global::<SliderBindings>().is_some() {
+        cx.global_mut::<SliderBindings>()
+            .0
+            .insert((window.window_handle(), path.to_vec()), focus.clone());
+    }
+}
+
+fn slider_focus(window: &Window, cx: &App, path: &[ElementId]) -> Option<FocusHandle> {
+    cx.try_global::<SliderBindings>()?
+        .0
+        .get(&(window.window_handle(), path.to_vec()))?
+        .upgrade()
+        .filter(|handle| handle.is_rendered(window))
+}
 
 /// An opaque target obtained from a single observation.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -27,6 +64,8 @@ pub struct Control {
     pub id: String,
     pub role: Option<Role>,
     pub label: Option<String>,
+    /// Supplemental text on buttons, groups, alerts and status messages.
+    pub description: Option<String>,
     pub value: Option<String>,
     pub visible: bool,
     pub disabled: Option<bool>,
@@ -34,6 +73,8 @@ pub struct Control {
     pub selected: Option<bool>,
     pub expanded: Option<bool>,
     pub can_click: bool,
+    pub can_adjust: bool,
+    pub can_hover: bool,
     pub width: f32,
     pub height: f32,
 }
@@ -46,11 +87,24 @@ pub struct Observation {
     pub controls: Vec<Control>,
 }
 
-/// A supported window-local action. Clicks currently target visible buttons
-/// whose native semantics do not mark them as disabled.
+/// A bounded window-local action against a recent observation.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Action {
     Click(Target),
+    Hover(Target),
+    AdjustSlider {
+        target: Target,
+        direction: SliderAdjustment,
+    },
+}
+
+/// One native keyboard step of a named slider thumb.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[cfg_attr(feature = "agent-automation", derive(serde::Deserialize))]
+#[cfg_attr(feature = "agent-automation", serde(rename_all = "snake_case"))]
+pub enum SliderAdjustment {
+    Increase,
+    Decrease,
 }
 
 /// Reasons an operation could not be performed.
@@ -68,7 +122,7 @@ impl std::fmt::Display for Error {
             Self::WrongWindow => "the automation session belongs to a different window",
             Self::ScopeUnavailable => "expected exactly one visible registered scope",
             Self::StaleObservation => "observe the current frame before acting",
-            Self::NotActionable => "the observed control does not support clicking",
+            Self::NotActionable => "the observed control does not support this action",
         })
     }
 }
@@ -82,11 +136,14 @@ struct Entry {
     control: Control,
 }
 
-/// A session bound to one test window and one uniquely identified registered scope.
+/// A session bound to one window and one uniquely identified registered scope.
 pub struct Automation {
     window: AnyWindowHandle,
     scope: ElementId,
     allowed_clicks: Option<Vec<ElementId>>,
+    allowed_sliders: Vec<ElementId>,
+    allowed_hover: Vec<ElementId>,
+    observed_ids: Option<Vec<ElementId>>,
     observation: Option<(u64, Vec<Entry>)>,
 }
 
@@ -97,6 +154,9 @@ impl Automation {
             window: window.window_handle(),
             scope: scope.into(),
             allowed_clicks: None,
+            allowed_sliders: Vec::new(),
+            allowed_hover: Vec::new(),
+            observed_ids: None,
             observation: None,
         }
     }
@@ -104,6 +164,18 @@ impl Automation {
     /// Limits clicks to the supplied element identities in the registered scope.
     pub fn allow_clicks(mut self, ids: impl IntoIterator<Item = ElementId>) -> Self {
         self.allowed_clicks = Some(ids.into_iter().collect());
+        self
+    }
+
+    /// Allows pointer hover over the specified named controls in this scope.
+    pub fn allow_hover(mut self, ids: impl IntoIterator<Item = ElementId>) -> Self {
+        self.allowed_hover = ids.into_iter().collect();
+        self
+    }
+
+    /// Allows a one-step adjustment of the given slider thumb identities in this scope.
+    pub fn allow_slider_adjustments(mut self, ids: impl IntoIterator<Item = ElementId>) -> Self {
+        self.allowed_sliders = ids.into_iter().collect();
         self
     }
 
@@ -118,17 +190,26 @@ impl Automation {
         Ok(Observation { revision, controls })
     }
 
-    /// Revalidates the frame, consumes the observation and dispatches a click.
+    /// Revalidates the frame, consumes the observation and dispatches the action.
     /// Use `verify` to check the outcome after any application work completes.
     pub fn act(&mut self, action: Action, window: &mut Window, cx: &mut App) -> Result<(), Error> {
         self.check_window(window)?;
-        let Action::Click(target) = action;
+        let target = match action {
+            Action::Click(target) | Action::Hover(target) | Action::AdjustSlider { target, .. } => {
+                target
+            }
+        };
         let (revision, entries) = self.observation.as_ref().ok_or(Error::StaleObservation)?;
         if *revision != target.revision {
             return Err(Error::StaleObservation);
         }
         let entry = entries.get(target.index).ok_or(Error::NotActionable)?;
-        if !entry.control.can_click {
+        let allowed = match action {
+            Action::Click(_) => entry.control.can_click,
+            Action::Hover(_) => entry.control.can_hover,
+            Action::AdjustSlider { .. } => entry.control.can_adjust,
+        };
+        if !allowed {
             return Err(Error::NotActionable);
         }
         let position = entry.bounds.center();
@@ -136,9 +217,30 @@ impl Automation {
         if self.capture(window, cx, revision).ok().as_ref() != Some(&entries) {
             return Err(Error::StaleObservation);
         }
-        window.pointer_move(position, None, cx);
-        window.pointer_down(position, MouseButton::Left, cx);
-        window.pointer_up(position, MouseButton::Left, cx);
+        match action {
+            Action::Click(_) => {
+                window.pointer_move(position, None, cx);
+                window.pointer_down(position, MouseButton::Left, cx);
+                window.pointer_up(position, MouseButton::Left, cx);
+            }
+            Action::Hover(_) => window.pointer_move(position, None, cx),
+            Action::AdjustSlider { direction, .. } => {
+                let focus = slider_focus(window, cx, &entries[target.index].path)
+                    .ok_or(Error::NotActionable)?;
+                if window.modifiers().modified() {
+                    return Err(Error::NotActionable);
+                }
+                focus.focus(window, cx);
+                if !focus.is_focused(window) {
+                    return Err(Error::NotActionable);
+                }
+                let key = match direction {
+                    SliderAdjustment::Increase => "up",
+                    SliderAdjustment::Decrease => "down",
+                };
+                window.press(key, cx);
+            }
+        }
         Ok(())
     }
 
@@ -167,8 +269,21 @@ impl Automation {
         cx: &mut App,
         revision: u64,
     ) -> Result<Vec<Entry>, Error> {
+        if !self.allowed_sliders.is_empty() {
+            cx.default_global::<SliderBindings>()
+                .0
+                .retain(|_, focus| focus.upgrade().is_some());
+        }
         window.render_frame(cx);
         let elements = window.elements();
+        if self.observed_ids.is_some()
+            && elements.iter().any(|element| {
+                element.visible()
+                    && matches!(element.role(), Some(Role::Dialog | Role::AlertDialog))
+            })
+        {
+            return Err(Error::ScopeUnavailable);
+        }
         let mut scopes = elements
             .iter()
             .filter(|element| element.path().last() == Some(&self.scope));
@@ -183,6 +298,10 @@ impl Automation {
                 element.path().len() > scope.path().len()
                     && element.path().starts_with(scope.path())
                     && element.role().is_some()
+                    && self
+                        .observed_ids
+                        .as_ref()
+                        .is_none_or(|ids| element.path().last().is_some_and(|id| ids.contains(id)))
             })
             .enumerate()
             .map(|(index, element)| {
@@ -194,6 +313,11 @@ impl Automation {
                     .last()
                     .expect("scoped element has an identity");
                 let bounds = element.bounds();
+                let actionable = visible
+                    && disabled != Some(true)
+                    && element.label().is_some_and(|label| !label.is_empty())
+                    && viewport.contains(&bounds.center())
+                    && scope.bounds().contains(&bounds.center());
                 Entry {
                     path: element.path().to_vec(),
                     bounds,
@@ -202,8 +326,21 @@ impl Automation {
                         id: id.to_string(),
                         role,
                         label: element.label().map(str::to_owned),
-                        value: if role == Some(Role::ProgressIndicator) {
+                        description: if matches!(
+                            role,
+                            Some(Role::Button | Role::Group | Role::Status | Role::Alert)
+                        ) {
+                            element.description().map(str::to_owned)
+                        } else {
+                            None
+                        },
+                        value: if matches!(role, Some(Role::ProgressIndicator | Role::Meter)) {
                             element.value().map(str::to_owned)
+                        } else if role == Some(Role::Slider) {
+                            element
+                                .value()
+                                .filter(|value| value.parse::<f64>().is_ok_and(f64::is_finite))
+                                .map(str::to_owned)
                         } else {
                             None
                         },
@@ -214,16 +351,21 @@ impl Automation {
                         expanded: element.expanded(),
                         width: bounds.size.width.as_f32(),
                         height: bounds.size.height.as_f32(),
-                        can_click: role == Some(Role::Button)
-                            && visible
-                            && disabled != Some(true)
-                            && element.label().is_some_and(|label| !label.is_empty())
+                        can_click: (role == Some(Role::Button)
+                            || (matches!(role, Some(Role::Tab | Role::Link))
+                                && self.allowed_clicks.is_some()))
+                            && actionable
                             && self
                                 .allowed_clicks
                                 .as_ref()
-                                .is_none_or(|ids| ids.contains(id))
-                            && viewport.contains(&bounds.center())
-                            && scope.bounds().contains(&bounds.center()),
+                                .is_none_or(|ids| ids.contains(id)),
+                        can_hover: matches!(role, Some(Role::Button | Role::Link))
+                            && actionable
+                            && self.allowed_hover.contains(id),
+                        can_adjust: role == Some(Role::Slider)
+                            && actionable
+                            && self.allowed_sliders.contains(id)
+                            && slider_focus(window, cx, element.path()).is_some(),
                     },
                 }
             })
