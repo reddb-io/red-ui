@@ -114,8 +114,8 @@
 <div class="h-full flex flex-col bg-background">
   <header class="px-3 py-2 border-b border-muted flex items-center gap-3 text-ink-muted">
     <DSIcon icon={Activity} color="current" class="" />
-    <span class="type-label">Live changes</span>
-    <span class="text-[11px] font-mono text-ink-muted">· {scope}</span>
+    <span class="text-eyebrow text-ink-muted">Live changes</span>
+    <span class="text-caption text-ink-muted">· {scope}</span>
 
     <div class="ml-auto flex items-center gap-1">
       <DSButton variant="ghost" size="sm"
@@ -131,7 +131,7 @@
         {/if}
       </DSButton>
 
-      <div class="inline-flex items-center gap-1 px-2 py-1 text-[11px] font-mono rounded border border-muted text-ink-muted">
+      <div class="inline-flex items-center gap-1 px-2 py-1 text-caption rounded border border-muted text-ink-muted">
         <DSIcon icon={Filter} color="current" class="" />
         {#each OPS as op (op)}
           <Checkbox label={op} checked={filter[op]} oncheckedchange={checked => filter = {...filter, [op]: checked}} />
@@ -153,19 +153,19 @@
 
   <div class="flex-1 overflow-auto">
     {#if error}
-      <div class="p-6 text-[12px] font-mono text-ink-muted">
+      <div class="p-6 text-caption text-ink-muted">
         <span class="text-primary-text">error:</span> {error}
       </div>
     {:else if !connection.connected}
-      <div class="p-6 text-[12px] font-mono text-ink-muted">
+      <div class="p-6 text-caption text-ink-muted">
         Not connected. Use the topbar Connect button to open a stream.
       </div>
     {:else if visible.length === 0}
-      <div class="p-6 text-[12px] font-mono text-ink-muted">
+      <div class="p-6 text-caption text-ink-muted">
         {paused ? 'Paused — no events captured.' : 'Listening for changes…'}
       </div>
     {:else}
-      <ul class="divide-y divide-line-1 font-mono text-[12px]">
+      <ul class="divide-y divide-line-1 text-caption">
         {#each visible as e (e.lsn)}
           <li class="px-3 py-1.5 flex items-center gap-3 hover:bg-elevation-base-surface">
             <span class="text-ink-muted w-16 shrink-0" title={absolute(e.timestamp)}>
@@ -174,7 +174,7 @@
             <span class="text-ink-muted w-16 shrink-0">lsn {e.lsn}</span>
             <span
               class={[
-                'inline-block w-14 text-center text-[10px] uppercase rounded px-1 py-0.5 shrink-0 border',
+                'inline-block w-14 text-center text-eyebrow uppercase rounded px-1 py-0.5 shrink-0 border',
                 e.operation === 'insert' && 'border-ok/40 text-feedback-success-foreground',
                 e.operation === 'update' && 'border-feedback-warning-border/40 text-feedback-warning-foreground',
                 e.operation === 'delete' && 'border-primary/40 text-primary-text',

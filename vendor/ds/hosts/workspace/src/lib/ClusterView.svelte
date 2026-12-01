@@ -419,14 +419,14 @@
     <Card title="cluster">
       <div class="grid grid-cols-2 gap-3 mb-3 pb-3 border-b border-muted">
         <div>
-          <div class="type-label">reachable</div>
-          <div class="font-mono text-foreground text-[18px] font-semibold mt-0.5">
-            {liveNodes.length}<span class="text-ink-muted text-[11px] font-normal ml-1">of {known.length}</span>
+          <div class="text-eyebrow text-ink-muted">reachable</div>
+          <div class="text-foreground text-heading numeric mt-0.5">
+            {liveNodes.length}<span class="text-ink-muted text-caption ml-1">of {known.length}</span>
           </div>
         </div>
         <div>
-          <div class="type-label">entities</div>
-          <div class="font-mono text-primary-text text-[18px] font-semibold mt-0.5">{totalEntities.toLocaleString()}</div>
+          <div class="text-eyebrow text-ink-muted">entities</div>
+          <div class="text-primary-text text-heading numeric mt-0.5">{totalEntities.toLocaleString()}</div>
         </div>
       </div>
 
@@ -440,8 +440,8 @@
               'w-1.5 h-1.5 rounded-full shrink-0',
               k.role === 'primary' ? 'bg-role-primary' : k.role === 'replica' ? 'bg-role-replica' : 'bg-role-embedded'
             ].join(' ')}></span>
-            <span class="font-mono text-[11px] text-foreground flex-1 truncate">{k.preset.label}</span>
-            <span class="font-mono text-[10px] text-ink-muted">{k.stats?.store.total_entities.toLocaleString() ?? 0}</span>
+            <span class="text-caption text-foreground flex-1 truncate">{k.preset.label}</span>
+            <span class="text-caption text-ink-muted">{k.stats?.store.total_entities.toLocaleString() ?? 0}</span>
           </DSButton>
         {/each}
       </div>
@@ -452,15 +452,15 @@
   {#if selected}
     <div class="min-w-0">
       <Card title="node · {selected.id}" raised>
-        <div class="grid gap-2 font-mono text-[11px]">
+        <div class="grid gap-2 text-caption">
           {#if selectedHero}
             <div class="mb-1 rounded border border-muted bg-muted p-3">
-              <div class="type-label">{selectedHero.label}</div>
+              <div class="text-eyebrow text-ink-muted">{selectedHero.label}</div>
               <div class={[
-                'font-mono text-[22px] font-semibold mt-0.5 leading-none',
+                'text-title numeric mt-0.5',
                 selectedHero.tone === 'success' ? 'text-feedback-success-foreground' : selectedHero.tone === 'warning' ? 'text-feedback-warning-foreground' : selectedHero.tone === 'danger' ? 'text-feedback-danger-foreground' : 'text-foreground',
               ].join(' ')}>{selectedHero.value}</div>
-              {#if selectedHero.sub}<div class="text-[10px] text-ink-muted mt-1">{selectedHero.sub}</div>{/if}
+              {#if selectedHero.sub}<div class="text-caption text-ink-muted mt-1">{selectedHero.sub}</div>{/if}
             </div>
           {/if}
           <div class="grid grid-cols-[120px_1fr] gap-3 items-baseline">
@@ -607,7 +607,7 @@
               {#if selected.replication.replicas?.length}
                 <div class="grid gap-1 pl-1">
                   {#each selected.replication.replicas as r (r.id)}
-                    <div class="flex items-center gap-2 text-[10px]">
+                    <div class="flex items-center gap-2 text-caption">
                       <span class={[
                         'w-1.5 h-1.5 rounded-full shrink-0',
                         r.lag_seconds === 0 ? 'bg-role-replica' : r.lag_seconds < 5 ? 'bg-amber-400' : 'bg-primary',
@@ -657,12 +657,12 @@
             <div class="grid grid-cols-[120px_1fr] gap-3 items-start">
               <span class="text-ink-muted"></span>
               <span class="flex flex-wrap items-center gap-1.5">
-                {#if meta?.users !== undefined}<span class="rounded border border-muted px-1.5 py-0.5 text-[10px] text-foreground">{meta.users} users</span>{/if}
-                {#if meta?.tenants !== undefined}<span class="rounded border border-muted px-1.5 py-0.5 text-[10px] text-foreground">{meta.tenants} tenants</span>{/if}
+                {#if meta?.users !== undefined}<span class="rounded border border-muted px-1.5 py-0.5 text-caption text-foreground">{meta.users} users</span>{/if}
+                {#if meta?.tenants !== undefined}<span class="rounded border border-muted px-1.5 py-0.5 text-caption text-foreground">{meta.tenants} tenants</span>{/if}
                 {#if meta?.policyAllowed && meta?.policies !== undefined}
-                  <span class="rounded border border-muted px-1.5 py-0.5 text-[10px] text-foreground">{meta.policies} policies</span>
+                  <span class="rounded border border-muted px-1.5 py-0.5 text-caption text-foreground">{meta.policies} policies</span>
                 {:else if meta && meta.policyAllowed === false}
-                  <span class="rounded border border-muted px-1.5 py-0.5 text-[10px] text-ink-muted" title="reddb did not grant policy:read to this principal">policies · no grant</span>
+                  <span class="rounded border border-muted px-1.5 py-0.5 text-caption text-ink-muted" title="reddb did not grant policy:read to this principal">policies · no grant</span>
                 {/if}
                 <DSButton variant="secondary" size="sm"
                   type="button"
@@ -683,7 +683,7 @@
               <span class="text-ink-muted">not exposed</span>
               <span class="flex flex-wrap gap-1">
                 {#each selectedMissing as item}
-                  <span class="rounded border border-muted px-1.5 py-0.5 text-[10px] text-ink-muted">{item}</span>
+                  <span class="rounded border border-muted px-1.5 py-0.5 text-caption text-ink-muted">{item}</span>
                 {/each}
               </span>
             </div>

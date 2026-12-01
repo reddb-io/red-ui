@@ -100,7 +100,7 @@
           <Icon icon={Trash2} size="sm" /> Start fresh — wipe this browser
         </Button>
       {:else}
-        <p class="text-sm text-feedback-danger-foreground">Erase the encrypted store and all saved connections?</p>
+        <p class="text-caption text-feedback-danger-foreground">Erase the encrypted store and all saved connections?</p>
         <div class="mt-2 flex gap-2">
           <Button tone="danger" size="sm" onclick={doWipe}>Yes, wipe</Button>
           <Button size="sm" onclick={cancelWipe}>Cancel</Button>

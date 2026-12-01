@@ -123,7 +123,7 @@
 
       <aside class="flex flex-col gap-4 bg-elevation-base-surface p-4">
         <div>
-          <p class="type-label">Shadow DOM spike</p>
+          <p class="text-eyebrow text-ink-muted">Shadow DOM spike</p>
           <h1 class="mt-2 text-lg font-semibold text-foreground">Svelte 5 + Tailwind v4 + bits-ui</h1>
         </div>
 

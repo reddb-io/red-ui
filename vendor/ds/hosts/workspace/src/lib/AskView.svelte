@@ -129,8 +129,8 @@
               <DSIcon icon={Sparkles} color="current" class=" text-primary-text" />
             </div>
             <div>
-              <div class="font-mono text-[15px] text-foreground">Ask your database</div>
-              <div class="mt-1 text-[12px] text-ink-muted">Grounded answers with citations to the rows, docs, and vectors behind them.</div>
+              <div class="text-heading text-foreground">Ask your database</div>
+              <div class="mt-1 text-caption text-ink-muted">Grounded answers with citations to the rows, docs, and vectors behind them.</div>
             </div>
             <div class="flex flex-wrap justify-center gap-1.5">
               {#each SUGGESTIONS as s}
@@ -148,19 +148,19 @@
         {#each messages as m, i (m.id)}
           {#if m.role === 'user'}
             <div class="flex justify-end">
-              <div class="max-w-[85%] rounded-lg rounded-br-sm border border-control-edge bg-muted px-3 py-2 font-mono text-[12px] text-foreground">{m.text}</div>
+              <div class="max-w-[85%] rounded-lg rounded-br-sm border border-control-edge bg-muted px-3 py-2 text-body text-foreground">{m.text}</div>
             </div>
           {:else}
             <div class="flex flex-col gap-1.5">
               {#if m.pending}
-                <div class="flex items-center gap-2 text-[12px] text-ink-muted"><DSIcon icon={Sparkles} color="current" class=" animate-pulse text-primary-text" /> thinking…</div>
+                <div class="flex items-center gap-2 text-caption text-ink-muted"><DSIcon icon={Sparkles} color="current" class=" animate-pulse text-primary-text" /> thinking…</div>
               {:else if m.error}
-                <div class="flex items-start gap-2 rounded-lg border border-primary/30 bg-primary/5 px-3 py-2 text-[12px] text-foreground">
+                <div class="flex items-start gap-2 rounded-lg border border-primary/30 bg-primary/5 px-3 py-2 text-caption text-foreground">
                   <DSIcon icon={AlertTriangle} color="current" class="mt-0.5  shrink-0 text-primary-text" />
                   <span>{m.error.includes('404') || m.error.includes('route not found') ? 'This reddb has no AI endpoint (/ai/ask). Configure a provider to enable Ask.' : m.error}</span>
                 </div>
               {:else if m.response}
-                <div class="text-[13px] leading-relaxed text-foreground">
+                <div class="text-body text-foreground">
                   {#each parseAnswerSegments(m.response.answer) as seg}
                     {#if seg.type === 'text'}{seg.value}{:else}<DSButton variant="ghost" size="sm"
                       type="button"
@@ -170,7 +170,7 @@
                     >{seg.marker}</DSButton>{/if}
                   {/each}
                 </div>
-                <div class="flex flex-wrap items-center gap-1.5 text-[10px] text-ink-muted">
+                <div class="flex flex-wrap items-center gap-1.5 text-caption text-ink-muted">
                   {#if m.response.validation && !m.response.validation.ok}
                     <Badge tone="warning">unverified citations</Badge>
                   {/if}
@@ -221,8 +221,8 @@
     {#if artifactMessage?.response}
       {@const r = artifactMessage.response}
       <div class="flex items-center justify-between border-b border-muted px-4 py-2.5">
-        <span class="type-label">grounding · {r.sources_flat.length} source{r.sources_flat.length === 1 ? '' : 's'}</span>
-        <span class="font-mono text-[10px] text-ink-muted">{r.provider ?? ''}{r.model ? ` · ${r.model}` : ''}</span>
+        <span class="text-eyebrow text-ink-muted">grounding · {r.sources_flat.length} source{r.sources_flat.length === 1 ? '' : 's'}</span>
+        <span class="text-caption text-ink-muted">{r.provider ?? ''}{r.model ? ` · ${r.model}` : ''}</span>
       </div>
       <div class="flex-1 overflow-auto p-3">
         <div class="grid gap-2">
@@ -233,10 +233,10 @@
               highlightMarker === si + 1 ? 'border-primary' : 'border-muted',
             ].join(' ')}>
               <div class="mb-1.5 flex items-center gap-2">
-                <span class="inline-flex size-4 items-center justify-center rounded bg-primary/15 text-[9px] font-semibold text-primary-text">{si + 1}</span>
+                <span class="inline-flex px-[var(--reddb-spatial-inset-xs)] items-center justify-center rounded bg-primary/15 text-caption text-primary-text">{si + 1}</span>
                 <Badge tone={SOURCE_TONE[src.kind] ?? 'neutral'}>{src.kind}</Badge>
-                {#if ref}<span class="font-mono text-[10px] text-ink-muted">{ref.collection}<span class="text-ink-muted">/{ref.id}</span></span>{/if}
-                {#if src.score !== undefined}<span class="ml-auto font-mono text-[10px] text-ink-muted">score {src.score.toFixed(2)}</span>{/if}
+                {#if ref}<span class="text-code text-ink-muted">{ref.collection}<span class="text-ink-muted">/{ref.id}</span></span>{/if}
+                {#if src.score !== undefined}<span class="ml-auto text-caption text-ink-muted">score {src.score.toFixed(2)}</span>{/if}
               </div>
               <CodeBlock code={formatContent(src.content)} />
             </div>
@@ -244,7 +244,7 @@
         </div>
       </div>
     {:else}
-      <div class="flex h-full items-center justify-center font-mono text-[12px] text-ink-muted">no grounding to show</div>
+      <div class="flex h-full items-center justify-center text-caption text-ink-muted">no grounding to show</div>
     {/if}
   </div>
 {/snippet}

@@ -75,8 +75,10 @@ const shadowCss = `
   background: var(--color-bg-0);
   color: var(--color-fg-0);
   font-family: var(--font-sans);
-  font-size: 13px;
-  line-height: 1.5;
+  font-size: var(--reddb-type-body-font-size);
+  line-height: var(--reddb-type-body-line-height);
+  font-weight: var(--reddb-type-body-font-weight);
+  letter-spacing: var(--reddb-type-body-letter-spacing);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }

@@ -130,7 +130,7 @@
 </script>
 
 <div class="h-full min-h-0 flex flex-col bg-background">
-  <div class="border-b border-muted px-3 py-1.5 flex items-center gap-2 font-mono text-[11px]">
+  <div class="border-b border-muted px-3 py-1.5 flex items-center gap-2 text-caption">
     <div class="inline-flex overflow-hidden rounded border border-control-edge">
       <DSButton variant="ghost" size="sm" aria-pressed={mode === 'commits'}
         type="button"
@@ -179,15 +179,15 @@
   </div>
 
   {#if error}
-    <div class="border-b border-muted px-3 py-1.5 font-mono text-[11px] text-feedback-warning-foreground">{error}</div>
+    <div class="border-b border-muted px-3 py-1.5 text-caption text-feedback-warning-foreground">{error}</div>
   {/if}
 
   {#if !client}
-    <div class="p-4 font-mono text-[12px] text-ink-muted">No active RedDB connection.</div>
+    <div class="p-4 text-caption text-ink-muted">No active RedDB connection.</div>
   {:else if loading && !vcs}
-    <div class="p-4 font-mono text-[12px] text-ink-muted">Loading version history…</div>
+    <div class="p-4 text-caption text-ink-muted">Loading version history…</div>
   {:else if vcs && !vcs.versioned}
-    <div class="p-4 font-mono text-[12px] text-ink-muted">
+    <div class="p-4 text-caption text-ink-muted">
       <div class="mb-2 text-foreground">This collection is a normal collection with versioning disabled.</div>
       <DSButton variant="primary" size="sm"
         type="button"
@@ -203,7 +203,7 @@
       <LiveChanges {collection} />
     </div>
   {:else if mode === 'diff'}
-    <div class="border-b border-muted px-3 py-1.5 flex flex-wrap items-center gap-2 font-mono text-[11px]">
+    <div class="border-b border-muted px-3 py-1.5 flex flex-wrap items-center gap-2 text-caption">
       <label class="inline-flex items-center gap-1 text-ink-muted">
         <span>from</span>
         <Select bind:value={from} class="h-7 rounded border border-muted bg-background px-2 text-foreground">
@@ -241,13 +241,13 @@
       {#if diff}
         <DiffRenderer result={diffResult(diff)} {collection} />
       {:else}
-        <div class="p-4 font-mono text-[12px] text-ink-muted">Choose two commits to compare this collection.</div>
+        <div class="p-4 text-caption text-ink-muted">Choose two commits to compare this collection.</div>
       {/if}
     </div>
   {:else}
     <div class="flex-1 overflow-auto">
       {#if commits.length === 0}
-        <div class="p-4 font-mono text-[12px] text-ink-muted">No commits yet.</div>
+        <div class="p-4 text-caption text-ink-muted">No commits yet.</div>
       {:else}
         <Table caption="Collection commits" captionHidden rowKey="hash" pageSize={80} rows={commits.map(commit => ({hash:commit.hash,short:shortHash(commit.hash),message:commit.message,author:commit.author?.name ?? '-',time:formatTime(commit.timestamp_ms)}))} columns={[{key:'short',header:'commit'},{key:'message',header:'message'},{key:'author',header:'author'},{key:'time',header:'time'}]} />
       {/if}

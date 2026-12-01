@@ -166,7 +166,7 @@
     <div
       class="flex items-center justify-between gap-4 px-3 py-2 border-b border-muted bg-elevation-base-surface shrink-0"
     >
-      <span class="flex items-center gap-2 min-w-0 text-ink-muted text-[13px]">
+      <span class="flex items-center gap-2 min-w-0 text-ink-muted text-body">
         <DSIcon icon={FileJson} color="current" size="sm" />
         <span class="font-mono text-foreground truncate max-w-[38vw]">{sourceLabel}</span>
         <span class="text-ink-muted whitespace-nowrap">
@@ -203,7 +203,7 @@
               </span>
             {/if}
             <div class="min-w-0">
-              <div class="type-label">
+              <div class="text-eyebrow text-ink-muted">
                 {#if selectedComponent}
                   nodes
                 {:else if selectedLayer}
@@ -212,13 +212,13 @@
                   overview
                 {/if}
               </div>
-              <div class="truncate text-[12px] font-medium text-foreground">
+              <div class="truncate text-label text-foreground">
                 {selectedComponent?.label ?? selectedLayer?.label ?? 'Layers and communities'}
               </div>
             </div>
           </div>
 
-          <nav class="mt-2 flex min-w-0 items-center gap-1 text-[11px] font-mono text-ink-muted">
+          <nav class="mt-2 flex min-w-0 items-center gap-1 text-caption text-ink-muted">
             <DSButton variant="ghost"
               type="button"
               class={[
@@ -254,7 +254,7 @@
         {#if drilldown}
           <div class="flex-1 min-h-0 overflow-auto">
             {#if !selectedLayer}
-              <div class="px-3 py-2 text-[11px] font-mono text-ink-muted border-b border-muted">
+              <div class="px-3 py-2 text-caption text-ink-muted border-b border-muted">
                 {countLabel(drilldown.layers.length, 'group')} · {countLabel(
                   loaded.model.nodes.length,
                   'node',
@@ -274,14 +274,14 @@
                       ></span>
                       <span class="min-w-0 flex-1">
                         <span class="flex items-center gap-2">
-                          <span class="truncate text-[13px] font-medium text-foreground">
+                          <span class="truncate text-label text-foreground">
                             {layer.label}
                           </span>
-                          <span class="font-mono text-[10px] text-ink-muted">
+                          <span class="text-caption text-ink-muted">
                             {countLabel(layer.componentCount, 'component')}
                           </span>
                         </span>
-                        <span class="mt-1 block font-mono text-[11px] text-ink-muted">
+                        <span class="mt-1 block text-caption text-ink-muted">
                           {countLabel(layer.nodeCount, 'node')} · {connectionLabel(layer)}
                         </span>
                       </span>
@@ -291,7 +291,7 @@
                 {/each}
               </div>
             {:else if !selectedComponent}
-              <div class="px-3 py-2 text-[11px] font-mono text-ink-muted border-b border-muted">
+              <div class="px-3 py-2 text-caption text-ink-muted border-b border-muted">
                 {countLabel(
                   selectedLayer.components.length,
                   'component',
@@ -307,10 +307,10 @@
                     <div class="flex items-start gap-2.5">
                       <span class="mt-1 text-ink-muted"><DSIcon icon={Box} color="current" size="sm" /></span>
                       <span class="min-w-0 flex-1">
-                        <span class="block truncate text-[13px] font-medium text-foreground">
+                        <span class="block truncate text-label text-foreground">
                           {component.label}
                         </span>
-                        <span class="mt-1 block font-mono text-[11px] text-ink-muted">
+                        <span class="mt-1 block text-caption text-ink-muted">
                           {countLabel(component.nodeCount, 'node')} · {connectionLabel(component)}
                         </span>
                       </span>
@@ -320,7 +320,7 @@
                 {/each}
               </div>
             {:else}
-              <div class="px-3 py-2 text-[11px] font-mono text-ink-muted border-b border-muted">
+              <div class="px-3 py-2 text-caption text-ink-muted border-b border-muted">
                 {countLabel(selectedComponent.nodes.length, 'node')} · {connectionLabel(
                   selectedComponent,
                 )}
@@ -331,10 +331,10 @@
                     <div class="flex items-start gap-2.5">
                       <span class="mt-1 text-ink-muted"><DSIcon icon={CircleDot} color="current" size="sm" /></span>
                       <span class="min-w-0 flex-1">
-                        <span class="block truncate text-[13px] font-medium text-foreground">
+                        <span class="block truncate text-label text-foreground">
                           {node.label}
                         </span>
-                        <span class="mt-1 block truncate font-mono text-[11px] text-ink-muted">
+                        <span class="mt-1 block truncate text-caption text-ink-muted">
                           {node.type} · degree {node.degree.toLocaleString()} · {node.id}
                         </span>
                       </span>
@@ -387,7 +387,7 @@
               </DSButton>
             </form>
 
-            <div class="flex items-center gap-2 text-ink-muted text-[11px] uppercase tracking-wide">
+            <div class="flex items-center gap-2 text-eyebrow uppercase text-ink-muted">
               <span class="flex-1 h-px bg-line-1"></span>
               or
               <span class="flex-1 h-px bg-line-1"></span>
@@ -411,7 +411,7 @@
 
             {#if error}
               <p
-                class="m-0 px-3 py-2 rounded-md text-primary-text text-[12px] leading-relaxed border border-primary/35 bg-primary/10"
+                class="m-0 px-3 py-2 rounded-md text-primary-text text-body border border-primary/35 bg-primary/10"
               >
                 {error}
               </p>

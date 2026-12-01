@@ -2,7 +2,7 @@
   import { Icon as DSIcon } from '@reddb-io/design-system/base'
   import { useWorkspace } from './workspace-context'
   import { onMount, tick, untrack } from 'svelte'
-  import { AlertDialog, NavigationScope, Select, Skeleton, ToggleButton } from '@reddb-io/design-system/base'
+  import { AlertDialog, Badge, NavigationScope, Select, Skeleton, ToggleButton } from '@reddb-io/design-system/base'
   import { WorkspaceTabs } from '@reddb-io/design-system/app'
   import { useRouter } from './router.svelte'
 
@@ -513,7 +513,7 @@
           {#snippet controls()}{@render resultControls(tab)}{/snippet}
         </QueryEditor>
       {:else if tab.kind === 'welcome'}
-        <div class="h-full grid place-items-center text-ink-muted text-[12px] font-mono">
+        <div class="h-full grid place-items-center text-caption text-ink-muted">
           Workspace
         </div>
       {:else}
@@ -541,13 +541,13 @@
           <div class="h-full flex flex-col">
             <div class="border-b border-muted bg-elevation-base-surface/35 px-3 py-2">
               {#if catalogErr}
-                <div class="flex items-center gap-2 text-[11px] font-mono text-ink-muted">
+                <div class="flex items-center gap-2 text-caption text-ink-muted">
                   <DSIcon icon={Info} color="current" class=" text-feedback-warning-foreground" />
                   <span>Catalog metadata unavailable.</span>
                   <span class="truncate">{catalogErr}</span>
                 </div>
               {:else if !catalog}
-                <div class="flex items-center gap-2 text-[11px] font-mono text-ink-muted">
+                <div class="flex items-center gap-2 text-caption text-ink-muted">
                   <DSIcon icon={Database} color="current" class="" />
                   <span>Loading collection catalog…</span>
                 </div>
@@ -555,22 +555,20 @@
                 <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
                   <div class="min-w-[180px] flex-1">
                     <div class="flex items-center gap-2">
-                      <span class="rounded border border-primary/30 bg-primary/10 px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.08em] text-primary-text">
-                        {catalog.model ?? 'collection'}
-                      </span>
-                      <span class="truncate font-mono text-[12px] text-foreground">{catalog.name}</span>
+                      <Badge tone="info" class="uppercase">{catalog.model ?? 'collection'}</Badge>
+                      <span class="truncate text-code text-foreground">{catalog.name}</span>
                     </div>
                     <div class="mt-1 flex flex-wrap gap-1">
                       {#each collectionCatalogBadges(catalog) as badge}
-                        <span class="rounded border border-muted bg-background/70 px-1.5 py-0.5 font-mono text-[10px] text-ink-muted">{badge}</span>
+                        <Badge variant="outline">{badge}</Badge>
                       {/each}
                       {#if collectionCatalogBadges(catalog).length === 0}
-                        <span class="font-mono text-[10px] text-ink-muted">No type-specific catalog fields.</span>
+                        <span class="text-caption text-ink-muted">No type-specific catalog fields.</span>
                       {/if}
                     </div>
                   </div>
 
-                  <div class="flex flex-wrap items-center gap-2 font-mono text-[11px]">
+                  <div class="flex flex-wrap items-center gap-2 text-caption numeric">
                     <div class="inline-flex min-w-[94px] items-center gap-1.5 rounded border border-muted bg-background/70 px-2 py-1">
                       <DSIcon icon={Rows3} color="current" class=" text-ink-muted" />
                       <span class="text-foreground">{formatCount(catalog.entities)}</span>
@@ -604,7 +602,7 @@
             {#if metadataOpen}
               {@const meta = metadata[tab.id]}
               {@const metaErr = metadataErrors[tab.id]}
-              <div class="border-b border-muted bg-elevation-base-surface/30 px-3 py-2 text-[11px] font-mono">
+              <div class="border-b border-muted bg-elevation-base-surface/30 px-3 py-2 text-caption">
                 {#if metaErr}
                   <div class="flex items-start gap-2 text-ink-muted">
                     <DSIcon icon={Info} color="current" class="mt-0.5  text-feedback-warning-foreground" />

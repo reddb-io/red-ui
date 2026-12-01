@@ -46,7 +46,6 @@
     var(--reddb-color-primary) 4%,
     transparent
   );
-  --text-md: var(--reddb-font-size-base);
   --ease-out: var(--reddb-easing-entrance);
   --ease-snap: var(--reddb-easing-entrance);
 }
@@ -94,47 +93,10 @@
     font-family: var(--font-sans);
     font-size: var(--reddb-type-body-font-size);
     line-height: var(--reddb-type-body-line-height);
-    font-feature-settings: "cv11", "ss01", "ss03";
-    letter-spacing: -0.005em;
+    font-weight: var(--reddb-type-body-font-weight);
+    letter-spacing: var(--reddb-type-body-letter-spacing);
     margin: 0;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
-
-  .type-h1 {
-    font-size: var(--reddb-type-heading-font-size);
-    font-weight: var(--reddb-type-heading-font-weight);
-    letter-spacing: var(--reddb-type-heading-letter-spacing);
-    line-height: var(--reddb-type-heading-line-height);
-    color: var(--reddb-color-foreground);
-  }
-  .type-h2 {
-    font-size: var(--reddb-type-title-font-size);
-    font-weight: var(--reddb-type-title-font-weight);
-    letter-spacing: var(--reddb-type-title-letter-spacing);
-    line-height: var(--reddb-type-title-line-height);
-    color: var(--reddb-color-foreground);
-  }
-  .type-label {
-    font-size: var(--reddb-type-eyebrow-font-size);
-    font-weight: var(--reddb-type-eyebrow-font-weight);
-    letter-spacing: var(--reddb-type-eyebrow-letter-spacing);
-    line-height: var(--reddb-type-eyebrow-line-height);
-    color: var(--reddb-color-ink-muted);
-  }
-  .type-caption {
-    font-size: var(--reddb-type-caption-font-size);
-    font-weight: var(--reddb-type-caption-font-weight);
-    letter-spacing: var(--reddb-type-caption-letter-spacing);
-    line-height: var(--reddb-type-caption-line-height);
-    color: var(--reddb-color-ink-muted);
-  }
-  .type-code {
-    font-size: var(--reddb-type-body-font-size);
-    font-weight: var(--reddb-type-body-font-weight);
-    letter-spacing: var(--reddb-type-body-letter-spacing);
-    line-height: var(--reddb-type-body-line-height);
-    color: var(--reddb-color-foreground);
-  }
-  .type-code { font-family: var(--reddb-font-family-mono); }
 }

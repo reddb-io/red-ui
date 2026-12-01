@@ -13,7 +13,7 @@
 </script>
 
 {#snippet context()}
-  {#if eyebrow}<span class="type-label">{eyebrow}</span>{/if}
+  {#if eyebrow}<span class="text-eyebrow text-ink-muted">{eyebrow}</span>{/if}
   {@render children?.()}
 {/snippet}
 <PageHeading {title} description={subtitle} {actions} context={eyebrow || children ? context : undefined}

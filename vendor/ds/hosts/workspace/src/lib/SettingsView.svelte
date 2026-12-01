@@ -579,8 +579,8 @@
       class="flex min-h-0 flex-col border-b border-muted bg-elevation-base-surface @min-[62rem]:border-b-0 @min-[62rem]:border-r"
     >
       <div class="border-b border-muted px-3 py-3">
-        <div class="type-label">Settings</div>
-        <div class="mt-1 text-[13px] text-foreground">Governance surface</div>
+        <div class="text-eyebrow text-ink-muted">Settings</div>
+        <div class="mt-1 text-body text-foreground">Governance surface</div>
       </div>
       <nav class="grid gap-0.5 p-2">
         {#each visiblePanes as pane (pane.id)}
@@ -595,7 +595,7 @@
           </NavItem>
         {/each}
       </nav>
-      <div class="mt-auto border-t border-muted px-3 py-2.5 text-[11px] text-ink-muted">
+      <div class="mt-auto border-t border-muted px-3 py-2.5 text-caption text-ink-muted">
         {#if permissionsLoading}
           checking grants
         {:else if hasVisiblePane}
@@ -692,11 +692,11 @@
                   onclick={() => selectSecretKey(entry.key)}
                   class="font-mono min-w-0 flex-col items-start" size="sm" variant="ghost"
                 >
-                  <span class="block truncate text-[13px]">{control.label}</span>
-                  <span class="block truncate font-mono text-[11px] text-ink-muted">{entry.key}</span>
+                  <span class="block truncate text-label">{control.label}</span>
+                  <span class="block truncate text-code text-ink-muted">{entry.key}</span>
                 </Button>
 
-                <div class="inline-flex h-6 items-center gap-1.5 rounded border border-control-edge bg-muted px-1.5 font-mono text-[11px] text-ink-muted">
+                <div class="inline-flex h-6 items-center gap-1.5 rounded border border-control-edge bg-muted px-1.5 text-caption text-ink-muted">
                   <DSIcon icon={KeyRound} color="current" class="" />
                   {entry.value}
                 </div>
@@ -721,8 +721,8 @@
                   onclick={() => (selectedConfigKey = entry.key)}
                   class="font-mono min-w-0 flex-col items-start" size="sm" variant="ghost"
                 >
-                  <span class="block truncate text-[13px]">{control.label}</span>
-                  <span class="block truncate font-mono text-[11px] text-ink-muted">{entry.key}</span>
+                  <span class="block truncate text-label">{control.label}</span>
+                  <span class="block truncate text-code text-ink-muted">{entry.key}</span>
                 </Button>
 
                 {#if control.kind === 'boolean'}
@@ -769,7 +769,7 @@
             export config
           </Button>
         {/if}
-        <div class="truncate text-[11px] text-ink-muted">
+        <div class="truncate text-caption text-ink-muted">
           {#if hasVisiblePane}
             Live from <span class="font-mono text-ink-muted">{activeUrl}</span>.
           {:else}
@@ -859,7 +859,7 @@
 
                     <SettingsRow label="Key" hint={selectedSecret.key}>
                       {#snippet actions()}
-                        <span class="font-mono text-[12px] text-foreground">{selectedSecret.key}</span>
+                        <span class="text-code text-foreground">{selectedSecret.key}</span>
                       {/snippet}
                     </SettingsRow>
 
@@ -925,7 +925,7 @@
               {#if revealStatus && revealStatus.key === selectedSecret?.key}
                 <div
                   class={[
-                    'inline-flex max-w-full items-center gap-1.5 rounded-md border px-2.5 py-1.5 font-mono text-[11px]',
+                    'inline-flex max-w-full items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-caption',
                     revealStatus.tone === 'ok'
                       ? 'border-ok/30 bg-feedback-success-fill/5 text-feedback-success-foreground'
                       : 'border-feedback-danger-border/30 bg-feedback-danger-fill/5 text-feedback-danger-foreground',
@@ -941,7 +941,7 @@
                 {#if writeStatus?.paneId === 'secrets'}
                   <div
                     class={[
-                      'inline-flex max-w-full items-center gap-1.5 rounded-md border px-2.5 py-1.5 font-mono text-[11px]',
+                      'inline-flex max-w-full items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-caption',
                       writeStatus.tone === 'ok'
                         ? 'border-ok/30 bg-feedback-success-fill/5 text-feedback-success-foreground'
                         : 'border-feedback-danger-border/30 bg-feedback-danger-fill/5 text-feedback-danger-foreground',
@@ -1066,7 +1066,7 @@
 
               <SettingsRow label="Key" hint={selectedEntry.key}>
                 {#snippet actions()}
-                  <span class="font-mono text-[12px] text-foreground">{selectedEntry.key}</span>
+                  <span class="text-code text-foreground">{selectedEntry.key}</span>
                 {/snippet}
               </SettingsRow>
 
@@ -1118,7 +1118,7 @@
               {#if writeStatus?.paneId === 'config'}
                 <div
                   class={[
-                    'mt-3 inline-flex max-w-full items-center gap-1.5 rounded-md border px-2.5 py-1.5 font-mono text-[11px]',
+                    'mt-3 inline-flex max-w-full items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-caption',
                     writeStatus.tone === 'ok'
                       ? 'border-ok/30 bg-feedback-success-fill/5 text-feedback-success-foreground'
                       : 'border-feedback-danger-border/30 bg-feedback-danger-fill/5 text-feedback-danger-foreground',

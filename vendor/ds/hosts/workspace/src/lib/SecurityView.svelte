@@ -162,9 +162,9 @@
       <div class="grid gap-3 content-start">
         <Card title="session">
           {#if whoamiError}
-            <div class="text-[12px] font-mono text-feedback-warning-foreground break-words">{whoamiError}</div>
+            <div class="text-caption text-feedback-warning-foreground break-words">{whoamiError}</div>
           {:else if whoami}
-            <div class="grid grid-cols-[110px_1fr] gap-x-3 gap-y-2 text-[12px] font-mono">
+            <div class="grid grid-cols-[110px_1fr] gap-x-3 gap-y-2 text-caption">
               <span class="text-ink-muted">authenticated</span>
               <span>{#if whoami.authenticated}<Badge tone="success">yes</Badge>{:else}<Badge tone="warning">no</Badge>{/if}</span>
               <span class="text-ink-muted">username</span>
@@ -177,24 +177,24 @@
               {/if}
             </div>
           {:else}
-            <div class="text-[12px] font-mono text-ink-muted">Loading session…</div>
+            <div class="text-caption text-ink-muted">Loading session…</div>
           {/if}
         </Card>
 
         <Card title="tenants">
           {#if tenantsError}
-            <div class="mb-2 inline-flex items-center gap-1.5 rounded border border-feedback-warning-border/40 bg-background px-2 py-1 text-[11px] font-mono text-feedback-warning-foreground">
+            <div class="mb-2 inline-flex items-center gap-1.5 rounded border border-feedback-warning-border/40 bg-background px-2 py-1 text-caption text-feedback-warning-foreground">
               <DSIcon icon={ShieldAlert} color="current" class="" />
               tenants endpoint denied or unavailable
             </div>
             <CodeBlock code={tenantsError} />
           {:else if tenants.length === 0}
-            <div class="flex items-center gap-2 text-[12px] font-mono text-ink-muted">
+            <div class="flex items-center gap-2 text-caption text-ink-muted">
               <DSIcon icon={Building2} color="current" class="" />
               <span>No tenants returned for this principal.</span>
             </div>
           {:else}
-            <div class="grid gap-1 text-[12px] font-mono">
+            <div class="grid gap-1 text-caption">
               {#each tenants as tenant, i (`${tenant.id ?? tenant.slug ?? tenant.name ?? i}`)}
                 <div class="rounded border border-muted bg-background px-2 py-1.5">
                   <div class="flex items-center gap-2">
@@ -214,18 +214,18 @@
         {#if showPolicyPane}
           <Card title="policies">
             {#if policiesError}
-              <div class="mb-2 inline-flex items-center gap-1.5 rounded border border-feedback-warning-border/40 bg-background px-2 py-1 text-[11px] font-mono text-feedback-warning-foreground">
+              <div class="mb-2 inline-flex items-center gap-1.5 rounded border border-feedback-warning-border/40 bg-background px-2 py-1 text-caption text-feedback-warning-foreground">
                 <DSIcon icon={ShieldAlert} color="current" class="" />
                 policies endpoint denied or unavailable
               </div>
               <CodeBlock code={policiesError} />
             {:else if policies.length === 0}
-              <div class="flex items-center gap-2 text-[12px] font-mono text-ink-muted">
+              <div class="flex items-center gap-2 text-caption text-ink-muted">
                 <DSIcon icon={ScrollText} color="current" class="" />
                 <span>No policies returned for this principal.</span>
               </div>
             {:else}
-              <div class="grid gap-1 text-[12px] font-mono">
+              <div class="grid gap-1 text-caption">
                 {#each policies.slice(0, 6) as policy, i (`${policy.id ?? policy.name ?? i}`)}
                   <div class="rounded border border-muted bg-background px-2 py-1.5">
                     <div class="flex items-center gap-2">
@@ -239,7 +239,7 @@
                   </div>
                 {/each}
                 {#if policies.length > 6}
-                  <div class="text-[11px] text-ink-muted">{policies.length - 6} more policies in the table.</div>
+                  <div class="text-caption text-ink-muted">{policies.length - 6} more policies in the table.</div>
                 {/if}
               </div>
             {/if}
@@ -250,13 +250,13 @@
       <div class="grid gap-3 content-start">
         <Card title="users">
           {#if usersError}
-            <div class="mb-3 inline-flex items-center gap-1.5 rounded border border-feedback-warning-border/40 bg-background px-2 py-1 text-[11px] font-mono text-feedback-warning-foreground">
+            <div class="mb-3 inline-flex items-center gap-1.5 rounded border border-feedback-warning-border/40 bg-background px-2 py-1 text-caption text-feedback-warning-foreground">
               <DSIcon icon={ShieldAlert} color="current" class="" />
               users endpoint denied or unavailable
             </div>
             <CodeBlock code={usersError} />
           {:else if users.length === 0}
-            <div class="flex items-center gap-2 text-[12px] font-mono text-ink-muted">
+            <div class="flex items-center gap-2 text-caption text-ink-muted">
               <DSIcon icon={Users} color="current" class="" />
               <span>No users returned for this principal.</span>
             </div>
@@ -272,9 +272,9 @@
         {#if showPolicyPane}
           <Card title="policy table">
             {#if policiesError}
-              <div class="text-[12px] font-mono text-ink-muted">Policy table unavailable for this principal.</div>
+              <div class="text-caption text-ink-muted">Policy table unavailable for this principal.</div>
             {:else if policies.length === 0}
-              <div class="text-[12px] font-mono text-ink-muted">No policies to tabulate.</div>
+              <div class="text-caption text-ink-muted">No policies to tabulate.</div>
             {:else}
               <div class="overflow-auto">
                 <Table caption="Policies" captionHidden rowKey="key" pageSize={80} rows={policies.map((policy,index) => ({key:`${index}:${policy.id ?? policy.name ?? ''}`, effect:policy.effect ?? '-', principal:policy.principal ?? '-', action:policy.action ?? '*', resource:policy.resource ?? '*', tenant:policy.tenant ?? '-'}))} columns={[{key:'effect',header:'effect'},{key:'principal',header:'principal'},{key:'action',header:'action'},{key:'resource',header:'resource'},{key:'tenant',header:'tenant'}]}>
@@ -286,13 +286,13 @@
 
           <Card title="my capabilities">
             {#if capabilityError}
-              <div class="mb-2 inline-flex items-center gap-1.5 rounded border border-feedback-warning-border/40 bg-background px-2 py-1 text-[11px] font-mono text-feedback-warning-foreground">
+              <div class="mb-2 inline-flex items-center gap-1.5 rounded border border-feedback-warning-border/40 bg-background px-2 py-1 text-caption text-feedback-warning-foreground">
                 <DSIcon icon={ShieldAlert} color="current" class="" />
                 capability matrix unavailable
               </div>
               <CodeBlock code={capabilityError} />
             {:else if capabilityRows.length === 0}
-              <div class="text-[12px] font-mono text-ink-muted">No capability checks returned.</div>
+              <div class="text-caption text-ink-muted">No capability checks returned.</div>
             {:else}
               <div class="overflow-auto">
                 <Table caption="My capabilities" captionHidden rowKey="id" pageSize={80} rows={capabilityRows.map(row => ({...row,reason:row.reason ?? '-'}))} columns={[{key:'allowed',header:'can'},{key:'action',header:'action'},{key:'resourceLabel',header:'resource'},{key:'effects',header:'policy effect'},{key:'reason',header:'reason'}]}>

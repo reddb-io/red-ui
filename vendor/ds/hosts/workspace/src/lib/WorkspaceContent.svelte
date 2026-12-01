@@ -11,6 +11,7 @@
   let { label }: { label: string } = $props()
   const workspace = useWorkspace()
   const router = useRouter()
+  let collectionsFraction = $state(0.25)
 </script>
 
     <div data-workspace-body class="flex min-h-0 min-w-0 overflow-hidden">
@@ -26,7 +27,7 @@
         <!-- Lazy: LayerChart + d3 are heavy, so the charting bundle only
              loads when the user actually opens Analytics. -->
         {#await import('./AnalyticsView.svelte')}
-          <div class="flex h-full items-center justify-center font-mono text-[12px] text-ink-muted">loading analytics…</div>
+          <div class="flex h-full items-center justify-center text-caption text-ink-muted">loading analytics…</div>
         {:then { default: AnalyticsView }}
           <AnalyticsView />
         {/await}
@@ -35,7 +36,7 @@
       {:else if router.view === 'appearance'}
         <Appearance />
       {:else}
-        <CollectionsView />
+        <CollectionsView bind:fraction={collectionsFraction} />
       {/if}
     </svelte:element>
     </div>

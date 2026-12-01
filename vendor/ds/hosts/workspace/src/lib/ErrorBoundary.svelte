@@ -41,15 +41,15 @@
     >
       <div class="flex flex-col items-center gap-2">
         <StateIllustration art={maintenance} size="lg" />
-        <h1 class="type-h2 m-0 text-foreground">Something crashed while rendering</h1>
-        <p class="m-0 max-w-lg text-[13px] leading-relaxed text-ink-muted">
+        <h1 class="text-title m-0 text-foreground">Something crashed while rendering</h1>
+        <p class="m-0 max-w-lg text-body text-ink-muted">
           The workspace could not be displayed. Try rendering it again, or
           reload the window to continue.
         </p>
       </div>
 
       <Disclosure label="Error details" class="w-full max-w-2xl text-left">
-        <p class="my-3 max-w-full break-words font-mono text-[12px] text-primary-text">
+        <p class="my-3 max-w-full break-words text-caption text-primary-text">
           {messageOf(error)}
         </p>
 

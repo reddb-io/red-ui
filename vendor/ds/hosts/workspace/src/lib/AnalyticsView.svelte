@@ -166,10 +166,10 @@
               onclick={() => selectMetric(m)}
                class="flex-col text-left"
             >
-              <span class="truncate font-mono text-[12px] text-foreground">{m.path}</span>
+              <span class="truncate text-code text-foreground">{m.path}</span>
               <span class="flex items-center gap-1.5">
                 <Badge tone={KIND_TONE[m.kind] ?? 'neutral'}>{m.kind}</Badge>
-                <span class="font-mono text-[10px] text-ink-muted">{m.role}</span>
+                <span class="text-caption text-ink-muted">{m.role}</span>
               </span>
             </DSButton>
           {/each}
@@ -181,18 +181,18 @@
         {#if selected}
           <div class="mb-3 flex items-baseline justify-between">
             <div>
-              <div class="font-mono text-[14px] text-foreground">{selected.path}</div>
-              <div class="mt-0.5 text-[11px] text-ink-muted">
+              <div class="text-code text-foreground">{selected.path}</div>
+              <div class="mt-0.5 text-caption text-ink-muted">
                 {selected.kind} · {chartKind}{#if chartKind !== 'gauge'} · window {windowLabel}{/if}
               </div>
             </div>
-            {#if selected.unit}<span class="font-mono text-[11px] text-ink-muted">{selected.unit}</span>{/if}
+            {#if selected.unit}<span class="text-caption text-ink-muted">{selected.unit}</span>{/if}
           </div>
           <div class="relative min-h-0 flex-1 rounded border border-muted bg-elevation-base-surface p-3">
             {#if chartLoading}
-              <div class="flex h-full items-center justify-center font-mono text-[12px] text-ink-muted">querying…</div>
+              <div class="flex h-full items-center justify-center text-caption text-ink-muted">querying…</div>
             {:else if seriesError}
-              <div class="flex h-full items-center justify-center px-6 text-center font-mono text-[12px] text-ink-muted">
+              <div class="flex h-full items-center justify-center px-6 text-center text-caption text-ink-muted">
                 {seriesError.includes('404') || seriesError.includes('route not found')
                   ? 'this reddb has no Prometheus query endpoint (/api/v1/query_range)'
                   : seriesError}
@@ -202,7 +202,7 @@
             {/if}
           </div>
         {:else}
-          <div class="flex h-full items-center justify-center font-mono text-[12px] text-ink-muted">
+          <div class="flex h-full items-center justify-center text-caption text-ink-muted">
             select a metric
           </div>
         {/if}

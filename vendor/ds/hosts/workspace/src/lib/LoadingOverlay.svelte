@@ -72,7 +72,7 @@
       {/snippet}
       <ol class="mt-4 max-h-[220px] space-y-1.5 overflow-y-auto" data-testid="loading-steps">
         {#each store.steps as step (step.id)}
-          <li class="flex items-start gap-2 font-mono text-[12px]" data-testid="loading-step">
+          <li class="flex items-start gap-2 text-caption" data-testid="loading-step">
             <StatusIndicator label={step.status === 'active' ? 'In progress' : step.status === 'done' ? 'Completed' : 'Failed'}
               showLabel={false} tone={step.status === 'active' ? 'info' : step.status === 'done' ? 'success' : 'danger'} />
             <span class="min-w-0 flex-1">

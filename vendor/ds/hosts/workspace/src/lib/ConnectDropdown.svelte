@@ -318,7 +318,7 @@
   {/if}
   {#if reachableHistory.length > 0}
     <section aria-label="Recent connections" class="mt-3 border-t border-muted pt-3">
-      <h3 class="type-label mb-2 flex items-center gap-1.5"><Icon icon={Clock} size="sm" />Recent</h3>
+      <h3 class="text-eyebrow text-ink-muted mb-2 flex items-center gap-1.5"><Icon icon={Clock} size="sm" />Recent</h3>
       <div class="grid max-h-[180px] gap-1 overflow-y-auto">
         {#each reachableHistory as h (h.id)}
           <div class="flex items-center gap-1">

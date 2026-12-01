@@ -19,9 +19,9 @@
   <ListRow trailing={wide ? undefined : action}>
     <span class="flex items-baseline gap-[var(--reddb-spatial-gap-md)]">
       <span>{title}</span>
-      {#if hint}<span class="font-mono text-sm text-ink-muted">{hint}</span>{/if}
+      {#if hint}<span class="font-mono text-caption text-ink-muted">{hint}</span>{/if}
     </span>
-    {#if description}<span class="text-sm text-ink-muted">{description}</span>{/if}
+    {#if description}<span class="text-caption text-ink-muted">{description}</span>{/if}
   </ListRow>
   {#if wide && action}
     <div class="flex flex-col px-[var(--reddb-spatial-inset-md)] pb-[var(--reddb-spatial-inset-md)]">{@render action()}</div>

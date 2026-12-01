@@ -157,11 +157,11 @@
         <div class="w-full max-w-md rounded border border-muted bg-elevation-base-surface p-4 font-mono">
           <div class="flex items-start justify-between gap-4">
             <div class="min-w-0">
-              <div class="flex items-center gap-2 text-foreground text-[13px]">
+              <div class="flex items-center gap-2 text-foreground text-body">
                 <DSIcon icon={Loader2} color="current" class=" animate-spin text-primary-text" />
                 <span>Running query</span>
               </div>
-              <div class="mt-2 text-[11px] text-ink-muted">
+              <div class="mt-2 text-caption text-ink-muted">
                 elapsed <span class="tabular-nums text-ink-muted">{elapsed}</span>
               </div>
             </div>
@@ -175,7 +175,7 @@
               <span>Cancel</span>
             </DSButton>
           </div>
-          <div class="mt-3 max-h-24 overflow-hidden rounded bg-background px-2 py-1.5 text-[11px] text-ink-muted">
+          <div class="mt-3 max-h-24 overflow-hidden rounded bg-background px-2 py-1.5 text-caption text-ink-muted">
             <CodeBlock code={qs.sql.trim()} />
           </div>
         </div>
@@ -188,7 +188,7 @@
       </div>
     {:else}
       {#if qs.result.truncated}
-        <div class="px-3 py-1.5 border-b border-muted bg-elevation-base-surface text-[11px] font-mono text-ink-muted">
+        <div class="px-3 py-1.5 border-b border-muted bg-elevation-base-surface text-caption text-ink-muted">
           Streamed first {qs.result.record_count.toLocaleString()} rows — more remain on the server. Add a <span class="text-ink-muted">LIMIT</span> to narrow.
         </div>
       {/if}
