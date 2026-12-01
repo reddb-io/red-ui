@@ -15,15 +15,76 @@ name = "reddb_design_system_gpui"
 [features]
 test-support = ["gpui-kit/test-support"]
 agent-automation = ["test-support"]
+live-agent = ["agent-automation", "dep:getrandom", "dep:subtle", "dep:tokio"]
 
 [[example]]
 name = "agent_counter"
 required-features = ["agent-automation"]
 
+[[example]]
+name = "live_agent_counter"
+required-features = ["live-agent"]
+
+[[example]]
+name = "adjustment_controls"
+required-features = ["agent-automation"]
+
+[[example]]
+name = "navigation_controls"
+required-features = ["agent-automation"]
+
+[[example]]
+name = "overlay_controls"
+required-features = ["agent-automation"]
+
+[[example]]
+name = "calendar_controls"
+required-features = ["agent-automation"]
+
+[[example]]
+name = "content_controls"
+required-features = ["agent-automation"]
+
+[[example]]
+name = "disclosure_controls"
+required-features = ["agent-automation"]
+
+[[example]]
+name = "measurement_controls"
+required-features = ["agent-automation"]
+
+[[example]]
+name = "link_controls"
+required-features = ["agent-automation"]
+
+[[example]]
+name = "modal_controls"
+required-features = ["agent-automation"]
+
+[[example]]
+name = "navbar_controls"
+required-features = ["agent-automation"]
+
+[[example]]
+name = "feedback_controls"
+required-features = ["agent-automation"]
+
+[[example]]
+name = "trail_controls"
+required-features = ["agent-automation"]
+
+[[example]]
+name = "field_layout"
+required-features = ["agent-automation"]
+
 [dependencies]
+getrandom = { version = "0.4", optional = true }
 gpui-kit = "=0.11.0"
+jiff = "1.0"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
+subtle = { version = "2", optional = true }
+tokio = { version = "1", features = ["io-util", "net", "rt-multi-thread", "sync", "time"], optional = true }
 
 [dev-dependencies]
 gpui-kit = { version = "=0.11.0", features = ["test-support"] }

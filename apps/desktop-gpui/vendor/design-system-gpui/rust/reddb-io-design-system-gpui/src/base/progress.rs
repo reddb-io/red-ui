@@ -18,7 +18,7 @@ use gpui::{
 use gpui_kit as gpui;
 use std::{f32::consts::TAU, time::Duration};
 
-/// Feedback meaning for Base measurements.
+/// Semantic meaning shared by Base feedback and measurement components.
 #[derive(Clone, Copy, Default)]
 pub enum Tone {
     #[default]
@@ -54,26 +54,31 @@ impl Reading {
                 root.value(value).aria_value(format_percent(value))
             })
     }
+}
 
-    fn colors(&self, appearance: &Appearance) -> (Hsla, Hsla) {
-        let palette = appearance.palette();
-        let colors = appearance.system.tokens.measure_colors(appearance.scheme());
-        let fill = match self.tone {
-            Tone::Neutral => palette.ink,
-            Tone::Info => colors.info,
-            Tone::Success => palette.success,
-            Tone::Warning => colors.warning,
-            Tone::Danger => palette.danger,
-        };
-        (colors.muted_surface.gpui(), fill.gpui())
-    }
+pub(super) fn measure_colors(appearance: &Appearance, tone: Tone) -> (Hsla, Hsla) {
+    let palette = appearance.palette();
+    let colors = appearance.system.tokens.measure_colors(appearance.scheme());
+    let fill = match tone {
+        Tone::Neutral => palette.ink,
+        Tone::Info => colors.info,
+        Tone::Success => palette.success,
+        Tone::Warning => colors.warning,
+        Tone::Danger => palette.danger,
+    };
+    (colors.muted_surface.gpui(), fill.gpui())
 }
 
 fn format_percent(value: f32) -> String {
     format!("{}%", value.round() as u8)
 }
 
-fn animated_percent(id: &ElementId, value: f32, window: &mut Window, cx: &mut App) -> f32 {
+pub(super) fn animated_percent(
+    id: &ElementId,
+    value: f32,
+    window: &mut Window,
+    cx: &mut App,
+) -> f32 {
     let motion = cx.theme().motion_tokens();
     let transition_style =
         Transition::new(motion.duration_normal).easing(motion.easing_move.clone());
@@ -131,7 +136,7 @@ impl RenderOnce for Progress {
         let appearance = &self.appearance;
         let thickness = appearance.spacing().gap();
         let radius = thickness / 2.;
-        let (track_color, fill_color) = self.reading.colors(appearance);
+        let (track_color, fill_color) = measure_colors(appearance, self.reading.tone);
         let indicator = ProgressIndicator::new()
             .h_full()
             .rounded(radius)
@@ -235,7 +240,7 @@ impl RadialProgress {
 impl RenderOnce for RadialProgress {
     fn render(self, window: &mut Window, cx: &mut App) -> impl IntoElement {
         let appearance = &self.appearance;
-        let (track_color, fill_color) = self.reading.colors(appearance);
+        let (track_color, fill_color) = measure_colors(appearance, self.reading.tone);
         let root = self
             .reading
             .root(self.id.clone())

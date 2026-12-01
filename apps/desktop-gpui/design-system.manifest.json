@@ -1,6 +1,6 @@
 {
   "source": "reddb-io/design-system",
-  "version": "v2026.11.33",
+  "version": "v2026.11.41",
   "framework": "gpui",
   "consumer": "red-ui",
   "kits": ["data"],

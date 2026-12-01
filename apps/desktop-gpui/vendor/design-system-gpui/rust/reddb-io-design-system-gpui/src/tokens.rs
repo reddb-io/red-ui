@@ -102,6 +102,24 @@ pub struct Palette {
     pub success_surface: Color,
     pub danger: Color,
     pub danger_surface: Color,
+    pub(crate) scrim: Option<Color>,
+    pub(crate) feedback: Option<FeedbackPalette>,
+}
+
+#[derive(Clone, Copy, Deserialize)]
+pub(crate) struct FeedbackColors {
+    pub foreground: Color,
+    pub surface: Color,
+    pub border: Color,
+}
+
+#[derive(Deserialize)]
+pub(crate) struct FeedbackPalette {
+    pub info: FeedbackColors,
+    pub success: FeedbackColors,
+    pub warning: FeedbackColors,
+    pub danger: FeedbackColors,
+    pub on_fill: Color,
 }
 
 #[derive(Deserialize)]
@@ -115,6 +133,14 @@ pub struct Type {
     pub panel_radius: f32,
     pub(crate) label: Option<f32>,
     pub(crate) choice_radius: Option<f32>,
+    pub(crate) loading_glyphs: Option<[GlyphSpacing; 3]>,
+    skeleton_circle: Option<f32>,
+}
+
+#[derive(Clone, Copy, Deserialize)]
+pub(crate) struct GlyphSpacing {
+    pub size: f32,
+    pub gap: f32,
 }
 
 #[derive(Clone, Copy, Deserialize)]
@@ -164,12 +190,19 @@ pub(crate) struct MeasureColors {
     pub muted_surface: Color,
     pub info: Color,
     pub warning: Color,
+    pub primary_text: Option<Color>,
 }
 
 #[derive(Deserialize)]
 struct MeasurePalettes {
     light: MeasureColors,
     dark: MeasureColors,
+}
+
+#[derive(Clone, Copy, Deserialize)]
+struct ContentControlHeights {
+    small: f32,
+    large: f32,
 }
 
 #[derive(Deserialize)]
@@ -199,7 +232,11 @@ pub(crate) struct Tokens {
     measure_colors: Option<MeasurePalettes>,
     spacing: Densities<Spacing>,
     choice_spacing: Option<Densities<ChoiceSpacing>>,
+    loading_icons: Option<Densities<[f32; 3]>>,
+    content_control_heights: Option<Densities<ContentControlHeights>>,
     control_insets: Densities<f32>,
+    trail_gaps: Option<Densities<f32>>,
+    description_list_breakpoint: Option<f32>,
 }
 
 impl Tokens {
@@ -214,13 +251,27 @@ impl Tokens {
             || t.label.is_some_and(|size| !size.is_finite() || size <= 0.)
             || t.choice_radius
                 .is_some_and(|radius| !radius.is_finite() || radius < 0.)
+            || t.loading_glyphs.is_some_and(|glyphs| {
+                glyphs.iter().any(|glyph| {
+                    !glyph.size.is_finite()
+                        || glyph.size <= 0.
+                        || !glyph.gap.is_finite()
+                        || glyph.gap < 0.
+                })
+            })
+            || t.skeleton_circle
+                .is_some_and(|size| !size.is_finite() || size <= 0.)
         {
             return Err("type contains invalid font sizes or radii".into());
+        }
+        if self.description_list_breakpoint.is_some_and(|width| !width.is_finite() || width <= 0.) {
+            return Err("description list breakpoint must be positive and finite".into());
         }
         for density in Density::ALL {
             let s = self.spacing(density);
             let control = self.control_insets.get(density);
             let choice = self.choice_spacing(density);
+            let (small, large) = self.content_control_heights(density);
             if ![
                 s.row,
                 s.cell_inset,
@@ -228,10 +279,18 @@ impl Tokens {
                 s.layout_gap,
                 s.section_inset,
                 control,
+                self.trail_gap(density).as_f32(),
             ]
             .into_iter()
             .all(|size| size.is_finite() && size >= 0.)
                 || s.row == 0.
+                || !self
+                    .loading_icons(density)
+                    .into_iter()
+                    .all(|size| size.is_finite() && size > 0.)
+                || ![small, large]
+                    .into_iter()
+                    .all(|size| size > px(0.) && size < px(f32::INFINITY))
                 || control < s.gap / 2.
                 || ![
                     choice.target,
@@ -270,8 +329,39 @@ impl Tokens {
         }
     }
 
+    pub(crate) fn trail_gap(&self, density: Density) -> Pixels {
+        self.trail_gaps
+            .as_ref()
+            .map_or_else(|| self.spacing(density).gap(), |gaps| px(gaps.get(density)))
+    }
+
+    pub(crate) fn description_list_breakpoint(&self) -> Pixels {
+        px(self.description_list_breakpoint.unwrap_or(448.))
+    }
+
     pub fn typography(&self) -> &Type {
         &self.typography
+    }
+
+    pub(crate) fn loading_icons(&self, density: Density) -> [f32; 3] {
+        self.loading_icons.as_ref().map_or_else(
+            || [self.choice_spacing(density).glyph; 3],
+            |icons| icons.get(density),
+        )
+    }
+
+    pub(crate) fn content_control_heights(&self, density: Density) -> (Pixels, Pixels) {
+        self.content_control_heights.as_ref().map_or_else(
+            || (self.spacing(density).row(), self.spacing(density).row()),
+            |heights| {
+                let sizes = heights.get(density);
+                (px(sizes.small), px(sizes.large))
+            },
+        )
+    }
+
+    pub(crate) fn skeleton_circle(&self) -> Pixels {
+        px(self.typography.skeleton_circle.unwrap_or(48.))
     }
 
     pub fn palette(&self, scheme: Scheme) -> &Palette {
@@ -293,6 +383,7 @@ impl Tokens {
             muted_surface: palette.border,
             info: palette.ink,
             warning: palette.ink,
+            primary_text: None,
         }
     }
 
