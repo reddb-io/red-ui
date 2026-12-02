@@ -323,7 +323,8 @@
             "kits/data/react/src/StatsExplorer.tsx",
             "kits/data/src/StatsExplorer.svelte",
             "kits/data/src/kpi-card.variants.ts",
-            "kits/data/src/stats-explorer.variants.ts"
+            "kits/data/src/stats-explorer.variants.ts",
+            "kits/data/src/table-appearance.ts"
           ]
         },
         {
@@ -356,8 +357,7 @@
           "name": "--reddb-color-state-hover",
           "sources": [
             "kits/base/src/quiet-control.variants.ts",
-            "kits/data/react/src/DataTable.tsx",
-            "kits/data/src/DataTable.svelte"
+            "kits/data/src/table-appearance.ts"
           ]
         },
         {
@@ -377,8 +377,7 @@
           "sources": [
             "kits/base/src/pagination.variants.ts",
             "kits/base/src/quiet-control.variants.ts",
-            "kits/data/react/src/DataTable.tsx",
-            "kits/data/src/DataTable.svelte"
+            "kits/data/src/table-appearance.ts"
           ]
         },
         {
@@ -421,7 +420,8 @@
             "kits/base/src/pagination.variants.ts",
             "kits/base/src/quiet-control.variants.ts",
             "kits/data/react/src/DataTable.tsx",
-            "kits/data/src/DataTable.svelte"
+            "kits/data/src/DataTable.svelte",
+            "kits/data/src/table-appearance.ts"
           ]
         },
         {

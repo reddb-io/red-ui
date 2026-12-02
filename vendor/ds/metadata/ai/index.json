@@ -1,7 +1,7 @@
 {
   "$schema": "./index.schema.json",
   "schemaVersion": 1,
-  "catalogueSha256": "c3633f4a9dc6dee4bcb907965aaf4e20bfe34ce599bbbdc0be2be55992e15bd6",
+  "catalogueSha256": "62652f0b6a9f0c18d451a6f0d83c8238c8e498cd7d18ff24ed9cd981c88575d6",
   "components": [
     {
       "id": "base/Alert",
@@ -747,7 +747,7 @@
       },
       "required": [],
       "document": "components/base/Input.json",
-      "sha256": "89e13734af54e6cb398b3e2cb296860ae6f60608df7579eda619d74bf5144a96",
+      "sha256": "5876423409643a0d67de23ac7e4d372f21d8cf925d9518230e35d11434e3b3e2",
       "related": [
         "base/Field",
         "base/Form",
@@ -1138,6 +1138,45 @@
       ]
     },
     {
+      "id": "base/SearchSelect",
+      "name": "SearchSelect",
+      "kit": "base",
+      "purpose": "A closed choice control with local fuzzy or API search, optional multiple selection and removable chips.",
+      "category": "Data input",
+      "topics": [
+        "selecionar pesquisar opcoes",
+        "searchable select options"
+      ],
+      "imports": {
+        "svelte": {
+          "module": "base",
+          "exports": [
+            "SearchSelect"
+          ]
+        },
+        "react": {
+          "module": "base/SearchSelect",
+          "exports": [
+            "SearchSelect"
+          ]
+        }
+      },
+      "required": [
+        "label",
+        "options"
+      ],
+      "document": "components/base/SearchSelect.json",
+      "sha256": "e18acc8274b8ca58dd8debf6469b008985b5baa144503a55af54d51096e7cd5d",
+      "related": [
+        "base/Calendar",
+        "base/Checkbox",
+        "base/Combobox",
+        "base/DateField",
+        "base/DatePicker",
+        "base/DateRangeField"
+      ]
+    },
+    {
       "id": "base/SectionHeading",
       "name": "SectionHeading",
       "kit": "base",
@@ -1176,7 +1215,7 @@
       "id": "base/Select",
       "name": "Select",
       "kit": "base",
-      "purpose": "Native choice selection whose options, form value, keyboard interaction and focus stay under the platform contract.",
+      "purpose": "Searchable choices with local fuzzy or API results, native form submission and a native fallback before hydration.",
       "category": "Data input",
       "topics": [],
       "imports": {
@@ -1195,7 +1234,7 @@
       },
       "required": [],
       "document": "components/base/Select.json",
-      "sha256": "a7ace498dd3ea634503d21ff266c89e913cc4889bcfebee14e2144ff63f66099",
+      "sha256": "009e08f3a5f3869d9d36c818b5af344f4128a3105cc325f257d408fdf5f1879e",
       "related": [
         "base/Calendar",
         "base/Checkbox",
@@ -1730,7 +1769,7 @@
         "label"
       ],
       "document": "components/app/CommandPalette.json",
-      "sha256": "8b9cd96570c722ac7b60b1f0ac0f4f0437fa876ef169983cd1a406a885f70f04",
+      "sha256": "3a10eaa0113301c5250ca51eb56f97abbd1b0a2e6c92051b7cec2eefcc8b88a3",
       "related": [
         "app/BottomNavigation",
         "app/CategoryPreview",
@@ -2034,7 +2073,7 @@
         "items"
       ],
       "document": "components/app/SidebarRail.json",
-      "sha256": "fbbac2a959de2c60876fbf902f4f64e7e0da31266dfd8a7e0a0b6ffa7088beec",
+      "sha256": "444041a78dccbae832f7b3a07c4be1a8f24cb5ba4dfbacf461b1fb76b48f3ca5",
       "related": [
         "app/BottomNavigation",
         "app/CategoryPreview",
@@ -2172,7 +2211,7 @@
         "rows"
       ],
       "document": "components/data/DataTable.json",
-      "sha256": "ba6c4e64871e8f018bbc099876092c6a30553df81252d725c3bb78b342ef2b3a",
+      "sha256": "ca508ab01aa63d42ac4341d5f18ffa18f840d69b23656b7ded66d8d4ba18cd7d",
       "related": [
         "data/ActivityTimeline",
         "data/BarChart",
@@ -2382,7 +2421,7 @@
         "series"
       ],
       "document": "components/data/EventSeriesExplorer.json",
-      "sha256": "644bbfd39efc832f45c5e83c38905de688516a1376ba7107aa3429abf10241e0",
+      "sha256": "851af4fe7665f20a23513063759c0927297dfe83a4997a797e2767bab21a737d",
       "related": [
         "data/ActivityTimeline",
         "data/BarChart",
@@ -2453,7 +2492,7 @@
         "data"
       ],
       "document": "components/data/GraphExplorer.json",
-      "sha256": "963e3779ffde87f1749e7e9dbddc1b9e9ceb3caff60127c56ca12f49e3fb3250",
+      "sha256": "0e22f0a7e18fc096e408fc3829c4c9135e8758e92b41325e6581670149e18ba1",
       "related": [
         "data/ActivityTimeline",
         "data/BarChart",
@@ -2600,7 +2639,7 @@
         "events"
       ],
       "document": "components/data/QueueExplorer.json",
-      "sha256": "ebebc286ecb545db0e3809cd274e27d342353c90887e4402cc948665f37a503d",
+      "sha256": "cc1cf66d5d1aa31f75b62ee5daa2a5fb7f8a6b826846a31bffff006c43165186",
       "related": [
         "data/ActivityTimeline",
         "data/BarChart",
@@ -2671,7 +2710,7 @@
         "metrics"
       ],
       "document": "components/data/StatsExplorer.json",
-      "sha256": "19f4ffbad54c90b94d227797b61f432645f48ef94afaa438e0b603e9c7ae867c",
+      "sha256": "22bbc811c556a4f1d9e05a46cda5904b9ea364b18e45ec3fe5bf4ed525096c0a",
       "related": [
         "data/ActivityTimeline",
         "data/BarChart",
@@ -2709,7 +2748,7 @@
         "rowKey"
       ],
       "document": "components/data/TableExplorer.json",
-      "sha256": "3d6c1f3aef0118aaaecd655aeae2f77cdde467cb4aefa99351f0a4568b5059f6",
+      "sha256": "3a2fb980826e5c41088231c58302f364818e98b001174bb538d8c67dfc846094",
       "related": [
         "data/ActivityTimeline",
         "data/BarChart",
@@ -2819,7 +2858,7 @@
         "rows"
       ],
       "document": "components/data/VectorExplorer.json",
-      "sha256": "6c5f678249f9910ad4fed789502bb0ddd6690158edfcafd4e1aaaea59b0906e0",
+      "sha256": "ee0e79068305371b4319941eb99ae310a98c125f3f85b28ed0ac94d9c1fef46d",
       "related": [
         "data/ActivityTimeline",
         "data/BarChart",
@@ -2831,7 +2870,7 @@
     }
   ],
   "release": {
-    "version": "v2026.11.40",
-    "revision": "0cdbfcb343dd1ed5e221e59f476c5945efd330c0"
+    "version": "v2026.12.5",
+    "revision": "9b6e483cd803e9f0a382810b8517cf04e8817f67"
   }
 }

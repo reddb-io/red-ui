@@ -832,11 +832,11 @@ Input can stand alone when another accessible naming mechanism is appropriate.
 
 Textarea extends the same native contract, including `bind:value`, to multiline entry. Its `rows`,
 `cols`, wrapping, length constraints, validity, resize behavior, events, form
-value, and focus remain the browser's. Select likewise remains a native
-`<select>`: callers own its option and optgroup content, and the platform owns
-the popup, arrow-key interaction, focus management, single or multiple
-selection, validation, and submitted value. Neither component exposes an
-external catalogue's vocabulary as public API.
+value, and focus remain the browser's. Select uses a native `<select>` for
+server rendering, validation, reset and submitted values. After hydration it
+opens a searchable picker. Callers still supply flat options or option and
+optgroup children, including disabled choices and multiple values. The
+`htmlSize` setting controls the native fallback before hydration.
 
 ```svelte
 <script lang="ts">
@@ -891,8 +891,12 @@ shows removable chips. The public types keep those two contracts distinct.
 <SearchSelect multiple label="Replica regions" options={regions} name="replicas" bind:value={replicas} />
 ```
 
-Search matches labels, descriptions and explicit keywords without accents or
-case sensitivity; all query terms must match. Disabled choices stay visible.
+Select and SearchSelect match every query term against labels, descriptions and
+keywords without case or accent sensitivity. Exact matches rank ahead of a
+one-edit match on words with at least four characters. Disabled choices stay
+visible. Pass `searchOptions(query, signal)` to use API results directly. It
+receives the trimmed query and an AbortSignal. The picker debounces typing,
+reports loading or failure, and retains selected results across searches.
 Reopening starts with the complete list, and multiple selection retains earlier
 choices across searches. `searchPlaceholder`, `emptyText`, `requiredMessage`
 and the collapsed `placeholder` are caller-owned copy seams.

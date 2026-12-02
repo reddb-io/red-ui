@@ -48,6 +48,7 @@ import { detectSurface, type Surface } from "./surface";
 import { WorkspaceMetadataStorage, type WorkspacePersistence, type PersistenceState } from "./workspace-persistence";
 import { LocalConnections } from "./local-connections.svelte";
 import { readUrlOpenContractBootstrap } from "./reddb/connection-bootstrap";
+import { parseConnectionString } from "./reddb/connection-string";
 import type { KeyValueStorage } from "./connection-history";
 
 export type WorkspaceCommand =
@@ -77,6 +78,12 @@ export interface WorkspaceServices {
 }
 
 export interface WorkspaceRuntime extends WorkspaceServices {
+  /** The standalone PWA keys documents by endpoint within its local profile. */
+  documentSessions?: {
+    forTarget(target: string): WorkspaceSession;
+    lastTarget(): string | null;
+    remember(target: string): void;
+  };
   /** Local documents, saved profiles and Vault availability; never waits for unlock or login. */
   readonly ready: Promise<void>;
   /** Acknowledge pending local metadata commits before closing the host. */
@@ -128,6 +135,7 @@ export function createWorkspaceRuntime(
   const persistenceStatus = $state<{ state: PersistenceState; error: string | null }>({ state: "legacy", error: null });
   const id = `workspace-${globalThis.crypto?.randomUUID?.() ?? Math.random().toString(36).slice(2)}`;
   const legacy = options.persistenceKey === "default";
+  const databaseScoped = legacy && surface === "web" && !options.connectionProvider;
   const standaloneAppearance = legacy && surface !== "embedded";
   const prefix = `red-ui:workspace:${encodeURIComponent(options.persistenceKey ?? id)}:`;
   const journalKey = `red-ui:journal:${encodeURIComponent(options.persistenceKey ?? id)}:v1`;
@@ -150,6 +158,16 @@ export function createWorkspaceRuntime(
         theme: `${prefix}theme`,
         skin: `${prefix}skin`,
       };
+  const documentPrefix = `${keys.session}:database:`;
+  const lastDocumentKey = `${keys.session}:last-database`;
+  const isDatabaseDocument = (key: string) => databaseScoped && key.startsWith(documentPrefix);
+  function safeDocumentTarget(value: string | null) {
+    if (value === null) return null;
+    try {
+      const target = parseConnectionString(value);
+      return !target.credentials && /^https?:\/\//.test(target.url) && target.url === value ? value : null;
+    } catch { return null; }
+  }
   let storage: KeyValueStorage = new MemoryStorage();
   let applicationAppearance: KeyValueStorage = new MemoryStorage();
   if (options.persistenceKey) {
@@ -162,7 +180,7 @@ export function createWorkspaceRuntime(
           applicationAppearance = scopedStorage(backing, (key) => key === APPLICATION_COLOR_SCHEME_KEY);
         }
         storage = scopedStorage(backing, (key) =>
-          key === journalKey || (legacy
+          key === journalKey || isDatabaseDocument(key) || (databaseScoped && key === lastDocumentKey) || (legacy
             ? Object.values(keys).includes(key) ||
               key.startsWith(`${keys.secure}:`)
             : key.startsWith(prefix))
@@ -180,7 +198,7 @@ export function createWorkspaceRuntime(
         (typeof sessionStorage !== "undefined" ? sessionStorage : undefined);
       if (backing)
         resumeStorage = scopedStorage(backing, (key) =>
-          key === journalKey || (legacy ? Object.values(keys).includes(key) : key.startsWith(prefix))
+          key === journalKey || isDatabaseDocument(key) || (legacy ? Object.values(keys).includes(key) : key.startsWith(prefix))
         );
     } catch {
       /* Restricted tabs keep recovery in memory. */
@@ -189,6 +207,7 @@ export function createWorkspaceRuntime(
   const legacyStorage = storage;
   const persistence = options.persistence;
   const metadataKeys = new Set([keys.session, keys.theme, keys.skin, keys.history, keys.connection]);
+  if (databaseScoped) metadataKeys.add(lastDocumentKey);
   const metadata = persistence ? new WorkspaceMetadataStorage({
     persistence,
     profile: options.persistenceKey ?? id,
@@ -196,10 +215,11 @@ export function createWorkspaceRuntime(
     journal: options.resumeStorage ?? (surface === "standalone"
       ? legacyStorage
       : typeof sessionStorage !== "undefined" ? sessionStorage : new MemoryStorage()),
-    owns: key => metadataKeys.has(key),
+    owns: key => metadataKeys.has(key) || isDatabaseDocument(key),
     accepts(key, value) {
-      if (!metadataKeys.has(key)) return false;
-      if (key === keys.session) {
+      if (!metadataKeys.has(key) && !isDatabaseDocument(key)) return false;
+      if (key === lastDocumentKey) return safeDocumentTarget(value) !== null;
+      if (key === keys.session || isDatabaseDocument(key)) {
         try {
           const snapshot = JSON.parse(value);
           return acceptsSnapshot(snapshot) && Object.values(snapshot.queries ?? {}).every(query => query.result === null && query.error === null);
@@ -218,7 +238,11 @@ export function createWorkspaceRuntime(
       }
       return true;
     },
-    releaseJournalSpace: () => resumeStorage.removeItem(keys.session),
+    releaseJournalSpace: pendingKeys => {
+      for (const key of databaseScoped ? pendingKeys.filter(isDatabaseDocument) : [keys.session]) {
+        resumeStorage.removeItem(key);
+      }
+    },
     onState(state, error) { persistenceStatus.state = state; persistenceStatus.error = error; },
   }) : undefined;
   if (metadata) storage = metadata;
@@ -330,6 +354,19 @@ export function createWorkspaceRuntime(
 
   const runtime: WorkspaceRuntime = {
     ...services,
+    documentSessions: databaseScoped
+      ? {
+          forTarget: target => new WorkspaceSession(
+            1000, storage, documentPrefix + encodeURIComponent(target), resumeStorage, Boolean(persistence)
+          ),
+          lastTarget() {
+            try { return safeDocumentTarget(storage.getItem(lastDocumentKey)); } catch { return null; }
+          },
+          remember: target => {
+            try { storage.setItem(lastDocumentKey, target); } catch { /* Optional offline shortcut. */ }
+          },
+        }
+      : undefined,
     ready,
     async flushPersistence() { await ready; await metadata?.flush(); },
     persistenceStatus,

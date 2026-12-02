@@ -4,6 +4,8 @@
 !beforeHas
 !children
 !determinate
+!disabled
+!filterableFields
 !focused
 !grid
 !hasMenu
@@ -12,6 +14,7 @@
 !label
 !onenqueue
 !pre
+!result
 !right
 !root
 !stacked
@@ -139,6 +142,7 @@
 -help
 -instructions
 -label
+-listbox
 -m-[var(--reddb-spatial-gap-sm)]
 -mb-px
 -me-1
@@ -183,7 +187,6 @@
 @container/slide-frame
 @container/split-pane
 @container/workspace-tabs
-@deprecated
 @lg/chart:[--chart-layout-rows:10]
 @lg/chart:bg-transparent
 @lg/chart:border-0
@@ -249,6 +252,8 @@
 [&>div]:min-h-0
 [&>label]:sr-only
 [&>legend]:sr-only
+[&>tbody>tr:hover]:bg-state-hover
+[&>tbody>tr:where(:nth-child(even))]:bg-muted/50
 [&[aria-haspopup][aria-expanded=true]]:bg-state-open
 [&[hidden]]:hidden
 [&[multiple]]:h-auto
@@ -459,7 +464,9 @@ a11y
 a11y_no_noninteractive_element_interactions
 a11y_no_noninteractive_tabindex
 a11y_no_static_element_interactions
+abbreviations
 able
+abort
 about
 above
 abs
@@ -569,6 +576,7 @@ agent
 aggregated
 aggregation
 agree
+ahead
 ai
 aim
 alert
@@ -576,7 +584,7 @@ alertDialog
 alertDialogActions
 alertdialog
 algorithm
-alias
+aliases
 align
 align-middle
 align-top
@@ -587,6 +595,8 @@ all
 allSamples
 allocating
 allocations
+allow
+allowDeselect
 allowUnpress
 allowed
 alone
@@ -605,7 +615,6 @@ alternatives
 although
 always
 ambiguous
-amended
 among
 amount
 an
@@ -672,9 +681,12 @@ aria-[current=page]:font-medium
 aria-[current=page]:text-foreground
 aria-[current]:bg-state-selected
 aria-[current]:border-foreground
+aria-[current]:border-s-foreground
 aria-[current]:font-medium
+aria-[current]:hover:bg-state-selected
 aria-[current]:text-foreground
 aria-[pressed=false]:text-ink-muted
+aria-activedescendant
 aria-atomic
 aria-busy
 aria-colcount
@@ -692,6 +704,7 @@ aria-expanded:bg-feedback-info-fill-active
 aria-expanded:bg-feedback-success-fill-active
 aria-expanded:bg-feedback-warning-fill-active
 aria-expanded:bg-primary-active
+aria-expanded:border-foreground
 aria-haspopup
 aria-hidden
 aria-invalid
@@ -708,7 +721,8 @@ aria-pressed
 aria-pressed:bg-state-selected
 aria-pressed:border-b-2
 aria-pressed:border-b-foreground
-aria-pressed:border-foreground
+aria-pressed:border-s-foreground
+aria-pressed:hover:bg-state-selected
 aria-pressed:text-foreground
 aria-readonly
 aria-rowcount
@@ -911,6 +925,7 @@ bg-feedback-warning-surface
 bg-foreground
 bg-ink-muted
 bg-muted
+bg-muted/50
 bg-navigation-surface
 bg-on-primary
 bg-primary
@@ -966,6 +981,7 @@ border-current
 border-dashed
 border-e
 border-e-0
+border-e-2
 border-e-control-edge
 border-e-elevation-base-border
 border-elevation-base-border
@@ -1026,6 +1042,7 @@ browser-side
 browserMockup
 browsers
 browsing
+bubbles
 bucket
 bucketMs
 bucketOptions
@@ -1153,7 +1170,9 @@ changed
 changes
 changing
 character
+characterData
 characters
+chars
 chart
 chartAdaptiveHeight
 chartCursor
@@ -1178,6 +1197,7 @@ checks
 chevron
 chevron-down
 child
+childList
 childNodes
 childRanges
 children
@@ -1212,7 +1232,9 @@ cleanups
 clear
 clear-and-focus
 clearFilter
+clearable
 clearance
+clearing
 clears
 clearspace
 click
@@ -1371,6 +1393,7 @@ consulting
 consume
 consumer
 consumer-owned
+consumer-provided
 consumer-supplied
 consumers
 consumes
@@ -1428,7 +1451,6 @@ control-height-sm
 control-size
 controlGroup
 controlId
-controlSize
 controllable
 controlled
 controlledSelected
@@ -1523,6 +1545,7 @@ curveMonotoneX
 curves
 custom
 custom-property
+customAnchor
 customBody
 cut
 cx
@@ -1741,6 +1764,7 @@ data-mark-equivalent
 data-mark-id
 data-maximized
 data-menu-item-icon
+data-multiple
 data-native-navigation
 data-nav-item
 data-navbar
@@ -1790,6 +1814,7 @@ data-renderer-empty
 data-review-change
 data-row-height
 data-scroll-area
+data-search-select
 data-section-heading
 data-section-heading-description
 data-section-heading-title
@@ -1879,6 +1904,7 @@ dataEmpty
 dataIndex
 dataLabels
 dataTableClasses
+dataTableRowClass
 dataWithHierarchy
 database
 dataset
@@ -1912,6 +1938,7 @@ decimals
 decision
 decisions
 deck
+declaration
 declarations
 declare
 declared
@@ -1975,8 +2002,6 @@ dependency
 dependency-free
 depending
 depends
-deprecated
-deprecation
 depth
 depthByNode
 depthLimit
@@ -1991,7 +2016,6 @@ description
 description/error
 descriptionId
 descriptionList
-descriptions
 design
 desired
 desiredScale
@@ -2223,6 +2247,7 @@ emptyLabel
 emptyMessage
 emptyReason
 emptyState
+emptyText
 emptyTitle
 en
 enableEdgeEvents
@@ -2245,11 +2270,13 @@ enhanced
 enlarge
 enlarged
 enough
+enriching
 ensity
 enter
 enterNode
 entered
 enters
+entire
 entity
 entityId
 entries
@@ -2293,6 +2320,7 @@ exceeds
 except
 exception
 exclude
+excludes
 exclusive
 execute
 executes
@@ -2382,6 +2410,9 @@ fetchpriority
 few
 field
 fieldAssociation
+fieldControl
+fieldError
+fieldSize
 fields
 fieldset
 fieldsetAssociation
@@ -2400,10 +2431,12 @@ fillOpacity
 filled
 fills
 filter
+filterField
 filterInput
 filterRows
 filterable
 filterableColumns
+filterableFields
 filtered
 filteredRows
 filtering
@@ -2444,6 +2477,7 @@ fixed-size
 fixedValues
 fixes
 flag
+flags
 flat
 flattenTree
 flattened
@@ -2500,6 +2534,7 @@ focus:w-auto
 focus:whitespace-normal
 focus:z-[var(--reddb-layer-tooltip)]
 focusIndex
+focusMovedOutside
 focusNode
 focusWorkspaceDocument
 focusable
@@ -2568,6 +2603,7 @@ frameworks
 free
 freeze
 fresh
+fresher
 from
 fromContent
 frontier
@@ -2582,6 +2618,7 @@ fullSizeCapacity
 function
 functions
 further
+fuzzy
 fx
 fy
 g
@@ -2626,7 +2663,6 @@ ghost
 give
 given
 gives
-giving
 glob
 global
 glyph
@@ -3034,6 +3070,7 @@ interface
 interior
 interleaved
 intermediate
+internal
 interpolate
 interpolated
 interpolating
@@ -3064,6 +3101,7 @@ isCurrent
 isDropdownMenuGroup
 isEventFromModal
 isExpanded
+isFirstInvalidSelect
 isOrphan
 isRoot
 isSample
@@ -3177,6 +3215,7 @@ last:rounded-e-md
 last:rounded-md
 lastEnd
 lastT
+late
 latency
 later
 latest
@@ -3227,7 +3266,6 @@ leftRow
 leftValue
 legacy
 legacyRows
-legacySize
 legend
 legendClass
 legible
@@ -3276,6 +3314,7 @@ list
 list-disc
 list-none
 listClass
+listId
 listRow
 listRows
 listToolbar
@@ -3527,6 +3566,7 @@ min-h-[100dvh]
 min-h-[var(--reddb-spatial-control-height-lg)]
 min-h-[var(--reddb-spatial-control-height-md)]
 min-h-[var(--reddb-spatial-control-height-sm)]
+min-h-[var(--reddb-spatial-icon-size-md)]
 min-h-[var(--reddb-spatial-target-min)]
 min-h-full
 min-w-0
@@ -3536,6 +3576,7 @@ min-w-5
 min-w-64
 min-w-[5ch]
 min-w-[calc(var(--reddb-spatial-control-height-md)*15)]
+min-w-[calc(var(--reddb-spatial-control-height-md)+2*var(--reddb-spatial-gap-sm)+1px)]
 min-w-[calc(var(--reddb-spatial-control-height-md)+2*var(--reddb-spatial-inset-sm)+1px)]
 min-w-[min(32ch,calc(100vw-var(--reddb-spatial-inset-lg)*2))]
 min-w-[var(--reddb-spatial-control-height-lg)]
@@ -3561,6 +3602,7 @@ minimumX
 minimumY
 minus
 minute
+missed
 missing
 missing-observation
 mixed
@@ -3581,7 +3623,6 @@ module
 moment
 mono
 monotone
-month
 monthLabel
 monthPath
 months
@@ -3670,6 +3711,7 @@ narrower
 narrowest
 narrows
 native
+nativeSelect
 natural
 nav
 navItem
@@ -3764,7 +3806,6 @@ not
 notation
 notch
 note
-notes
 nothing
 notice
 notification
@@ -3827,6 +3868,7 @@ on-feedback
 on-fill
 on-mount
 on-primary
+onCloseAutoFocus
 onEscapeKeydown
 onMount
 onOpenAutoFocus
@@ -3863,6 +3905,7 @@ onfocusin
 onfractionchange
 oninput
 oninteraction
+oninvalid
 onkeydown
 onlostpointercapture
 only
@@ -3911,6 +3954,7 @@ opt
 opt-out
 optgroup
 option
+option-label
 optionClass
 optional
 optionally
@@ -3921,6 +3965,7 @@ order
 order-first
 order-last
 ordered
+ordering
 ordinary
 organization
 organize
@@ -3992,6 +4037,7 @@ owner
 ownerByNode
 ownerId
 ownership
+owning
 owns
 p
 p-0
@@ -4048,6 +4094,7 @@ panes
 paragraph
 paragraphs
 parallel
+params
 parent
 parentByNode
 parentElement
@@ -4111,6 +4158,7 @@ pending/failed
 pendingLabel
 pentagon
 per
+per-column
 per-component
 per-instance
 per-item
@@ -4137,6 +4185,8 @@ phoneInput
 phoneMockup
 physics
 pick
+picked
+picker
 picks
 picture
 pie
@@ -4280,7 +4330,6 @@ process
 produced
 produces
 product
-production
 profile
 progress
 progressbar
@@ -4334,6 +4383,7 @@ pushed
 pushing
 put
 puts
+putting
 px
 px-0
 px-1
@@ -4448,6 +4498,7 @@ readonly
 readout
 reads
 ready
+ready-to-display
 real
 reason
 reasons
@@ -4494,6 +4545,7 @@ referenced
 references
 referentially
 refocus
+refresh
 refreshed
 refreshing
 refusal
@@ -4520,6 +4572,7 @@ relative
 release
 released
 releases
+relevance
 reload
 rem
 remain
@@ -4531,6 +4584,8 @@ remember
 remembered
 remote
 remounts
+removable
+removal
 remove
 removed
 removes
@@ -4565,6 +4620,7 @@ replaces
 replacing
 report
 reported
+reporting
 reports
 reportsPages
 represent
@@ -4578,6 +4634,7 @@ request
 request-only
 requestActions
 requestBody
+requestChoices
 requestHeaders
 requestOpen
 requested
@@ -4586,6 +4643,7 @@ requestedSamples
 requests
 require
 required
+requiredMessage
 requirement
 requires
 requiring
@@ -4603,14 +4661,12 @@ resizes
 resolution
 resolvable
 resolve
-resolveFieldSize
 resolved
 resolvedColor
 resolvedItems
 resolvedReferences
 resolvedRole
 resolvedSize
-resolvedState
 resolvedTone
 resolves
 resource
@@ -4802,8 +4858,14 @@ seam
 seams
 search
 search-empty
+searchChoices
+searchCommands
 searchEmpty
+searchOptions
+searchPlaceholder
 searchSelect
+searchSelectOptions
+searchStatus
 searchText
 searchable
 second
@@ -4842,6 +4904,8 @@ selectedCommunity
 selectedCommunity!
 selectedIndex
 selectedInteraction
+selectedLabels
+selectedOptions
 selectedRow
 selecting
 selection
@@ -4874,6 +4938,7 @@ series
 series-id
 server
 server-rendered
+server-side
 server/client
 services
 session
@@ -4962,6 +5027,7 @@ simple/interactive
 since
 single
 single-colour
+single-edit
 sit
 sits
 sitting
@@ -5024,8 +5090,10 @@ something
 sometimes
 soon
 sort
+sortField
 sortRows
 sortable
+sortableFields
 sorted
 sortedRows
 sorting
@@ -5222,11 +5290,13 @@ subdivisions
 subgraph
 subject
 submit
+submits
 submitted
 submittedById
 subsequently
 substitute
 substitutes
+substring
 subtitle
 subtracts
 subtree
@@ -5235,6 +5305,7 @@ successful
 such
 suffix
 suggested
+suggestion
 sum
 summaries
 summarises
@@ -5243,6 +5314,7 @@ summary
 summaryTarget
 sums
 supernodes
+superseded
 supplemental
 supplied
 supplies
@@ -5290,11 +5362,13 @@ t
 t0
 tab
 tabActions
+tabExit
 tabIndex
 tabItems
 tabindex
 table
 table-empty-compact
+table-wide
 tableEmptyCompact
 tableExplorerClasses
 tableRows
@@ -5425,6 +5499,7 @@ ticket
 ticks
 tier
 tiers
+ties
 tight
 tighter
 tile
@@ -5501,6 +5576,7 @@ topological
 topology-aware
 total
 totalHeight
+totalRows
 totals
 touch
 touch-none
@@ -5721,7 +5797,7 @@ w-80
 w-[1em]
 w-[60rem]
 w-[calc(100%+2*var(--reddb-spatial-gap-sm))]
-w-[calc(max(6.65em,var(--reddb-spatial-control-height-md)*2)+2*var(--reddb-spatial-inset-sm))]
+w-[calc(max(8em,var(--reddb-spatial-control-height-md)*2)+2*var(--reddb-spatial-gap-sm))]
 w-[calc(var(--reddb-spatial-control-height-md)*1.5)]
 w-[calc(var(--reddb-spatial-control-height-md)*12)]
 w-[calc(var(--reddb-spatial-control-height-md)*5)]
@@ -5801,6 +5877,7 @@ widthUnits
 widths
 will
 will-change-[opacity,transform]
+willValidate
 window
 windowMockup
 windowed
@@ -5821,7 +5898,6 @@ wordmarkBlack
 wordmarkWhite
 words
 work
-working
 works
 workspace
 workspaceItem

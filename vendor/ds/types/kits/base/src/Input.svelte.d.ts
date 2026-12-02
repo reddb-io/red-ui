@@ -7,13 +7,8 @@ interface Props extends Omit<HTMLInputAttributes, "class" | "value" | "size"> {
     onvaluechange?: (value: HTMLInputAttributes["value"]) => void;
     /** The native input element, available for imperative focus or selection. */
     ref?: HTMLInputElement;
-    /**
-     * The control height step, matching Button's `size` (default `md`). A
-     * number is the deprecated native attribute; use `htmlSize` for it.
-     */
-    size?: InputSize | number | null;
-    /** Deprecated alias of `size` (ADR 0026), removed in the next month release. */
-    controlSize?: InputSize;
+    /** The control height step, matching Button's `size` (default `md`). */
+    size?: InputSize | null;
     /** The native `size` attribute: the visible width in characters. */
     htmlSize?: number;
     /** Extra classes, merged over the canonical appearance. */

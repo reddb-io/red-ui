@@ -26,12 +26,6 @@ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 DEST_DIR="$HERE/apps/desktop/src-tauri/binaries"
 
 # ── version pin ──────────────────────────────────────────────────────────────
-# WHY THIS PIN: v1.28.0 adds the private workspace-store protocol and native
-# transactional Vault used by this desktop host. Update
-# REDDB_VERSION when reddb ships a newer release that red-ui requires, then
-# confirm the new release has all required assets via:
-#   scripts/preflight-release-assets.sh
-REDDB_VERSION="${REDDB_VERSION:-v1.28.0}"
 REDDB_REPO="reddb-io/reddb"
 
 # ── target triple ────────────────────────────────────────────────────────────
@@ -49,6 +43,14 @@ if [ -z "$TRIPLE" ]; then
     *) echo "✗ cannot determine target triple; set TAURI_TARGET_TRIPLE" >&2; exit 1 ;;
   esac
 fi
+
+# Keep these pins in sync with scripts/preflight-release-assets.sh.
+# The 1.45.0 release publishes Linux and Windows binaries. The macOS
+# sidecar still uses the release with both slices for the universal bundle.
+case "$TRIPLE" in
+  *-apple-darwin) REDDB_VERSION="${REDDB_VERSION:-v1.28.0}" ;;
+  *) REDDB_VERSION="${REDBB_VERSION:-v1.45.0}" ;;
+esac
 
 # ── source-build path ────────────────────────────────────────────────────────
 if [[ "${1:-}" == "--source" ]]; then

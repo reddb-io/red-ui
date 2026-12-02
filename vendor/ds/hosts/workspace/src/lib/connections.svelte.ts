@@ -404,6 +404,8 @@ export function createConnections(services: ConnectionServices = {}) {
       return loading.active;
     }
     active = $state<ConnectionPreset>(PRESETS[1]);
+    /** Credential-free endpoint selected by the standalone browser connection flow. */
+    workspaceTarget = $state<string | null>(null);
     probe = $state<ProbeResult>({ reachable: false });
     history = $state<HistoryEntry[]>([]);
 
@@ -558,6 +560,7 @@ export function createConnections(services: ConnectionServices = {}) {
           const preset = makeCustomConnection(saved.target);
           if (saved.needsSignIn) {
             this.active = preset;
+            this.workspaceTarget = preset.url;
             this.probe = { reachable: false, error: SESSION_REJECTED };
           } else await this.tryConnect(preset, saved.token);
         } else await this.connectString(boot.target);
@@ -644,6 +647,7 @@ export function createConnections(services: ConnectionServices = {}) {
       const epoch = ++this.epoch;
       resume.clear();
       this.active = preset;
+      this.workspaceTarget = preset.url;
       this.#client = null;
       this.connected = false;
       this.#capabilities = { ...EMPTY_SERVER_CAPABILITIES };
@@ -729,6 +733,7 @@ export function createConnections(services: ConnectionServices = {}) {
       const profileId = selectedProfileId ?? (recovering ? saved?.profileId : undefined);
       if (!recovering) resume.clear();
       this.active = preset;
+      this.workspaceTarget = preset.url;
       this.#client = null;
       this.connected = false;
       // An explicit connect attempt means a target has been chosen — unblocks

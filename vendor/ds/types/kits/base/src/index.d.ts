@@ -39,7 +39,6 @@ export { default as ToggleButton } from "./ToggleButton.svelte";
 export { default as ToggleGroup } from "./ToggleGroup.svelte";
 export { default as Tooltip } from "./Tooltip.svelte";
 export { type Tone } from "./tone";
-export { warnDeprecated } from "./deprecation";
 /**
  * Every component this Kit ships, by component name.
  *
@@ -184,7 +183,7 @@ export declare const BASE_COMPONENT_PURPOSES: {
 };
 export { paginationWindow } from "./core/pagination";
 /** Components that compose another canonical Base component. */
-export declare const BASE_COMPOSITES: readonly ["Accordion", "AlertDialog", "AppearanceSwitch", "Avatar", "Breadcrumbs", "BrowserMockup", "BulletsSlide", "Calendar", "Card", "Carousel", "Checkbox", "CodeBlock", "Combobox", "ContentState", "DateField", "DatePicker", "DateRangeField", "DateRangePicker", "Drawer", "DropdownMenu", "Disclosure", "Field", "FigureSlide", "FileInput", "GridList", "InlineEdit", "ListContainer", "Navbar", "NavigationMenu", "Notification", "NumberField", "OneTimeCodeInput", "Pagination", "PhoneInput", "PhoneMockup", "Popover", "QuoteSlide", "RadialContent", "RadioGroup", "RangeCalendar", "Rating", "SearchSelect", "SecretValue", "SectionSlide", "Slider", "Statistic", "Steps", "Swap", "Switch", "Tabs", "TimeField", "TimeRangeField", "Timeline", "TitleSlide", "Toaster", "ToggleButton", "ToggleGroup", "TwoColumnSlide", "VoiceInput", "WindowMockup"];
+export declare const BASE_COMPOSITES: readonly ["Accordion", "AlertDialog", "AppearanceSwitch", "Avatar", "Breadcrumbs", "BrowserMockup", "BulletsSlide", "Calendar", "Card", "Carousel", "Checkbox", "CodeBlock", "Combobox", "ContentState", "DateField", "DatePicker", "DateRangeField", "DateRangePicker", "Drawer", "DropdownMenu", "Disclosure", "Field", "FigureSlide", "FileInput", "GridList", "InlineEdit", "ListContainer", "Navbar", "NavigationMenu", "Notification", "NumberField", "OneTimeCodeInput", "Pagination", "PhoneInput", "PhoneMockup", "Popover", "QuoteSlide", "RadialContent", "RadioGroup", "RangeCalendar", "Rating", "SearchSelect", "SecretValue", "SectionSlide", "Select", "Slider", "Statistic", "Steps", "Swap", "Switch", "Tabs", "TimeField", "TimeRangeField", "Timeline", "TitleSlide", "Toaster", "ToggleButton", "ToggleGroup", "TwoColumnSlide", "VoiceInput", "WindowMockup"];
 export type BaseCompositeName = (typeof BASE_COMPOSITES)[number];
 /** Components with no imports from another Kit component. */
 export type BasePrimitiveName = Exclude<BaseComponentName, BaseCompositeName>;

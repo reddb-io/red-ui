@@ -302,7 +302,8 @@
             "kits/base/src/empty-state.variants.ts",
             "kits/base/src/scroll-area.variants.ts",
             "kits/base/src/skeleton.variants.ts",
-            "kits/data/src/diff-explorer.variants.ts"
+            "kits/data/src/diff-explorer.variants.ts",
+            "kits/data/src/table-appearance.ts"
           ]
         },
         {
@@ -336,8 +337,7 @@
           "name": "--reddb-color-state-hover",
           "sources": [
             "kits/base/src/quiet-control.variants.ts",
-            "kits/data/react/src/DataTable.tsx",
-            "kits/data/src/DataTable.svelte"
+            "kits/data/src/table-appearance.ts"
           ]
         },
         {
@@ -357,8 +357,7 @@
           "sources": [
             "kits/base/src/pagination.variants.ts",
             "kits/base/src/quiet-control.variants.ts",
-            "kits/data/react/src/DataTable.tsx",
-            "kits/data/src/DataTable.svelte"
+            "kits/data/src/table-appearance.ts"
           ]
         },
         {
@@ -402,7 +401,8 @@
             "kits/base/src/pagination.variants.ts",
             "kits/base/src/quiet-control.variants.ts",
             "kits/data/react/src/DataTable.tsx",
-            "kits/data/src/DataTable.svelte"
+            "kits/data/src/DataTable.svelte",
+            "kits/data/src/table-appearance.ts"
           ]
         },
         {

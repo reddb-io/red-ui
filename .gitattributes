@@ -1,4 +1,4 @@
-vendor/ds/** -text
+vendor/ds/** -text whitespace=cr-at-eol
 apps/desktop-gpui/** text=auto eol=lf
 apps/desktop-gpui/vendor/design-system-gpui/** -text !eol whitespace=cr-at-eol,-blank-at-eol
 apps/desktop-gpui/reddb-patches/*.patch -text !eol whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab

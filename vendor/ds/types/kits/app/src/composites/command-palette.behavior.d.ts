@@ -4,7 +4,7 @@ export interface CommandPaletteCommand {
     id: string;
     /** Visible, searchable command name. */
     label: string;
-    /** Visible category heading; commands retain their order within each category. */
+    /** Visible category heading; ties retain their order within each category. */
     group?: string;
     /** Supporting, searchable explanation or destination. */
     description?: string;

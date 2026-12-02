@@ -44,7 +44,7 @@ export class WorkspaceMetadataStorage extends MemoryStorage {
     journal: KeyValueStorage;
     owns: (key: string) => boolean;
     accepts: (key: string, value: string) => boolean;
-    releaseJournalSpace?: () => void;
+    releaseJournalSpace?: (pendingKeys: string[]) => void;
     onState?: (state: PersistenceState, error: string | null) => void;
   }) {
     super();
@@ -155,7 +155,7 @@ export class WorkspaceMetadataStorage extends MemoryStorage {
     catch {
       // A large tab-only result cache must not displace document recovery.
       // Release only this workspace's result snapshot, never another profile.
-      try { this.options.releaseJournalSpace?.(); write(); return true; }
+      try { this.options.releaseJournalSpace?.(Object.keys(this.pending)); write(); return true; }
       catch {
         try { this.options.journal.removeItem(this.journalKey); } catch { /* Restricted storage. */ }
         return false;

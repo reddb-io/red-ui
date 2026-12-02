@@ -42,6 +42,78 @@ test('a clean launch shows a connection form without mounting collections, openi
   expect(fetcher).not.toHaveBeenCalled()
 })
 
+test('browser connection switches and reloads isolate SQL, results and staged changes by endpoint', async () => {
+  const storage = new MemoryStorage()
+  const resumeStorage = new MemoryStorage()
+  const first = 'https://first.db.test'
+  const second = 'https://second.db.test'
+  let pauseSecond: ReturnType<typeof deferred<Response>> | undefined
+  vi.stubGlobal('fetch', vi.fn(async (input: RequestInfo | URL) => {
+    const url = new URL(String(input))
+    if (url.origin === second && url.pathname === '/stats' && pauseSecond) return (await pauseSecond.promise).clone()
+    return Response.json({ collections: [], capabilities: [] })
+  }))
+  const create = () => createWorkspaceRuntime({ persistenceKey: 'default', surface: 'web', storage, resumeStorage })
+  const runtime = create()
+  const saved = runtime.tabs.open({ kind: 'query', label: 'Unassigned', key: 'Unassigned' }, true)
+  runtime.queryTabs.setSql(saved.id, 'SELECT unassigned')
+  runtime.workspaceSession.flush({
+    view: 'query', collection: null, subpage: null, tabs: runtime.tabs.tabs,
+    activeTabId: saved.id, queries: runtime.queryTabs.snapshot(runtime.tabs.tabs),
+  })
+  runtime.tabs.clear()
+  runtime.queryTabs.clear()
+  const target = render(runtime)
+  const waitForShell = () => vi.waitFor(() => expect(target.querySelector('[data-workspace-body]')).not.toBeNull())
+
+  expect(await runtime.connection.connectString(first)).toBe(true)
+  await waitForShell()
+  const firstTab = runtime.tabs.active!
+  expect(runtime.queryTabs.get(firstTab.id)?.sql).toBe('')
+  runtime.queryTabs.setSql(firstTab.id, 'SELECT first_only')
+  runtime.queryTabs.get(firstTab.id)!.result = {
+    ok: true, query: 'SELECT first_only', record_count: 1,
+    result: { columns: ['first_only'], records: [{ values: { first_only: 1 } }] },
+  }
+  runtime.pendingChanges.stage('items', 1, 'name', 'before', 'first')
+  flushSync()
+
+  pauseSecond = deferred<Response>()
+  const switching = runtime.connection.connectString(second)
+  flushSync()
+  expect(target.querySelector('[data-workspace-body]')).toBeNull()
+  expect(runtime.pendingChanges.count).toBe(0)
+  pauseSecond.resolve(Response.json({ collections: [], capabilities: [] }))
+  expect(await switching).toBe(true)
+  pauseSecond = undefined
+  await waitForShell()
+  expect(runtime.tabs.tabs.some(tab => tab.id === firstTab.id)).toBe(false)
+  expect(runtime.queryTabs.get(firstTab.id)).toBeUndefined()
+  const secondTab = runtime.tabs.open({ kind: 'query', label: 'Second SQL', key: 'Second SQL' }, true)
+  runtime.queryTabs.setSql(secondTab.id, 'SELECT second_only')
+  flushSync()
+
+  expect(await runtime.connection.connectString(first)).toBe(true)
+  await waitForShell()
+  expect(runtime.queryTabs.get(firstTab.id)?.sql).toBe('SELECT first_only')
+  expect(runtime.queryTabs.get(firstTab.id)?.result?.result.records).toHaveLength(1)
+  expect(runtime.queryTabs.get(secondTab.id)).toBeUndefined()
+  expect(runtime.pendingChanges.count).toBe(1)
+  const root = roots.pop()!
+  await unmount(root)
+  const reopened = create()
+  const reopenedTarget = render(reopened)
+  await vi.waitFor(() => expect(reopenedTarget.querySelector('[data-workspace-body]')).not.toBeNull())
+  expect(reopened.queryTabs.get(firstTab.id)?.sql).toBe('SELECT first_only')
+  expect(reopened.queryTabs.get(secondTab.id)).toBeUndefined()
+
+  expect(await reopened.connection.connectString(second)).toBe(true)
+  await vi.waitFor(() => expect(reopenedTarget.querySelector('[data-workspace-body]')).not.toBeNull())
+  expect(reopened.queryTabs.get(secondTab.id)?.sql).toBe('SELECT second_only')
+  expect(reopened.queryTabs.get(firstTab.id)).toBeUndefined()
+  expect(storage.getItem('red-ui-workspace-session')).toContain('SELECT unassigned')
+})
+
 test('a resolved connection waits for local documents before mounting the connected workspace', async () => {
   const saved = deferred<Record<string,string>>()
   const persistence = {read: () => saved.promise, commit: vi.fn(async () => {}),
