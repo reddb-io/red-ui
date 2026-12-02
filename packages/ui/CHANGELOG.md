@@ -1,5 +1,17 @@
 # @reddb-io/ui
 
+## 0.8.10
+
+### Patch Changes
+
+- 303b5d3: Adopt Design System 2026.11.38. The workspace uses the shared application Navbar and the vendored RedDB adapter preserves the database unavailable message during sign-in.
+- 52e0f2d: Isolate query drafts, results, tabs and pending edits by database in the local workspace. Switching databases opens the workspace for that connection. Refreshing restores its saved drafts without rerunning SQL.
+
+  The desktop release uses the RedDB 1.45.0 sidecar on Windows and Linux.
+
+- Updated dependencies [303b5d3]
+  - @reddb-io/ui-mcp@0.8.10
+
 ## 0.8.9
 
 ### Patch Changes

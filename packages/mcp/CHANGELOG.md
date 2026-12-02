@@ -1,5 +1,11 @@
 # @reddb-io/ui-mcp
 
+## 0.8.10
+
+### Patch Changes
+
+- 303b5d3: Adopt Design System 2026.11.38. The workspace uses the shared application Navbar and the vendored RedDB adapter preserves the database unavailable message during sign-in.
+
 ## 0.8.9
 
 ### Patch Changes
