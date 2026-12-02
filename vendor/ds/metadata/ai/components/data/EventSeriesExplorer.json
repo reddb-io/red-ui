@@ -326,7 +326,8 @@
             "kits/data/src/chart-layout.variants.ts",
             "kits/data/src/chart.ts",
             "kits/data/src/chart.variants.ts",
-            "kits/data/src/diff-explorer.variants.ts"
+            "kits/data/src/diff-explorer.variants.ts",
+            "kits/data/src/table-appearance.ts"
           ]
         },
         {
@@ -398,8 +399,7 @@
           "name": "--reddb-color-state-hover",
           "sources": [
             "kits/base/src/quiet-control.variants.ts",
-            "kits/data/react/src/DataTable.tsx",
-            "kits/data/src/DataTable.svelte"
+            "kits/data/src/table-appearance.ts"
           ]
         },
         {
@@ -419,8 +419,7 @@
           "sources": [
             "kits/base/src/pagination.variants.ts",
             "kits/base/src/quiet-control.variants.ts",
-            "kits/data/react/src/DataTable.tsx",
-            "kits/data/src/DataTable.svelte"
+            "kits/data/src/table-appearance.ts"
           ]
         },
         {
@@ -466,7 +465,8 @@
             "kits/data/react/src/DataTable.tsx",
             "kits/data/react/src/TimeSeries.tsx",
             "kits/data/src/DataTable.svelte",
-            "kits/data/src/TimeSeries.svelte"
+            "kits/data/src/TimeSeries.svelte",
+            "kits/data/src/table-appearance.ts"
           ]
         },
         {

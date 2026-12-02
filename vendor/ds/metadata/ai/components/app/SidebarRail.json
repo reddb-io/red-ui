@@ -395,12 +395,6 @@
           ]
         },
         {
-          "name": "--reddb-radius-none",
-          "sources": [
-            "kits/app/src/composites/sidebar-rail.variants.ts"
-          ]
-        },
-        {
           "name": "--reddb-shadow-elevation-overlay",
           "sources": [
             "kits/base/src/tooltip.variants.ts"
@@ -415,7 +409,6 @@
         {
           "name": "--reddb-spatial-control-height-lg",
           "sources": [
-            "kits/app/src/composites/sidebar-rail.variants.ts",
             "kits/base/src/button.variants.ts"
           ]
         },
@@ -445,6 +438,7 @@
           "name": "--reddb-spatial-gap-sm",
           "sources": [
             "kits/app/src/composites/sidebar-rail.variants.ts",
+            "kits/app/src/core/sidebar-rail-sizing.ts",
             "kits/base/src/divider.variants.ts"
           ]
         },

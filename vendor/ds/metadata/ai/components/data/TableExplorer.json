@@ -303,7 +303,8 @@
             "kits/base/src/empty-state.variants.ts",
             "kits/base/src/scroll-area.variants.ts",
             "kits/base/src/skeleton.variants.ts",
-            "kits/data/src/diff-explorer.variants.ts"
+            "kits/data/src/diff-explorer.variants.ts",
+            "kits/data/src/table-appearance.ts"
           ]
         },
         {
@@ -338,8 +339,7 @@
           "name": "--reddb-color-state-hover",
           "sources": [
             "kits/base/src/quiet-control.variants.ts",
-            "kits/data/react/src/DataTable.tsx",
-            "kits/data/src/DataTable.svelte"
+            "kits/data/src/table-appearance.ts"
           ]
         },
         {
@@ -360,8 +360,7 @@
             "kits/base/src/pagination.variants.ts",
             "kits/base/src/quiet-control.variants.ts",
             "kits/base/src/toggle-button.variants.ts",
-            "kits/data/react/src/DataTable.tsx",
-            "kits/data/src/DataTable.svelte"
+            "kits/data/src/table-appearance.ts"
           ]
         },
         {
@@ -408,7 +407,8 @@
             "kits/base/src/quiet-control.variants.ts",
             "kits/base/src/toggle-button.variants.ts",
             "kits/data/react/src/DataTable.tsx",
-            "kits/data/src/DataTable.svelte"
+            "kits/data/src/DataTable.svelte",
+            "kits/data/src/table-appearance.ts"
           ]
         },
         {
@@ -863,7 +863,7 @@
           "source": "kits/data/src/table.ts"
         },
         {
-          "declaration": "export interface TableColumn<Row extends TableRow = TableRow> {\n  /** Stable property key used to read this column from a row. */\n  key: keyof Row & string;\n  /** Visible column heading. */\n  header: string;\n  /** Include this column in the sort cycle. */\n  sortable?: boolean;\n  /** Include a text field for this column in the filter row. */\n  filterable?: boolean;\n  /** Example query shown in this column's empty filter field. */\n  filterPlaceholder?: string;\n  /** Inline alignment. `end` also sets tabular numerals, for quantities that compare by column. */\n  align?: TableColumnAlign;\n  /** Allow this column to enter edit mode when the Table has editing capability. */\n  editable?: boolean;\n  /** Caller-owned comparison for values in this column. */\n  compare?: (left: unknown, right: unknown, leftRow: Row, rightRow: Row) => number;\n  /** Caller-owned filter predicate. The query has already been trimmed. */\n  filter?: (value: unknown, query: string, row: Row) => boolean;\n  /** Convert an editor's text back to the row's value type. */\n  parse?: (input: string, previous: unknown, row: Row) => unknown;\n  /** Format a value for read-only display and the initial editor text. */\n  format?: (value: unknown, row: Row) => string;\n}",
+          "declaration": "export interface TableColumn<Row extends TableRow = TableRow> {\n  /** Stable property key used to read this column from a row. */\n  key: keyof Row & string;\n  /** Visible column heading. */\n  header: string;\n  /** Include this column in the sort cycle. */\n  sortable?: boolean;\n  /** Server sort field for this column. Defaults to key. */\n  sortField?: string;\n  /** Server filter field for this column. Defaults to key. */\n  filterField?: string;\n  /** Include a text field for this column in the filter row. */\n  filterable?: boolean;\n  /** Example query shown in this column's empty filter field. */\n  filterPlaceholder?: string;\n  /** Inline alignment. `end` also sets tabular numerals, for quantities that compare by column. */\n  align?: TableColumnAlign;\n  /** Allow this column to enter edit mode when the Table has editing capability. */\n  editable?: boolean;\n  /** Caller-owned comparison for values in this column. */\n  compare?: (left: unknown, right: unknown, leftRow: Row, rightRow: Row) => number;\n  /** Caller-owned filter predicate. The query has already been trimmed. */\n  filter?: (value: unknown, query: string, row: Row) => boolean;\n  /** Convert an editor's text back to the row's value type. */\n  parse?: (input: string, previous: unknown, row: Row) => unknown;\n  /** Format a value for read-only display and the initial editor text. */\n  format?: (value: unknown, row: Row) => string;\n}",
           "name": "TableColumn",
           "source": "kits/data/src/table.ts"
         },
@@ -992,12 +992,6 @@
               "name": "context",
               "required": false,
               "type": "string"
-            },
-            {
-              "description": "Query error, distinguished from an empty result; a non-empty value shows as `state=\"error\"` with this message.",
-              "name": "error",
-              "required": false,
-              "type": "string | null"
             },
             {
               "default": "false",
@@ -1169,17 +1163,6 @@
         "name": "context",
         "required": false,
         "type": "string"
-      },
-      {
-        "bindable": false,
-        "deprecated": {
-          "note": "Use `errorMessage` with `state=\"error\"` (ADR 0056); removed next release.",
-          "replacement": "errorMessage"
-        },
-        "description": "Query error, distinguished from an empty result; a non-empty value shows as `state=\"error\"` with this message.",
-        "name": "error",
-        "required": false,
-        "type": "string | null"
       },
       {
         "bindable": false,

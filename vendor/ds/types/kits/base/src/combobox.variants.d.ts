@@ -4,6 +4,10 @@ export interface ComboboxOption {
     value: string;
     /** Visible text and the text matched by typeahead filtering. */
     label: string;
+    /** Supporting text included in local search. */
+    description?: string;
+    /** Search aliases, including abbreviations and internal codes. */
+    keywords?: readonly string[];
     /** Removes only this option from interaction and selection. */
     disabled?: boolean;
 }

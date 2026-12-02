@@ -15,9 +15,6 @@ export interface TableExplorerContract extends CollectionStateContract {
     total?: number;
     /** Optional dataset name. */
     context?: string;
-    /** Query error, distinguished from an empty result; a non-empty value shows as `state="error"` with this message.
-     * @deprecated Use `errorMessage` with `state="error"` (ADR 0056); removed next release. */
-    error?: string | null;
     /** Whether each source cell can be edited. */
     editable?: boolean | ((row: TableRow, column: TableColumn) => boolean);
     /** Staged cells keyed by source identity. */

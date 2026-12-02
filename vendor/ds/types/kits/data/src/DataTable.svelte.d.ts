@@ -1,12 +1,14 @@
-export { applyChanges, filterRows, paginateRows, sortRows, stageChange, valueWithChanges, virtualWindow, } from "./table";
-export type { PaginatedRows, PaginationOptions, SortDirection, TableActionsContext, TableCellContext, TableChange, TableColumn, TableColumnAlign, TableFilters, TableRow, TableRowKey, TableSort, VirtualWindow, VirtualWindowOptions, } from "./table";
+export { applyChanges, initialTableSort, configureTableColumns, tableQueryField, filterRows, paginateRows, sortRows, stageChange, valueWithChanges, virtualWindow, } from "./table";
+export type { PaginatedRows, PaginationOptions, SortDirection, TableActionsContext, TableCellContext, TableChange, TableColumn, TableColumnAlign, TableFilters, TableRow, TableRowKey, TableQuery, TableSort, VirtualWindow, VirtualWindowOptions, } from "./table";
 import type { TableContract } from "./core/contracts/table";
 import { type Snippet } from "svelte";
-import { type TableActionsContext, type TableCellContext, type TableChange, type TableFilters, type TableRow, type TableRowKey, type TableSort } from "./table";
+import { type TableActionsContext, type TableCellContext, type TableChange, type TableFilters, type TableRow, type TableRowKey, type TableQuery, type TableSort } from "./table";
 interface Props extends TableContract {
     /** Receives a complete immutable staged change-set after each edit. */
     onchangeschange?: (changes: readonly TableChange[]) => void;
-    /** Reports the sort after a sortable header cycles it. */
+    /** Reports the complete requested query, including configured API field names in server mode. */
+    onquerychange?: (query: TableQuery) => void;
+    /** Reports the sort order. */
     onsortchange?: (sort: TableSort | null) => void;
     /** Reports every column filter after one changes. */
     onfilterschange?: (filters: TableFilters) => void;

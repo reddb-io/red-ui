@@ -149,13 +149,54 @@ continues to determine whether a delta means improvement or regression.
 filters, pagination, fixed-row virtualization, column visibility, and roving
 keyboard cell focus are local view state. Set `editable` to opt into the
 columns marked `editable: true`; each edit stages an immutable `TableChange[]`
-through `onChanges`. The component never commits data or creates a store — the
+through `onchangeschange` (Svelte) or `onChangesChange` (React). The component never commits data or creates a store — the
 consumer can inspect, discard, or materialize the change-set with
 `applyChanges`.
 
 The named helpers exported beside the component are pure and have no render or
 DOM dependency: `sortRows`, `filterRows`, `paginateRows`, `virtualWindow`,
 `stageChange`, `valueWithChanges`, and `applyChanges`.
+
+Pass `striped` for alternating body rows. With a full collection, `pageSize` limits the
+display after filtering and sorting. With a server, pass its current `rows`, filtered
+`totalRows`, and a stable `rowKey`. The table displays the supplied order. Every navigation,
+sort or filter action emits one complete `TableQuery` through `onQueryChange` (React) or
+`onquerychange` (Svelte). Sorting and filtering request page one.
+
+Use local column keys for the optional `sortableFields`, `filterableFields` and `columnOrder`
+arrays. A supplied capability list replaces its per-column flags. An empty list disables all
+controls for that capability. Listed columns appear first, followed by unlisted columns in
+declaration order. Unknown and repeated order keys are ignored.
+
+For example, `columnOrder={["customerName", "createdAt"]}` displays the customer first.
+With `sortableFields={["customerName", "createdAt"]}`, `filterableFields={["customerName"]}`
+and `defaultSort={{ key: "createdAt", direction: "descending" }}`, the grid opens newest first
+and the user can subsequently sort by either heading. In server mode, supply the first page
+in that order. Subsequent query events use the configured API field. For externally controlled
+ordering use `sort` and handle changes in the application.
+
+A column such as `{ key: "customerName", header: "Cliente", sortable: true, sortField:
+"customer_name", filterable: true, filterField: "customer_search" }` reads the display
+value from `customerName`. The two optional server fields default to `key`.
+The app maps query parameters to its endpoint, fetches the initial page, and applies
+only the latest response. For an offset-based endpoint, for example:
+
+```ts
+function customerParams(query: TableQuery) {
+  const params = new URLSearchParams({
+    offset: String((query.page - 1) * query.pageSize),
+    limit: String(query.pageSize),
+  });
+  if (query.sort) {
+    params.set("order_by", query.sort.key);
+    params.set("direction", query.sort.direction === "ascending" ? "asc" : "desc");
+  }
+  for (const [field, value] of Object.entries(query.filters)) {
+    if (value) params.set(`filter[${field}]`, value);
+  }
+  return params;
+}
+```
 
 ## TreeView
 

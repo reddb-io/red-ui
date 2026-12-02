@@ -247,21 +247,10 @@
               "type": "ComponentPropsWithRef<\"input\">[\"value\"] | null"
             },
             {
-              "description": "The control height step, matching Button's `size` (default `md`). A number is the deprecated native attribute; use `htmlSize` for it.",
+              "description": "The control height step, matching Button's `size` (default `md`).",
               "name": "size",
               "required": false,
-              "type": "InputSize | number | null",
-              "vocabulary": [
-                "sm",
-                "md",
-                "lg"
-              ]
-            },
-            {
-              "description": "Deprecated alias of `size` (ADR 0026), removed in the next month release.",
-              "name": "controlSize",
-              "required": false,
-              "type": "InputSize",
+              "type": "InputSize | null",
               "vocabulary": [
                 "sm",
                 "md",
@@ -331,22 +320,10 @@
       },
       {
         "bindable": false,
-        "description": "The control height step, matching Button's `size` (default `md`). A number is the deprecated native attribute; use `htmlSize` for it.",
+        "description": "The control height step, matching Button's `size` (default `md`).",
         "name": "size",
         "required": false,
-        "type": "InputSize | number | null",
-        "vocabulary": [
-          "sm",
-          "md",
-          "lg"
-        ]
-      },
-      {
-        "bindable": false,
-        "description": "Deprecated alias of `size` (ADR 0026), removed in the next month release.",
-        "name": "controlSize",
-        "required": false,
-        "type": "InputSize",
+        "type": "InputSize | null",
         "vocabulary": [
           "sm",
           "md",

@@ -6,6 +6,13 @@ export interface TableSort {
     key: string;
     direction: SortDirection;
 }
+/** Complete query emitted for each page, sort or filter interaction. Pages start at one. */
+export interface TableQuery {
+    page: number;
+    pageSize: number;
+    sort: TableSort | null;
+    filters: TableFilters;
+}
 export type TableColumnAlign = "start" | "end";
 /** What a caller-owned `cell` snippet receives for one read-only body cell. */
 export interface TableCellContext<Row extends TableRow = TableRow> {
@@ -18,7 +25,7 @@ export interface TableCellContext<Row extends TableRow = TableRow> {
 }
 /** Read-only state supplied to caller-owned Table toolbar actions. */
 export interface TableActionsContext {
-    /** All filtered and sorted source rows, across pages; staged edits are supplied in changes. */
+    /** Locally, all matching rows across pages. In server mode, only the supplied page. Staged edits are supplied in changes. */
     rows: readonly TableRow[];
     /** Source rows on the current page, including virtualized rows outside the viewport. */
     pageRows: readonly TableRow[];
@@ -38,6 +45,10 @@ export interface TableColumn<Row extends TableRow = TableRow> {
     header: string;
     /** Include this column in the sort cycle. */
     sortable?: boolean;
+    /** Server sort field for this column. Defaults to key. */
+    sortField?: string;
+    /** Server filter field for this column. Defaults to key. */
+    filterField?: string;
     /** Include a text field for this column in the filter row. */
     filterable?: boolean;
     /** Example query shown in this column's empty filter field. */
@@ -55,6 +66,12 @@ export interface TableColumn<Row extends TableRow = TableRow> {
     /** Format a value for read-only display and the initial editor text. */
     format?: (value: unknown, row: Row) => string;
 }
+/** Apply table-wide controls by local column key, leaving the source model untouched. */
+export declare function configureTableColumns(columns: readonly TableColumn[], sortableFields?: readonly string[], filterableFields?: readonly string[], columnOrder?: readonly string[]): readonly TableColumn[];
+/** Resolve the field used in a local or server-side query. */
+export declare function tableQueryField(column: TableColumn, operation: "sort" | "filter", remote: boolean): string;
+/** Translate an uncontrolled initial sort from the local column key to the active query field. */
+export declare function initialTableSort(columns: readonly TableColumn[], sort: TableSort | undefined, remote: boolean): TableSort | null;
 export type TableFilters = Readonly<Record<string, string | undefined>>;
 export interface PaginationOptions {
     /** One-based requested page. Out-of-range values are clamped. */
@@ -99,7 +116,7 @@ export declare function sortRows<Row extends TableRow>(rows: readonly Row[], col
 /** Apply every non-empty column query with AND semantics without mutating rows. */
 export declare function filterRows<Row extends TableRow>(rows: readonly Row[], columns: readonly TableColumn<Row>[], filters: TableFilters | null | undefined): readonly Row[];
 /** Slice a one-based page and report the clamped paging state. */
-export declare function paginateRows<Row>(rows: readonly Row[], options: PaginationOptions): PaginatedRows<Row>;
+export declare function paginateRows<Row>(rows: readonly Row[], options: PaginationOptions, totalRows?: number): PaginatedRows<Row>;
 /** Compute an overscanned fixed-height window; the returned end is exclusive. */
 export declare function virtualWindow<Row>(rows: readonly Row[], options: VirtualWindowOptions): VirtualWindow<Row>;
 /**

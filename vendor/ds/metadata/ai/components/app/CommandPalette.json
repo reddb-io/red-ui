@@ -588,7 +588,12 @@
       ],
       "types": [
         {
-          "declaration": "/** One caller-owned command offered by the global command search. */\nexport interface CommandPaletteCommand {\n  /** Stable identity returned when the command is selected. */\n  id: string;\n  /** Visible, searchable command name. */\n  label: string;\n  /** Visible category heading; commands retain their order within each category. */\n  group?: string;\n  /** Supporting, searchable explanation or destination. */\n  description?: string;\n  /** Visual shortcut reference; registration remains caller-owned. */\n  shortcut?: readonly string[];\n  /** Additional search terms, never rendered as labels. */\n  keywords?: readonly string[];\n  /** Removes only this command from interaction and selection. */\n  disabled?: boolean;\n  /** Caller-owned business action. */\n  onselect?: () => void;\n}",
+          "declaration": "/** A consumer-provided search request. Use the signal to cancel superseded requests. */\nexport type CollectionSearch<Item> = (query: string, signal: AbortSignal) => Promise<readonly Item[]>;",
+          "name": "CollectionSearch",
+          "source": "kits/base/src/core/choice-search.ts"
+        },
+        {
+          "declaration": "/** One caller-owned command offered by the global command search. */\nexport interface CommandPaletteCommand {\n  /** Stable identity returned when the command is selected. */\n  id: string;\n  /** Visible, searchable command name. */\n  label: string;\n  /** Visible category heading; ties retain their order within each category. */\n  group?: string;\n  /** Supporting, searchable explanation or destination. */\n  description?: string;\n  /** Visual shortcut reference; registration remains caller-owned. */\n  shortcut?: readonly string[];\n  /** Additional search terms, never rendered as labels. */\n  keywords?: readonly string[];\n  /** Removes only this command from interaction and selection. */\n  disabled?: boolean;\n  /** Caller-owned business action. */\n  onselect?: () => void;\n}",
           "name": "CommandPaletteCommand",
           "source": "kits/app/src/composites/command-palette.behavior.ts"
         }
@@ -665,6 +670,12 @@
               "name": "commands",
               "required": false,
               "type": "readonly CommandPaletteCommand[]"
+            },
+            {
+              "description": "Optional remote source of commands in relevance order. Bind actions in the application.",
+              "name": "searchCommands",
+              "required": false,
+              "type": "CollectionSearch<CommandPaletteCommand>"
             },
             {
               "default": "false",
@@ -801,6 +812,13 @@
         "name": "commands",
         "required": false,
         "type": "readonly CommandPaletteCommand[]"
+      },
+      {
+        "bindable": false,
+        "description": "Optional remote source of commands in relevance order. Bind actions in the application.",
+        "name": "searchCommands",
+        "required": false,
+        "type": "CollectionSearch<CommandPaletteCommand>"
       },
       {
         "bindable": true,

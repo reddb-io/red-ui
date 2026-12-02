@@ -102,11 +102,11 @@
     }
   }
 
-  function applySnapshot(snap: WorkspaceSnapshot): void {
+  function applySnapshot(snap: WorkspaceSnapshot, preserveRoute = true): void {
     queryTabs.restore(snap.queries, snap.tabs)
     tabs.hydrate(snap.tabs, snap.activeTabId)
     // A direct URL remains authoritative; a bare launch restores the last view.
-    if (workspace.persistenceKey === 'default' && router.path !== '/') return
+    if (preserveRoute && workspace.persistenceKey === 'default' && router.path !== '/') return
     router.go(
       snap.collection
         ? { view: 'collection', collection: snap.collection, subpage: snap.subpage ?? 'table' }
@@ -119,24 +119,52 @@
   let restored = $state(false)
   let bootstrapResolved = $state(false)
   let enteredWorkspace = $state(false)
+  const documentSessions = workspace.documentSessions
+  let activeTarget = $state<string | null>(null)
+  let offlineTarget = $state<string | null>(null)
+  let documentSession = documentSessions ? null : workspaceSession
+  const selectedTarget = () => connection.workspaceTarget ?? offlineTarget
+  const scopeCurrent = () => !documentSessions || activeTarget === selectedTarget()
 
   // Enter data surfaces only after local recovery and a successful connection.
-  // Once entered, preserve open editors through switches and network loss.
-  $effect(() => { if (restored && bootstrapResolved && connection.connected && !connection.connecting) enteredWorkspace = true })
+  // Network loss leaves the currently selected database's editors available.
+  $effect(() => {
+    if (!restored || !bootstrapResolved || !scopeCurrent() || !connection.connected || connection.connecting) return
+    if (documentSessions && activeTarget) documentSessions.remember(activeTarget)
+    enteredWorkspace = true
+  })
+  $effect.pre(() => {
+    if (!documentSessions || !restored || !bootstrapResolved) return
+    const target = selectedTarget()
+    if (!target || target === activeTarget) return
+    untrack(() => {
+      const firstTarget = activeTarget === null
+      flushDocuments()
+      documentSession?.dispose()
+      documentSession = documentSessions.forTarget(target)
+      pendingChanges.useScope(target)
+      pendingOpen = false
+      enteredWorkspace = false
+      lastView = null
+      lastCollectionKey = null
+      const snap = documentSession.restore()
+      if (snap) restoreDocuments(snap, firstTarget)
+      else {
+        queryTabs.restore(undefined, [])
+        tabs.clear()
+        if (!firstTarget) router.go({ view: 'collections' }, undefined, true)
+      }
+      activeTarget = target
+    })
+  })
   $effect(() => {
     // Unlocking the Vault can make the explicitly associated password available.
     if (bootstrapResolved && !secureStore.locked && !connection.connected && !connection.connecting)
       untrack(() => void connection.renewSavedSession())
   })
-  onMount(() => {
-    // Restore documents before any route effect can mint an empty query tab.
-    void workspace.ready.then(() => {
-    if (workspace.session.disposed) return
-    const snap = workspaceSession.restore()
-    if (snap) {
-      applySnapshot(snap)
-      // A reload of the same route must retain the selected result document,
-      // even when that document is a query in the collections workspace.
+  function restoreDocuments(snap: WorkspaceSnapshot, preserveRoute: boolean) {
+    applySnapshot(snap, preserveRoute)
+    // Keep the selected result document when it already owns the restored route.
     const active = snap.tabs.find(tab => tab.id === snap.activeTabId)
     const activeOwnsRoute = router.view === 'query'
       ? active?.kind === 'query'
@@ -144,11 +172,20 @@
         ? active?.kind === 'collection' && active.key === router.collection
         : true
     if (activeOwnsRoute && router.view === snap.view && router.collection === snap.collection && router.subpage === snap.subpage) {
-        lastView = router.view
-        lastCollectionKey = router.collection ? `${router.collection}::${router.subpage ?? ''}` : null
-      }
+      lastView = router.view
+      lastCollectionKey = router.collection ? `${router.collection}::${router.subpage ?? ''}` : null
     }
-    restored = true
+  }
+  onMount(() => {
+    // Restore documents before any route effect can mint an empty query tab.
+    void workspace.ready.then(() => {
+      if (workspace.session.disposed) return
+      if (documentSessions) offlineTarget = documentSessions.lastTarget()
+      else {
+        const snap = documentSession?.restore()
+        if (snap) restoreDocuments(snap, true)
+      }
+      restored = true
     })
     if (workspace.injected) {
       // Host-injected provider (#33): adopt its authenticated connection.
@@ -175,8 +212,13 @@
   let pendingOpen = $state(false)
   let shell = $state<HTMLDivElement>()
 
+  function flushDocuments() {
+    if (enteredWorkspace && restored) documentSession?.flush(buildSnapshot())
+  }
+
   onDestroy(() => {
-    if (enteredWorkspace && restored) workspaceSession.flush(buildSnapshot())
+    flushDocuments()
+    if (documentSessions) documentSession?.dispose()
     workspace.dispose()
   })
 
@@ -245,16 +287,24 @@
   // underlying client changes (connect / disconnect / switch).
   $effect(() => {
     const client = connection.client
-    if (!client) {
+    if (!client || (documentSessions && (!scopeCurrent() || !connection.connected || connection.connecting))) {
       pendingChanges.setExecutor(null)
       queryTabs.setExecutor(null)
       return
     }
-    queryTabs.setExecutor((sql, options) =>
-      runQueryPreferStream(client, sql, options)
-    )
-    pendingChanges.setExecutor(async (changes) =>
-      Promise.all(
+    const target = activeTarget
+    function assertCurrentConnection() {
+      if (documentSessions && (connection.workspaceTarget !== target || connection.client !== client || !connection.connected || connection.connecting)) {
+        throw new Error('The database connection changed.')
+      }
+    }
+    queryTabs.setExecutor(async (sql, options) => {
+      assertCurrentConnection()
+      return runQueryPreferStream(client, sql, options)
+    })
+    pendingChanges.setExecutor(async (changes) => {
+      assertCurrentConnection()
+      return Promise.all(
         changes.map(async (c): Promise<CommitOutcome> => {
           try {
             const r = await client.query(buildUpdateSql(c))
@@ -264,8 +314,8 @@
             return { id: c.id, ok: false, error: (e as Error).message }
           }
         }),
-      ),
-    )
+      )
+    })
   })
 
   const REFRESH_MS = 30_000
@@ -314,15 +364,15 @@
   // Autosave: debounce-schedule a snapshot on every router/tab state change.
   // Entered workspaces alone may autosave; startup must not replace recovered documents.
   $effect(() => {
-    if (!enteredWorkspace || !restored) return
+    if (!enteredWorkspace || !restored || !scopeCurrent()) return
     const snap = buildSnapshot()
-    workspaceSession.schedule(snap)
+    documentSession?.schedule(snap)
   })
 
   // Flush immediately on page hide / window blur so an edit made
   // right before closing is never lost to the debounce window.
   onMount(() => {
-    const flush = () => { if (enteredWorkspace && restored) workspaceSession.flush(buildSnapshot()) }
+    const flush = () => { if (scopeCurrent()) flushDocuments() }
     document.addEventListener('visibilitychange', flush)
     window.addEventListener('blur', flush)
     window.addEventListener('pagehide', flush)
@@ -346,7 +396,7 @@
     void import('@tauri-apps/api/event')
       .then(({ listen }) =>
         listen<void>('close-request', async () => {
-          if (enteredWorkspace && restored) workspaceSession.flush(buildSnapshot())
+          flushDocuments()
           try { await workspace.flushPersistence() } catch { /* The metadata recovery journal is retained. */ }
           const { getCurrentWindow } = await import('@tauri-apps/api/window')
           await getCurrentWindow().destroy()
@@ -384,17 +434,20 @@
     }
 
     const client = connection.client
+    const target = activeTarget
     if (!client) {
       if (!subpage) router.go({ view: 'collection', collection: name, subpage: 'table' }, undefined, true)
       return
     }
     try {
       const cap = await detectCapability(client, name)
+      if (documentSessions && (activeTarget !== target || connection.workspaceTarget !== target || connection.client !== client)) return
       const t = tabs.tabs.find((x) => x.kind === 'collection' && x.key === name)
       const resolved = subpage ?? defaultSubpage(cap)
       if (t) tabs.tabs = tabs.tabs.map((x) => (x === t ? { ...x, capability: cap, subpage: resolved } : x))
       if (!subpage) router.go({ view: 'collection', collection: name, subpage: resolved }, undefined, true)
     } catch {
+      if (documentSessions && (activeTarget !== target || connection.workspaceTarget !== target || connection.client !== client)) return
       // Detection failure is non-fatal — table stays the baseline.
       if (!subpage) router.go({ view: 'collection', collection: name, subpage: 'table' }, undefined, true)
     }
@@ -405,7 +458,7 @@
   let lastView: View | null = null
   let lastCollectionKey: string | null = null
   $effect(() => {
-    if (!restored || !enteredWorkspace) return
+    if (!restored || !enteredWorkspace || !scopeCurrent()) return
     const view = router.view
     const collection = router.collection
     const subpage = router.subpage
@@ -438,7 +491,8 @@
   aria-label={workspace.persistenceKey === 'default' ? undefined : (label ?? `${connection.active.label} workspace`)}
   class={`relative isolate h-full bg-background text-foreground ${workspace.persistenceKey === 'default' ? 'min-h-screen' : 'min-h-[720px]'}`} tabindex="-1">
 <BitsConfig defaultPortalTo={injectedPortalTarget ?? portalTarget}>
-{#if enteredWorkspace}
+{#if enteredWorkspace && scopeCurrent()}
+  {#key activeTarget}
   <div bind:this={shell} class="app relative grid min-w-0 grid-cols-[minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)_auto_auto] h-screen">
     <GlobalProgressBar />
     <Topbar {showConnect} {showLogo} showStatus />
@@ -453,6 +507,7 @@
     <MasterPasswordDialog />
     <PendingChangesPanel open={pendingOpen} onClose={closePending} />
   </div>
+  {/key}
   {:else}
     <div class="flex h-full min-h-[inherit] flex-col bg-background">
       <Topbar showConnect={false} showCommands={false} {showLogo} />

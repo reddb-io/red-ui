@@ -1,3 +1,4 @@
+import type { CollectionSearch } from "@reddb-io/design-system/base/interaction";
 import type { CommandPaletteCommand } from "../../composites/command-palette.behavior";
 /** Portable CommandPalette properties shared by native adapters. */
 export interface CommandPaletteContract {
@@ -15,6 +16,8 @@ export interface CommandPaletteContract {
     label: string;
     /** Caller-owned command names and business actions. */
     commands?: readonly CommandPaletteCommand[];
+    /** Optional remote source of commands in relevance order. Bind actions in the application. */
+    searchCommands?: CollectionSearch<CommandPaletteCommand>;
     /** Whether the palette is open: `bind:open` (ADR 0026). */
     open?: boolean;
     /** Disables the trigger Button, so the palette cannot be opened. Defaults to `false`. */

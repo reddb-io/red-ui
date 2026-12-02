@@ -1,12 +1,5 @@
-import type { ComboboxOption } from "./combobox.variants";
-export interface SearchSelectOption extends ComboboxOption {
-    /** Supporting text shown beneath the option label and included in search. */
-    description?: string;
-    /** Additional caller-owned search terms, such as codes or aliases. */
-    keywords?: readonly string[];
-}
-/** Accent-insensitive search over labels, descriptions and explicit aliases. */
-export declare function searchSelectOptions(options: readonly SearchSelectOption[], query: string): readonly SearchSelectOption[];
+export { searchChoices as searchSelectOptions } from "./core/choice-search";
+export type { SelectOption as SearchSelectOption } from "./core/choices";
 export declare const searchSelect: import("tailwind-variants").TVReturnType<{
     [key: string]: {
         [key: string]: import("tailwind-variants").ClassValue | {
@@ -22,6 +15,7 @@ export declare const searchSelect: import("tailwind-variants").TVReturnType<{
             summary?: import("tailwind-variants").ClassValue;
             option?: import("tailwind-variants").ClassValue;
             placeholder?: import("tailwind-variants").ClassValue;
+            chevron?: import("tailwind-variants").ClassValue;
             chips?: import("tailwind-variants").ClassValue;
             chip?: import("tailwind-variants").ClassValue;
             clear?: import("tailwind-variants").ClassValue;
@@ -42,6 +36,7 @@ export declare const searchSelect: import("tailwind-variants").TVReturnType<{
             summary?: import("tailwind-variants").ClassValue;
             option?: import("tailwind-variants").ClassValue;
             placeholder?: import("tailwind-variants").ClassValue;
+            chevron?: import("tailwind-variants").ClassValue;
             chips?: import("tailwind-variants").ClassValue;
             chip?: import("tailwind-variants").ClassValue;
             clear?: import("tailwind-variants").ClassValue;
@@ -53,6 +48,7 @@ export declare const searchSelect: import("tailwind-variants").TVReturnType<{
     trigger: string;
     summary: string;
     placeholder: string;
+    chevron: string;
     content: string;
     search: string;
     list: string;
@@ -78,6 +74,7 @@ export declare const searchSelect: import("tailwind-variants").TVReturnType<{
             summary?: import("tailwind-variants").ClassValue;
             option?: import("tailwind-variants").ClassValue;
             placeholder?: import("tailwind-variants").ClassValue;
+            chevron?: import("tailwind-variants").ClassValue;
             chips?: import("tailwind-variants").ClassValue;
             chip?: import("tailwind-variants").ClassValue;
             clear?: import("tailwind-variants").ClassValue;
@@ -89,6 +86,7 @@ export declare const searchSelect: import("tailwind-variants").TVReturnType<{
     trigger: string;
     summary: string;
     placeholder: string;
+    chevron: string;
     content: string;
     search: string;
     list: string;
@@ -105,6 +103,7 @@ export declare const searchSelect: import("tailwind-variants").TVReturnType<{
     trigger: string;
     summary: string;
     placeholder: string;
+    chevron: string;
     content: string;
     search: string;
     list: string;

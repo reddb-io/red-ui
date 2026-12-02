@@ -47,6 +47,17 @@ export class PendingChangesStore {
   count = $derived(this.changes.length);
 
   private executor: CommitExecutor | null = null;
+  private scope: string | null = null;
+  private readonly otherChanges = new Map<string, StagedChange[]>();
+
+  useScope(scope: string) {
+    if (this.scope === scope) return;
+    if (this.scope !== null && this.changes.length)
+      this.otherChanges.set(this.scope, this.changes);
+    this.changes = this.otherChanges.get(scope) ?? [];
+    this.otherChanges.delete(scope);
+    this.scope = scope;
+  }
 
   /** Inject the commit backend. Pass null to detach (e.g. on disconnect). */
   setExecutor(fn: CommitExecutor | null): void {
@@ -107,10 +118,11 @@ export class PendingChangesStore {
     if (!this.executor)
       throw new Error("PendingChanges: no commit executor configured");
 
+    const scope = this.scope;
     const snapshot = this.changes.slice();
     const outcomes = await this.executor(snapshot);
     const result = reconcileWorkspaceChanges(
-      this.changes,
+      scope === this.scope ? this.changes : (scope === null ? [] : this.otherChanges.get(scope) ?? []),
       snapshot,
       outcomes,
       (current, submitted) => current.newValue === submitted.newValue,
@@ -120,7 +132,11 @@ export class PendingChangesStore {
         error: undefined,
       })
     );
-    if (!this.disposed) this.changes = result.changes;
+    if (!this.disposed) {
+      if (scope === this.scope) this.changes = result.changes;
+      else if (scope !== null && result.changes.length) this.otherChanges.set(scope, result.changes);
+      else if (scope !== null) this.otherChanges.delete(scope);
+    }
     return { applied: result.applied, failed: result.failed };
   }
 
@@ -131,6 +147,7 @@ export class PendingChangesStore {
   /** Test helper — reset everything between cases. */
   clear(): void {
     this.changes = [];
+    this.otherChanges.clear();
   }
 
   dispose(): void {

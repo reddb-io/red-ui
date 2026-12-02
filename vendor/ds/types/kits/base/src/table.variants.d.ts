@@ -1,29 +1,11 @@
 import { type VariantProps } from "tailwind-variants";
 export declare const table: import("tailwind-variants").TVReturnType<{
-    [key: string]: {
-        [key: string]: import("tailwind-variants").ClassValue | {
-            root?: import("tailwind-variants").ClassValue;
-            caption?: import("tailwind-variants").ClassValue;
-            header?: import("tailwind-variants").ClassValue;
-            head?: import("tailwind-variants").ClassValue;
-            cell?: import("tailwind-variants").ClassValue;
-            row?: import("tailwind-variants").ClassValue;
-            table?: import("tailwind-variants").ClassValue;
+    striped: {
+        true: {
+            table: string;
         };
     };
-} | {
-    [x: string]: {
-        [x: string]: import("tailwind-variants").ClassValue | {
-            root?: import("tailwind-variants").ClassValue;
-            caption?: import("tailwind-variants").ClassValue;
-            header?: import("tailwind-variants").ClassValue;
-            head?: import("tailwind-variants").ClassValue;
-            cell?: import("tailwind-variants").ClassValue;
-            row?: import("tailwind-variants").ClassValue;
-            table?: import("tailwind-variants").ClassValue;
-        };
-    };
-} | {}, {
+}, {
     root: string;
     table: string;
     caption: string;
@@ -32,18 +14,12 @@ export declare const table: import("tailwind-variants").TVReturnType<{
     head: string;
     cell: string;
 }, undefined, {
-    [key: string]: {
-        [key: string]: import("tailwind-variants").ClassValue | {
-            root?: import("tailwind-variants").ClassValue;
-            caption?: import("tailwind-variants").ClassValue;
-            header?: import("tailwind-variants").ClassValue;
-            head?: import("tailwind-variants").ClassValue;
-            cell?: import("tailwind-variants").ClassValue;
-            row?: import("tailwind-variants").ClassValue;
-            table?: import("tailwind-variants").ClassValue;
+    striped: {
+        true: {
+            table: string;
         };
     };
-} | {}, {
+}, {
     root: string;
     table: string;
     caption: string;
@@ -51,7 +27,13 @@ export declare const table: import("tailwind-variants").TVReturnType<{
     row: string;
     head: string;
     cell: string;
-}, import("tailwind-variants").TVReturnTypeLike<unknown, {
+}, import("tailwind-variants").TVReturnTypeLike<{
+    striped: {
+        true: {
+            table: string;
+        };
+    };
+}, {
     root: string;
     table: string;
     caption: string;

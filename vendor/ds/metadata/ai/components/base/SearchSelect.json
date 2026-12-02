@@ -1,0 +1,1122 @@
+{
+  "schemaVersion": 1,
+  "id": "base/SearchSelect",
+  "topics": [
+    "selecionar pesquisar opcoes",
+    "searchable select options"
+  ],
+  "related": [
+    "base/Calendar",
+    "base/Checkbox",
+    "base/Combobox",
+    "base/DateField",
+    "base/DatePicker",
+    "base/DateRangeField"
+  ],
+  "contract": {
+    "category": "Data input",
+    "documentation": {
+      "cssVariablePatterns": [
+        {
+          "name": "--reddb-color-${role}",
+          "sources": [
+            "kits/base/src/core/icon.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-icon-size-${size}",
+          "sources": [
+            "kits/base/src/core/icon.ts"
+          ]
+        }
+      ],
+      "cssVariables": [
+        {
+          "name": "--reddb-color-background",
+          "sources": [
+            "kits/base/src/input.variants.ts",
+            "kits/base/src/search-select.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-control-edge",
+          "sources": [
+            "kits/base/src/button.variants.ts",
+            "kits/base/src/input.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-elevation-overlay-border",
+          "sources": [
+            "kits/base/src/popover.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-elevation-overlay-foreground",
+          "sources": [
+            "kits/base/src/popover.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-elevation-overlay-surface",
+          "sources": [
+            "kits/base/src/popover.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-danger-border",
+          "sources": [
+            "kits/base/src/button.variants.ts",
+            "kits/base/src/input.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-danger-fill",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-danger-fill-active",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-danger-foreground",
+          "sources": [
+            "kits/base/src/button.variants.ts",
+            "kits/base/src/field.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-danger-on-fill",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-danger-surface",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-info-border",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-info-fill",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-info-fill-active",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-info-foreground",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-info-on-fill",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-info-surface",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-success-border",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-success-fill",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-success-fill-active",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-success-foreground",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-success-on-fill",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-success-surface",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-warning-border",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-warning-fill",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-warning-fill-active",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-warning-foreground",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-warning-on-fill",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-warning-surface",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-focus",
+          "sources": [
+            "kits/base/src/button.variants.ts",
+            "kits/base/src/input.variants.ts",
+            "kits/base/src/quiet-control.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-foreground",
+          "sources": [
+            "kits/base/src/button.variants.ts",
+            "kits/base/src/field.variants.ts",
+            "kits/base/src/input.variants.ts",
+            "kits/base/src/label.variants.ts",
+            "kits/base/src/quiet-control.variants.ts",
+            "kits/base/src/search-select.variants.ts",
+            "kits/base/src/type-roles.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-ink-muted",
+          "sources": [
+            "kits/base/src/button.variants.ts",
+            "kits/base/src/field.variants.ts",
+            "kits/base/src/input.variants.ts",
+            "kits/base/src/quiet-control.variants.ts",
+            "kits/base/src/search-select.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-muted",
+          "sources": [
+            "kits/base/src/search-select.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-on-primary",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-primary",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-primary-active",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-state-hover",
+          "sources": [
+            "kits/base/src/quiet-control.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-state-open",
+          "sources": [
+            "kits/base/src/quiet-control.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-state-pressed",
+          "sources": [
+            "kits/base/src/quiet-control.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-state-selected",
+          "sources": [
+            "kits/base/src/quiet-control.variants.ts",
+            "kits/base/src/search-select.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-editable-text-lg",
+          "sources": [
+            "kits/base/src/input.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-editable-text-md",
+          "sources": [
+            "kits/base/src/input.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-editable-text-sm",
+          "sources": [
+            "kits/base/src/input.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-font-family-sans",
+          "sources": [
+            "kits/base/src/search-select.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-font-size-base",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-font-weight-medium",
+          "sources": [
+            "kits/base/src/button.variants.ts",
+            "kits/base/src/quiet-control.variants.ts",
+            "kits/base/src/search-select.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-font-weight-regular",
+          "sources": [
+            "kits/base/src/field.variants.ts",
+            "kits/base/src/search-select.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-glyph-gap",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-glyph-size",
+          "sources": [
+            "kits/base/src/button.variants.ts",
+            "kits/base/src/core/icon.ts"
+          ]
+        },
+        {
+          "name": "--reddb-layer-dropdown",
+          "sources": [
+            "kits/base/src/popover.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-layer-raised",
+          "sources": [
+            "kits/base/src/search-select.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-layer-tooltip",
+          "sources": [
+            "kits/base/src/popover.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-line-height-normal",
+          "sources": [
+            "kits/base/src/button.variants.ts",
+            "kits/base/src/input.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-line-height-tight",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-radius-lg",
+          "sources": [
+            "kits/base/src/popover.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-radius-md",
+          "sources": [
+            "kits/base/src/button.variants.ts",
+            "kits/base/src/input.variants.ts",
+            "kits/base/src/search-select.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-shadow-elevation-overlay",
+          "sources": [
+            "kits/base/src/popover.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-lg",
+          "sources": [
+            "kits/base/src/button.variants.ts",
+            "kits/base/src/input.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-md",
+          "sources": [
+            "kits/base/src/button.variants.ts",
+            "kits/base/src/input.variants.ts",
+            "kits/base/src/search-select.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-sm",
+          "sources": [
+            "kits/base/src/button.variants.ts",
+            "kits/base/src/input.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-gap-md",
+          "sources": [
+            "kits/base/src/field.variants.ts",
+            "kits/base/src/search-select.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-gap-sm",
+          "sources": [
+            "kits/base/react/src/SearchSelect.tsx",
+            "kits/base/src/SearchSelect.svelte",
+            "kits/base/src/field.variants.ts",
+            "kits/base/src/search-select.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-inset-lg",
+          "sources": [
+            "kits/base/src/button.variants.ts",
+            "kits/base/src/input.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-inset-md",
+          "sources": [
+            "kits/base/src/button.variants.ts",
+            "kits/base/src/input.variants.ts",
+            "kits/base/src/popover.variants.ts",
+            "kits/base/src/search-select.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-inset-sm",
+          "sources": [
+            "kits/base/src/button.variants.ts",
+            "kits/base/src/input.variants.ts",
+            "kits/base/src/search-select.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-target-min",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-body-font-size",
+          "sources": [
+            "kits/base/src/search-select.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-body-font-weight",
+          "sources": [
+            "kits/base/src/search-select.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-body-letter-spacing",
+          "sources": [
+            "kits/base/src/search-select.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-body-line-height",
+          "sources": [
+            "kits/base/src/search-select.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-caption-font-size",
+          "sources": [
+            "kits/base/src/search-select.variants.ts",
+            "kits/base/src/type-roles.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-caption-font-weight",
+          "sources": [
+            "kits/base/src/search-select.variants.ts",
+            "kits/base/src/type-roles.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-caption-letter-spacing",
+          "sources": [
+            "kits/base/src/search-select.variants.ts",
+            "kits/base/src/type-roles.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-caption-line-height",
+          "sources": [
+            "kits/base/src/search-select.variants.ts",
+            "kits/base/src/type-roles.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-display-font-size",
+          "sources": [
+            "kits/base/src/type-roles.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-display-font-weight",
+          "sources": [
+            "kits/base/src/type-roles.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-display-letter-spacing",
+          "sources": [
+            "kits/base/src/type-roles.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-display-line-height",
+          "sources": [
+            "kits/base/src/type-roles.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-eyebrow-font-size",
+          "sources": [
+            "kits/base/src/type-roles.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-eyebrow-font-weight",
+          "sources": [
+            "kits/base/src/type-roles.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-eyebrow-letter-spacing",
+          "sources": [
+            "kits/base/src/type-roles.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-eyebrow-line-height",
+          "sources": [
+            "kits/base/src/type-roles.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-label-font-size",
+          "sources": [
+            "kits/base/src/button.variants.ts",
+            "kits/base/src/field.variants.ts",
+            "kits/base/src/label.variants.ts",
+            "kits/base/src/search-select.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-label-font-weight",
+          "sources": [
+            "kits/base/src/button.variants.ts",
+            "kits/base/src/field.variants.ts",
+            "kits/base/src/label.variants.ts",
+            "kits/base/src/search-select.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-label-glyph-gap",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-label-glyph-size",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-label-letter-spacing",
+          "sources": [
+            "kits/base/src/button.variants.ts",
+            "kits/base/src/field.variants.ts",
+            "kits/base/src/label.variants.ts",
+            "kits/base/src/search-select.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-label-line-height",
+          "sources": [
+            "kits/base/src/button.variants.ts",
+            "kits/base/src/field.variants.ts",
+            "kits/base/src/label.variants.ts",
+            "kits/base/src/search-select.variants.ts"
+          ]
+        }
+      ],
+      "types": [
+        {
+          "declaration": "/** A consumer-provided search request. Use the signal to cancel superseded requests. */\nexport type CollectionSearch<Item> = (query: string, signal: AbortSignal) => Promise<readonly Item[]>;",
+          "name": "CollectionSearch",
+          "source": "kits/base/src/core/choice-search.ts"
+        },
+        {
+          "declaration": "/** The framework-neutral association passed by Field to its control. */\nexport interface FieldControlProps {\n  /** The id the label targets. */\n  id: string;\n  /** Native required semantics, when the Field declares them. */\n  required?: true;\n  /** Space-separated help and error ids. */\n  \"aria-describedby\"?: string;\n  /** Present only while the Field has an error. */\n  \"aria-invalid\"?: \"true\";\n  /** The Field's current error id. */\n  \"aria-errormessage\"?: string;\n}",
+          "name": "FieldControlProps",
+          "source": "kits/base/src/core/field.ts"
+        },
+        {
+          "declaration": "export type InputSize = NonNullable<InputVariants[\"size\"]>;",
+          "name": "InputSize",
+          "source": "kits/base/src/input.variants.ts"
+        },
+        {
+          "declaration": "export type InputVariants = VariantProps<typeof input>;",
+          "name": "InputVariants",
+          "source": "kits/base/src/input.variants.ts"
+        },
+        {
+          "declaration": "export type SearchOptions = CollectionSearch<SelectOption>;",
+          "name": "SearchOptions",
+          "source": "kits/base/src/core/choice-search.ts"
+        },
+        {
+          "declaration": "/** One flat native Select option; richer groups arrive as native option children. */\nexport interface SelectOption {\n  /** Native serialized value. */\n  value: string;\n  /** Visible option name. */\n  label: string;\n  /** Keep this option unavailable to native selection. */\n  disabled?: boolean;\n  /** Supporting text shown beneath the label and included in search. */\n  description?: string;\n  /** Other searchable terms, such as codes or aliases. */\n  keywords?: readonly string[];\n}",
+          "name": "SelectOption",
+          "source": "kits/base/src/core/choices.ts"
+        }
+      ]
+    },
+    "events": [
+      {
+        "description": "Called when the Popover opens or closes.",
+        "dialect": "open",
+        "name": "onopenchange",
+        "type": "(open: boolean) => void"
+      },
+      {
+        "description": "Called with a string in single mode or string array in multiple mode, including clearing and chip removal.",
+        "dialect": "value",
+        "name": "onvaluechange",
+        "type": "(value: string) => void | (value: string[]) => void"
+      }
+    ],
+    "guidance": {
+      "family": "Choosing from options",
+      "question": "Does the person choose an existing option or type directly into a field?",
+      "related": [
+        "base/Select",
+        "base/Combobox"
+      ],
+      "whenNotToUse": [
+        {
+          "instead": "base/Select",
+          "text": "An existing Field or native option group already supplies the form contract."
+        }
+      ],
+      "whenToUse": [
+        "A self-labelled searchable picker, with optional clearing and removable chips for multiple choices."
+      ]
+    },
+    "implementations": {
+      "react": {
+        "api": {
+          "forwardsNativeProps": false,
+          "kind": "Composite",
+          "kit": "base",
+          "name": "SearchSelect",
+          "nativeAttributes": [],
+          "props": [
+            {
+              "description": "Visible field label, also announced with the invoking control.",
+              "name": "label",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "description": "Caller-owned choices with optional descriptions, search aliases and disabled states.",
+              "name": "options",
+              "required": true,
+              "type": "readonly SearchSelectOption[]"
+            },
+            {
+              "description": "Optional API search that receives the query and an AbortSignal. Defaults to local fuzzy matching.",
+              "name": "searchOptions",
+              "required": false,
+              "type": "SearchOptions"
+            },
+            {
+              "description": "Native form name; multiple selection submits one entry per selected value.",
+              "name": "name",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "ID of the owning form. False omits the native control when a parent supplies it.",
+              "name": "form",
+              "required": false,
+              "type": "string | false"
+            },
+            {
+              "description": "Use the accessible association of a surrounding Field and omit the built-in label.",
+              "name": "fieldControl",
+              "required": false,
+              "type": "FieldControlProps"
+            },
+            {
+              "description": "Supporting text associated with the invoking control.",
+              "name": "help",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "Validation error associated with the invoking control.",
+              "name": "error",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "default": "false",
+              "description": "Enforces at least one selected value through native form validation.",
+              "name": "required",
+              "required": false,
+              "type": "boolean",
+              "vocabulary": [
+                "true",
+                "false"
+              ]
+            },
+            {
+              "default": "false",
+              "description": "Disables selection, clearing and chip removal, and excludes the value from form submission.",
+              "name": "disabled",
+              "required": false,
+              "type": "boolean",
+              "vocabulary": [
+                "true",
+                "false"
+              ]
+            },
+            {
+              "default": "\"Choose an option\"",
+              "description": "Text shown when the selection is empty. Defaults to Choose an option.",
+              "name": "placeholder",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "default": "\"Search options\"",
+              "description": "Hint inside the search input. Defaults to Search options.",
+              "name": "searchPlaceholder",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "default": "\"No matching options\"",
+              "description": "Message shown when the query matches no choices.",
+              "name": "emptyText",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "default": "\"Choose at least one option.\"",
+              "description": "Validation message shown after a required empty field blocks form submission.",
+              "name": "requiredMessage",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "default": "true",
+              "description": "Allows clearing the entire selection. Defaults to true.",
+              "name": "clearable",
+              "required": false,
+              "type": "boolean",
+              "vocabulary": [
+                "true",
+                "false"
+              ]
+            },
+            {
+              "default": "false",
+              "description": "Whether the searchable Popover is open.",
+              "name": "open",
+              "required": false,
+              "type": "boolean",
+              "vocabulary": [
+                "true",
+                "false"
+              ]
+            },
+            {
+              "default": "\"md\"",
+              "description": "Control height shared with Input and Button; defaults to md.",
+              "name": "size",
+              "required": false,
+              "type": "InputSize",
+              "vocabulary": [
+                "sm",
+                "md",
+                "lg"
+              ]
+            },
+            {
+              "description": "Extra classes merged onto the invoking Button.",
+              "name": "triggerClass",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "Extra classes merged onto the Popover surface.",
+              "name": "contentClass",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "Additional Field root classes.",
+              "name": "className",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "Reports changes to the searchable popup's open state.",
+              "name": "onOpenChange",
+              "required": false,
+              "type": "(open: boolean) => void"
+            },
+            {
+              "default": "false",
+              "description": "Enable multiple selection with removable chips; defaults to false.",
+              "name": "multiple",
+              "required": false,
+              "type": "false | true",
+              "vocabulary": [
+                "false",
+                "true"
+              ]
+            },
+            {
+              "default": "multiple ? [] : \"\"",
+              "description": "Selected option value.",
+              "name": "value",
+              "required": false,
+              "type": "string | string[]"
+            },
+            {
+              "description": "Reports selection, removal and clearing.",
+              "name": "onValueChange",
+              "required": false,
+              "type": "(value: string) => void | (value: string[]) => void"
+            }
+          ],
+          "source": "kits/base/react/src/SearchSelect.tsx",
+          "specifier": "@reddb-io/design-system/base/SearchSelect"
+        },
+        "readiness": {
+          "adoptionReadiness": "ready",
+          "baselineDisposition": "outside-baseline",
+          "capability": "search-select"
+        },
+        "source": "kits/base/react/src/SearchSelect.tsx",
+        "specifier": "@reddb-io/design-system/base/SearchSelect",
+        "status": "available"
+      },
+      "svelte": {
+        "readiness": {
+          "adoptionReadiness": "ready",
+          "baselineDisposition": "outside-baseline",
+          "capability": "search-select"
+        },
+        "source": "kits/base/src/SearchSelect.svelte",
+        "specifier": "@reddb-io/design-system/base",
+        "status": "available"
+      }
+    },
+    "kind": "Composite",
+    "kit": "base",
+    "name": "SearchSelect",
+    "props": [
+      {
+        "bindable": false,
+        "description": "Visible field label, also announced with the invoking control.",
+        "name": "label",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "bindable": false,
+        "description": "Caller-owned choices with optional descriptions, search aliases and disabled states.",
+        "name": "options",
+        "required": true,
+        "type": "readonly SearchSelectOption[]"
+      },
+      {
+        "bindable": false,
+        "description": "Optional API search that receives the query and an AbortSignal. Defaults to local fuzzy matching.",
+        "name": "searchOptions",
+        "required": false,
+        "type": "SearchOptions"
+      },
+      {
+        "bindable": false,
+        "description": "Native form name; multiple selection submits one entry per selected value.",
+        "name": "name",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "bindable": false,
+        "description": "ID of the owning form. False omits the native control when a parent supplies it.",
+        "name": "form",
+        "required": false,
+        "type": "string | false"
+      },
+      {
+        "bindable": false,
+        "description": "Use the accessible association of a surrounding Field and omit the built-in label.",
+        "name": "fieldControl",
+        "required": false,
+        "type": "FieldControlProps"
+      },
+      {
+        "bindable": false,
+        "description": "Supporting text associated with the invoking control.",
+        "name": "help",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "bindable": false,
+        "description": "Validation error associated with the invoking control.",
+        "name": "error",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "bindable": false,
+        "default": "false",
+        "description": "Enforces at least one selected value through native form validation.",
+        "name": "required",
+        "required": false,
+        "type": "boolean",
+        "vocabulary": [
+          "true",
+          "false"
+        ]
+      },
+      {
+        "bindable": false,
+        "default": "false",
+        "description": "Disables selection, clearing and chip removal, and excludes the value from form submission.",
+        "name": "disabled",
+        "required": false,
+        "type": "boolean",
+        "vocabulary": [
+          "true",
+          "false"
+        ]
+      },
+      {
+        "bindable": false,
+        "default": "\"Choose an option\"",
+        "description": "Text shown when the selection is empty. Defaults to Choose an option.",
+        "name": "placeholder",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "bindable": false,
+        "default": "\"Search options\"",
+        "description": "Hint inside the search input. Defaults to Search options.",
+        "name": "searchPlaceholder",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "bindable": false,
+        "default": "\"No matching options\"",
+        "description": "Message shown when the query matches no choices.",
+        "name": "emptyText",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "bindable": false,
+        "default": "\"Choose at least one option.\"",
+        "description": "Validation message shown after a required empty field blocks form submission.",
+        "name": "requiredMessage",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "bindable": false,
+        "default": "true",
+        "description": "Allows clearing the entire selection. Defaults to true.",
+        "name": "clearable",
+        "required": false,
+        "type": "boolean",
+        "vocabulary": [
+          "true",
+          "false"
+        ]
+      },
+      {
+        "bindable": true,
+        "default": "false",
+        "description": "Whether the searchable Popover is open.",
+        "name": "open",
+        "required": false,
+        "type": "boolean",
+        "vocabulary": [
+          "true",
+          "false"
+        ]
+      },
+      {
+        "bindable": false,
+        "default": "\"md\"",
+        "description": "Control height shared with Input and Button; defaults to md.",
+        "name": "size",
+        "required": false,
+        "type": "InputSize",
+        "vocabulary": [
+          "sm",
+          "md",
+          "lg"
+        ]
+      },
+      {
+        "bindable": false,
+        "description": "Extra classes merged onto the invoking Button.",
+        "name": "triggerClass",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "bindable": false,
+        "description": "Extra classes merged onto the Popover surface.",
+        "name": "contentClass",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "bindable": false,
+        "description": "Extra classes merged onto the Field root.",
+        "name": "class",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "bindable": false,
+        "description": "Called when the Popover opens or closes.",
+        "name": "onopenchange",
+        "required": false,
+        "type": "(open: boolean) => void"
+      },
+      {
+        "bindable": false,
+        "default": "false",
+        "description": "Enable multiple selection and removable chips. Defaults to false.",
+        "name": "multiple",
+        "required": false,
+        "type": "false | true",
+        "vocabulary": [
+          "false",
+          "true"
+        ]
+      },
+      {
+        "bindable": true,
+        "default": "multiple ? [] : \"\"",
+        "description": "Selected string in single mode, or string array in multiple mode; use bind:value.",
+        "name": "value",
+        "required": false,
+        "type": "string | string[]"
+      },
+      {
+        "bindable": false,
+        "description": "Called with a string in single mode or string array in multiple mode, including clearing and chip removal.",
+        "name": "onvaluechange",
+        "required": false,
+        "type": "(value: string) => void | (value: string[]) => void"
+      }
+    ],
+    "purpose": "A closed choice control with local fuzzy or API search, optional multiple selection and removable chips.",
+    "readiness": {
+      "adoptionReadiness": "ready",
+      "baselineDisposition": "outside-baseline",
+      "capability": "search-select"
+    },
+    "sharedContract": {
+      "core": [
+        "kits/base/src/core/contracts/searchselect.ts",
+        "kits/base/src/search-select.variants.ts"
+      ],
+      "tests": [
+        "kits/base/test/framework-managed.test.ts"
+      ]
+    },
+    "snippets": [],
+    "source": "kits/base/src/SearchSelect.svelte",
+    "specifier": "@reddb-io/design-system/base"
+  }
+}

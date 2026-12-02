@@ -627,7 +627,7 @@
                 e.currentTarget.blur()
               }
             }}
-            class="font-mono w-full" controlSize="sm" aria-label="Search settings"
+            class="font-mono w-full" size="sm" aria-label="Search settings"
           />
         </div>
       </div>
@@ -732,7 +732,7 @@
                     disabled
                     tabindex={-1}
                     value={String(entry.value)}
-                    class="font-mono w-28" controlSize="sm"
+                    class="font-mono w-28" size="sm"
                     aria-label={control.label}
                   >
                     {#if !control.options?.includes(String(entry.value))}
@@ -748,7 +748,7 @@
                     tabindex={-1}
                     aria-label={control.label}
                     value={formatValue(entry)}
-                    class="font-mono w-28" controlSize="sm"
+                    class="font-mono w-28" size="sm"
                   />
                 {/if}
               </div>
@@ -852,7 +852,7 @@
                           readonly
                           value={selectedSecretPlaintext ?? selectedSecret.value}
                           aria-label={selectedSecretControl.label}
-                          class="font-mono w-full" controlSize="sm"
+                          class="font-mono w-full" size="sm"
                         />
                       {/snippet}
                     </SettingsRow>
@@ -965,7 +965,7 @@
                       placeholder="mycompany.payments.key"
                       disabled={writing}
                       aria-label="Secret key"
-                      class="font-mono" controlSize="sm"
+                      class="font-mono" size="sm"
                     />
                     <Input
                       type="password"
@@ -975,7 +975,7 @@
                       disabled={writing}
                       autocomplete="new-password"
                       aria-label="New secret value"
-                      class="font-mono" controlSize="sm"
+                      class="font-mono" size="sm"
                     />
                     <div class="flex justify-end">
                       <Button
@@ -1026,7 +1026,7 @@
                       disabled={!canWriteConfig || writing}
                       value={canWriteConfig ? editValue : String(selectedEntry.value)}
                       onchange={(e) => (editValue = e.currentTarget.value)}
-                      class="font-mono min-w-[12rem]" controlSize="sm" aria-label={selectedControl.label}
+                      class="font-mono min-w-[12rem]" size="sm" aria-label={selectedControl.label}
                     >
                       {#if !selectedControl.options?.includes(String(selectedEntry.value))}
                         <option value={String(selectedEntry.value)}>{formatValue(selectedEntry)}</option>
@@ -1049,7 +1049,7 @@
                       readonly
                       type="text"
                       value={formatValue(selectedEntry)}
-                      class="font-mono w-full" controlSize="sm" aria-label={selectedControl.label}
+                      class="font-mono w-full" size="sm" aria-label={selectedControl.label}
                     />
                   {:else}
                     <Input
@@ -1058,7 +1058,7 @@
                       type={selectedControl.kind === 'number' ? 'text' : 'text'}
                       value={canWriteConfig ? editValue : formatValue(selectedEntry)}
                       oninput={(e) => (editValue = e.currentTarget.value)}
-                      class="font-mono w-full" controlSize="sm" aria-label={selectedControl.label}
+                      class="font-mono w-full" size="sm" aria-label={selectedControl.label}
                     />
                   {/if}
                 {/snippet}
@@ -1143,14 +1143,14 @@
                       placeholder="red.example.key"
                       disabled={writing}
                       aria-label="New config key"
-                      class="font-mono" controlSize="sm"
+                      class="font-mono" size="sm"
                     />
                     <Select
                       value={newConfigKind}
                       onchange={(e) => (newConfigKind = e.currentTarget.value as typeof newConfigKind)}
                       disabled={writing}
                       aria-label="New config value type"
-                      class="font-mono" controlSize="sm"
+                      class="font-mono" size="sm"
                     >
                       <option value="text">text</option>
                       <option value="number">number</option>
@@ -1179,7 +1179,7 @@
                       placeholder={newConfigKind === 'number' ? '1000' : 'value'}
                       disabled={writing}
                       aria-label="New config value"
-                      class="font-mono" controlSize="sm"
+                      class="font-mono" size="sm"
                     />
                   {/if}
 
