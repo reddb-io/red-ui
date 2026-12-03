@@ -73,11 +73,34 @@ struct Reply {
     sql: Option<String>,
     final_query: Option<String>,
     executed_query: Option<String>,
+    continuation: Option<String>,
+    reasoning: Option<Trace>,
+}
+
+#[derive(Deserialize, Serialize)]
+struct Trace {
+    #[serde(default)]
+    steps: Vec<Step>,
+}
+
+#[derive(Deserialize, Serialize)]
+struct Step {
+    sequence: usize,
+    tool: String,
+    purpose: Option<String>,
+    sql: Option<String>,
+    params: Option<Vec<Value>>,
+    arguments: Option<Value>,
+    observation: Option<Value>,
 }
 
 impl Reply {
-    fn query(api: &ServerApi, question: &str) -> Result<Self, String> {
-        let statement = format!("ASK {}", crate::query::quoted_text(question));
+    fn query(api: &ServerApi, question: &str, thread: &str) -> Result<Self, String> {
+        let statement = format!(
+            "ASK {} THREAD {}",
+            crate::query::quoted_text(question),
+            crate::query::quoted_text(thread)
+        );
         let mut envelope: Value = api.post("/query", &json!({"query": statement}))?;
         if envelope["ok"] == false {
             return Err(envelope["error"]
@@ -181,6 +204,7 @@ pub(crate) struct View {
     transcript_scroll: ScrollHandle,
     source: Option<(usize, Option<usize>)>,
     via_sql: bool,
+    continuation: Option<String>,
 }
 
 impl View {
@@ -200,6 +224,7 @@ impl View {
             transcript_scroll: ScrollHandle::new(),
             source: None,
             via_sql: false,
+            continuation: Some("new".into()),
         }
     }
 
@@ -220,12 +245,18 @@ impl View {
         });
         self.transcript_scroll.scroll_to_bottom();
         cx.notify();
+        let Some(thread) = self.continuation.clone() else {
+            self.messages[index].response = Some(Err(
+                "O servidor não pode continuar esta conversa. Inicie uma nova conversa.".into(),
+            ));
+            return;
+        };
         let via_sql = self.via_sql;
         let request = crate::query::worker().spawn_blocking(move || {
             if via_sql {
-                Reply::query(&api, &question)
+                Reply::query(&api, &question, &thread)
             } else {
-                api.post::<Reply>("/ai/ask", &json!({"question": question}))
+                api.post::<Reply>("/ai/ask", &json!({"question": question, "thread": thread}))
                     .map(Reply::normalize_sources)
             }
         });
@@ -238,6 +269,9 @@ impl View {
                 let scroll = &view.transcript_scroll;
                 if (scroll.max_offset().y + scroll.offset().y).as_f32() <= 40. {
                     scroll.scroll_to_bottom();
+                }
+                if let Ok(reply) = &response {
+                    view.continuation.clone_from(&reply.continuation);
                 }
                 view.messages[index].response = Some(response);
                 cx.notify();
@@ -314,7 +348,45 @@ impl View {
                             .test_support()
                             .child(reply.answer.clone()),
                     );
-                    if let Some(sql) = reply.sql() {
+                    if let Some(trace) = &reply.reasoning {
+                        for step in &trace.steps {
+                            response = response.child(
+                                a.text(TextRole::Code)
+                                    .child(format!("{}. {}", step.sequence, step.tool)),
+                            );
+                            if let Some(purpose) = &step.purpose {
+                                response = response
+                                    .child(a.text(TextRole::Caption).child(purpose.clone()));
+                            }
+                            if let Some(sql) = &step.sql {
+                                let code = a.text(TextRole::Code).child(sql.clone());
+                                response = if step.tool == "reddb_final_query" {
+                                    response.child(code.id("ask-generated-sql").test_support())
+                                } else {
+                                    response.child(code)
+                                };
+                            }
+                            for detail in [&step.arguments, &step.observation].into_iter().flatten()
+                            {
+                                if detail.as_object().is_some_and(|v| !v.is_empty()) {
+                                    response = response
+                                        .child(a.text(TextRole::Code).child(detail.to_string()));
+                                }
+                            }
+                            if let Some(params) = step.params.as_ref().filter(|p| !p.is_empty()) {
+                                response = response
+                                    .child(a.text(TextRole::Code).child(json!(params).to_string()));
+                            }
+                        }
+                    }
+                    if let Some(sql) = reply.sql().filter(|_| {
+                        reply.reasoning.as_ref().is_none_or(|trace| {
+                            !trace
+                                .steps
+                                .iter()
+                                .any(|s| s.tool == "reddb_final_query" && s.sql.is_some())
+                        })
+                    }) {
                         response = response.child(
                             a.text(TextRole::Code)
                                 .id("ask-generated-sql")
@@ -503,6 +575,21 @@ impl Render for View {
                     &self.input,
                     "Pergunta para o RedDB",
                 )))
+                .child(
+                    a.button(
+                        "ask-new-conversation",
+                        "Nova conversa",
+                        ButtonStyle::Outline,
+                        None,
+                    )
+                    .disabled(self.waiting() || self.messages.is_empty())
+                    .on_click(cx.listener(|view, _, _, cx| {
+                        view.messages.clear();
+                        view.source = None;
+                        view.continuation = Some("new".into());
+                        cx.notify();
+                    })),
+                )
                 .child(
                     a.button(
                         "ask-via-sql",
