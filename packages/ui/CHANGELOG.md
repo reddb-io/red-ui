@@ -1,5 +1,13 @@
 # @reddb-io/ui
 
+## 0.8.11
+
+### Patch Changes
+
+- 4ecd03f: Continue an ASK conversation in the workspace and inspect the tool calls, exploratory SQL, final query and cited evidence for each answer. The Windows and Linux desktop bundles use RedDB 1.46.3.
+- Updated dependencies [4ecd03f]
+  - @reddb-io/ui-mcp@0.8.11
+
 ## 0.8.10
 
 ### Patch Changes

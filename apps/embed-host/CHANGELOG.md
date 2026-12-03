@@ -1,5 +1,12 @@
 # @reddb-io/embed-host
 
+## 0.1.61
+
+### Patch Changes
+
+- Updated dependencies [4ecd03f]
+  - @reddb-io/ui@0.8.11
+
 ## 0.1.60
 
 ### Patch Changes
