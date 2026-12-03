@@ -1,7 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "data/KpiCard",
-  "topics": [],
+  "topics": [
+    "dashboard com filtros compartilhados indicadores",
+    "filterable dashboard shared filters kpis"
+  ],
   "related": [
     "data/ActivityTimeline",
     "data/BarChart",
@@ -10,11 +13,23 @@
     "data/CompositeChart",
     "data/DataTable"
   ],
+  "dashboardFilters": {
+    "scope": "@reddb-io/design-system/data/dashboard-filters",
+    "query": "@reddb-io/design-system/data/dashboard-query",
+    "period": "@reddb-io/design-system/data/dashboard-period",
+    "usage": "Declare allowed fields with defineDashboardQuery and share the applied query via createDashboardFilterScope. Project with schema.params(applied, supportedKeys) before loading each report. See the Data Kit README, Dashboard filters."
+  },
   "contract": {
     "category": "Data display",
     "documentation": {
       "cssVariablePatterns": [],
       "cssVariables": [
+        {
+          "name": "--reddb-color-control-edge",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
         {
           "name": "--reddb-color-elevation-raised-surface",
           "sources": [
@@ -24,78 +39,171 @@
         {
           "name": "--reddb-color-feedback-danger-border",
           "sources": [
+            "kits/base/src/button.variants.ts",
             "kits/data/src/kpi-card.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-danger-fill",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-danger-fill-active",
+          "sources": [
+            "kits/base/src/button.variants.ts"
           ]
         },
         {
           "name": "--reddb-color-feedback-danger-foreground",
           "sources": [
+            "kits/base/src/button.variants.ts",
             "kits/data/src/kpi-card.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-danger-on-fill",
+          "sources": [
+            "kits/base/src/button.variants.ts"
           ]
         },
         {
           "name": "--reddb-color-feedback-danger-surface",
           "sources": [
+            "kits/base/src/button.variants.ts",
             "kits/data/src/kpi-card.variants.ts"
           ]
         },
         {
           "name": "--reddb-color-feedback-info-border",
           "sources": [
+            "kits/base/src/button.variants.ts",
             "kits/data/src/kpi-card.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-info-fill",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-info-fill-active",
+          "sources": [
+            "kits/base/src/button.variants.ts"
           ]
         },
         {
           "name": "--reddb-color-feedback-info-foreground",
           "sources": [
+            "kits/base/src/button.variants.ts",
             "kits/data/src/kpi-card.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-info-on-fill",
+          "sources": [
+            "kits/base/src/button.variants.ts"
           ]
         },
         {
           "name": "--reddb-color-feedback-info-surface",
           "sources": [
+            "kits/base/src/button.variants.ts",
             "kits/data/src/kpi-card.variants.ts"
           ]
         },
         {
           "name": "--reddb-color-feedback-success-border",
           "sources": [
+            "kits/base/src/button.variants.ts",
             "kits/data/src/kpi-card.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-success-fill",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-success-fill-active",
+          "sources": [
+            "kits/base/src/button.variants.ts"
           ]
         },
         {
           "name": "--reddb-color-feedback-success-foreground",
           "sources": [
+            "kits/base/src/button.variants.ts",
             "kits/data/src/kpi-card.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-success-on-fill",
+          "sources": [
+            "kits/base/src/button.variants.ts"
           ]
         },
         {
           "name": "--reddb-color-feedback-success-surface",
           "sources": [
+            "kits/base/src/button.variants.ts",
             "kits/data/src/kpi-card.variants.ts"
           ]
         },
         {
           "name": "--reddb-color-feedback-warning-border",
           "sources": [
+            "kits/base/src/button.variants.ts",
             "kits/data/src/kpi-card.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-warning-fill",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-warning-fill-active",
+          "sources": [
+            "kits/base/src/button.variants.ts"
           ]
         },
         {
           "name": "--reddb-color-feedback-warning-foreground",
           "sources": [
+            "kits/base/src/button.variants.ts",
             "kits/data/src/kpi-card.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-warning-on-fill",
+          "sources": [
+            "kits/base/src/button.variants.ts"
           ]
         },
         {
           "name": "--reddb-color-feedback-warning-surface",
           "sources": [
+            "kits/base/src/button.variants.ts",
             "kits/data/src/kpi-card.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-focus",
+          "sources": [
+            "kits/base/src/button.variants.ts",
+            "kits/base/src/quiet-control.variants.ts"
           ]
         },
         {
           "name": "--reddb-color-foreground",
           "sources": [
+            "kits/base/src/button.variants.ts",
+            "kits/base/src/quiet-control.variants.ts",
             "kits/base/src/type-roles.ts",
             "kits/data/src/kpi-card.variants.ts"
           ]
@@ -103,6 +211,8 @@
         {
           "name": "--reddb-color-ink-muted",
           "sources": [
+            "kits/base/src/button.variants.ts",
+            "kits/base/src/quiet-control.variants.ts",
             "kits/data/src/kpi-card.variants.ts"
           ]
         },
@@ -113,9 +223,112 @@
           ]
         },
         {
+          "name": "--reddb-color-on-primary",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-primary",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-primary-active",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-state-hover",
+          "sources": [
+            "kits/base/src/quiet-control.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-state-open",
+          "sources": [
+            "kits/base/src/quiet-control.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-state-pressed",
+          "sources": [
+            "kits/base/src/quiet-control.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-state-selected",
+          "sources": [
+            "kits/base/src/quiet-control.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-font-size-base",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-font-weight-medium",
+          "sources": [
+            "kits/base/src/button.variants.ts",
+            "kits/base/src/quiet-control.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-glyph-gap",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-glyph-size",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-line-height-normal",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-line-height-tight",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
           "name": "--reddb-radius-lg",
           "sources": [
             "kits/data/src/kpi-card.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-radius-md",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-lg",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-md",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-sm",
+          "sources": [
+            "kits/base/src/button.variants.ts"
           ]
         },
         {
@@ -131,9 +344,28 @@
           ]
         },
         {
+          "name": "--reddb-spatial-inset-lg",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
           "name": "--reddb-spatial-inset-md",
           "sources": [
+            "kits/base/src/button.variants.ts",
             "kits/data/src/kpi-card.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-inset-sm",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-target-min",
+          "sources": [
+            "kits/base/src/button.variants.ts"
           ]
         },
         {
@@ -215,24 +447,40 @@
         {
           "name": "--reddb-type-label-font-size",
           "sources": [
+            "kits/base/src/button.variants.ts",
             "kits/data/src/kpi-card.variants.ts"
           ]
         },
         {
           "name": "--reddb-type-label-font-weight",
           "sources": [
+            "kits/base/src/button.variants.ts",
             "kits/data/src/kpi-card.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-label-glyph-gap",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-label-glyph-size",
+          "sources": [
+            "kits/base/src/button.variants.ts"
           ]
         },
         {
           "name": "--reddb-type-label-letter-spacing",
           "sources": [
+            "kits/base/src/button.variants.ts",
             "kits/data/src/kpi-card.variants.ts"
           ]
         },
         {
           "name": "--reddb-type-label-line-height",
           "sources": [
+            "kits/base/src/button.variants.ts",
             "kits/data/src/kpi-card.variants.ts"
           ]
         },
@@ -307,11 +555,17 @@
       "react": {
         "api": {
           "forwardsNativeProps": false,
-          "kind": "Primitive",
+          "kind": "Composite",
           "kit": "data",
           "name": "KpiCard",
           "nativeAttributes": [],
           "props": [
+            {
+              "description": "Optional footer button for an application-owned operation on this metric.",
+              "name": "action",
+              "required": false,
+              "type": "{ label: string; onselect: () => void }"
+            },
             {
               "description": "Name of the metric, shown above the value and used as the card's accessible name.",
               "name": "label",
@@ -417,6 +671,13 @@
     "kit": "data",
     "name": "KpiCard",
     "props": [
+      {
+        "bindable": false,
+        "description": "Optional footer button for an application-owned operation on this metric.",
+        "name": "action",
+        "required": false,
+        "type": "{ label: string; onselect: () => void }"
+      },
       {
         "bindable": false,
         "description": "Name of the metric, shown above the value and used as the card's accessible name.",

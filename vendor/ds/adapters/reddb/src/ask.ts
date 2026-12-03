@@ -45,7 +45,19 @@ export interface AskValidation {
   errors: string[];
 }
 
+export interface AskStep {
+  sequence: number;
+  tool: string;
+  purpose?: string;
+  sql?: string;
+  params?: unknown[];
+  arguments?: Record<string, unknown>;
+  observation?: { rows: number; truncated: boolean };
+}
+
 export interface AskResponse {
+  continuation?: string;
+  reasoning?: { steps?: AskStep[] } | null;
   answer: string;
   sources_flat: AskSource[];
   citations: AskCitation[];
@@ -61,6 +73,7 @@ export interface AskResponse {
 }
 
 export interface AskOptions {
+  thread?: string;
   provider?: string;
   model?: string;
   credential?: string;

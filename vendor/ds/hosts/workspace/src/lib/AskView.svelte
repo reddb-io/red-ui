@@ -36,6 +36,15 @@
   let activeArtifact = $state<number | null>(null)
   let highlightMarker = $state<number | null>(null)
   let nextId = 0
+  let continuation = $state<string | undefined>('new')
+
+  function newConversation() {
+    messages = []
+    continuation = 'new'
+    activeArtifact = null
+    highlightMarker = null
+    input = ''
+  }
 
   const connected = $derived(connection.connected)
   const locked = $derived(secureStore.requiresUnlock)
@@ -67,7 +76,11 @@
     messages = [...messages, userMsg, assistantMsg]
     sending = true
     try {
-      const response = await activity.track('ask', () => client.ask(question))
+      if (!continuation) throw new Error('This server cannot continue the conversation. Start a new conversation.')
+      const thread = continuation
+      const response = await activity.track('ask', () => client.ask(question, { thread }))
+      if (client !== connection.client || secureStore.requiresUnlock) return
+      continuation = response.continuation
       const idx = messages.findIndex((m) => m.id === assistantMsg.id)
       if (idx !== -1) {
         messages[idx] = { ...assistantMsg, pending: false, text: response.answer, response }
@@ -170,6 +183,29 @@
                     >{seg.marker}</DSButton>{/if}
                   {/each}
                 </div>
+                {#if m.response.reasoning?.steps?.length}
+                  <details open={i === messages.length - 1}>
+                    <summary class="cursor-pointer text-caption">Executed steps ({m.response.reasoning.steps.length})</summary>
+                    <ol class="list-decimal space-y-2 pl-5">
+                      {#each m.response.reasoning.steps as step (step.sequence)}
+                        {@const args = step.arguments}
+                        {@const sql = step.sql ?? (typeof args?.sql === 'string' ? args.sql : undefined)}
+                        {@const params = step.params ?? (Array.isArray(args?.params) ? args.params : [])}
+                        <li>
+                          <code>{step.tool}</code>
+                          {#if step.purpose}<div>{step.purpose}</div>{/if}
+                          {#if sql}
+                            <CodeBlock code={sql} language="SQL" />
+                          {:else if args && Object.keys(args).length}
+                            <CodeBlock code={JSON.stringify(args, null, 2)} language="Arguments" />
+                          {/if}
+                          {#if params.length}<CodeBlock code={JSON.stringify(params)} language="Parameters" />{/if}
+                          {#if step.observation}<div>{step.observation.rows} rows{step.observation.truncated ? ' (truncated)' : ''}</div>{/if}
+                        </li>
+                      {/each}
+                    </ol>
+                  </details>
+                {/if}
                 <div class="flex flex-wrap items-center gap-1.5 text-caption text-ink-muted">
                   {#if m.response.validation && !m.response.validation.ok}
                     <Badge tone="warning">unverified citations</Badge>
@@ -192,6 +228,9 @@
 
     <!-- Composer -->
     <div class="border-t border-muted bg-background/80 p-3 backdrop-blur">
+      {#if messages.length}
+        <DSButton variant="ghost" size="sm" type="button" disabled={sending} onclick={newConversation}>New conversation</DSButton>
+      {/if}
       <div class={['mx-auto flex items-end gap-2', squeezed ? 'max-w-none' : 'max-w-2xl'].join(' ')}>
         <DSTextarea
           bind:value={input}

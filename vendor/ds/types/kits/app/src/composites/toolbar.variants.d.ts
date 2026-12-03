@@ -1,7 +1,9 @@
 import { type VariantProps } from "tailwind-variants";
 export declare const toolbar: import("tailwind-variants").TVReturnType<{
     orientation: {
-        horizontal: "";
+        horizontal: {
+            root: string;
+        };
         vertical: {
             root: string;
         };
@@ -27,7 +29,9 @@ export declare const toolbar: import("tailwind-variants").TVReturnType<{
     more: string;
 }, undefined, {
     orientation: {
-        horizontal: "";
+        horizontal: {
+            root: string;
+        };
         vertical: {
             root: string;
         };
@@ -53,7 +57,9 @@ export declare const toolbar: import("tailwind-variants").TVReturnType<{
     more: string;
 }, import("tailwind-variants").TVReturnTypeLike<{
     orientation: {
-        horizontal: "";
+        horizontal: {
+            root: string;
+        };
         vertical: {
             root: string;
         };

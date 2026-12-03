@@ -2,6 +2,11 @@ import type { KpiCardTone } from "../../kpi-card.variants";
 import type { KpiPolarity } from "../kpi-card";
 /** Portable KpiCard properties shared by native adapters. */
 export interface KpiCardContract {
+    /** Optional footer button for an application-owned operation on this metric. */
+    action?: {
+        label: string;
+        onselect: () => void;
+    };
     /** Name of the metric, shown above the value and used as the card's accessible name. */
     label: string;
     /**

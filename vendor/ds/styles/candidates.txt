@@ -255,6 +255,19 @@
 [&>tbody>tr:hover]:bg-state-hover
 [&>tbody>tr:where(:nth-child(even))]:bg-muted/50
 [&[aria-haspopup][aria-expanded=true]]:bg-state-open
+[&[data-highlighted]:not([data-selected])]:bg-state-subtle
+[&[data-highlighted]:not([data-selected])]:rounded-none
+[&[data-highlighted][data-preview-end]:not([data-selected])]:ring-1
+[&[data-highlighted][data-preview-end]:not([data-selected])]:ring-control-edge
+[&[data-highlighted][data-preview-end]:not([data-selected])]:ring-inset
+[&[data-highlighted][data-preview-end]:not([data-selected])]:rounded-md
+[&[data-range-end]:not([data-range-start])]:rounded-s-none
+[&[data-range-start]:not([data-range-end])]:rounded-e-none
+[&[data-selected]:not([data-range-middle])]:bg-primary
+[&[data-selected]:not([data-range-middle])]:text-on-primary
+[&[data-selected][data-range-end]]:font-bold
+[&[data-selected][data-range-middle]]:font-regular
+[&[data-selected][data-range-start]]:font-bold
 [&[hidden]]:hidden
 [&[multiple]]:h-auto
 [&_.lc-axis-tick-label]:font-regular
@@ -905,6 +918,7 @@ bg-[var(--reddb-color-feedback-warning-foreground)]
 bg-[var(--reddb-color-feedback-warning-surface)]
 bg-background
 bg-background/80
+bg-clip-padding
 bg-current
 bg-elevation-base-surface
 bg-elevation-overlay-surface
@@ -1574,16 +1588,11 @@ data-[disabled]:pointer-events-none
 data-[highlighted]:bg-state-selected
 data-[outside-month]:opacity-50
 data-[outside-month]:text-ink-muted
-data-[range-end]:rounded-s-none
-data-[range-middle]:border-primary
-data-[range-middle]:border-y
+data-[range-middle]:bg-state-selected
 data-[range-middle]:rounded-none
-data-[range-start]:rounded-e-none
-data-[selected]:bg-primary
 data-[selected]:bg-state-selected
 data-[selected]:border-b-foreground
 data-[selected]:font-medium
-data-[selected]:text-on-primary
 data-[state=active]:bg-state-selected
 data-[state=active]:border-foreground
 data-[state=active]:font-medium
@@ -1744,6 +1753,7 @@ data-image-picture
 data-image-priority
 data-kbd
 data-key-value-explorer
+data-kpi-action
 data-kpi-card
 data-kpi-change
 data-kpi-comparison
@@ -2699,7 +2709,7 @@ grid-cols-[auto_1fr]
 grid-cols-[auto_minmax(0,1fr)]
 grid-cols-[auto_minmax(0,1fr)_auto]
 grid-cols-[minmax(0,1fr)_auto]
-grid-cols-[minmax(0,1fr)_minmax(0,1fr)]
+grid-cols-[minmax(0,2fr)_minmax(0,1fr)]
 grid-cols-[repeat(auto-fill,minmax(max(calc((100%_-_2*var(--reddb-spatial-gap-lg))_/_3_-_1px),min(calc((100%_-_var(--reddb-spatial-gap-lg))_/_2_-_1px),calc((var(--reddb-container-3xl)_-_100%)*9999)),min(calc(100%_-_1px),calc((var(--reddb-container-lg)_-_100%)*9999))),1fr))]
 grid-cols-[repeat(auto-fill,minmax(max(calc((100%_-_3*var(--reddb-spatial-gap-lg))_/_4_-_1px),min(calc((100%_-_var(--reddb-spatial-gap-lg))_/_2_-_1px),calc((var(--reddb-container-5xl)_-_100%)*9999)),min(calc(100%_-_1px),calc((var(--reddb-container-lg)_-_100%)*9999))),1fr))]
 grid-cols-[repeat(auto-fill,minmax(max(calc((100%_-_var(--reddb-spatial-gap-lg))_/_2_-_1px),min(calc(100%_-_1px),calc((var(--reddb-container-lg)_-_100%)*9999))),1fr))]
@@ -3097,6 +3107,7 @@ invoker
 invoking
 io
 is
+isConnected
 isCurrent
 isDropdownMenuGroup
 isEventFromModal
@@ -3364,6 +3375,8 @@ look
 looks
 loop
 loses
+losingItem
+losingMenu
 loud
 loudly
 low
@@ -3503,6 +3516,7 @@ mb-[var(--reddb-spatial-layout-gap-sm)]
 md
 md:flex
 me-[var(--reddb-glyph-gap)]
+me-[var(--reddb-spatial-target-min)]
 mean
 meaning
 meaningful
@@ -4255,6 +4269,7 @@ polylines
 popover
 popoverAppearance
 popup
+popupId
 popupSelector
 popups
 portable
@@ -5553,7 +5568,9 @@ tones
 too
 tool
 toolbar
+toolbarItem
 toolbarOverflow
+toolbarProps
 tools
 tools/generate-illustrations.mjs.
 tooltip
@@ -5775,6 +5792,7 @@ virtualized
 visibility
 visible
 visibleAtFrontier
+visibleBefore
 visibleColumns
 visibleEnd
 visibleEvents
@@ -5814,6 +5832,7 @@ w-[var(--reddb-spatial-control-height-sm)]
 w-[var(--reddb-spatial-gap-sm)]
 w-[var(--reddb-spatial-icon-size-sm)]
 w-[var(--reddb-spatial-inset-sm)]
+w-[var(--reddb-spatial-target-min)]
 w-auto
 w-fit
 w-full
@@ -5885,6 +5904,7 @@ windows
 wins
 winsTie
 with
+withClear
 withClose
 withIcon
 withheld

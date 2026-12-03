@@ -399,6 +399,12 @@
           ]
         },
         {
+          "name": "--reddb-radius-none",
+          "sources": [
+            "kits/base/src/search-select.variants.ts"
+          ]
+        },
+        {
           "name": "--reddb-shadow-elevation-overlay",
           "sources": [
             "kits/base/src/popover.variants.ts"
@@ -475,7 +481,8 @@
         {
           "name": "--reddb-spatial-target-min",
           "sources": [
-            "kits/base/src/button.variants.ts"
+            "kits/base/src/button.variants.ts",
+            "kits/base/src/search-select.variants.ts"
           ]
         },
         {

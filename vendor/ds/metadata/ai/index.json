@@ -1,7 +1,7 @@
 {
   "$schema": "./index.schema.json",
   "schemaVersion": 1,
-  "catalogueSha256": "62652f0b6a9f0c18d451a6f0d83c8238c8e498cd7d18ff24ed9cd981c88575d6",
+  "catalogueSha256": "7b8263884f749cb73116c495ce03e29c5bed22ded422c534dd8819febd4903d8",
   "components": [
     {
       "id": "base/Alert",
@@ -454,7 +454,7 @@
         "contentLabel"
       ],
       "document": "components/base/DropdownMenu.json",
-      "sha256": "1ae2165a1240cd9a7381413d5d48356f3bad3dcb0b3f9a0f4d5dae8ba63428ce",
+      "sha256": "3f4fbe7c1f140bbce6a9a775efb92ba74042c5c9a1fde2c1816246fdb2f784ea",
       "related": [
         "base/AlertDialog",
         "base/AppearanceSwitch",
@@ -1166,7 +1166,7 @@
         "options"
       ],
       "document": "components/base/SearchSelect.json",
-      "sha256": "e18acc8274b8ca58dd8debf6469b008985b5baa144503a55af54d51096e7cd5d",
+      "sha256": "6c0e21907cace7e0b568972be9091ee558271cd0d728db27b89fda11c2c033d4",
       "related": [
         "base/Calendar",
         "base/Checkbox",
@@ -1234,7 +1234,7 @@
       },
       "required": [],
       "document": "components/base/Select.json",
-      "sha256": "009e08f3a5f3869d9d36c818b5af344f4128a3105cc325f257d408fdf5f1879e",
+      "sha256": "985a05b6b755f78ff6a21241c02d824e18fe469b0ba99501fbc1bfca9b1e4952",
       "related": [
         "base/Calendar",
         "base/Checkbox",
@@ -2544,7 +2544,10 @@
       "kit": "data",
       "purpose": "A DS-owned metric summary with textual delta direction and an optional caller-supplied sparkline.",
       "category": "Data display",
-      "topics": [],
+      "topics": [
+        "dashboard com filtros compartilhados indicadores",
+        "filterable dashboard shared filters kpis"
+      ],
       "imports": {
         "svelte": {
           "module": "data/KpiCard",
@@ -2564,7 +2567,7 @@
         "value"
       ],
       "document": "components/data/KpiCard.json",
-      "sha256": "8d3b6d432f914f43263bc054ed586807f6c9d972cce57978a34537a3589a0ad2",
+      "sha256": "04c1f3e3d9974b5b1fb6e9a73701b09506b4740347694753eefadd347f9238e2",
       "related": [
         "data/ActivityTimeline",
         "data/BarChart",
@@ -2870,7 +2873,7 @@
     }
   ],
   "release": {
-    "version": "v2026.12.5",
-    "revision": "9b6e483cd803e9f0a382810b8517cf04e8817f67"
+    "version": "v2026.12.9",
+    "revision": "d7a58c3b73dc344ea41e99274c2978285928a419"
   }
 }

@@ -42,6 +42,8 @@ interface Props {
      * ideally first (WCAG 2.5.3, Label in Name).
      */
     trigger?: Snippet;
+    /** Includes the menu trigger in an enclosing toolbar’s arrow-key navigation. */
+    toolbarItem?: boolean;
     /** Extra classes merged onto the menu surface, not the trigger Button. */
     class?: string;
 }
