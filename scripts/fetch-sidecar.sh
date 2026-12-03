@@ -45,11 +45,11 @@ if [ -z "$TRIPLE" ]; then
 fi
 
 # Keep these pins in sync with scripts/preflight-release-assets.sh.
-# The 1.46.3 release publishes Linux and Windows binaries. The macOS
+# The 1.46.4 release publishes Linux and Windows binaries. The macOS
 # sidecar still uses the release with both slices for the universal bundle.
 case "$TRIPLE" in
   *-apple-darwin) REDDB_VERSION="${REDDB_VERSION:-v1.28.0}" ;;
-  *) REDDB_VERSION="${REDDB_VERSION:-v1.46.3}" ;;
+  *) REDDB_VERSION="${REDDB_VERSION:-v1.46.4}" ;;
 esac
 
 # ── source-build path ────────────────────────────────────────────────────────

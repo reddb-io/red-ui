@@ -100,5 +100,5 @@ check_assets() {
 }
 
 # Keep these pins in sync with scripts/fetch-sidecar.sh.
-check_assets "${REDDB_VERSION:-v1.46.3}" "${REQUIRED_ASSETS[@]}"
+check_assets "${REDDB_VERSION:-v1.46.4}" "${REQUIRED_ASSETS[@]}"
 check_assets "${REDDB_VERSION:-v1.28.0}" "${MACOS_ASSETS[@]}"
