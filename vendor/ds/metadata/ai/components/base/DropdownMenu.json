@@ -769,6 +769,17 @@
               "type": "ReactNode"
             },
             {
+              "default": "false",
+              "description": "Includes the menu trigger in an enclosing toolbar’s arrow-key navigation.",
+              "name": "toolbarItem",
+              "required": false,
+              "type": "boolean",
+              "vocabulary": [
+                "true",
+                "false"
+              ]
+            },
+            {
               "description": "Additional menu surface classes.",
               "name": "className",
               "required": false,
@@ -918,6 +929,18 @@
         "name": "trigger",
         "required": false,
         "type": "Snippet"
+      },
+      {
+        "bindable": false,
+        "default": "false",
+        "description": "Includes the menu trigger in an enclosing toolbar’s arrow-key navigation.",
+        "name": "toolbarItem",
+        "required": false,
+        "type": "boolean",
+        "vocabulary": [
+          "true",
+          "false"
+        ]
       },
       {
         "bindable": false,

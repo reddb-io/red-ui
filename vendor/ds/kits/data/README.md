@@ -771,3 +771,73 @@ the timeline's frame.
 `ProjectionChart` shows a current metric (`value`) beside `recorded`
 observations and `projected` values, with `now` marking where one becomes the
 other on a fixed `valueDomain`. `annotations` add time references.
+
+## Dashboard filters
+
+Import `createDashboardFilterScope<Query>` from `@reddb-io/design-system/data/dashboard-filters` in a synced React or Svelte application. Declare the typed scope once at module level. Mount its `Provider` with an `initial` query in React, or call `scope.provide(initial)` during parent setup in Svelte. Each dashboard instance owns its state. Descendants read the nearest scope with `scope.useFilters()` (a hook in React and a Svelte readable store).
+
+`edit(next)` changes the draft. `apply()` commits it for all panels, `apply(query)` supports an immediate action, and `clear()` restores the initial query. Supply immutable query values. The application derives its series, metrics and rows from the applied query or uses it to request data. Pagination and chart inspection stay local to the corresponding view.
+
+For an immediate filter, use a searchable `SearchSelect` per field and call `apply(nextQuery)` in its value-change handler. When the user clears a field, omit its key from the next query and keep the other applied values. The Svelte Showcase at `/examples/admin-operations` demonstrates independent period and park filters.
+
+### Dashboard periods
+
+Use `DashboardPeriodFilter` from `@reddb-io/design-system/data/DashboardPeriodFilter` in either synced framework. Pass a visible `label`, a controlled `value` and `onvaluechange` (Svelte) or `onValueChange` (React). Opening the field shows the month grid. Use Day to choose one date, Week to choose its Monday through Sunday, or Range to choose two inclusive dates across months. In Range mode the heading keeps the inclusive start and end dates visible while browsing months. An ellipsis marks the end until the second date is chosen. Escape discards an unfinished range. The **Last** shortcuts (for example `24H`, `14D` and `12M`) select a rolling window. **Calendar** shortcuts include `D−1` for yesterday, `M−1` for the previous calendar month, `Q−1` for the previous quarter and `QTD` for the current quarter to date. Hover or focus a shortcut for its full label. Selecting one immediately updates the field. Reopening highlights the dates it covers while preserving the relative preset ID. Set `reportClock={{ timeZone, now }}` on web or `.report_clock(Some(now), zone)` on GPUI to preview the same dates as a frozen report. The inline clear button reports `null`. GPUI exposes `data::DashboardPeriodFilter` and emits `Option<DashboardPeriod>` on confirmed changes.
+
+Persist the preset ID (such as `last_24h`) or inclusive ISO calendar dates `{ start, end }`. For every report request, call `resolveDashboardPeriod(period, now, timeZone)` from `data/dashboard-period` or Rust's `period.resolve(now, zone)`. The returned UTC bounds include `from` and exclude `to`. On clear, omit both bounds. Hours are elapsed time. Days and months preserve local clock time. Previous week spans Monday through Sunday, and quarters use Gregorian calendar quarters. Today and quarter-to-date end at the supplied report clock. Restrict `presets` to the resolution your report supports. For a frozen report use its observation cutoff as the clock.
+
+### Choose which panels share a filter
+
+Start with the report's population, time zone, grain and available breakdowns. Two separate marginal distributions (by region and by family, for example) do not tell you the count for a particular region **and** family. A dashboard-wide filter needs either the underlying rows for that intersection or a report that computes it.
+
+| Report | Dimensions supported by the observed data | Where to place the controls |
+| --- | --- | --- |
+| Client operations | Authorized organization, inventory by status and family, distinct users, five most recent databases | Apply database filters before aggregation and before taking the five rows. A database status has no meaning for the organization-wide user count. |
+| Client AI usage | Organization from the session, calendar month, daily UTC totals and a model breakdown for the month | Month above the KPIs, time series and breakdown. A model selector for the daily trend requires daily counts **by model**. Preserve unavailable cached-token readings. |
+| Client DBaaS inventory | Organization snapshot with separate region, family and observed-version breakdowns | Use each breakdown to drill into the matching database list. An observation in the last 24 hours describes freshness. Historical date pickers need a historical source. |
+| Admin sales and AI usage | Daily series with a fixed 45-day window in São Paulo time. Sales also has separate comparison periods | Place a narrower local window over panels that can be recomputed from the daily series. Label the server's comparison periods independently. |
+| Admin operations and DBaaS | Current inventory, family/park or version breakdowns, a 7-day creations comparison and live gateway readings | Put time controls on the creations report when the source supports them. Keep snapshot time, live coverage and the denominator for ratios visible. |
+| Admin revenue | Currency and expected/received basis, product breakdowns and comparisons | Scope currency to monetary panels. Apply basis to measures for which both sources exist. Label panels that intentionally compare both bases. |
+
+### SvelteKit recipe for an endpoint-backed dashboard
+
+1. Declare stable, single-valued fields in a shared module. The server-safe helper has the same import in a synced React or Svelte Data Kit. Use the report's wire values and keep translated labels on controls.
+
+```ts
+// src/lib/usage-query.ts
+import { defineDashboardQuery } from "@reddb-io/design-system/data/dashboard-query";
+
+export const usageQuery = defineDashboardQuery({
+  month: { accepts: (v) => /^(20\d\d|[3-9]\d{3})-(0[1-9]|1[0-2])$/.test(v) && !v.startsWith("9999") },
+});
+export type UsageQuery = ReturnType<typeof usageQuery.read>;
+```
+
+2. In `+page.server.ts`, read the URL once. Resolve organization and credentials through the authenticated server context. The route supplies the default for a missing month. Adapt the host loader to its real API signature.
+
+```ts
+import { error } from "@sveltejs/kit";
+import { loadUsage } from "$lib/server/usage"; // application-owned
+import type { PageServerLoad } from "./$types";
+import { usageQuery, type UsageQuery } from "$lib/usage-query";
+
+export const load: PageServerLoad = async ({ url, locals }) => {
+  let query: UsageQuery;
+  try {
+    query = usageQuery.read(url.searchParams);
+  } catch (cause) {
+    if (cause instanceof RangeError) error(400, cause.message);
+    throw cause;
+  }
+  const applied = { month: query.month ?? new Date().toISOString().slice(0, 7) };
+  // loadUsage is the application's authenticated report loader.
+  const report = await loadUsage(locals, usageQuery.params(applied, ["month"]));
+  return { applied, report };
+};
+```
+
+3. Use a labelled GET form for the month (`Field`, `Input type="month" name="month"`, submit `Button`). Bind KPI, series and table to the same returned report. A copied URL, refresh and Back/Forward then reproduce the applied selection. For richer staged controls, declare `createDashboardFilterScope<UsageQuery>()` once and call `provide(data.applied)` inside a dashboard child keyed by the canonical applied parameters. The key reinitializes draft state when navigation changes the URL. On submit navigate to the validated draft; render results for the query returned by the successful load. In React the equivalent child mounts `scope.Provider` and descendants call `scope.useFilters()`. The local-data composition in Showcase at `/examples/worktree-table` demonstrates Apply, Clear and metric drill-down in both flavors.
+
+4. For multiple endpoints, project the same applied selection onto each endpoint's supported fields using `schema.params(applied, supportedKeys)`. For a fixed report pass `[]`. The resulting string is stable in field declaration order, so a loader can skip a refetch when its parameters stay the same. Scope any cache to the authorized organization and report. When fetching manually, cancel superseded requests or discard their responses so a slow prior query cannot overwrite the current one.
+
+`read` ignores undeclared names, treats empty as absent and throws a `RangeError` for invalid or repeated declared values. `params` creates fresh parameters, skips absent and empty values, and accepts a field's optional wire-name alias (`param`). Merge unrelated route parameters explicitly if the page owns other controls. Keep pagination, sort and chart inspection inside their own panels. Keep IDs as opaque strings and authorization in the application. To implement Reset to defaults after loading a deep link, navigate to the route's default query; the provider's `clear()` restores its mount-time initial value.

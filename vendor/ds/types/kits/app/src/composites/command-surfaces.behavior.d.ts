@@ -24,6 +24,8 @@ export declare function toolbarOverflow(orientation: "horizontal" | "vertical", 
  * item stays disabled.
  */
 export declare function toolbarMenuItems(items: readonly ToolbarItem[]): ToolbarMenuItem[];
+/** Capture focus before a resize removes the item, then transfer it after rendering. */
+export declare function toolbarFocusAfterCollapse(root: HTMLElement, hidden: readonly string[]): (() => void) | undefined;
 /** A collapsed Toolbar item as a glyph-free DropdownMenu row. */
 interface ToolbarMenuItem {
     id: string;

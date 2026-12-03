@@ -4,7 +4,23 @@ set -euo pipefail
 binary="${1:?Pass the workspace-persistence-smoke binary path}"
 binary="$(realpath "$binary")"
 smoke_root="$(mktemp -d)"
-trap 'rm -rf "$smoke_root"' EXIT
+cleanup() {
+  # The document portal releases its FUSE mount asynchronously when D-Bus exits.
+  # Keep cleanup on the fixture filesystem while the portal finishes shutting down.
+  for _ in {1..50}; do
+    if mountpoint -q "$smoke_root/runtime/doc"; then
+      if command -v fusermount3 >/dev/null; then
+        fusermount3 -uz "$smoke_root/runtime/doc" || true
+      fi
+    elif rm -rf --one-file-system -- "$smoke_root"; then
+      return 0
+    fi
+    sleep 0.1
+  done
+  echo "The desktop fixture is still in use at $smoke_root" >&2
+  return 1
+}
+trap cleanup EXIT
 export XDG_DATA_HOME="$smoke_root/data" XDG_RUNTIME_DIR="$smoke_root/runtime"
 export XDG_CACHE_HOME="$smoke_root/cache" XDG_CONFIG_HOME="$smoke_root/config"
 mkdir -p "$XDG_DATA_HOME" "$XDG_RUNTIME_DIR" "$XDG_CACHE_HOME" "$XDG_CONFIG_HOME"
