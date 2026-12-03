@@ -1,5 +1,12 @@
 # @reddb-io/ui
 
+## 0.8.12
+
+### Patch Changes
+
+- d58d558: Windows and Linux desktop bundles use RedDB 1.46.4. ASK can correct a malformed final query within the planning budget when a user continues a ranked conversation.
+  - @reddb-io/ui-mcp@0.8.12
+
 ## 0.8.11
 
 ### Patch Changes
