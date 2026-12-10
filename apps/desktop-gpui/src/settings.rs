@@ -11,6 +11,7 @@ use std::time::Duration;
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum Pane {
     Config,
+    AiModels,
     Vault,
 }
 
@@ -18,6 +19,7 @@ impl Pane {
     fn title(self) -> &'static str {
         match self {
             Self::Config => "Configuração",
+            Self::AiModels => "Modelos de IA",
             Self::Vault => "Cofre",
         }
     }
@@ -80,13 +82,13 @@ impl Grants {
 
     fn read(&self, pane: Pane) -> bool {
         match pane {
-            Pane::Config => self.config_read,
+            Pane::Config | Pane::AiModels => self.config_read,
             Pane::Vault => self.vault_metadata,
         }
     }
     fn write(&self, pane: Pane) -> bool {
         match pane {
-            Pane::Config => self.config_write,
+            Pane::Config | Pane::AiModels => self.config_write,
             Pane::Vault => self.vault_write,
         }
     }
@@ -94,6 +96,7 @@ impl Grants {
     fn delete(&self, pane: Pane) -> bool {
         match pane {
             Pane::Config => self.config_delete,
+            Pane::AiModels => false,
             Pane::Vault => self.vault_write,
         }
     }
@@ -127,7 +130,7 @@ fn sql(api: &ServerApi, statement: &str) -> Result<Vec<Value>, String> {
 const DEFAULT_VAULT: &str = "red.vault";
 
 fn list(api: &ServerApi, pane: Pane, vault: &str) -> Result<Vec<Entry>, String> {
-    let rows = if pane == Pane::Config {
+    let rows = if matches!(pane, Pane::Config | Pane::AiModels) {
         const PAGE: usize = 100;
         let mut rows = Vec::new();
         loop {
@@ -187,9 +190,114 @@ fn list(api: &ServerApi, pane: Pane, vault: &str) -> Result<Vec<Entry>, String> 
     Ok(entries)
 }
 
+#[derive(Clone, Debug, PartialEq, Eq)]
+struct AiModelUpdate {
+    provider: String,
+    prompt_model: String,
+    embedding_model: String,
+    endpoint: Option<String>,
+    api_key: Option<String>,
+}
+
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+struct AiModelConfig {
+    provider: String,
+    prompt_model: String,
+    embedding_model: String,
+    endpoint: String,
+}
+
+fn validate_provider(value: &str) -> Result<String, String> {
+    let value = value.trim().to_ascii_lowercase();
+    let valid = !value.is_empty()
+        && value.len() <= 32
+        && value.bytes().next().is_some_and(|b| b.is_ascii_lowercase())
+        && value
+            .bytes()
+            .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'_' || b == b'-');
+    valid
+        .then_some(value)
+        .ok_or_else(|| "Informe um provedor válido (ex.: openai).".to_owned())
+}
+
+fn validate_model_id(value: &str, label: &str) -> Result<String, String> {
+    let value = value.trim();
+    let valid = !value.is_empty()
+        && value.len() <= 200
+        && value.bytes().all(|b| {
+            b.is_ascii_alphanumeric()
+                || matches!(b, b'.' | b'_' | b':' | b'/' | b'@' | b'+' | b'-')
+        });
+    valid
+        .then(|| value.to_owned())
+        .ok_or_else(|| format!("Informe um identificador de modelo válido para {label}."))
+}
+
+fn validate_endpoint(value: &str) -> Result<Option<String>, String> {
+    let value = value.trim();
+    if value.is_empty() {
+        return Ok(None);
+    }
+    if !(value.starts_with("https://") || value.starts_with("http://"))
+        || value.len() > 512
+        || value.bytes().any(|b| b.is_ascii_control() || b.is_ascii_whitespace())
+    {
+        return Err("Endpoint base deve começar com http:// ou https:// sem espaços.".to_owned());
+    }
+    Ok(Some(value.to_owned()))
+}
+
+fn ai_model_statements(update: &AiModelUpdate) -> Vec<String> {
+    let p = &update.provider;
+    let mut statements = vec![
+        format!("SET CONFIG ai.default_provider = {}", quote(p)),
+        format!(
+            "SET CONFIG ai.providers.{p}.models.prompt = {}",
+            quote(&update.prompt_model)
+        ),
+        format!(
+            "SET CONFIG ai.providers.{p}.models.embeddings = {}",
+            quote(&update.embedding_model)
+        ),
+    ];
+    if let Some(endpoint) = &update.endpoint {
+        statements.push(format!(
+            "SET CONFIG ai.providers.{p}.base_url = {}",
+            quote(endpoint)
+        ));
+    }
+    statements
+}
+
+fn extract_ai_config(entries: &[Entry]) -> AiModelConfig {
+    let find_str = |key: &str| {
+        entries
+            .iter()
+            .find(|entry| entry.key == key)
+            .and_then(|entry| entry.value.as_str())
+            .unwrap_or("")
+            .to_owned()
+    };
+    let provider = {
+        let raw = find_str("ai.default_provider");
+        if raw.is_empty() {
+            "openai".to_owned()
+        } else {
+            raw
+        }
+    };
+    AiModelConfig {
+        prompt_model: find_str(&format!("ai.providers.{provider}.models.prompt")),
+        embedding_model: find_str(&format!("ai.providers.{provider}.models.embeddings")),
+        endpoint: find_str(&format!("ai.providers.{provider}.base_url")),
+        provider,
+    }
+}
+
 #[derive(Clone)]
 enum Operation {
     SaveConfig(String),
+    SaveAiModels(AiModelUpdate),
     SaveSecret(String, String),
     Delete(Pane, String),
     Reveal(String),
@@ -202,6 +310,32 @@ impl Operation {
         match self {
             Self::SaveConfig(statement) => {
                 sql(api, statement)?;
+            }
+            Self::SaveAiModels(update) => {
+                for statement in ai_model_statements(update) {
+                    sql(api, &statement)?;
+                }
+                if let Some(api_key) = &update.api_key {
+                    let mut payload = json!({
+                        "provider": update.provider,
+                        "alias": "default",
+                        "api_key": api_key,
+                        "default": true,
+                        "model": update.prompt_model,
+                    });
+                    if let Some(endpoint) = &update.endpoint {
+                        payload["endpoint"] = json!(endpoint);
+                    }
+                    let response: Value = api.post("/ai/credentials", &payload).map_err(|_| {
+                        "Os modelos foram salvos em red.config, mas o RedDB recusou a atualização da credencial em /ai/credentials.".to_owned()
+                    })?;
+                    if response["ok"].as_bool() != Some(true) {
+                        return Err(response["error"]
+                            .as_str()
+                            .unwrap_or("O RedDB não confirmou a gravação da credencial de IA.")
+                            .to_owned());
+                    }
+                }
             }
             Self::SaveSecret(key, value) => {
                 let value = quote(value);
@@ -224,6 +358,7 @@ impl Operation {
                     return Err("O RedDB não confirmou a remoção desta chave.".into());
                 }
             }
+            Self::Delete(Pane::AiModels, _) => {}
             Self::Delete(Pane::Vault, key) => {
                 let statement = if vault == DEFAULT_VAULT {
                     format!("DELETE SECRET {key}")
@@ -305,6 +440,11 @@ pub(crate) struct View {
     key: Entity<InputState>,
     value: Entity<InputState>,
     secret: Entity<InputState>,
+    ai_provider: Entity<InputState>,
+    ai_prompt_model: Entity<InputState>,
+    ai_embedding_model: Entity<InputState>,
+    ai_endpoint: Entity<InputState>,
+    ai_api_key: Entity<InputState>,
     search: Entity<InputState>,
     _search_observer: gpui_kit::Subscription,
     request: u64,
@@ -335,6 +475,11 @@ impl View {
             key: cx.new(|cx| InputState::new(window, cx)),
             value: cx.new(|cx| InputState::new(window, cx)),
             secret: cx.new(|cx| InputState::new(window, cx).masked(true)),
+            ai_provider: cx.new(|cx| InputState::new(window, cx).default_value("openai")),
+            ai_prompt_model: cx.new(|cx| InputState::new(window, cx)),
+            ai_embedding_model: cx.new(|cx| InputState::new(window, cx)),
+            ai_endpoint: cx.new(|cx| InputState::new(window, cx)),
+            ai_api_key: cx.new(|cx| InputState::new(window, cx).masked(true)),
             search,
             _search_observer: observer,
             request: 0,
@@ -377,14 +522,31 @@ impl View {
             let (grants, pane, entries) = result
                 .await
                 .unwrap_or_else(|error| (Err(error.to_string()), selected, None));
-            let _ = owner.update(cx, |view, cx| {
-                if view.request != generation {
-                    return;
-                }
-                view.grants = Some(grants);
-                view.pane = pane;
-                view.entries = entries;
-                cx.notify();
+            let _ = cx.update(|window, cx| {
+                let _ = owner.update(cx, |view, cx| {
+                    if view.request != generation {
+                        return;
+                    }
+                    view.grants = Some(grants);
+                    view.pane = pane;
+                    if pane == Pane::AiModels
+                        && let Some(Ok(rows)) = &entries
+                    {
+                        let cfg = extract_ai_config(rows);
+                        view.ai_provider
+                            .update(cx, |state, cx| state.set_value(cfg.provider, window, cx));
+                        view.ai_prompt_model
+                            .update(cx, |state, cx| state.set_value(cfg.prompt_model, window, cx));
+                        view.ai_embedding_model
+                            .update(cx, |state, cx| state.set_value(cfg.embedding_model, window, cx));
+                        view.ai_endpoint
+                            .update(cx, |state, cx| state.set_value(cfg.endpoint, window, cx));
+                        view.ai_api_key
+                            .update(cx, |state, cx| state.set_value("", window, cx));
+                    }
+                    view.entries = entries;
+                    cx.notify();
+                });
             });
         })
         .detach();
@@ -404,6 +566,8 @@ impl View {
             state.set_value(entry.value.to_string(), window, cx)
         });
         self.secret
+            .update(cx, |state, cx| state.set_value("", window, cx));
+        self.ai_api_key
             .update(cx, |state, cx| state.set_value("", window, cx));
         cx.notify();
     }
@@ -445,6 +609,37 @@ impl View {
             field.update(cx, |state, cx| state.set_value("", window, cx));
         }
         self.refresh(window, cx);
+    }
+
+    fn save_ai_models(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        let operation = (|| {
+            let provider = validate_provider(self.ai_provider.read(cx).value().as_str())?;
+            let prompt_model = validate_model_id(
+                self.ai_prompt_model.read(cx).value().as_str(),
+                "geração (Ask)",
+            )?;
+            let embedding_model = validate_model_id(
+                self.ai_embedding_model.read(cx).value().as_str(),
+                "embeddings",
+            )?;
+            let endpoint = validate_endpoint(self.ai_endpoint.read(cx).value().as_str())?;
+            let raw_key = self.ai_api_key.read(cx).value().trim().to_owned();
+            let api_key = (!raw_key.is_empty()).then_some(raw_key);
+            Ok::<_, String>(Operation::SaveAiModels(AiModelUpdate {
+                provider,
+                prompt_model,
+                embedding_model,
+                endpoint,
+                api_key,
+            }))
+        })();
+        match operation {
+            Ok(operation) => self.apply(operation, window, cx),
+            Err(error) => {
+                self.notice = Some(Err(error));
+                cx.notify();
+            }
+        }
     }
 
     fn save(&mut self, window: &mut Window, cx: &mut Context<Self>) {
@@ -537,6 +732,11 @@ impl View {
             {
                 None
             }
+            Operation::SaveAiModels(_)
+                if self.pane == Pane::AiModels && grants.config_write && grants.config_read =>
+            {
+                None
+            }
             Operation::SaveSecret(_, _)
                 if self.pane == Pane::Vault && grants.vault_write && grants.vault_metadata =>
             {
@@ -553,6 +753,8 @@ impl View {
         self.notice = None;
         self.applying = true;
         self.secret
+            .update(cx, |state, cx| state.set_value("", window, cx));
+        self.ai_api_key
             .update(cx, |state, cx| state.set_value("", window, cx));
         cx.notify();
         let generation = self.disclosure;
@@ -707,11 +909,13 @@ impl Render for View {
             .flex_wrap()
             .gap(s.gap())
             .children(
-                [Pane::Config, Pane::Vault]
+                [Pane::Config, Pane::AiModels, Pane::Vault]
                     .into_iter()
                     .enumerate()
                     .filter(|(_, pane)| match pane {
-                        Pane::Config => grants.is_some_and(|grants| grants.config_read),
+                        Pane::Config | Pane::AiModels => {
+                            grants.is_some_and(|grants| grants.config_read)
+                        }
                         Pane::Vault => self.api.is_some(),
                     })
                     .map(|(index, pane)| {
@@ -758,7 +962,13 @@ impl Render for View {
                 .text(TextRole::Body)
                 .child("Carregando permissões e chaves…")
                 .into_any_element(),
-            (_, Some(Ok(grants)), Some(Ok(entries))) => self.entries_panel(grants, entries, cx),
+            (_, Some(Ok(grants)), Some(Ok(entries))) => {
+                if self.pane == Pane::AiModels {
+                    self.ai_models_panel(grants, entries, cx)
+                } else {
+                    self.entries_panel(grants, entries, cx)
+                }
+            }
             _ => div().into_any_element(),
         };
         div()
@@ -939,5 +1149,197 @@ impl View {
             .child(list)
             .child(panel)
             .into_any_element()
+    }
+
+    fn ai_models_panel(
+        &self,
+        grants: &Grants,
+        entries: &[Entry],
+        cx: &mut Context<Self>,
+    ) -> AnyElement {
+        let a = &self.appearance;
+        let s = a.spacing();
+        let current = extract_ai_config(entries);
+        let ai_entries: Vec<_> = entries
+            .iter()
+            .filter(|entry| entry.key.starts_with("ai."))
+            .collect();
+
+        let summary = a
+            .panel()
+            .w(px(360.))
+            .p(s.section_inset())
+            .gap(s.gap())
+            .child(a.text(TextRole::Heading).child("Configuração atual no engine"))
+            .child(
+                a.text(TextRole::Caption)
+                    .child("Leitura direta de red.config (SET CONFIG / VAULT)."),
+            )
+            .child(a.text(TextRole::Code).child(format!(
+                "provider:   {}\nprompt:     {}\nembeddings: {}\nbase_url:   {}",
+                current.provider,
+                if current.prompt_model.is_empty() {
+                    "(não definido)"
+                } else {
+                    &current.prompt_model
+                },
+                if current.embedding_model.is_empty() {
+                    "(não definido)"
+                } else {
+                    &current.embedding_model
+                },
+                if current.endpoint.is_empty() {
+                    "(padrão)"
+                } else {
+                    &current.endpoint
+                }
+            )))
+            .children(ai_entries.into_iter().map(|entry| {
+                a.text(TextRole::Caption)
+                    .child(format!("{} = {}", entry.key, entry.value))
+            }));
+
+        let mut editor = a
+            .panel()
+            .flex_1()
+            .min_w_0()
+            .p(s.section_inset())
+            .gap(s.layout_gap())
+            .child(a.text(TextRole::Heading).child("Editar modelos de IA do banco"))
+            .child(a.text(TextRole::Caption).child(
+                "Aplica SET CONFIG ai.* diretamente neste RedDB. Se informar uma chave de API, atualiza também /ai/credentials no cofre nativo.",
+            ));
+
+        if grants.write(Pane::AiModels) {
+            editor = editor
+                .child(a.field("settings-ai-provider", &self.ai_provider, "Provedor (ex.: openai)"))
+                .child(a.field(
+                    "settings-ai-prompt-model",
+                    &self.ai_prompt_model,
+                    "Modelo de geração / Ask (ex.: google/gemini-2.5-flash-lite)",
+                ))
+                .child(a.field(
+                    "settings-ai-embedding-model",
+                    &self.ai_embedding_model,
+                    "Modelo de embeddings (ex.: openai/text-embedding-3-small)",
+                ))
+                .child(a.field(
+                    "settings-ai-endpoint",
+                    &self.ai_endpoint,
+                    "Endpoint base da API (opcional, https://...)",
+                ))
+                .child(a.field(
+                    "settings-ai-api-key",
+                    &self.ai_api_key,
+                    "Chave de API no cofre (opcional — deixe em branco para manter a atual)",
+                ))
+                .child(
+                    div().flex().gap(s.gap()).child(
+                        a.button(
+                            "settings-ai-save",
+                            "Salvar modelos de IA",
+                            ButtonStyle::Primary,
+                            None,
+                        )
+                        .disabled(self.applying)
+                        .on_click(
+                            cx.listener(|view, _, window, cx| view.save_ai_models(window, cx)),
+                        ),
+                    ),
+                );
+        } else {
+            editor = editor.child(
+                a.text(TextRole::Body)
+                    .child("A sessão atual tem permissão somente leitura em red.config."),
+            );
+        }
+
+        div()
+            .id("settings-ai-models")
+            .test_support()
+            .flex()
+            .gap(s.layout_gap())
+            .min_h_0()
+            .flex_1()
+            .child(summary)
+            .child(editor)
+            .into_any_element()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn validates_ai_model_inputs_and_builds_set_config_statements() {
+        assert_eq!(validate_provider("OpenAI").unwrap(), "openai");
+        assert!(validate_provider("open ai").is_err());
+        assert_eq!(
+            validate_model_id("google/gemini-2.5-flash-lite", "geração").unwrap(),
+            "google/gemini-2.5-flash-lite"
+        );
+        assert!(validate_model_id("bad; DROP TABLE", "geração").is_err());
+        assert_eq!(
+            validate_endpoint("https://openrouter.ai/api/v1").unwrap(),
+            Some("https://openrouter.ai/api/v1".to_owned())
+        );
+        assert!(validate_endpoint("ftp://invalid").is_err());
+
+        let statements = ai_model_statements(&AiModelUpdate {
+            provider: "openai".into(),
+            prompt_model: "google/gemini-2.5-flash".into(),
+            embedding_model: "openai/text-embedding-3-small".into(),
+            endpoint: Some("https://api.openai.com/v1".into()),
+            api_key: None,
+        });
+        assert_eq!(
+            statements,
+            vec![
+                "SET CONFIG ai.default_provider = 'openai'",
+                "SET CONFIG ai.providers.openai.models.prompt = 'google/gemini-2.5-flash'",
+                "SET CONFIG ai.providers.openai.models.embeddings = 'openai/text-embedding-3-small'",
+                "SET CONFIG ai.providers.openai.base_url = 'https://api.openai.com/v1'",
+            ]
+        );
+    }
+
+    #[test]
+    fn extracts_current_ai_config_from_red_config_entries() {
+        let entries = vec![
+            Entry {
+                key: "ai.default_provider".into(),
+                value: json!("openai"),
+                kind: None,
+                version: Some(1),
+            },
+            Entry {
+                key: "ai.providers.openai.models.prompt".into(),
+                value: json!("anthropic/claude-sonnet-4"),
+                kind: None,
+                version: Some(2),
+            },
+            Entry {
+                key: "ai.providers.openai.models.embeddings".into(),
+                value: json!("openai/text-embedding-3-large"),
+                kind: None,
+                version: Some(2),
+            },
+            Entry {
+                key: "ai.providers.openai.base_url".into(),
+                value: json!("https://ai.reddb.io/v1"),
+                kind: None,
+                version: Some(1),
+            },
+        ];
+        assert_eq!(
+            extract_ai_config(&entries),
+            AiModelConfig {
+                provider: "openai".into(),
+                prompt_model: "anthropic/claude-sonnet-4".into(),
+                embedding_model: "openai/text-embedding-3-large".into(),
+                endpoint: "https://ai.reddb.io/v1".into(),
+            }
+        );
     }
 }
