@@ -1,6 +1,6 @@
 {
   "source": "reddb-io/design-system",
-  "version": "v2026.12.51",
+  "version": "v2026.12.53",
   "framework": "svelte",
   "consumer": "red-ui",
   "kits": ["data"],

@@ -7,8 +7,15 @@ export interface ListRowContract {
     description?: string;
     /** Renders the row as a link to here. */
     href?: string;
-    /** Row height and inset: `md` (the default) or `sm`. */
+    /**
+     * Row height and inset, relative to Density: `xs`, `sm` (exactly a one-line table row),
+     * `md` (the default) or `lg`.
+     */
     size?: ListRowSize;
     /** Mark the row as the one the list is currently about. */
     selected?: boolean;
+    /** The row cannot be activated: it keeps its place, half-strength, and ignores the pointer. */
+    disabled?: boolean;
+    /** Nesting level, from `0`: each level indents the row by one inset, as in a tree. */
+    depth?: number;
 }

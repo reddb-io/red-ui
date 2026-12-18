@@ -31,7 +31,26 @@
         {
           "name": "--reddb-glyph-size",
           "sources": [
-            "kits/base/src/core/icon.ts"
+            "kits/base/src/core/icon.ts",
+            "kits/base/src/icon.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-icon-size-lg",
+          "sources": [
+            "kits/base/src/icon.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-icon-size-md",
+          "sources": [
+            "kits/base/src/icon.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-icon-size-sm",
+          "sources": [
+            "kits/base/src/icon.spec-recipe.ts"
           ]
         }
       ],
@@ -112,7 +131,20 @@
                 "funnel-x",
                 "window-minimize",
                 "window-maximize",
-                "window-restore"
+                "window-restore",
+                "send",
+                "home",
+                "folder",
+                "settings",
+                "chevron-left",
+                "chevron-right",
+                "chevron-up",
+                "code",
+                "database",
+                "play",
+                "plug",
+                "loader",
+                "sliders-horizontal"
               ]
             },
             {
@@ -202,7 +234,20 @@
           "funnel-x",
           "window-minimize",
           "window-maximize",
-          "window-restore"
+          "window-restore",
+          "send",
+          "home",
+          "folder",
+          "settings",
+          "chevron-left",
+          "chevron-right",
+          "chevron-up",
+          "code",
+          "database",
+          "play",
+          "plug",
+          "loader",
+          "sliders-horizontal"
         ]
       },
       {

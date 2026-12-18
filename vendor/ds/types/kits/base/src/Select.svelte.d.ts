@@ -22,7 +22,7 @@ interface Props extends Omit<HTMLSelectAttributes, "children" | "class" | "value
     defaultValue?: HTMLSelectAttributes["value"];
     /** Called with the newly selected value; the native `onchange` still receives the Event. */
     onvaluechange?: (value: string) => void;
-    /** The control height step, matching Button's `size` (default `md`). */
+    /** `xs`, `sm`, `md` (default) or `lg`, each relative to Density; `sm` to `lg` match Button's `size`. */
     size?: SelectSize | null;
     /** The native `size` attribute: the number of visible rows. */
     htmlSize?: number;

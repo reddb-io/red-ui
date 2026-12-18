@@ -286,7 +286,8 @@
             "kits/base/react/src/Button.tsx",
             "kits/base/src/Button.svelte",
             "kits/base/src/button.variants.ts",
-            "kits/base/src/core/icon.ts"
+            "kits/base/src/core/icon.ts",
+            "kits/base/src/icon.spec-recipe.ts"
           ]
         },
         {
@@ -345,6 +346,24 @@
           "name": "--reddb-spatial-control-height-sm",
           "sources": [
             "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-icon-size-lg",
+          "sources": [
+            "kits/base/src/icon.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-icon-size-md",
+          "sources": [
+            "kits/base/src/icon.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-icon-size-sm",
+          "sources": [
+            "kits/base/src/icon.spec-recipe.ts"
           ]
         },
         {

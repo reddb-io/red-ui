@@ -17,10 +17,20 @@ export interface TabsContract {
     /** Select the panel containing a same-page fragment target. */
     followHash?: boolean;
     /**
-         * The trigger height step, matching Button's and the fields' `size` (default `sm`, the compact tablist Tabs always drew; pass `md` beside default-size controls), so the
+         * The trigger size, relative to Density: `xs` for a dense tool strip, then Button's and the fields' `sm` (default, the compact tablist Tabs always drew), `md` and `lg`, so the
          * tablist sits level with peers of the same size.
          */
     size?: TabsSize;
+    /**
+         * Draws only the tablist. The caller renders the selected section in its own region, for a
+         * tab strip that drives a split view or a panel elsewhere. Defaults to `false`.
+         */
+    listOnly?: boolean;
+    /**
+         * Fills the container's height: the panel takes the height left under the tablist and
+         * scrolls inside it. Defaults to `false`.
+         */
+    fill?: boolean;
     /** What a tab list wider than its container does: `wrap` (more lines, the default) or `scroll` (one line). */
     overflow?: "wrap" | "scroll";
     /** Extra classes merged onto the inner Tabs container wrapping header and panels. */

@@ -27,7 +27,7 @@
         {
           "name": "--reddb-color-control-edge",
           "sources": [
-            "kits/base/src/input.variants.ts"
+            "kits/base/src/input.spec-recipe.ts"
           ]
         },
         {
@@ -82,43 +82,59 @@
         {
           "name": "--reddb-radius-md",
           "sources": [
-            "kits/base/src/input.variants.ts"
+            "kits/base/src/input.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-control-height-lg",
           "sources": [
+            "kits/base/src/input.spec-recipe.ts",
             "kits/base/src/input.variants.ts"
           ]
         },
         {
           "name": "--reddb-spatial-control-height-md",
           "sources": [
+            "kits/base/src/input.spec-recipe.ts",
             "kits/base/src/input.variants.ts"
           ]
         },
         {
           "name": "--reddb-spatial-control-height-sm",
           "sources": [
+            "kits/base/src/input.spec-recipe.ts",
             "kits/base/src/input.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-xs",
+          "sources": [
+            "kits/base/src/input.spec-recipe.ts",
+            "kits/base/src/input.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-gap-md",
+          "sources": [
+            "kits/base/src/input.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-inset-lg",
           "sources": [
-            "kits/base/src/input.variants.ts"
+            "kits/base/src/input.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-inset-md",
           "sources": [
-            "kits/base/src/input.variants.ts"
+            "kits/base/src/input.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-inset-sm",
           "sources": [
-            "kits/base/src/input.variants.ts"
+            "kits/base/src/input.spec-recipe.ts"
           ]
         },
         {
@@ -247,11 +263,12 @@
               "type": "ComponentPropsWithRef<\"input\">[\"value\"] | null"
             },
             {
-              "description": "The control height step, matching Button's `size` (default `md`).",
+              "description": "`xs`, `sm`, `md` (default) or `lg`, each relative to Density; `sm` to `lg` match Button's `size`.",
               "name": "size",
               "required": false,
               "type": "InputSize | null",
               "vocabulary": [
+                "xs",
                 "sm",
                 "md",
                 "lg"
@@ -320,11 +337,12 @@
       },
       {
         "bindable": false,
-        "description": "The control height step, matching Button's `size` (default `md`).",
+        "description": "`xs`, `sm`, `md` (default) or `lg`, each relative to Density; `sm` to `lg` match Button's `size`.",
         "name": "size",
         "required": false,
         "type": "InputSize | null",
         "vocabulary": [
+          "xs",
           "sm",
           "md",
           "lg"

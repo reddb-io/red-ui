@@ -24,6 +24,7 @@
         {
           "name": "--reddb-color-foreground",
           "sources": [
+            "kits/app/src/primitives/list-row.spec-recipe.ts",
             "kits/app/src/primitives/list-row.variants.ts",
             "kits/base/src/quiet-control.variants.ts",
             "kits/base/src/type-roles.ts"
@@ -32,7 +33,7 @@
         {
           "name": "--reddb-color-ink-muted",
           "sources": [
-            "kits/app/src/primitives/list-row.variants.ts",
+            "kits/app/src/primitives/list-row.spec-recipe.ts",
             "kits/base/src/quiet-control.variants.ts"
           ]
         },
@@ -93,60 +94,92 @@
           ]
         },
         {
-          "name": "--reddb-spatial-control-height-md",
+          "name": "--reddb-spatial-control-height-lg",
           "sources": [
-            "kits/app/src/primitives/list-row.variants.ts"
+            "kits/app/src/primitives/list-row.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-sm",
+          "sources": [
+            "kits/app/src/primitives/list-row.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-gap-lg",
           "sources": [
-            "kits/app/src/primitives/list-row.variants.ts"
+            "kits/app/src/primitives/list-row.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-gap-md",
           "sources": [
-            "kits/app/src/primitives/list-row.variants.ts"
+            "kits/app/src/primitives/list-row.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-gap-sm",
+          "sources": [
+            "kits/app/src/primitives/list-row.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-inset-lg",
+          "sources": [
+            "kits/app/src/primitives/list-row.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-inset-md",
           "sources": [
-            "kits/app/src/primitives/list-row.variants.ts"
+            "kits/app/react/src/ListRow.tsx",
+            "kits/app/src/primitives/ListRow.svelte",
+            "kits/app/src/primitives/list-row.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-inset-sm",
           "sources": [
-            "kits/app/src/primitives/list-row.variants.ts"
+            "kits/app/src/primitives/list-row.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-table-inset",
+          "sources": [
+            "kits/app/src/primitives/list-row.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-table-row",
+          "sources": [
+            "kits/app/src/primitives/list-row.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-font-size",
           "sources": [
-            "kits/app/src/primitives/list-row.variants.ts",
+            "kits/app/src/primitives/list-row.spec-recipe.ts",
             "kits/base/src/type-roles.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-font-weight",
           "sources": [
-            "kits/app/src/primitives/list-row.variants.ts",
+            "kits/app/src/primitives/list-row.spec-recipe.ts",
             "kits/base/src/type-roles.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-letter-spacing",
           "sources": [
-            "kits/app/src/primitives/list-row.variants.ts",
+            "kits/app/src/primitives/list-row.spec-recipe.ts",
             "kits/base/src/type-roles.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-line-height",
           "sources": [
-            "kits/app/src/primitives/list-row.variants.ts",
+            "kits/app/src/primitives/list-row.spec-recipe.ts",
             "kits/base/src/type-roles.ts"
           ]
         },
@@ -201,25 +234,25 @@
         {
           "name": "--reddb-type-label-font-size",
           "sources": [
-            "kits/app/src/primitives/list-row.variants.ts"
+            "kits/app/src/primitives/list-row.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-font-weight",
           "sources": [
-            "kits/app/src/primitives/list-row.variants.ts"
+            "kits/app/src/primitives/list-row.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-letter-spacing",
           "sources": [
-            "kits/app/src/primitives/list-row.variants.ts"
+            "kits/app/src/primitives/list-row.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-line-height",
           "sources": [
-            "kits/app/src/primitives/list-row.variants.ts"
+            "kits/app/src/primitives/list-row.spec-recipe.ts"
           ]
         }
       ],
@@ -292,13 +325,15 @@
               "type": "string"
             },
             {
-              "description": "Row height and inset: `md` (the default) or `sm`.",
+              "description": "Row height and inset, relative to Density: `xs`, `sm` (exactly a one-line table row), `md` (the default) or `lg`.",
               "name": "size",
               "required": false,
               "type": "ListRowSize",
               "vocabulary": [
+                "xs",
+                "sm",
                 "md",
-                "sm"
+                "lg"
               ]
             },
             {
@@ -313,6 +348,24 @@
               ]
             },
             {
+              "default": "false",
+              "description": "The row cannot be activated: it keeps its place, half-strength, and ignores the pointer.",
+              "name": "disabled",
+              "required": false,
+              "type": "boolean",
+              "vocabulary": [
+                "true",
+                "false"
+              ]
+            },
+            {
+              "default": "0",
+              "description": "Nesting level, from `0`: each level indents the row by one inset, as in a tree.",
+              "name": "depth",
+              "required": false,
+              "type": "number"
+            },
+            {
               "description": "Content before the text, such as an icon or avatar.",
               "name": "leading",
               "required": false,
@@ -321,6 +374,12 @@
             {
               "description": "Content after the text, pushed to the row's end.",
               "name": "trailing",
+              "required": false,
+              "type": "ReactNode"
+            },
+            {
+              "description": "A control at the row's end that acts on its own and never activates the row.",
+              "name": "action",
               "required": false,
               "type": "ReactNode"
             },
@@ -387,13 +446,15 @@
       },
       {
         "bindable": false,
-        "description": "Row height and inset: `md` (the default) or `sm`.",
+        "description": "Row height and inset, relative to Density: `xs`, `sm` (exactly a one-line table row), `md` (the default) or `lg`.",
         "name": "size",
         "required": false,
         "type": "ListRowSize",
         "vocabulary": [
+          "xs",
+          "sm",
           "md",
-          "sm"
+          "lg"
         ]
       },
       {
@@ -410,6 +471,26 @@
       },
       {
         "bindable": false,
+        "default": "false",
+        "description": "The row cannot be activated: it keeps its place, half-strength, and ignores the pointer.",
+        "name": "disabled",
+        "required": false,
+        "type": "boolean",
+        "vocabulary": [
+          "true",
+          "false"
+        ]
+      },
+      {
+        "bindable": false,
+        "default": "0",
+        "description": "Nesting level, from `0`: each level indents the row by one inset, as in a tree.",
+        "name": "depth",
+        "required": false,
+        "type": "number"
+      },
+      {
+        "bindable": false,
         "description": "Before the text: an icon, an avatar, a status dot.",
         "name": "leading",
         "required": false,
@@ -419,6 +500,13 @@
         "bindable": false,
         "description": "After the text, pushed to the end of the row.",
         "name": "trailing",
+        "required": false,
+        "type": "Snippet"
+      },
+      {
+        "bindable": false,
+        "description": "A control at the row's end that acts on its own and never activates the row.",
+        "name": "action",
         "required": false,
         "type": "Snippet"
       },
@@ -452,6 +540,11 @@
         "apps/showcase/test/component-flavors-workspace.browser.test.ts"
       ],
       "typeMappings": {
+        "action": {
+          "react": "ReactNode",
+          "reason": "Native caller content for ListRow.action; the row's own link or button stretches beside it, so the action never activates the row.",
+          "svelte": "Snippet"
+        },
         "leading": {
           "react": "ReactNode",
           "reason": "Native caller content for ListRow.leading; shared adapter scenarios exercise named seams, accessible content and the same close or item context where supplied.",
@@ -474,6 +567,12 @@
       {
         "description": "After the text, pushed to the end of the row.",
         "name": "trailing",
+        "required": false,
+        "type": "Snippet"
+      },
+      {
+        "description": "A control at the row's end that acts on its own and never activates the row.",
+        "name": "action",
         "required": false,
         "type": "Snippet"
       },

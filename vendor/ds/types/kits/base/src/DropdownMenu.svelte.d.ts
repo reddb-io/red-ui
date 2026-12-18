@@ -23,7 +23,7 @@ interface Props {
     onopenchange?: (open: boolean) => void;
     /** Button emphasis for the trigger. Defaults to `secondary`. */
     variant?: ButtonVariant;
-    /** Size step for the trigger Button and the menu rows: `sm`, `md` (the default) or `lg`. */
+    /** Size for the trigger Button and the menu rows, relative to Density: `xs`, `sm`, `md` (the default) or `lg`. */
     size?: DropdownMenuSize;
     /**
      * Preferred side of the trigger for the menu; collision handling may flip it. Defaults to

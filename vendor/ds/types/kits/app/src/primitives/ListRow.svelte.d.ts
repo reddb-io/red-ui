@@ -6,6 +6,8 @@ interface Props extends ListRowContract, Omit<HTMLAttributes<HTMLElement>, keyof
     leading?: Snippet;
     /** After the text, pushed to the end of the row. */
     trailing?: Snippet;
+    /** A control at the row's end that acts on its own and never activates the row. */
+    action?: Snippet;
     /** Full control over the text block. Replaces `title`/`description`. */
     children?: Snippet;
     /** Extra classes, merged over the root slot's own. */

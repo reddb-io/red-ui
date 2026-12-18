@@ -1,1 +1,1 @@
-const r=["sm","md","lg"],n=Symbol.for("reddb.control-size");function S(o,e,t="md"){return o??e??t}export{r as CONTROL_SIZES,n as CONTROL_SIZE_CONTEXT,S as resolveControlSize};
+const e=["sm","md","lg"],r=Symbol.for("reddb.control-size");function S(o,t,n="md"){return o??t??n}function l(o){return o==="xs"?"sm":o}export{e as CONTROL_SIZES,r as CONTROL_SIZE_CONTEXT,l as buttonStep,S as resolveControlSize};

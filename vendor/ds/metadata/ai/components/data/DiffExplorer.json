@@ -27,7 +27,7 @@
           "name": "--reddb-color-control-edge",
           "sources": [
             "kits/base/src/checkbox.variants.ts",
-            "kits/base/src/input.variants.ts",
+            "kits/base/src/input.spec-recipe.ts",
             "kits/data/src/diff-explorer.variants.ts"
           ]
         },
@@ -183,7 +183,7 @@
         {
           "name": "--reddb-radius-md",
           "sources": [
-            "kits/base/src/input.variants.ts"
+            "kits/base/src/input.spec-recipe.ts"
           ]
         },
         {
@@ -196,12 +196,14 @@
         {
           "name": "--reddb-spatial-control-height-lg",
           "sources": [
+            "kits/base/src/input.spec-recipe.ts",
             "kits/base/src/input.variants.ts"
           ]
         },
         {
           "name": "--reddb-spatial-control-height-md",
           "sources": [
+            "kits/base/src/input.spec-recipe.ts",
             "kits/base/src/input.variants.ts"
           ]
         },
@@ -209,6 +211,7 @@
           "name": "--reddb-spatial-control-height-sm",
           "sources": [
             "kits/base/src/checkbox.variants.ts",
+            "kits/base/src/input.spec-recipe.ts",
             "kits/base/src/input.variants.ts",
             "kits/data/react/src/DiffExplorer.tsx",
             "kits/data/src/DiffExplorer.svelte",
@@ -216,9 +219,17 @@
           ]
         },
         {
+          "name": "--reddb-spatial-control-height-xs",
+          "sources": [
+            "kits/base/src/input.spec-recipe.ts",
+            "kits/base/src/input.variants.ts"
+          ]
+        },
+        {
           "name": "--reddb-spatial-gap-md",
           "sources": [
             "kits/base/src/field.variants.ts",
+            "kits/base/src/input.spec-recipe.ts",
             "kits/data/src/diff-explorer.variants.ts"
           ]
         },
@@ -238,20 +249,20 @@
         {
           "name": "--reddb-spatial-inset-lg",
           "sources": [
-            "kits/base/src/input.variants.ts"
+            "kits/base/src/input.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-inset-md",
           "sources": [
-            "kits/base/src/input.variants.ts",
+            "kits/base/src/input.spec-recipe.ts",
             "kits/data/src/diff-explorer.variants.ts"
           ]
         },
         {
           "name": "--reddb-spatial-inset-sm",
           "sources": [
-            "kits/base/src/input.variants.ts",
+            "kits/base/src/input.spec-recipe.ts",
             "kits/data/react/src/DiffExplorer.tsx",
             "kits/data/src/DiffExplorer.svelte",
             "kits/data/src/diff-explorer.variants.ts"

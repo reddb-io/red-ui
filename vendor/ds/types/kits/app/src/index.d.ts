@@ -16,7 +16,7 @@ export { default as Toolbar } from "./composites/Toolbar.svelte";
  * on disk by `test/taxonomy.test.ts`, so it cannot quietly fall behind. The
  * showcase renders one route per entry.
  */
-export declare const PRIMITIVES: readonly ["ListRow", "NavItem", "NodeBadge", "Pill", "SplitView"];
+export declare const PRIMITIVES: readonly ["ListRow", "NavItem", "NodeBadge", "Pill", "SplitView", "StatusBar"];
 export type PrimitiveName = (typeof PRIMITIVES)[number];
 /**
  * Every Composite this Kit ships, by component name — the same catalogue in
@@ -25,7 +25,7 @@ export type PrimitiveName = (typeof PRIMITIVES)[number];
 export declare const COMPOSITES: readonly ["ApplicationWorkspace", "ApprovalPrompt", "OutcomeScreen", "PromptComposer", "ToolActivity", "UsageMeter", "WorkspaceTabs", "ChangeReview", "ErrorBoundary", "ShortcutHelp", "EntityInspector", "EntityJourney", "SettingsSection", "SettingsOverview", "FilterPanel", "InspectorPanel", "SettingsRow", "TaskCard", "TelemetryRow", "PropertyPanel", "PhaseSummary", "PlaybackControls", "ActionPanel", "ActivityFeed", "ApplicationShell", "BottomNavigation", "CardHeading", "CategoryFilter", "CategoryPreview", "ChatMessage", "CheckoutForm", "CommandPalette", "ConfigPicker", "ContextMenu", "Diff", "Filter", "Incentive", "Menubar", "MultiColumnLayout", "OrderHistory", "OrderSummary", "PageFrame", "PageHeading", "Review", "ProductFeature", "ProductList", "ProductOverview", "ProductQuickview", "SidebarLayout", "SidebarNavigation", "SidebarPanel", "SidebarRail", "ShoppingCart", "SpeedDial", "StoreNavigation", "TaskList", "Toolbar"];
 export type CompositeName = (typeof COMPOSITES)[number];
 /** Every component the Kit ships, of either kind. */
-export declare const COMPONENTS: readonly ["ListRow", "NavItem", "NodeBadge", "Pill", "SplitView", "ApplicationWorkspace", "ApprovalPrompt", "OutcomeScreen", "PromptComposer", "ToolActivity", "UsageMeter", "WorkspaceTabs", "ChangeReview", "ErrorBoundary", "ShortcutHelp", "EntityInspector", "EntityJourney", "SettingsSection", "SettingsOverview", "FilterPanel", "InspectorPanel", "SettingsRow", "TaskCard", "TelemetryRow", "PropertyPanel", "PhaseSummary", "PlaybackControls", "ActionPanel", "ActivityFeed", "ApplicationShell", "BottomNavigation", "CardHeading", "CategoryFilter", "CategoryPreview", "ChatMessage", "CheckoutForm", "CommandPalette", "ConfigPicker", "ContextMenu", "Diff", "Filter", "Incentive", "Menubar", "MultiColumnLayout", "OrderHistory", "OrderSummary", "PageFrame", "PageHeading", "Review", "ProductFeature", "ProductList", "ProductOverview", "ProductQuickview", "SidebarLayout", "SidebarNavigation", "SidebarPanel", "SidebarRail", "ShoppingCart", "SpeedDial", "StoreNavigation", "TaskList", "Toolbar"];
+export declare const COMPONENTS: readonly ["ListRow", "NavItem", "NodeBadge", "Pill", "SplitView", "StatusBar", "ApplicationWorkspace", "ApprovalPrompt", "OutcomeScreen", "PromptComposer", "ToolActivity", "UsageMeter", "WorkspaceTabs", "ChangeReview", "ErrorBoundary", "ShortcutHelp", "EntityInspector", "EntityJourney", "SettingsSection", "SettingsOverview", "FilterPanel", "InspectorPanel", "SettingsRow", "TaskCard", "TelemetryRow", "PropertyPanel", "PhaseSummary", "PlaybackControls", "ActionPanel", "ActivityFeed", "ApplicationShell", "BottomNavigation", "CardHeading", "CategoryFilter", "CategoryPreview", "ChatMessage", "CheckoutForm", "CommandPalette", "ConfigPicker", "ContextMenu", "Diff", "Filter", "Incentive", "Menubar", "MultiColumnLayout", "OrderHistory", "OrderSummary", "PageFrame", "PageHeading", "Review", "ProductFeature", "ProductList", "ProductOverview", "ProductQuickview", "SidebarLayout", "SidebarNavigation", "SidebarPanel", "SidebarRail", "ShoppingCart", "SpeedDial", "StoreNavigation", "TaskList", "Toolbar"];
 export type ComponentName = PrimitiveName | CompositeName;
 /**
  * The purpose of every application component, carried by this Kit's own
@@ -56,6 +56,7 @@ export declare const COMPONENT_PURPOSES: {
     readonly NodeBadge: "Data display";
     readonly Pill: "Data display";
     readonly SplitView: "Layout";
+    readonly StatusBar: "Data display";
     readonly ActionPanel: "Actions";
     readonly ActivityFeed: "Data display";
     readonly ApplicationShell: "Layout";

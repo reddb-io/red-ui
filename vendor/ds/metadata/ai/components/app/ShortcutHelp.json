@@ -306,7 +306,8 @@
           "name": "--reddb-glyph-size",
           "sources": [
             "kits/base/src/button.variants.ts",
-            "kits/base/src/core/icon.ts"
+            "kits/base/src/core/icon.ts",
+            "kits/base/src/icon.spec-recipe.ts"
           ]
         },
         {
@@ -381,6 +382,12 @@
           ]
         },
         {
+          "name": "--reddb-spatial-control-height-xs",
+          "sources": [
+            "kits/base/src/kbd.variants.ts"
+          ]
+        },
+        {
           "name": "--reddb-spatial-gap-lg",
           "sources": [
             "kits/base/src/Dialog.svelte"
@@ -398,6 +405,24 @@
             "kits/app/src/shortcut-help.variants.ts",
             "kits/base/src/Dialog.svelte",
             "kits/base/src/kbd.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-icon-size-lg",
+          "sources": [
+            "kits/base/src/icon.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-icon-size-md",
+          "sources": [
+            "kits/base/src/icon.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-icon-size-sm",
+          "sources": [
+            "kits/base/src/icon.spec-recipe.ts"
           ]
         },
         {

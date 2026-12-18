@@ -1243,6 +1243,29 @@ their optional appearance Extension Seams. Every spatial value resolves from
 the active Density scope, and none of the components select Theme, Color
 Scheme, or Density for the consumer.
 
+## InputGroup
+
+InputGroup joins one row of controls, such as an address bar: a leading
+Select, the Input that takes the rest of the row and a trailing Button. Its
+required label names a native `role="group"`. Every part keeps its own native
+element, frame, focus and validation; the group provides the size (`xs`, `sm`,
+`md` by default, or `lg`) and squares the corners where neighbours meet, so
+the row stays level with a peer control of the same size. A Button stops at
+`sm` and takes the field's height at `xs`.
+
+```svelte
+<InputGroup label="Request">
+  <Select aria-label="Method" options={methods} value="GET" />
+  <Input aria-label="URL" type="url" placeholder="https://" />
+  <Button variant="primary" icon="send">Send</Button>
+</InputGroup>
+```
+
+React takes the same children. In GPUI, `InputGroup::new(appearance, id,
+label)` takes the parts by kind: `.addon(select_field)`, `.field(input)` and
+`.action(button)`, with `.size(..)`. The exported `inputGroup` function is its
+appearance Extension Seam, extending the shared Component Spec.
+
 ## DateField and DateRangeField
 
 DateField composes the canonical Field and Input contracts into year, month,

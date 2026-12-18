@@ -1,7 +1,7 @@
 {
   "$schema": "./index.schema.json",
   "schemaVersion": 1,
-  "catalogueSha256": "0b3598dc54387bd3fc1e0538854de1dd374dff600c43d85b88dee66f2affe636",
+  "catalogueSha256": "f34ee64bc274d1a66083df81e0159ac801a6548bb474ce7a7bed86264b4c3d31",
   "components": [
     {
       "id": "base/Alert",
@@ -65,7 +65,7 @@
         "confirmLabel"
       ],
       "document": "components/base/AlertDialog.json",
-      "sha256": "8938e9c99fbf1ada7d9467f7993a25605826c910f61247f00a4ae632e44137b1",
+      "sha256": "95e54f94bee7d290202b116e9c26c379fa79a5183a13453ac4e4cc3ad7844a5a",
       "related": [
         "base/AppearanceSwitch",
         "base/Button",
@@ -136,7 +136,7 @@
       },
       "required": [],
       "document": "components/base/Button.json",
-      "sha256": "8834d64e0870a63adfe546a9a471e54bbaf141022997906e20ffa8823b4c4e75",
+      "sha256": "0bb02e0b35d0c96bf1fdf3ceff5c38b6978d2bb37a8178a1b5858d1fca035a14",
       "related": [
         "base/AlertDialog",
         "base/AppearanceSwitch",
@@ -172,7 +172,7 @@
       },
       "required": [],
       "document": "components/base/Card.json",
-      "sha256": "03c09aff5f5ceecd93f024b2e9edd0d258c36ce4e3935334120dd4348bdac932",
+      "sha256": "9bab38bf74ceb9ca5ac0e71f2f04a7fc65f6ed66f24524d1a4cd7a3d098f3082",
       "related": [
         "base/Stack",
         "base/DescriptionList",
@@ -391,7 +391,7 @@
         "title"
       ],
       "document": "components/base/Dialog.json",
-      "sha256": "7d3f262f50642e9344a6709d8ed21651440247a3073b8bdd12d2e05edff24af0",
+      "sha256": "977f118622b5fdd83816cb1c6831b34983bbf048eb9f5e09d5575a1dc6997761",
       "related": [
         "base/Button",
         "base/Field",
@@ -426,7 +426,7 @@
         "label"
       ],
       "document": "components/base/Disclosure.json",
-      "sha256": "86c5a9f39b80a9a76104f5e97d47340b7503b0fde5a2ed75ebb909bfd653327c",
+      "sha256": "5edafe0f9b8f17c045858f7bc8f41a7bc620e815651541871b083bfc1879cc7a",
       "related": [
         "base/Accordion",
         "base/AudioMeter",
@@ -495,7 +495,7 @@
         "contentLabel"
       ],
       "document": "components/base/DropdownMenu.json",
-      "sha256": "d629c72111793bd2c4598917591373d6037fccbe21592c5d450b1006abe2e585",
+      "sha256": "cb3db7480050b809a89a9e8c167fe1de51b04dac34c201eb1f4817a0693f3f28",
       "related": [
         "base/AlertDialog",
         "base/AppearanceSwitch",
@@ -677,7 +677,7 @@
         "icon"
       ],
       "document": "components/base/Icon.json",
-      "sha256": "791147b14ec06e4f3bb0a9323c4996a6ba7a9e8e542595a287c75f540db61a9f",
+      "sha256": "5dba3ef258d4971d8781e8b16415a68a13f41a713dfac9e519f082a84393b407",
       "related": [
         "base/Accordion",
         "base/AudioMeter",
@@ -788,7 +788,7 @@
       },
       "required": [],
       "document": "components/base/Input.json",
-      "sha256": "91316a4a84402be83c7ffdf0917bc677ed665434ce3032d9a820cd7f7d9ef9e9",
+      "sha256": "0c90f22479c042fd78d2b2b2d300a7122b33aa4a2b3c78c4e4ca67cca7013d56",
       "related": [
         "base/Field",
         "base/Form",
@@ -821,7 +821,7 @@
       },
       "required": [],
       "document": "components/base/Kbd.json",
-      "sha256": "2ed445210df5b05356b38db604b2f92bd54e7d490dcde292a766f5b6b834101e",
+      "sha256": "37fde7384a0e2ac23010a7e3390cd5f099a4f9bce27b922385a6fc94d665d67d",
       "related": [
         "base/Accordion",
         "base/AudioMeter",
@@ -988,7 +988,7 @@
       },
       "required": [],
       "document": "components/base/Navbar.json",
-      "sha256": "23a91c5d57cf53008b3a1a3e51cfe072ea61ab6eeb7bd50d3035bb95d11a0297",
+      "sha256": "a0fd7ea1c0500bbbcfe910e50ed678f7fca6ef0659925ba7f4037f2676670717",
       "related": [
         "base/Breadcrumbs",
         "base/Link",
@@ -1207,7 +1207,7 @@
         "options"
       ],
       "document": "components/base/SearchSelect.json",
-      "sha256": "8f4f9192e6b5217814f9c0335b87df49ea31cf7ed4e54a1daaf69a9582deaac8",
+      "sha256": "b73255d384a14bf05d512eb6f33a67f2d563e372e3f55a3987e39b19730fea2d",
       "related": [
         "base/Calendar",
         "base/Checkbox",
@@ -1275,7 +1275,7 @@
       },
       "required": [],
       "document": "components/base/Select.json",
-      "sha256": "660c143ee040909d20555b070a78cbfbc5f58ccd69d10d042cf68e6ad3c136df",
+      "sha256": "02d0aed7dc29ffce44d28e3303eeca077a5bb22eef95b4b2f5507611055cdce3",
       "related": [
         "base/Calendar",
         "base/Checkbox",
@@ -1459,7 +1459,7 @@
         "items"
       ],
       "document": "components/base/Tabs.json",
-      "sha256": "f0a81bd9c15907cd914134d1fb279a84c83c7872c0b0f5fc5e1872e242f43828",
+      "sha256": "c5128c8c239dd48959e3dea7606dd111c35bf7b5b284f47db762d6d06a7d181b",
       "related": [
         "base/Breadcrumbs",
         "base/Link",
@@ -1742,7 +1742,7 @@
         "items"
       ],
       "document": "components/app/BottomNavigation.json",
-      "sha256": "3fc09eac237ada62d58601c3ee39a5fad0ad8af84052f5b70dbaa7172da8ac33",
+      "sha256": "36097d5451a244afa604c6e67bd460575d921d648d823affb880d22a7aba901c",
       "related": [
         "app/CategoryPreview",
         "app/CommandPalette",
@@ -1814,7 +1814,7 @@
         "label"
       ],
       "document": "components/app/CommandPalette.json",
-      "sha256": "c76638fddae3790dd51d7cb1bc7ecdb2c0f96bb10644946d9dbb0bf5f7270d6f",
+      "sha256": "076530d2dac508d7dcd2776473e221c978d77f01975f9f108ab69b28d2849ac5",
       "related": [
         "app/BottomNavigation",
         "app/CategoryPreview",
@@ -1876,7 +1876,7 @@
       },
       "required": [],
       "document": "components/app/ListRow.json",
-      "sha256": "e5b5daf94108968c8cf19087af951b17ea4854b509671d2b8280b86f7afa37aa",
+      "sha256": "431fd0028bccd64afbe23b29aa72da544d9222a3eb59acc43065dc1898622f01",
       "related": [
         "app/ActivityFeed",
         "app/CardHeading",
@@ -2083,7 +2083,7 @@
         "groups"
       ],
       "document": "components/app/ShortcutHelp.json",
-      "sha256": "7ae76d6ae892dbc561522de7da1ffc29485a109a8408af01246856d6de662ff5",
+      "sha256": "0f1dd8c21d631807c1d241be7cfa4815371a0e5b5e578f7bce6ac9b831acfbe0",
       "related": [
         "app/BottomNavigation",
         "app/CategoryPreview",
@@ -2122,7 +2122,7 @@
         "items"
       ],
       "document": "components/app/SidebarRail.json",
-      "sha256": "60798f363f9a84807a55e63ea31d982c212b8ac91b0f249398f96e4e086fb4ae",
+      "sha256": "a5d7bc6a6099cd2915c89c362ec984e7de4a48d1184956f587b98efe5aad83be",
       "related": [
         "app/BottomNavigation",
         "app/CategoryPreview",
@@ -2190,7 +2190,7 @@
         "label"
       ],
       "document": "components/app/Toolbar.json",
-      "sha256": "678f5d6c3b50536df6f46a0a2132b5c45de1b30d5a09e4498edf142be64ad0c9",
+      "sha256": "f1ba3581d7cb0331d0b79cc7a45b5a60a097b401a87c1cb64e269402922af28b",
       "related": [
         "app/ActionPanel",
         "app/ContextMenu",
@@ -2262,7 +2262,7 @@
         "rows"
       ],
       "document": "components/data/DataTable.json",
-      "sha256": "a7f86df9bf60a04aead997f403ae1c9d01f6f8f990cc4610abccdb83c5e79954",
+      "sha256": "21924368365e19377228918333e31e9955da649199f7afa42f800311603f5454",
       "related": [
         "data/ActivityTimeline",
         "data/BarChart",
@@ -2295,7 +2295,7 @@
       },
       "required": [],
       "document": "components/data/DeveloperPanel.json",
-      "sha256": "6b9b591db1d02db5b960be8ec761e63a25175aa3f6173f864284149db97c5de4",
+      "sha256": "04bc251dbcdf124edfd23f01fee771bdfbda590d274daa8e752d224d8ce3c7c9",
       "related": [
         "data/ActivityTimeline",
         "data/BarChart",
@@ -2330,7 +2330,7 @@
         "requests"
       ],
       "document": "components/data/DeveloperRequestInspector.json",
-      "sha256": "749dc0f96c9d7e5fc82962c1ecf8798804c0c3d4076c6cc27f4277c8508f02c8",
+      "sha256": "d16ccfe66f7ef2e2b9027ae26ec96926b02312df109533f3860f1005af3c9c83",
       "related": [
         "data/ActivityTimeline",
         "data/BarChart",
@@ -2401,7 +2401,7 @@
         "entries"
       ],
       "document": "components/data/DiffExplorer.json",
-      "sha256": "1e8698499d8adcff89ecf805923e270b234e2294d8f7eb12474a2b296653f2eb",
+      "sha256": "0d9c23849ec42ead2ce12f760d6a048bebbe11e454b7b2dd022649a6408e28b3",
       "related": [
         "data/ActivityTimeline",
         "data/BarChart",
@@ -2436,7 +2436,7 @@
         "documents"
       ],
       "document": "components/data/DocumentViewer.json",
-      "sha256": "6c3453026c3779da2d2eae93e776e4673a495f9abde8f49919d195f596033e70",
+      "sha256": "530650ebc6f3254f829065025e4ec548f368aee4cff562d8b8b8a1efef16a39c",
       "related": [
         "data/ActivityTimeline",
         "data/BarChart",
@@ -2472,7 +2472,7 @@
         "series"
       ],
       "document": "components/data/EventSeriesExplorer.json",
-      "sha256": "067b4efa0c6d2ec16ea1422a090f2b6180f79e975f04f7f4f031eb135d8d5a75",
+      "sha256": "cdddd153b451a72fe1157badd41d73dcfaa91a43e7112a2859a80233937954b8",
       "related": [
         "data/ActivityTimeline",
         "data/BarChart",
@@ -2507,7 +2507,7 @@
         "data"
       ],
       "document": "components/data/Graph.json",
-      "sha256": "a60edc67018c216e30a793a5b004102a182596571bb37c8124bcd0e9a46b06f9",
+      "sha256": "0a8e0c06a33465bcd73e3876f0e2868fd04dd217fa74ba7242329a1e42ffc92b",
       "related": [
         "data/ActivityTimeline",
         "data/BarChart",
@@ -2543,7 +2543,7 @@
         "data"
       ],
       "document": "components/data/GraphExplorer.json",
-      "sha256": "cbe57af2051feea11df249241fc22219f3b4407c991179b8fa6896226717b337",
+      "sha256": "e3f6153ff038df827ff1337991116bdbfe023ab13b9a9447f94952f6d3ebbed8",
       "related": [
         "data/ActivityTimeline",
         "data/BarChart",
@@ -2579,7 +2579,7 @@
         "entries"
       ],
       "document": "components/data/KeyValueExplorer.json",
-      "sha256": "31386860e7683935062276d5cda0fb4b9b2a056108bd1e5b813bfcfee7082a67",
+      "sha256": "0ed87778b007cba52bac3acf1198bfac6a8d45edd5bece68c0afc0492a9bb972",
       "related": [
         "data/ActivityTimeline",
         "data/BarChart",
@@ -2693,7 +2693,7 @@
         "events"
       ],
       "document": "components/data/QueueExplorer.json",
-      "sha256": "2240a5c445e74e1b1062cdc717c0cb71e18c4e341d45076720106f6efded3158",
+      "sha256": "c5893fca8971f9464f7025482da5981846cee04fcd4edaa449662361ce45d763",
       "related": [
         "data/ActivityTimeline",
         "data/BarChart",
@@ -2764,7 +2764,7 @@
         "metrics"
       ],
       "document": "components/data/StatsExplorer.json",
-      "sha256": "e0903848da9f5b2feccd6de0a05a210100ec027c1f67fc37b3064fcea95490b0",
+      "sha256": "b3a5ac97b6d48a12198af5446e587841fdb2dcd6c51a4c71cb992376b367b9a8",
       "related": [
         "data/ActivityTimeline",
         "data/BarChart",
@@ -2802,7 +2802,7 @@
         "rowKey"
       ],
       "document": "components/data/TableExplorer.json",
-      "sha256": "8bdc4492e7807bf060bf84ccca70a6d5a692765ecb340966fb9b1743431b504b",
+      "sha256": "f6bd3fd723a8819382e5d3311bc8e94fcfb0032080e4359ab0c758e9bbd85ce6",
       "related": [
         "data/ActivityTimeline",
         "data/BarChart",
@@ -2840,7 +2840,7 @@
         "data"
       ],
       "document": "components/data/TimeSeries.json",
-      "sha256": "027ae5c4f8e28c153a7e95ffb5e65d79e3d08f746f71315b974b01846acdb561",
+      "sha256": "ce0838fe6e46f6afa9668fa47b810d6bbdce9510f35045f94ca864250050eb98",
       "related": [
         "data/CompositeChart",
         "data/Candlestick",
@@ -2912,7 +2912,7 @@
         "rows"
       ],
       "document": "components/data/VectorExplorer.json",
-      "sha256": "074b375adad4fb5262de0c9d25d13af34d9b5e8c1cb4b34fb41cf4bddf1eea58",
+      "sha256": "59a0f2a9d7b927296c603f4486b4f00341a00513c39ef2cb880514f787e5dc15",
       "related": [
         "data/ActivityTimeline",
         "data/BarChart",
@@ -2924,7 +2924,7 @@
     }
   ],
   "release": {
-    "version": "v2026.12.51",
-    "revision": "ed961e95f69fd4f991a244807010b2d54078e1f9"
+    "version": "v2026.12.53",
+    "revision": "b2131775a68eb1251becb9a0c779b8a038279828"
   }
 }

@@ -49,7 +49,7 @@
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/checkbox.variants.ts",
-            "kits/base/src/input.variants.ts",
+            "kits/base/src/input.spec-recipe.ts",
             "kits/base/src/pagination.variants.ts",
             "kits/data/react/src/DataTable.tsx",
             "kits/data/src/DataTable.svelte",
@@ -553,7 +553,7 @@
             "kits/base/src/alert.variants.ts",
             "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/empty-state.variants.ts",
-            "kits/base/src/input.variants.ts",
+            "kits/base/src/input.spec-recipe.ts",
             "kits/base/src/pagination.variants.ts",
             "kits/base/src/scroll-area.variants.ts",
             "kits/base/src/skeleton.variants.ts",
@@ -585,6 +585,7 @@
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/core/skeleton.ts",
+            "kits/base/src/input.spec-recipe.ts",
             "kits/base/src/input.variants.ts",
             "kits/base/src/skeleton.variants.ts"
           ]
@@ -594,6 +595,7 @@
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/core/skeleton.ts",
+            "kits/base/src/input.spec-recipe.ts",
             "kits/base/src/input.variants.ts",
             "kits/base/src/skeleton.variants.ts",
             "kits/data/src/table-appearance.ts"
@@ -604,11 +606,19 @@
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/checkbox.variants.ts",
+            "kits/base/src/input.spec-recipe.ts",
             "kits/base/src/input.variants.ts",
             "kits/base/src/pagination.variants.ts",
             "kits/data/react/src/DataTable.tsx",
             "kits/data/src/DataTable.svelte",
             "kits/data/src/table-appearance.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-xs",
+          "sources": [
+            "kits/base/src/input.spec-recipe.ts",
+            "kits/base/src/input.variants.ts"
           ]
         },
         {
@@ -624,6 +634,7 @@
           "sources": [
             "kits/base/src/empty-state.variants.ts",
             "kits/base/src/field.variants.ts",
+            "kits/base/src/input.spec-recipe.ts",
             "kits/data/react/src/DataTable.tsx",
             "kits/data/src/DataTable.svelte",
             "kits/data/src/table-appearance.ts"
@@ -667,7 +678,7 @@
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/empty-state.variants.ts",
-            "kits/base/src/input.variants.ts"
+            "kits/base/src/input.spec-recipe.ts"
           ]
         },
         {
@@ -676,7 +687,7 @@
             "kits/base/src/alert.variants.ts",
             "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/empty-state.variants.ts",
-            "kits/base/src/input.variants.ts",
+            "kits/base/src/input.spec-recipe.ts",
             "kits/data/react/src/DataTable.tsx",
             "kits/data/src/DataTable.svelte",
             "kits/data/src/table-appearance.ts"
@@ -687,7 +698,7 @@
           "sources": [
             "kits/base/src/alert.variants.ts",
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/input.variants.ts",
+            "kits/base/src/input.spec-recipe.ts",
             "kits/base/src/pagination.variants.ts",
             "kits/base/src/scroll-area.variants.ts",
             "kits/data/react/src/DataTable.tsx",
