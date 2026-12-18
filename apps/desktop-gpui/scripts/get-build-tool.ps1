@@ -29,7 +29,18 @@ if (!(Test-Path -LiteralPath $compiler -PathType Leaf)) {
     if (!(Test-Path -LiteralPath $archive -PathType Leaf)) {
         $staging = "$archive.partial"
         try {
-            Invoke-WebRequest -UseBasicParsing -Uri "$($package.BaseUrl)/$($package.Name)" -OutFile $staging
+            # GitHub-hosted runners sometimes refuse release-asset connections.
+            # Retry with backoff; the SHA-256 check below still guards the bytes.
+            for ($attempt = 1; ; $attempt++) {
+                try {
+                    Invoke-WebRequest -UseBasicParsing -Uri "$($package.BaseUrl)/$($package.Name)" -OutFile $staging
+                    break
+                } catch {
+                    if ($attempt -ge 5) { throw }
+                    Write-Warning "Download de $Tool falhou (tentativa $attempt de 5): $($_.Exception.Message)"
+                    Start-Sleep -Seconds (5 * $attempt)
+                }
+            }
             if ((Get-FileHash -LiteralPath $staging).Hash -ne $package.Sha256) {
                 throw "SHA-256 inválido para o download de $Tool."
             }
