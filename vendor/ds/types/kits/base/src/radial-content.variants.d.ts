@@ -1,8 +1,8 @@
 export declare const radialContent: import("tailwind-variants").TVReturnType<{
     [key: string]: {
         [key: string]: import("tailwind-variants").ClassValue | {
-            root?: import("tailwind-variants").ClassValue;
             title?: import("tailwind-variants").ClassValue;
+            root?: import("tailwind-variants").ClassValue;
             description?: import("tailwind-variants").ClassValue;
             value?: import("tailwind-variants").ClassValue;
         };
@@ -10,8 +10,8 @@ export declare const radialContent: import("tailwind-variants").TVReturnType<{
 } | {
     [x: string]: {
         [x: string]: import("tailwind-variants").ClassValue | {
-            root?: import("tailwind-variants").ClassValue;
             title?: import("tailwind-variants").ClassValue;
+            root?: import("tailwind-variants").ClassValue;
             description?: import("tailwind-variants").ClassValue;
             value?: import("tailwind-variants").ClassValue;
         };
@@ -24,8 +24,8 @@ export declare const radialContent: import("tailwind-variants").TVReturnType<{
 }, undefined, {
     [key: string]: {
         [key: string]: import("tailwind-variants").ClassValue | {
-            root?: import("tailwind-variants").ClassValue;
             title?: import("tailwind-variants").ClassValue;
+            root?: import("tailwind-variants").ClassValue;
             description?: import("tailwind-variants").ClassValue;
             value?: import("tailwind-variants").ClassValue;
         };

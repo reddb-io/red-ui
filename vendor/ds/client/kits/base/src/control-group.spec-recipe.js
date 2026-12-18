@@ -1,0 +1,1 @@
+import{tv as t}from"./tv.js";const r=t({base:"flex gap-[var(--reddb-spatial-gap-sm)] min-w-0",variants:{orientation:{horizontal:"flex-row flex-wrap items-center",vertical:"flex-col items-stretch"}},defaultVariants:{orientation:"horizontal"}}),a=["horizontal","vertical"];export{a as CONTROL_GROUP_SPEC_ORIENTATION_OPTIONS,r as controlGroupSpec};

@@ -4,29 +4,16 @@
   "topics": [],
   "related": [
     "base/Alert",
+    "base/Celebration",
     "base/ContentState",
     "base/EmptyState",
     "base/Notification",
-    "base/Progress",
-    "base/RadialProgress"
+    "base/Progress"
   ],
   "contract": {
     "category": "Feedback",
     "documentation": {
-      "cssVariablePatterns": [
-        {
-          "name": "--reddb-type-${name}-glyph-gap",
-          "sources": [
-            "kits/base/src/loading-indicator.variants.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-${name}-glyph-size",
-          "sources": [
-            "kits/base/src/loading-indicator.variants.ts"
-          ]
-        }
-      ],
+      "cssVariablePatterns": [],
       "cssVariables": [
         {
           "name": "--reddb-color-foreground",
@@ -47,7 +34,7 @@
           ]
         },
         {
-          "name": "--reddb-font-size-base",
+          "name": "--reddb-font-weight-regular",
           "sources": [
             "kits/base/src/loading-indicator.variants.ts"
           ]
@@ -60,12 +47,6 @@
         },
         {
           "name": "--reddb-glyph-size",
-          "sources": [
-            "kits/base/src/loading-indicator.variants.ts"
-          ]
-        },
-        {
-          "name": "--reddb-line-height-normal",
           "sources": [
             "kits/base/src/loading-indicator.variants.ts"
           ]
@@ -107,6 +88,18 @@
           ]
         },
         {
+          "name": "--reddb-type-body-glyph-gap",
+          "sources": [
+            "kits/base/src/loading-indicator.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-body-glyph-size",
+          "sources": [
+            "kits/base/src/loading-indicator.variants.ts"
+          ]
+        },
+        {
           "name": "--reddb-type-body-letter-spacing",
           "sources": [
             "kits/base/src/loading-indicator.variants.ts"
@@ -130,6 +123,18 @@
           "sources": [
             "kits/base/src/loading-indicator.variants.ts",
             "kits/base/src/type-roles.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-caption-glyph-gap",
+          "sources": [
+            "kits/base/src/loading-indicator.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-caption-glyph-size",
+          "sources": [
+            "kits/base/src/loading-indicator.variants.ts"
           ]
         },
         {
@@ -193,6 +198,42 @@
           "sources": [
             "kits/base/src/type-roles.ts"
           ]
+        },
+        {
+          "name": "--reddb-type-label-font-size",
+          "sources": [
+            "kits/base/src/loading-indicator.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-label-font-weight",
+          "sources": [
+            "kits/base/src/loading-indicator.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-label-glyph-gap",
+          "sources": [
+            "kits/base/src/loading-indicator.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-label-glyph-size",
+          "sources": [
+            "kits/base/src/loading-indicator.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-label-letter-spacing",
+          "sources": [
+            "kits/base/src/loading-indicator.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-label-line-height",
+          "sources": [
+            "kits/base/src/loading-indicator.variants.ts"
+          ]
         }
       ],
       "types": [
@@ -232,7 +273,7 @@
             },
             {
               "default": "\"md\"",
-              "description": "Spinner and label size: `sm`, `md` (the default) or `lg`. Beside its label the spinner follows the label's type role; with the label hidden it keeps the Density Icon size (ADR 0054).",
+              "description": "Spinner and label size: `sm`, `md` (the default) or `lg`. Beside its label the spinner follows the label's type role; with the label hidden it keeps the Density Icon size.",
               "name": "size",
               "required": false,
               "type": "LoadingIndicatorSize",
@@ -292,7 +333,7 @@
       {
         "bindable": false,
         "default": "\"md\"",
-        "description": "Spinner and label size: `sm`, `md` (the default) or `lg`. Beside its label the spinner follows the label's type role; with the label hidden it keeps the Density Icon size (ADR 0054).",
+        "description": "Spinner and label size: `sm`, `md` (the default) or `lg`. Beside its label the spinner follows the label's type role; with the label hidden it keeps the Density Icon size.",
         "name": "size",
         "required": false,
         "type": "LoadingIndicatorSize",

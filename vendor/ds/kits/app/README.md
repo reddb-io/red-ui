@@ -128,7 +128,7 @@ clamping instead of writing the edges again.
 ## How behavior enters
 
 Managed focus is not something a Kit should write twice, so it does not write
-it at all: **Bits UI** is the Composites' behavior base (ADR 0005) — the
+it at all: **Bits UI** is the Composites' behavior base — the
 headless Svelte 5 layer shadcn-svelte itself builds on. It brings the roving
 tab stop, the wrapping arrows, typeahead, Escape, Tab-out, the ARIA roles and
 the positioning; the DS brings the appearance, through the same `tv()` call
@@ -153,7 +153,7 @@ output is wrong for the pattern — its menu separator and its group heading bot
 carry the run's own `role="group"` — this Kit writes the right role after the
 spread, because what an application receives is this layer and not Bits'.
 
-daisyUI was evaluated and deliberately stays out (ADR 0005): it is appearance
+daisyUI was evaluated and deliberately stays out: it is appearance
 only, so it cannot answer the Composite problem, and as a second styling
 vocabulary it is the split-brain the anti-hardcode lint exists to prevent. What
 it contributes instead is the bar — a Composite's API has to feel as
@@ -217,7 +217,7 @@ neither surface selects Theme, Color Scheme, or Density.
 
 ```svelte
 <Filter legend="Availability" {filters} bind:value={availability} />
-<CategoryFilter legend="Categories" {categories} bind:value={selectedCategories} />
+<CategoryFilter legend="Categories" options={categories} bind:value={selectedCategories} />
 ```
 
 `Diff` presents caller-computed comparison rows without taking ownership of
@@ -326,7 +326,7 @@ instead is a reference to the role:
 h-[var(--reddb-spatial-control-height-md)] px-[var(--reddb-spatial-inset-md)]
 ```
 
-A stop reassigns those roles onto steps of the Brand's spacing scale (ADR 0003),
+A stop reassigns those roles onto steps of the Brand's spacing scale,
 so the same component renders denser inside a `data-density="compact"` subtree
 without knowing the axis exists. The neutral stop anchors every role at the step
 the Kit already shipped, so adopting the axis moved nothing on screen.
@@ -353,11 +353,41 @@ all four wrong ways, kept committed so the rule is known to fail; between it and
 `test/density.test.ts`, where every routed value is pinned, a step the axis owns
 cannot quietly come back.
 
+## How it answers to text size and touch
+
+The Kit sizes itself from what the reader set and from the room it has, never
+from a guess about the device. Three inputs, three answers:
+
+- **Text size.** Every role and every breakpoint is in `rem`, so the whole page
+  grows with the reader's font size: a larger text setting gets larger controls
+  and reaches the phone layout sooner. Android only passes its font size to the
+  page when the page asks, so every page opts in beside its viewport tag:
+
+  ```html
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="text-scale" content="scale" />
+  ```
+
+  Without it, Chrome on Android enlarges text block by block instead, so one
+  dock label renders twice the size of the next. Never set a root `font-size`
+  and never combine the tag with `env(preferred-text-scale)`: either scales the
+  page twice.
+- **Pointer.** Under a coarse pointer the touch floor raises every target to
+  44px. It moves targets, not rhythm: a labelled rail tile is already larger
+  than 44px, so a tablet draws the same rail as a desktop.
+- **Room.** A rail shows every label or none. At Compact a labelled rail is
+  about 64px wide, its tiles square and two controls across; an icon rail is
+  48px under a mouse and 52px under touch, and Tiny is narrower still under a
+  mouse (about 37px). A rail shorter than its destinations shrinks their tiles
+  before it scrolls, down to a control's height; once a label no longer fits,
+  the whole rail switches to icons and narrows, and it tries labels again when
+  it grows taller. The tooltip and the accessible name always keep the label.
+
 ## Consuming it
 
 A Product Application receives this directory as vendorable Svelte 5 source via
-`ds-sync` at a pinned DS release (ADR 0002), inside the one package the Sync
-assembles, where this Kit is the `./app` subpath (ADR 0006):
+`ds-sync` at a pinned DS release, inside the one package the Sync
+assembles, where this Kit is the `./app` subpath:
 
 ```svelte
 <script lang="ts">
@@ -378,7 +408,7 @@ assembles, where this Kit is the `./app` subpath (ADR 0006):
 ```
 
 …and the whole masthead, with the Logo the Base Kit routed to the same
-consumer (ADR 0004) in the region that exists for it:
+consumer in the region that exists for it:
 
 ```svelte
 <script lang="ts">
@@ -454,11 +484,10 @@ consumer's own source tree — see `apps/showcase/src/app.css` for the
 The same file shows the stylesheets an application has to link. One of them is
 newly load-bearing: **a density stop artifact must be linked**, or the roles the
 Kit's spatial classes name resolve to nothing, the declarations are dropped, and
-every control loses its height and inset. Linking
-`@reddb-io/tokens/density-comfortable.css` alone is enough and changes nothing —
-it is the neutral, declared at `:where(:root)`, which is what the Kit already
-rendered at. Link the other two as well to let the application switch stops, and
-declare the one it runs at in `data-density` on the root.
+every control loses its height and inset. `@reddb-io/tokens/density-comfortable.css`
+is the neutral, declared at `:where(:root)`. `density-compact.css` is where a
+`data-theme="application"` page starts. Link both, and the other two to let the
+application switch stops. Declare `data-density` on the root to open at another.
 
 Because the Kit ships as source, the compiler that judges it is the consumer's.
 `tsconfig.consumer.json` is that compiler's settings — strict, with no DS base
@@ -492,7 +521,7 @@ reverse registration order, continuing through failures and then throwing one
 AggregateError. Registering cleanup after disposal runs it immediately. Commands
 after disposal are ignored. Services remain caller-owned; their cleanup must
 be registered explicitly. This foundation does not yet provide a complete
-workspace component or a database adapter (ADR 0051).
+workspace component or a database adapter.
 
 Document identity and selection are also available without component types:
 
@@ -529,6 +558,21 @@ contextual row, so custom actions never duplicate built-in Back or Close control
 SidebarNavigation also accepts a toolbar for a simpler destination-only panel.
 The `/kit/sidebar-panel` specimen exercises both forms and a rich grouped list.
 
+For a filter menu, give `SidebarPanel` a bounded height and set `titleHidden`.
+Use `controls` for search, one `CategoryFilter collapsible` per facet in the
+scrolling body and `footer` for persistent actions. Use `defaultCollapsed`
+for secondary facets. The native fieldset retains its selections while closed.
+Start with empty arrays and show every result. Combine checked values within
+each group with OR and combine active groups with AND. Unchecking the last
+choice clears just that group. Clear filters resets search and all groups.
+For tables, pass the selected arrays keyed by facet to `filterByFacets` from
+`@reddb-io/design-system/data/DataTable`. Keep explicit settings such as
+column visibility bound to their actual checked values.
+Provide each option's `count` after applying search and every other facet.
+Keep zeroes visible and checked choices reversible. On phones, place the same
+search, groups and actions in the Drawer header, body and actions slots.
+See [Host Explorer](../../apps/showcase/src/routes/examples/host-explorer/+page.svelte).
+
 SidebarRail keeps its compact icon column free of native scrollbars; wheel, touch
 and roving keyboard focus continue to scroll its collection. Content panels keep
 their ordinary native scrollbar. This prevents a narrow horizontal scrollbar
@@ -559,6 +603,30 @@ including label presentation and Density changes, without a second size prop.
 ```
 
 The Navbar's global product links collapse into its menu at the top. The primary rail becomes a bottom dock on mobile, with up to five entries and automatic More overflow. `href` items navigate; items without `href` open a contextual sidebar. Opening a menu does not change `currentId`; the application updates that when the route changes. `dockable={false}` keeps the primary rail vertical. The docking configuration belongs to the layout so the header, rail, drawer and content spacing stay coordinated.
+
+Set `menu: true` on an `href` item whose page has its own menu. The link still navigates, the menu opens with that page, and choosing the open area again folds the menu to give the content its width. Leave `menu` out on pages without one. Put the Product mark in `railTop`. Put notices and the account in `footerNavigation`: they use the same item as `navigation`, at the foot of the rail below a divider, and move into More on phones. With a Navbar, move the mark there and omit `railTop`. Set `menuHeading={false}` when the menu, such as a `FilterPanel`, draws its own title.
+
+Keep the menu short: the links of the area first, then the filters of the table on the page. `/examples/cloud-databases` composes both. Append `?navbar=true` to compare it under a Navbar.
+
+Put commands that belong in every menu, such as Settings, Preferences or Help, in `menuFooterItems`. They are `ToolbarItem`s, drawn as a plain toolbar pinned to the foot of the menu, below its scrolling content. Excess commands collapse into an overflow. Put a short state beside them, such as a sync badge or an update button, in the `menuFooterStatus` snippet (a `ReactNode` in React). A footer link closes the phone menu, like any destination in it. Don't put Settings in `footerNavigation` as well, or anything else that only matters inside a menu. On a page reached from the toolbar, set `currentId` to that tool's `id`: nothing in the rail or the dock is marked current there. Tool ids share one namespace with the navigation ids.
+
+On a phone the menu opens as a sheet between the header and the dock, not over them. The dock stays visible and usable, so choosing another area switches the menu in place. The sheet shares the desktop panel's sunken surface. A scrim covers the page above the dock, and choosing the scrim, pressing Escape or using the close button closes the menu and returns focus to the control that opened it. While the menu is open, the page behind it is inert and does not scroll. The main region carries `min-h-0`, so a page that scrolls its own table keeps working inside the frame.
+
+### The frame: title row, secondary panel and bottom panel
+
+In navigation mode, put where the person is in `pageTitle` (a Breadcrumbs and the page's `h1`) and the page's commands in `tools`. They form the title row, which sits on the same line as the rail's first tile and the menu's title, so the table starts right below it instead of under a heading of its own. With a `header`, the title row is not drawn: the header snippet receives `{ pageTitle, tools }` and places them, so the place and its commands always sit on the highest row.
+
+```svelte
+<SidebarLayout navigation={areas} {currentId} {pageTitle} {tools}
+  secondaryPanelLabel="Details" bind:secondaryPanelOpen={details}
+  bottomPanelLabel="Activity" bind:bottomPanelOpen={activity}>
+  {#snippet secondaryPanel({ close })}<!-- A record, a schema, documentation -->{/snippet}
+  {#snippet bottomPanel({ close })}<!-- A terminal or a log -->{/snippet}
+  <!-- Current page -->
+</SidebarLayout>
+```
+
+`secondaryPanel` is a second surface on the edge opposite the rail. From the `lg` step it is a column beside the main region; below it, a drawer from that edge. `bottomPanel` docks at the foot of the main column from the `md` step and opens as a sheet on a phone. Both open states are bindable, report through `onsecondarypanelopenchange` and `onbottompanelopenchange` (`onSecondaryPanelOpenChange` and `onBottomPanelOpenChange` in React), and hand the snippet a `close` operation. On a phone one surface shows at a time: opening the menu, the drawer or the sheet closes the others. Put toggles for both panels in `tools`, as `/examples/cloud-databases` does.
 
 Use the existing `rail` snippet for organization/workspace switchers. Those keep their existing presentation rather than automatically becoming page navigation. See `/examples/responsive-navigation` for the complete composition and append `?dock=false` to review the opt-out.
 
@@ -749,7 +817,7 @@ migration. The component does not connect to a service or import the Data Kit.
 
 ## AI conversation composites
 
-These are specialised App composites for agent conversations (ADR 0059). The
+These are specialised App composites for agent conversations. The
 caller owns turns, requests and models. None of them runs a model or renders
 markdown.
 
@@ -772,3 +840,53 @@ markdown.
 It adds an illustration, guidance (`description`, `note`) and caller-owned
 `actions`. By default it fills the viewport for a standalone result. Set
 `fullPage={false}` to place it inside a layout.
+
+## ConfigPicker
+
+Use `ConfigPicker` for a named choice with searchable items and optional
+`subOptions`. Supply stable IDs, a `label` and the selected `value`. Keep the
+selected item and sub-option together in the owner. React reports the pair
+through `onSelect`. Svelte supports `bind:value`, `bind:subValue` and `onselect`.
+Escape closes the active picker and returns focus to its trigger. An outside
+click leaves focus with the clicked control.
+
+## Settings and inspection
+
+Use SettingsOverview for the scroll area and bulk disclosure toolbar. Store closed IDs in the owner. Pass the visible IDs as sections and the full list of closed IDs as collapsed. For each SettingsSection pass open and update the closed IDs with toggleSections(closed, [id]). Use matchesSetting(query, values) for search. Keep a separate set of closed keys during searches. The section keeps its children mounted when hidden so drafts and checked rows survive disclosure. Place local commands in actions.
+
+Svelte supports bind:collapsed, bind:open and bind:value. React uses onCollapsedChange, onOpenChange and onValueChange with the corresponding values. The settings-overview example combines these controls with Data Kit SummaryTable and a locked editor.
+
+FilterPanel places search and footer outside the scrolling groups. Start with an empty value object. Each key maps to checked values. An empty group imposes no restriction, choices within it are alternatives and separate groups must all match. Compute counts with the other groups applied. Keep the selected ID outside the filter results. Use resizable for the floating collapse control beside SidebarRail.
+
+InspectorPanel takes heading, actions and views above independently scrolling details. Label the section and the scroll region separately. The host-explorer example keeps the selection, synchronized chart window and view in the owner.
+
+## Listing hierarchy
+
+Use `PageHeading` for the title and its primary action. Pass actions to the DataTable toolbar and row commands to the row slot. Each region provides its own control size. Use the same size for peers and distinguish intent with `variant` and `tone`. The form and drawer restore standard controls. Filter text follows the local caption role independently of Density.
+
+### Svelte
+
+```svelte
+<FilterPanel title="Databases" {groups} bind:value bind:query
+  searchLabel="Search databases" placeholder="Name or ID"
+  showActive clearable resultLabel={summary} />
+```
+
+### React
+
+```tsx
+<FilterPanel title="Databases" groups={groups} value={value} onValueChange={setValue}
+  searchLabel="Search databases" placeholder="Name or ID"
+  query={query} onQueryChange={setQuery}
+  showActive clearable resultLabel={summary} />
+```
+
+The owner filters the rows and formats `summary`. Add a period control in the search slot. Supply `criteria` as an array of stable IDs and localized labels for additional tags, and remove each by ID with `onremovecriterion` or `onRemoveCriterion`. Use `onclear` or `onClear` to replace individual change callbacks with one reset of all controlled values and URL parameters. When omitted, the panel clears its query and groups through the standard change callbacks. Keep an explicit `activeCount` in sync if you supply it.
+
+## Navigation with filters
+
+Use `FilterPanel` with the `navigation` slot and a search field. The bar at its foot starts with the commands that hide, show and clear the filters. Add any other with `footerItems`, put quiet commands beside the title with `headerItems` and on the search line with `searchItems`. Each takes `ToolbarItem`s: an `icon` with its `label` as tooltip, `pressed` for a toggle, `href` for a link and `separatorBefore` for a group. What does not fit moves into More. Any `SidebarPanel` accepts `headerItems` and `footerItems`. Pass `trigger` only to keep the toggle beside the title. In Svelte use snippets and `bind:open`. In React use nodes with `open` and `onOpenChange`. With `placement="below"` the filters start open right under the links. With `placement="replace"`, the choice for long menus, the panel starts on the links. Set `defaultOpen` to change either. The footer stays available. Closing keeps the selection and its count. Set `activeCount` to include search or a range. Without navigation the groups remain visible.
+
+Give consecutive `SidebarNavigation` destinations a common `group`. Use `grouped` on a standalone `CategoryFilter` for uppercase headings and a leading rule. Checked groups initially expand even with `defaultCollapsed`. An empty group leaves results unrestricted. A choice combines with its peers using OR and with other groups using AND. Pass the selected values to your query and give the filtered, sorted rows stable keys for inspection.
+
+See the Svelte Device Explorer, the React example in Network Activity and the GPUI `network_activity` example.

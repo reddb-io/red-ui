@@ -32,7 +32,7 @@ impl Render for Mastheads {
                 .size_full()
                 .flex()
                 .flex_col()
-                .gap(appearance.spacing().gap())
+                .gap(appearance.spatial().gap_md())
                 .child(
                     Navbar::new(appearance, "products", "Produtos")
                         .logo_link("Início RedDB", "app://home", on_visit())
@@ -133,7 +133,7 @@ mod tests {
     #[test]
     fn synced_desktop_mastheads_share_their_height_and_theme_with_or_without_the_mark() {
         let text = gpui::platform::current_platform(true).text_system();
-        let mut app = HeadlessAppContext::with_asset_source(text, Arc::new(gpui::assets::Assets));
+        let mut app = HeadlessAppContext::with_asset_source(text, Arc::new(reddb_design_system_gpui::Assets));
         let (handle, view) = app.update(|cx| {
             let appearance = Appearance::initialize(cx, Scheme::Light);
             open_window(
@@ -174,7 +174,7 @@ mod tests {
                         products.bounds().size.height,
                         window.find("tools").bounds().size.height
                     );
-                    let target_height = view.read(cx).appearance.spacing().row().max(px(30.));
+                    let target_height = view.read(cx).appearance.spatial().control_height_md().max(px(30.));
                     assert_eq!(
                         window.find(home.clone()).bounds().size.height,
                         target_height

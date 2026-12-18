@@ -1,4 +1,4 @@
-import { type VariantProps } from "tailwind-variants";
+import { type VariantProps } from "./tv";
 export type { FieldsetControlProps } from "./core/fieldset";
 export declare const fieldset: import("tailwind-variants").TVReturnType<{
     [key: string]: {

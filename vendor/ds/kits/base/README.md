@@ -1,5 +1,70 @@
 # Base Kit
 
+## Density in a panel or section
+
+Load the synced DS stylesheet in your app's Tailwind entry. An Application page
+starts at `compact` and any other at `comfortable`. Inside the page, a region
+inherits the nearest ancestor's Density. Set `data-density` once on the panel to size its controls.
+
+| Panel setting | Web attribute on the panel | When the page changes from `spacious` to `compact` |
+| --- | --- | --- |
+| Use parent density | Omitted (`undefined`) | The panel changes from `spacious` to `compact` |
+| Tiny | `data-density="tiny"` | The panel stays `tiny` |
+| Comfortable | `data-density="comfortable"` | The panel stays `comfortable` |
+
+The four explicit stops are `tiny`, `compact`, `comfortable` and `spacious`.
+If you save this preference, clear the saved override for **Use parent density**.
+Saving the currently resolved stop would pin the panel to that value.
+
+### Svelte
+
+With `"framework": "svelte"`, the switch starts in inherited mode. Turn it
+off to compact the developer panel while the article keeps the page's spacing.
+
+```svelte
+<script lang="ts">
+  import { Switch } from "@reddb-io/design-system/base";
+
+  let useParent = $state(true);
+</script>
+
+<main data-density="spacious">
+  <article><h1>Query reference</h1></article>
+  <aside aria-label="Developer panel" class="sticky bottom-0"
+    data-density={useParent ? undefined : "tiny"}>
+    <Switch label="Use parent density" bind:checked={useParent} />
+  </aside>
+</main>
+```
+
+### React
+
+With `"framework": "react"`, use the same attribute and handle the switch's
+boolean change event.
+
+```tsx
+import { useState } from "react";
+import { Switch } from "@reddb-io/design-system/base";
+
+export function QueryReference() {
+  const [useParent, setUseParent] = useState(true);
+
+  return (
+    <main data-density="spacious">
+      <article><h1>Query reference</h1></article>
+      <aside aria-label="Developer panel" className="sticky bottom-0"
+        data-density={useParent ? undefined : "tiny"}>
+        <Switch label="Use parent density" checked={useParent} onCheckedChange={setUseParent} />
+      </aside>
+    </main>
+  );
+}
+```
+
+To check your integration, inspect the panel while toggling the switch.
+The attribute disappears when inheritance is active. Changing an ancestor's
+Density then updates the panel's control heights, gaps and insets.
+
 ## Request state around real components
 
 `ContentState` composes `Skeleton`, `EmptyState` and `Alert` around caller-owned
@@ -127,7 +192,7 @@ remains their accessible name. A custom header keeps the body in one scrolling
 region. The Drawer showcase demonstrates summaries, member search,
 shared-content tabs, previews, return navigation and a persistent footer.
 
-The parent Kit every other Kit inherits, routed to every consumer (ADR 0004).
+The parent Kit every other Kit inherits, routed to every consumer.
 Its `kit.json` declares `audience: "*"` and no `parents` — it is the root of
 the Kit graph, and every other Kit in `kits/` declares it as a parent.
 
@@ -167,7 +232,11 @@ through; with `href` it renders a native `<a>`. Disabled and loading buttons use
 the platform's disabled state. Because anchors have no equivalent, an inert
 anchor withholds its destination and tab stop and exposes `aria-disabled`.
 Loading also exposes `aria-busy` and keeps the label beside a decorative
-spinner.
+spinner. Always bind `loading={pending}` on buttons that trigger async API
+calls (releasing `pending = false` in `finally`) so controls lock during flight
+and prevent duplicate submissions. Both `primary` and `secondary` variants
+carry the `tactile` press-scale and hover sheen (`reddb-sheen`) automatically
+when the document runs in default `tactile` motion.
 
 The public `variant`, `size`, and `block` axes are enumerated by
 `BUTTON_VARIANTS` and `BUTTON_SIZES`. The exported `button` and `buttonSpinner`
@@ -260,6 +329,67 @@ temporary material without changing Alert's public API or behavioral tests.
 </Alert>
 ```
 
+## Snackbar
+
+Use Snackbar for a short message with an optional action. The discreet
+presentation colors its status mark. Tonal also colors the surface and
+border. The host controls visibility and the timer, including pause on focus.
+
+~~~svelte
+<Snackbar message="Achievement unlocked" tone="success"
+  action={{ label: "View achievement", icon: "eye", variant: "primary", onaction: open }} />
+~~~
+
+~~~tsx
+<Snackbar message="Save failed" tone="danger" presentation="tonal"
+  action={{ label: "Retry", onaction: retry }} />
+~~~
+
+Set `position` to `top-start`, `top-center`, `top-end`, `bottom-start`,
+`bottom-center` or `bottom-end` to anchor the capsule. Omit it to keep the
+inline layout. Mount anchored capsules at the viewport or in a containing
+overlay. In right-to-left layouts, start and end follow the reading direction.
+
+`motion="auto"` enters from the vertical anchor and fades an inline capsule.
+Choose `from-top`, `from-bottom`, `from-left`, `from-right` or `fade` to
+override it independently. The entrance takes 250 ms and the exit takes 150 ms.
+Directional entrances travel one control height plus the edge inset as the capsule fades in.
+Keep the component mounted while switching `visible` off to play the exit.
+Reduced motion applies the final state immediately. In the achievement Showcase,
+**Ver animação** plays one entrance on request when reduced motion is active.
+
+In GPUI, set `.position(SnackbarPosition::TopEnd)` and
+`.motion(SnackbarMotion::FromTop)`. The parent supplies a positioned region.
+Set `.leaving(true)` and unmount after `Snackbar::TRANSITION` for a timed exit.
+`present_with` adds interaction to the capsule while retaining its placement.
+For a user-controlled preview, `entrance_frame` renders one static sample from 0 to 1.
+
+Both web adapters accept `leading` before the message and `actionVisual` inside the
+circular button. Pass a Svelte snippet or a React node containing a Base Icon,
+an image, an Avatar or short initials. The button takes its accessible name from
+`action.label`. Keep the visual decorative and put its meaning in the message
+or the action label. For a built-in glyph, pass its name in `action.icon`.
+
+~~~svelte
+<Snackbar message="Workspace updated" action={{ label: "Open workspace", onaction: open }}>
+  {#snippet actionVisual()}<Avatar name="RedDB" fallback="RD" size="sm" />{/snippet}
+</Snackbar>
+~~~
+
+~~~tsx
+<Snackbar message="Workspace updated" action={{ label: "Open workspace", onaction: open }}
+  actionVisual={<Avatar name="RedDB" fallback="RD" size="sm" />} />
+~~~
+
+In GPUI, use `.leading(element)` for the prefix and
+`Snackbar::visual_action(&appearance, id, label, variant, element, cx)` for the
+circular button. `Snackbar::view_action` supplies the eye.
+
+Build a `base::Snackbar` with `.tone(Tone::Danger)`,
+`.presentation(SnackbarPresentation::Tonal)` and an optional native
+button via `.action(button)`. Run the synchronized Base example
+`achievement_snackbar` to try both schemes, progress and retry.
+
 ## Notification and EmptyState
 
 Notification composes Alert's polite/assertive Feedback Role semantics with a
@@ -307,7 +437,9 @@ callback reports each native activation.
 AppearanceSwitch composes Field and Select for one independent `theme`,
 `color-scheme`, or `density` axis. Options remain caller-owned, the selected
 value is applied to exactly one `data-*` attribute, and one storage key per
-axis restores a valid value on mount. `root` and `storage` are injectable so a
+axis restores a valid value once enabled options are available. Loading an
+empty list leaves the saved preference and the current scope intact.
+`root` and `storage` are injectable so a
 consumer may target an appearance scope or persistence adapter without
 coupling Base to an application store.
 
@@ -404,7 +536,7 @@ Dialog owns the complete modal lifecycle behind one Base API. Its visible
 it, focus enters the modal and cannot Tab outside it, Escape and the visible
 close control dismiss it, and focus returns to the invoking trigger. The
 trigger's `triggerLabel` remains its accessible name when custom trigger
-content is rendered. Dialog uses the platform's modal top layer (ADR 0017)
+content is rendered. Dialog uses the platform's modal top layer
 while keeping these observable behaviors in the DS contract.
 
 `open` is bindable and `onopenchange` reports every open and close, whatever
@@ -517,6 +649,36 @@ APIs; spatial values remain live Density roles in nested scopes.
 </LinkPreview>
 ```
 
+## WindowControls
+
+A desktop application (Tauri, Electron) draws its own title bar: put
+`WindowControls` in the trailing actions of the `Navbar` and wire each callback
+to the host window through `onaction`. Minimize, maximize and close use thin title-bar glyphs;
+close turns to the danger fill on hover. While `maximized` is true, the middle
+button restores the window. Hide minimize or maximize for dialog windows. A page
+in the browser never shows these buttons.
+
+```svelte
+<script lang="ts">
+  import { Navbar, WindowControls } from "@reddb-io/design-system/base";
+  import { getCurrentWindow } from "@tauri-apps/api/window";
+  const appWindow = getCurrentWindow();
+  let maximized = $state(false);
+</script>
+
+<Navbar logo label="Red UI">
+  {#snippet actions()}
+    <WindowControls {maximized} onaction={async action => {
+      if (action === "minimize") await appWindow.minimize();
+      else if (action === "close") await appWindow.close();
+      else { await appWindow.toggleMaximize(); maximized = await appWindow.isMaximized(); }
+    }} />
+  {/snippet}
+</Navbar>
+```
+
+React uses the same props, with `onAction`.
+
 ## DropdownMenu and NavigationMenu
 
 DropdownMenu is the canonical command menu over a Base Button. Its items may
@@ -594,10 +756,14 @@ Its width is structural and does not change by Density; its inset remains a CSS
 variable reference, so a nested Density scope re-resolves it without changing
 markup or selecting an axis in the component.
 
-Stack puts its children in vertical flow and exposes exactly the `sm`, `md`,
-and `lg` gap roles the Density axis ships. The `STACK_GAPS` enumeration and
-exported `stack` appearance seam let a showcase or local specialization use the
-same closed vocabulary without copying it.
+Stack puts its children in vertical or horizontal flow across every Density
+tier: component gaps (`sm`, `md`, `lg` for tight groups inside one control),
+layout gaps (`layout-sm`, `layout-md` [the default], `layout-lg` between
+sibling Cards, fields, or page blocks), and `section` between major bands.
+Use `gap="layout-md"` or `gap="layout-lg"` between sibling `Card`s — never
+`gap="sm"` or `gap="md"`, which collapse cards together. The `STACK_GAPS`
+enumeration and exported `stack` appearance seam let a showcase or local
+specialization use the same closed vocabulary without copying it.
 
 SkipLink defaults to `#main-content` and the complete label “Skip to main
 content”. It is visually hidden until keyboard focus, then becomes a token-
@@ -614,7 +780,7 @@ without a router-specific URL. Native anchor attributes, a custom in-page
 <SkipLink />
 <main id="main-content" tabindex="-1">
   <Container>
-    <Stack gap="lg">
+    <Stack gap="layout-md">
       <h1>Deployment</h1>
       <p>Bounded content in token-backed vertical flow.</p>
     </Stack>
@@ -635,9 +801,13 @@ only a one-to-four-column responsive arrangement; it never replaces the
 underlying `<ul>` semantics.
 
 DescriptionList accepts term/detail entries and renders one valid `<dt>` and
-`<dd>` pair for each. Terms and details can be strings or caller-owned snippets,
-so business content stays local while pairing cannot drift. All four
-structures select no Theme, Color Scheme, Contrast, or active Density value.
+`<dd>` pair for each, with subtle row dividers enabled by default
+(`dividers={true}`), muted labels, foreground values, and Density-owned row
+rhythm. Terms and details can be strings or caller-owned snippets, so business
+content stays local while pairing cannot drift. Put card-level actions in
+`Card`'s `footer` (or `headerActions`) rather than appending buttons below a
+`DescriptionList` inside the Card body. All four structures select no Theme,
+Color Scheme, Contrast, or active Density value.
 
 ```svelte
 <script lang="ts">
@@ -902,7 +1072,9 @@ choices across searches. `searchPlaceholder`, `emptyText`, `requiredMessage`
 and the collapsed `placeholder` are caller-owned copy seams.
 
 Native select controls preserve form submission, required validation, disabled
-exclusion and reset even while the search popup is closed. Multiple values use
+exclusion and reset even while the search popup is closed. The first invalid picker receives focus
+on its visible trigger even when a later text field is invalid. Canceling
+a reset preserves selections, including multiple values. Multiple values use
 repeated form entries under the same `name`. Selection and Escape restore the
 trigger's focus; Tab continues out of the picker. Clear and chip removal retain
 focus on the trigger and announce the remaining selection. Field carries help
@@ -917,6 +1089,10 @@ appearance. The input retains keyboard focus while arrow keys highlight
 options through `aria-activedescendant`; typing narrows caller-owned option
 labels without discarding the typed text. Choosing an option replaces that
 text with its visible label and submits its value through the caller's form.
+Editing a label clears the previous selection. An unconfirmed query submits
+an empty value, and a required field blocks submission on its visible input.
+Remote lookups expose `aria-busy` while waiting for suggestions. Reset restores
+the initial query and option together, unless a listener cancels the reset.
 
 The component owns no business catalogue: callers pass `{ value, label,
 disabled? }` options. Its visible label, help, error, required state, selected
@@ -997,9 +1173,21 @@ semantics. Page-specific rating meaning remains caller-owned.
 
 ToggleButton composes the canonical Button and adds `aria-pressed`, a stable
 `data-state`, and a bindable pressed value. ToggleGroup composes those buttons
-inside a named Fieldset, preserves exactly one pressed option, submits the
-selected value when named, and uses roving focus with arrow, Home, and End keys.
-Its option labels and values belong to the consumer.
+inside a named Fieldset and uses roving focus with arrow, Home, and End keys.
+The segmented row fits its options within the available width. ToggleGroup
+and Tabs choose the first enabled option when their requested key is absent
+or disabled. An empty string is a valid key. With no enabled options, no choice
+is active and a named ToggleGroup submits no field. Disabling the whole group
+preserves its visible selection and excludes it from submission.
+
+Use a Switch for an on/off setting and a ToggleGroup for a short set of
+exclusive choices. `overflow="wrap"` places each choice in a separate button
+when space is tight. Pass an `optionContent` snippet (Svelte) or render
+function (React) for icons or icons with text. Each option still needs a
+descriptive `label`. Keep its visual content free of interactive elements.
+In a locked `Form editMode="form"`, start a draft on Edit, preview the draft
+and commit it in `onconfirm` / `onConfirm`. InlineEdit owns its own draft.
+See [Host settings](../../apps/showcase/src/routes/examples/host-explorer/HostSettings.svelte).
 
 ```svelte
 <Slider label="Deployment capacity" name="capacity" value={40} formatValue={(value) => `${value}%`} />
@@ -1345,7 +1533,7 @@ Density role.
 
 ## The Logo
 
-The Brand owns the Mark; the DS owns the component that places it (ADR 0004).
+The Brand owns the Mark; the DS owns the component that places it.
 So the Logo does four things and improvises at none of them.
 
 **It selects.** `layout` is `horizontal`, `stacked` or `icon`; `on` is `light`
@@ -1408,7 +1596,7 @@ For native React, see the [React implementation](react/README.md). Its initial
 coverage is twelve components; Svelte remains the default Sync framework.
 
 Same as any Kit: `ds-sync` lands it as vendorable Svelte 5 source at a pinned
-DS release (ADR 0002), inside the one package it assembles
+DS release, inside the one package it assembles
 (`scripts/producer/README.md`), where this Kit is the `./base` subpath:
 
 ```ts
@@ -1493,7 +1681,7 @@ cannot regress unnoticed.
 
 ## Minimum configuration
 
-Button defaults to secondary emphasis; the leading action selects `variant="primary"`. Stack spaces blocks with `layout-md` by default; use a component gap for small internal groups and `gap="none"` for contiguous content. Card owns the layout-sm rhythm between body blocks. These defaults inherit the selected Theme, Color Scheme and Density. Controls consume pointer-aware editable text, so touch entry is at least 16px without per-component touch overrides. See ADR 0029 and the first specimens in the showcase.
+Button defaults to secondary emphasis; the leading action selects `variant="primary"`. Stack spaces blocks with `layout-md` by default; use a component gap for small internal groups and `gap="none"` for contiguous content. Card owns the layout-sm rhythm between body blocks. These defaults inherit the selected Theme, Color Scheme and Density. Controls consume pointer-aware editable text, so touch entry is at least 16px without per-component touch overrides. See the first specimens in the showcase.
 
 ### Inline measurements
 
@@ -1558,7 +1746,35 @@ Escape or Cancel restores the committed value and returns focus to Edit.
 Pass an optional `icon` glyph (for example Phone) and `inputType="tel"` for a saved
 telephone number. The glyph stays decorative in both states; passwords remain
 masked in the read view.
-InlineEdit owns its edit form; do not nest it inside another form.
+With `saveOnBlur`, a select trigger and its searchable popup act as a single
+editor. Escape in the popup returns to the trigger. Leaving the whole editor
+saves a changed draft or closes an unchanged one, and focus stays on the next
+control. Failed background saves retain the draft and show an error in place.
+An unsuccessful Clear also preserves the unsaved text.
+
+For a select editor, disabled and removed choices cannot be saved, even in
+an optional field. An empty optional field remains valid. `unavailableMessage`
+replaces unknown or disabled values in read mode and identifies them on save.
+The editor retains the draft so a valid replacement can be chosen. Supply
+`emptyLabel`, `searchPlaceholder` and `emptyText` for the empty trigger, search
+hint and no-results message. Option keywords work the same way as in `Select`.
+
+Standalone InlineEdit owns its edit form. Inside the Base Form, the default
+field mode isolates each editor from the parent submit and validation cycle.
+Use `editMode="form"` to validate and commit all drafts together. Batch saves
+show all editor errors and focus the first invalid field before checking
+native constraints, unless native validation was explicitly disabled.
+Pass `formatEditStatus` to localize the batch status for zero, one or multiple
+changed fields. A plain HTML
+form does not provide this context, so keep standalone editors outside it.
+
+With `presentation="field"`, an empty or whitespace-only value shows the
+supplied `emptyLabel` and a subtle pencil. The closed button exposes that text
+to assistive technology and omits the unit suffix until a value is present.
+Open it with Enter or Space. Enter saves a single-line draft, Ctrl/Cmd+Enter
+saves a multiline draft, and Escape discards changes. A failed save keeps
+the draft available for correction. The pencil and action icons use Base Icon
+dimensions, including when the consumer does not load Tailwind's default theme.
 
 ```svelte
 <InlineEdit label="Project name" presentation="input" sourceLabel="Configuration API"
@@ -1784,6 +2000,64 @@ and a `surface`:
 - `Icon` draws a lucide glyph (`icon`). Its size follows local Density, or the
   adjacent label with `size="text"`. `color` names a semantic Theme role.
 
+### Highlight, Blockquote and Callout
+
+Pick the smallest unit that carries the meaning. Use `Highlight` for a phrase,
+`Blockquote` for someone else's words and `Callout` for advice from the author.
+The examples on **Prose**, **Highlight**, **Blockquote** and **Callout** in the
+showcase include the three framework implementations.
+
+Both web flavors import these components from `@reddb-io/design-system/base`.
+The same markup works in a Svelte template and a React return expression.
+
+```jsx
+<Prose as="article">
+  <h2>Before you restore</h2>
+  <p>First, <Highlight>confirm the destination region</Highlight>.</p>
+  <p>The search matched <Highlight variant="mark">São Paulo</Highlight> twice.</p>
+  <Callout tone="success" title="Check the park">
+    <p>Find <code>red-sa-east-oci-01</code> under <code>red-sa-east</code>.</p>
+  </Callout>
+  <Blockquote attribution="Platform team · Sample review" tone="info">
+    We restored the backup in isolation before switching traffic.
+  </Blockquote>
+  <Callout collapsible filled={false} title="Why a separate copy?">
+    The original remains available while you compare records.
+  </Callout>
+  <p>Deleting this copy <Highlight variant="strong" tone="danger">permanently removes its data</Highlight>.</p>
+</Prose>
+```
+
+- `Highlight` inherits the surrounding type size. The default underline draws
+  attention to an instruction. Use `mark` for a search match and `strong` for
+  importance. Bold is neutral by default. All three accept a semantic `tone`.
+  Keep the consequence in the words so it survives printing without color.
+- `Blockquote` puts its rule on the leading edge. `cite` carries the source URL
+  on the quotation. Use `attribution` to show the credit underneath it.
+- `Callout` keeps its body visible by default. Set `icon`, `rule` or `filled`
+  to false independently. Set `title` to localize the heading. Reserve
+  `collapsible` for optional detail and keep essential warnings open.
+  Leave `open` unset for local state. Use `bind:open` in Svelte or
+  `open={open} onOpenChange={setOpen}` in React to control it.
+  Use `Alert` for live feedback about an action.
+
+#### Mapping Markdown
+
+`Prose` styles rendered markup, including bare `blockquote` and `mark`.
+For a renderer that recognizes GitHub-style alerts, map the parsed kind to
+`Callout` and render the remaining children as its body. Keep ordinary
+quotations intact. The application owns parsing and sanitization.
+
+| Marker | Tone | Default heading | Example |
+| --- | --- | --- | --- |
+| `[!NOTE]` | neutral | Note | Restore times vary with backup size. |
+| `[!TIP]` | success | Tip | Compare the full park identifier. |
+| `[!IMPORTANT]` | info | Important | Use a separate database. |
+| `[!WARNING]` | warning | Warning | Two copies can increase storage costs. |
+| `[!CAUTION]` | danger | Caution | Deleting the copy discards its changes. |
+
+See the [Rust example](../../native/gpui/README.md#texto-de-documentação) for the same composition.
+
 ## Navigation and notifications
 
 - `NavigationScope` is an injectable navigation seam. Every in-app link inside
@@ -1801,4 +2075,23 @@ and a `surface`:
   - timers pause while the person is reading or acting: hover, focus, or the
     window losing focus;
   - inside an open modal dialog, the region moves into the dialog so it stays
-    reachable (ADR 0056).
+    reachable.
+
+## Celebration
+
+Wrap the confirmation in `Celebration` and set `active` when an action succeeds.
+Change `triggerKey` to replay the effect while keeping the same child mounted.
+Keep the confirmation text visible independently of the effect. Inherit motion
+from the enclosing region so the result remains clear with motion disabled.
+
+## ExpandableToolbar
+
+Use this Base Kit group for secondary commands beside a file, row or preview. Keep a frequent command in the first slot with `visibleActions={1}`. Supply a stable ID, accessible label, glyph and callback for every action. Change the group key between related sets. Use `pressed` for a toggle, `disabled` for a temporarily unavailable action and `tooltip` for an optional shortcut hint.
+
+Hover or focus previews the commands. Activate the trigger to pin, then activate the same trigger or press Escape to dismiss. Left, Right, Home and End move in visual order and skip disabled commands. Touch uses the trigger directly. The host owns action state. Svelte supports `bind:pinned` and React accepts `pinned` with `onPinnedChange`.
+
+Use `mode="overlay"` to preserve the surrounding layout or `mode="push"` beside a shrinkable label. Align the trigger with a stable edge of the parent and leave space for all actions at the largest density. The default direction is automatic. For an explicit direction use left at the end of the row or right at the start. Both trigger glyphs and accessible labels can be customized.
+
+Set `radius="square"` for straight edges or `radius="pill"` for a circular trigger that opens into one capsule. The default `radius="theme"` uses the theme radius. Only the first and last visible controls round on their outside edge. With `visibleActions`, the trigger becomes an interior button when expanded. Group dividers do not start another capsule.
+
+See the [interactive example](../../apps/showcase/src/routes/examples/expandable-toolbar/+page.svelte), [React reference](../../apps/showcase/src/lib/guide/components/base.tsx) and [GPUI example](../../native/gpui/examples/expandable_toolbar.rs).

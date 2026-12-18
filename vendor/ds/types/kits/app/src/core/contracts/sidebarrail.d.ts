@@ -1,11 +1,13 @@
 import type { SidebarRailItem } from "../sidebar-rail";
 /** Local CSS-pixel overrides. Omitted values keep inheriting Density. */
 export interface SidebarRailSizing {
-    /** Item size in CSS pixels, independent of Density. Labelled items grow to fit text. The pointer-target floor still applies (24px fine, 44px coarse). */
+    /** Item size in CSS pixels, independent of Density. In labelled tiles this sizes the face. The pointer-target floor still applies (24px fine, 44px coarse). */
     itemSize?: number;
+    /** Width-to-height proportion for uniform rectangular labelled tiles (e.g. `4/3`, `3/2`, `1`). Defaults to `4/3` so every tile in the rail shares the exact same height across 1- and 2-line labels. */
+    itemAspect?: number;
     /** Glyph size in CSS pixels, independent of Density; constrained to fit the item. */
     iconSize?: number;
-    /** Space between destinations and direct children of the top/bottom regions in CSS pixels; zero is valid and explicit values win. Defaults to Density gap-md for icons, Density layout-gap-sm when labels are visible (twice gap-md at current stops). */
+    /** Space between destinations and direct children of the top/bottom regions in CSS pixels; zero is valid and explicit values win. Defaults to Density gap-md for icons, Density gap-lg when labels are visible. */
     itemGap?: number;
     /** Space between the icon/initials and its visible label in CSS pixels; zero is valid. Omitted, labelled items use Density gap-sm. */
     labelGap?: number;
@@ -22,8 +24,10 @@ export interface SidebarRailContract extends SidebarRailSizing {
     label: string;
     /** Caller-owned actions, organizations, and optional add affordance. */
     items: readonly SidebarRailItem[];
-    /** Caller-owned current identity (ADR 0026); SidebarRail never changes it. */
+    /** Notices, settings, the account and other product-wide entries, drawn exactly like `items` at the foot of the rail, below a divider. They share `currentId`, the roving focus and the selection callback. */
+    footerItems?: readonly SidebarRailItem[];
+    /** Caller-owned current identity; SidebarRail never changes it. */
     currentId?: string;
-    /** Show the destination label below its icon or initials. The rail widens and long labels wrap; defaults to icon-only. */
+    /** Show the destination label below its icon or initials. The rail widens and long labels wrap; defaults to icon-only. A rail too short for its labelled tiles draws icons alone until it is taller again; every tile keeps its accessible name and tooltip. */
     showLabels?: boolean;
 }

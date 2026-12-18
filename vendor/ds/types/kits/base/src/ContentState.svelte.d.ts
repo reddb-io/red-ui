@@ -10,7 +10,7 @@ interface Props extends ContentStateContract, Omit<HTMLAttributes<HTMLDivElement
     empty?: Snippet;
     /** Optional error composition receiving the message; it owns error and retry announcements. */
     failure?: Snippet<[string]>;
-    /** Called when the person retries after an error; adds a retry action to the default error (ADR 0056). */
+    /** Called when the person retries after an error; adds a retry action to the default error. */
     onretry?: () => void;
     /** Extra classes on the outer region, including caller-owned reserved dimensions. */
     class?: string;

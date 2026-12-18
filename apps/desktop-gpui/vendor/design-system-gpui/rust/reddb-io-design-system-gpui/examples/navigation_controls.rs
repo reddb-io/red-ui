@@ -37,7 +37,7 @@ impl Render for Navigation {
                 .size_full()
                 .flex()
                 .flex_col()
-                .gap(self.appearance.spacing().layout_gap())
+                .gap(self.appearance.spatial().layout_gap_sm())
                 .child(
                     Tabs::new(
                         &self.appearance,
@@ -175,7 +175,7 @@ mod tests {
     #[test]
     fn synced_navigation_paints_and_responds_in_each_scheme_and_density() {
         let text = gpui::platform::current_platform(true).text_system();
-        let mut app = HeadlessAppContext::with_asset_source(text, Arc::new(gpui::assets::Assets));
+        let mut app = HeadlessAppContext::with_asset_source(text, Arc::new(reddb_design_system_gpui::Assets));
         let (handle, view) = app.update(|cx| {
             let appearance = Appearance::initialize(cx, Scheme::Light);
             open_window(
@@ -205,7 +205,7 @@ mod tests {
                         cx.notify();
                     });
                     let appearance = &view.read(cx).appearance;
-                    let row = appearance.spacing().row();
+                    let row = appearance.spatial().control_height_md();
                     let selected_fill = appearance.palette().selected.gpui();
                     let ink = appearance.palette().ink.gpui();
                     let mut agent = Automation::new(window, "navigation").allow_clicks([

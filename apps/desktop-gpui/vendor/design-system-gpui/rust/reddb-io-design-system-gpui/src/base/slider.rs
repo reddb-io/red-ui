@@ -1,5 +1,4 @@
-use super::label_size;
-use crate::{Appearance, TextRole};
+use crate::{Appearance, TextRole, TypeRole as _};
 use gpui_kit as gpui;
 use gpui_kit::{
     App, Bounds, BoxShadow, Element, ElementId, Entity, GlobalElementId, Hitbox,
@@ -65,7 +64,7 @@ impl Slider {
         window: &mut Window,
         cx: &mut App,
     ) -> impl IntoElement + use<> {
-        let appearance = &self.appearance;
+        let appearance = &self.appearance.for_app(cx);
         let state = self.state.read(cx);
         let id = if start {
             (self.id.clone(), "start").into()
@@ -127,12 +126,28 @@ impl Slider {
             .absolute()
             .inset_s(relative(position), cx)
             .ms(-diameter / 2., cx)
-            .top((appearance.spacing().gap() - diameter) / 2.)
+            .top((appearance.spatial().gap_md() - diameter) / 2.)
             .size(diameter)
             .rounded_full()
             .bg(color)
             .when(!self.disabled, |thumb| {
+                let motion = appearance.motion_spec();
+                let tactile = motion.press_scale < 0.999;
+                let glow = color.opacity((motion.glow_opacity * 1.4).max(0.22).min(0.6));
                 thumb
+                    .when(tactile, |thumb| {
+                        thumb
+                            .hover(move |style| {
+                                style.shadow(vec![
+                                    BoxShadow::new(px(0.), px(0.), glow).spread_radius(px(2.)),
+                                ])
+                            })
+                            .active(move |style| {
+                                style.shadow(vec![
+                                    BoxShadow::new(px(0.), px(0.), glow).spread_radius(px(3.)),
+                                ])
+                            })
+                    })
                     .focus_visible(move |style| {
                         style.shadow(vec![
                             BoxShadow::new(px(0.), px(0.), ring).spread_radius(px(2.)),
@@ -293,7 +308,7 @@ impl gpui::RenderOnce for Slider {
     fn render(self, window: &mut Window, cx: &mut App) -> impl IntoElement {
         let appearance = &self.appearance;
         let palette = appearance.palette();
-        let radius = appearance.spacing().gap() / 2.;
+        let radius = appearance.spatial().gap_md() / 2.;
         let inset = px(appearance
             .system
             .tokens
@@ -316,9 +331,9 @@ impl gpui::RenderOnce for Slider {
         div()
             .flex()
             .flex_col()
-            .gap(appearance.spacing().gap())
+            .gap(appearance.spatial().gap_md())
             .font_family(appearance.sans_family())
-            .text_size(label_size(appearance))
+            .type_role(appearance, appearance.label_role())
             .text_color(palette.ink.gpui())
             .child(self.label.clone())
             .child(
@@ -336,7 +351,7 @@ impl gpui::RenderOnce for Slider {
                             .disabled(self.disabled)
                             .flex()
                             .items_center()
-                            .h(appearance.spacing().row())
+                            .h(appearance.spatial().control_height_md())
                             .w_full()
                             .child(
                                 SliderIndicator::new(&self.state)

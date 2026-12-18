@@ -1,4 +1,4 @@
-/** Pure helpers shared by the Data Kit's LayerChart-powered charts (ADR 0013). */
+/** Pure helpers shared by the Data Kit's LayerChart-powered charts. */
 /** A Series Role position: the categorical hue a chart's marks are drawn in. */
 export type ChartSeries = 1 | 2 | 3 | 4 | 5 | 6;
 /** Continuous chart coordinate: epoch milliseconds or an equivalent Date. */

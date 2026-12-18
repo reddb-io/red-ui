@@ -6,6 +6,8 @@
     "app/ApplicationShell",
     "app/ApplicationWorkspace",
     "app/MultiColumnLayout",
+    "app/PageFrame",
+    "app/SettingsOverview",
     "app/SidebarLayout"
   ],
   "contract": {

@@ -76,7 +76,7 @@ fn main() {
 mod tests {
     use super::*;
     use reddb_design_system_gpui::gpui::{
-        self, Bounds, HeadlessAppContext, Hsla, Role, component::ActiveTheme as _, point,
+        self, Bounds, HeadlessAppContext, Hsla, Role, point,
         test::TestWindowExt as _,
     };
     use std::sync::Arc;
@@ -84,10 +84,12 @@ mod tests {
     #[test]
     fn vendored_base_paints_and_names_progress_and_dividers_in_every_appearance() {
         let text = gpui::platform::current_platform(true).text_system();
-        let mut app = HeadlessAppContext::with_asset_source(text, Arc::new(gpui::assets::Assets));
+        let mut app = HeadlessAppContext::with_asset_source(text, Arc::new(reddb_design_system_gpui::Assets));
         let (handle, view) = app.update(|cx| {
             cx.set_reduce_motion(true);
-            let appearance = Appearance::initialize(cx, Scheme::Light);
+            // Measure the settled layout and colours, independent of the entry animation.
+            let appearance = Appearance::initialize(cx, Scheme::Light)
+                .with_motion(reddb_design_system_gpui::MotionLevel::Calm);
             open_window(
                 WindowOptions {
                     window_bounds: Some(WindowBounds::Windowed(Bounds {
@@ -109,13 +111,22 @@ mod tests {
             .unwrap()
         });
         app.update_window(handle, |_, window, cx| {
+            let tokens: serde_json::Value =
+                serde_json::from_str(include_str!("../assets/tokens.json")).unwrap();
             for scheme in Scheme::ALL {
-                for (density, track, diameter, gutter) in [
-                    (Density::Tiny, 4., 48., 2.),
-                    (Density::Compact, 6., 56., 3.),
-                    (Density::Comfortable, 8., 64., 4.),
-                    (Density::Spacious, 12., 80., 8.),
+                let muted: reddb_design_system_gpui::Color = serde_json::from_value(
+                    tokens["measure_colors"][scheme.key()]["muted_surface"].clone(),
+                )
+                .unwrap();
+                for (density, track, row, gutter) in [
+                    (Density::Tiny, 4., 24., 2.),
+                    (Density::Compact, 6., 28., 4.),
+                    (Density::Comfortable, 8., 32., 4.),
+                    (Density::Spacious, 12., 40., 8.),
                 ] {
+                    // A medium ring fits two rows and at least four label ems for "100%".
+                    let label = tokens["type"]["label"].as_f64().unwrap() as f32;
+                    let diameter = (row * 2_f32).max(label * 4.);
                     view.update(cx, |view, cx| {
                         view.appearance.set_scheme(scheme, cx);
                         view.density = density;
@@ -162,18 +173,18 @@ mod tests {
                                 && quad.background.as_solid() == Some(color)
                         })
                     };
-                    assert!(has_fill(bar.size.width, px(track), cx.theme().muted));
+                    assert!(has_fill(bar.size.width, px(track), muted.gpui()));
                     assert!(has_fill(
                         bar.size.width * 0.625,
                         px(track),
-                        cx.theme().foreground
+                        view.read(cx).appearance.palette().ink.gpui()
                     ));
                     assert!(has_fill(
                         second.size.width / 3.,
                         px(track),
-                        cx.theme().foreground
+                        view.read(cx).appearance.palette().ink.gpui()
                     ));
-                    assert!(has_fill(bar.size.width, px(1.), cx.theme().muted));
+                    assert!(has_fill(bar.size.width, px(1.), muted.gpui()));
                 }
             }
         })

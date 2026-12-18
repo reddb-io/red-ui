@@ -6,9 +6,9 @@
     "data/ActivityTimeline",
     "data/BarChart",
     "data/BreakdownBar",
+    "data/BulletChart",
     "data/Candlestick",
-    "data/CompositeChart",
-    "data/DataTable"
+    "data/CompositeChart"
   ],
   "contract": {
     "category": "Data display",
@@ -26,19 +26,46 @@
         {
           "name": "--reddb-color-background",
           "sources": [
+            "kits/data/react/src/Sparkline.tsx",
+            "kits/data/src/Sparkline.svelte",
             "kits/data/src/chart.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-elevation-overlay-border",
+          "sources": [
+            "kits/data/src/chart-tooltip.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-elevation-overlay-foreground",
+          "sources": [
+            "kits/data/src/chart-tooltip.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-elevation-overlay-surface",
+          "sources": [
+            "kits/data/src/chart-tooltip.variants.ts",
+            "kits/data/src/internal/ChartHoverTooltip.svelte"
           ]
         },
         {
           "name": "--reddb-color-foreground",
           "sources": [
             "kits/base/src/type-roles.ts",
+            "kits/data/react/src/Sparkline.tsx",
+            "kits/data/src/Sparkline.svelte",
+            "kits/data/src/chart-tooltip.variants.ts",
             "kits/data/src/chart.variants.ts"
           ]
         },
         {
           "name": "--reddb-color-ink-muted",
           "sources": [
+            "kits/data/react/src/Sparkline.tsx",
+            "kits/data/src/Sparkline.svelte",
+            "kits/data/src/chart-tooltip.variants.ts",
             "kits/data/src/chart.variants.ts"
           ]
         },
@@ -47,6 +74,7 @@
           "sources": [
             "kits/base/src/core/skeleton.ts",
             "kits/base/src/skeleton.variants.ts",
+            "kits/data/src/chart-tooltip.variants.ts",
             "kits/data/src/chart.ts",
             "kits/data/src/chart.variants.ts"
           ]
@@ -94,21 +122,76 @@
           ]
         },
         {
+          "name": "--reddb-composition-accent",
+          "sources": [
+            "kits/data/react/src/Sparkline.tsx",
+            "kits/data/src/Sparkline.svelte",
+            "kits/data/src/chart.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-composition-inset",
+          "sources": [
+            "kits/data/src/chart.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-easing-spring",
+          "sources": [
+            "kits/data/src/chart-tooltip.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-font-weight-medium",
+          "sources": [
+            "kits/data/src/chart-tooltip.variants.ts"
+          ]
+        },
+        {
           "name": "--reddb-font-weight-regular",
           "sources": [
             "kits/data/src/chart.variants.ts"
           ]
         },
         {
+          "name": "--reddb-layer-tooltip",
+          "sources": [
+            "kits/data/src/chart-tooltip.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-motion-press-duration",
+          "sources": [
+            "kits/data/src/chart-tooltip.variants.ts"
+          ]
+        },
+        {
           "name": "--reddb-radius-full",
           "sources": [
-            "kits/base/src/skeleton.variants.ts"
+            "kits/base/src/skeleton.variants.ts",
+            "kits/data/react/src/Sparkline.tsx",
+            "kits/data/src/Sparkline.svelte",
+            "kits/data/src/chart-tooltip.variants.ts"
           ]
         },
         {
           "name": "--reddb-radius-md",
           "sources": [
-            "kits/base/src/skeleton.variants.ts"
+            "kits/base/src/skeleton.variants.ts",
+            "kits/data/src/chart-tooltip.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-shadow-elevation-overlay",
+          "sources": [
+            "kits/data/src/chart-tooltip.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-shadow-sm",
+          "sources": [
+            "kits/data/react/src/Sparkline.tsx",
+            "kits/data/src/Sparkline.svelte"
           ]
         },
         {
@@ -128,10 +211,23 @@
           ]
         },
         {
+          "name": "--reddb-spatial-gap-md",
+          "sources": [
+            "kits/data/src/chart-tooltip.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-gap-sm",
+          "sources": [
+            "kits/data/src/chart-tooltip.variants.ts"
+          ]
+        },
+        {
           "name": "--reddb-spatial-inset-sm",
           "sources": [
             "kits/data/react/src/Sparkline.tsx",
             "kits/data/src/Sparkline.svelte",
+            "kits/data/src/chart-tooltip.variants.ts",
             "kits/data/src/chart.variants.ts"
           ]
         },
@@ -139,6 +235,7 @@
           "name": "--reddb-type-caption-font-size",
           "sources": [
             "kits/base/src/type-roles.ts",
+            "kits/data/src/chart-tooltip.variants.ts",
             "kits/data/src/chart.variants.ts"
           ]
         },
@@ -146,6 +243,7 @@
           "name": "--reddb-type-caption-font-weight",
           "sources": [
             "kits/base/src/type-roles.ts",
+            "kits/data/src/chart-tooltip.variants.ts",
             "kits/data/src/chart.variants.ts"
           ]
         },
@@ -153,6 +251,7 @@
           "name": "--reddb-type-caption-letter-spacing",
           "sources": [
             "kits/base/src/type-roles.ts",
+            "kits/data/src/chart-tooltip.variants.ts",
             "kits/data/src/chart.variants.ts"
           ]
         },
@@ -160,6 +259,7 @@
           "name": "--reddb-type-caption-line-height",
           "sources": [
             "kits/base/src/type-roles.ts",
+            "kits/data/src/chart-tooltip.variants.ts",
             "kits/data/src/chart.variants.ts"
           ]
         },
@@ -224,7 +324,7 @@
           "source": "kits/data/src/chart-loading.ts"
         },
         {
-          "declaration": "/** Pure helpers shared by the Data Kit's LayerChart-powered charts (ADR 0013). */\n\n/** A Series Role position: the categorical hue a chart's marks are drawn in. */\nexport type ChartSeries = 1 | 2 | 3 | 4 | 5 | 6;",
+          "declaration": "/** Pure helpers shared by the Data Kit's LayerChart-powered charts. */\n\n/** A Series Role position: the categorical hue a chart's marks are drawn in. */\nexport type ChartSeries = 1 | 2 | 3 | 4 | 5 | 6;",
           "name": "ChartSeries",
           "source": "kits/data/src/chart.ts"
         },
@@ -336,6 +436,23 @@
                 "lazy",
                 "eager"
               ]
+            },
+            {
+              "default": "false",
+              "description": "Renders subtle resting marker dots for the latest observation and peak/trough extremes.",
+              "name": "showEndpoints",
+              "required": false,
+              "type": "boolean",
+              "vocabulary": [
+                "true",
+                "false"
+              ]
+            },
+            {
+              "description": "Optional horizontal dashed reference baseline value (e.g. target or mean).",
+              "name": "referenceValue",
+              "required": false,
+              "type": "number"
             },
             {
               "default": "\"\"",
@@ -468,6 +585,25 @@
           "lazy",
           "eager"
         ]
+      },
+      {
+        "bindable": false,
+        "default": "false",
+        "description": "Renders subtle resting marker dots for the latest observation and peak/trough extremes.",
+        "name": "showEndpoints",
+        "required": false,
+        "type": "boolean",
+        "vocabulary": [
+          "true",
+          "false"
+        ]
+      },
+      {
+        "bindable": false,
+        "description": "Optional horizontal dashed reference baseline value (e.g. target or mean).",
+        "name": "referenceValue",
+        "required": false,
+        "type": "number"
       },
       {
         "bindable": false,

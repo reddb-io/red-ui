@@ -1,4 +1,4 @@
-import { type VariantProps } from "tailwind-variants";
+import { type VariantProps } from "./tv";
 export declare const hitArea: import("tailwind-variants").TVReturnType<{
     axis: {
         /** Both dimensions reach the floor: a glyph-only or dismiss control. */

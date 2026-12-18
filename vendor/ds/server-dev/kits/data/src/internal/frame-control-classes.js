@@ -1,0 +1,1 @@
+const t={action:"inline-flex min-h-[var(--reddb-spatial-control-height-sm)] min-w-[var(--reddb-spatial-target-min)] max-w-full items-center wrap-break-word",summary:"min-h-[var(--reddb-spatial-control-height-sm)] content-center"},a="min-h-[var(--reddb-spatial-target-min)] min-w-[var(--reddb-spatial-target-min)]";export{a as chartActionTarget,t as frameControlClasses};

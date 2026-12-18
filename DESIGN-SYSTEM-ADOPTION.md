@@ -99,13 +99,13 @@ remain local. This is one step toward the shared workspace described in DS ADR
 | Priority | Opportunity                                     | Required evidence before migration                                                                                                       |
 | -------- | ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
 | Next     | Renderer toolbar buttons, filters and selectors | Preserve selection, filter reset focus, keyboard access and permission gates                                                             |
-| Next     | Data Kit Table                                  | Adapt record identities, staged cell edits, system columns, sorting, pagination and virtualization to the existing RedDB result contract |
+| Next     | Data Kit DataTable                              | Adapt record identities, staged cell edits, system columns, sorting, pagination and virtualization to the existing RedDB result contract |
 | Next     | Data Kit CodeField                              | Preserve query drafts, completion sources, selection, execution shortcuts and error locations                                            |
 | Later    | ChangeReview footer composition                 | A shared action-region seam would let a dialog compose Cancel beside batch actions while retaining per-item unstaging                    |
 | Later    | Data charts and graph/document/queue viewers    | Compare actual capability coverage and runtime cost; validate data semantics and large results before replacing engines                  |
 
-The Data Kit is not included in the current manifest. Introduce it through a
-pinned Sync when a concrete renderer is ready to migrate. The local charts use
+The manifest syncs the Data Kit only for the explorers it lists. Add an export
+through a pinned Sync when a concrete renderer is ready to migrate. The local charts use
 LayerChart 1.x while current DS charts use 2.x; that transition requires an
 explicit adapter and browser validation.
 

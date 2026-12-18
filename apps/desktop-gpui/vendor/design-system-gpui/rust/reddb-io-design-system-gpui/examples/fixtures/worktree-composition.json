@@ -1,0 +1,9 @@
+[
+  {"project": "", "recent": false, "exact": false, "rows": ["Red UI", "Design System", "Red Dev", "Design System"], "bars": [12345.67, 512, null], "total": 1285767, "pending": 1, "largest": "Red UI", "waiting": "Red Dev", "trend": [12345.67, 512, 0]},
+  {"project": "  rEd ", "recent": false, "exact": false, "rows": ["Red UI", "Red Dev"], "bars": [12345.67, null], "total": 1234567, "pending": 1, "largest": "Red UI", "waiting": "Red Dev", "trend": [12345.67]},
+  {"project": "", "recent": true, "exact": false, "rows": ["Design System", "Red Dev", "Design System"], "bars": [512, null], "total": 51200, "pending": 1, "largest": "Design System", "waiting": "Red Dev", "trend": [512, 0]},
+  {"project": "Design System", "recent": true, "exact": true, "rows": ["Design System", "Design System"], "bars": [512], "total": 51200, "pending": 0, "largest": null, "waiting": null, "trend": [512, 0]},
+  {"project": "Red Dev", "recent": false, "exact": true, "rows": ["Red Dev"], "bars": [null], "total": null, "pending": 1, "largest": null, "waiting": null, "trend": []},
+  {"project": "Red UI", "recent": true, "exact": true, "rows": [], "bars": [], "total": null, "pending": 0, "largest": null, "waiting": null, "trend": []},
+  {"project": "Red", "recent": false, "exact": true, "rows": [], "bars": [], "total": null, "pending": 0, "largest": null, "waiting": null, "trend": []}
+]

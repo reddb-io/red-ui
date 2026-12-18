@@ -1,15 +1,16 @@
 use super::{navigation::nav_control, overlays::overlay};
 use crate::{Appearance, ButtonStyle, TextRole};
 use gpui_kit::{
-    AnyElement, App, ElementId, FocusHandle, InteractiveElement as _, IntoElement,
-    ParentElement as _, RenderOnce, SharedString, StatefulInteractiveElement as _, Styled as _,
-    TestSupportExt as _, WeakEntity, WeakFocusHandle, Window,
+    Animation, AnimationExt as _, AnyElement, App, ElementId, FocusHandle,
+    InteractiveElement as _, IntoElement, ParentElement as _, Pixels, RenderOnce, SharedString,
+    StatefulInteractiveElement as _, Styled as _, TestSupportExt as _, WeakEntity,
+    WeakFocusHandle, Window,
     base::{Button, Dialog as KitDialog, DialogBackdrop, DialogPopup},
     div,
     prelude::FluentBuilder as _,
     px,
 };
-use std::rc::Rc;
+use std::{rc::Rc, time::Duration};
 
 type OpenChange = Rc<dyn Fn(&bool, &mut Window, &mut App)>;
 type Actions = Box<dyn FnOnce(DialogPanel, &mut Window, &mut App) -> AnyElement>;
@@ -132,7 +133,7 @@ pub struct Dialog {
     content: Option<AnyElement>,
     actions: Option<Actions>,
     close_label: Option<SharedString>,
-    size: DialogSize,
+    width: Pixels,
     dismissible: bool,
     open: Option<bool>,
     on_open_change: Option<OpenChange>,
@@ -155,7 +156,7 @@ impl Dialog {
             content: None,
             actions: None,
             close_label: Some("Close".into()),
-            size: DialogSize::Medium,
+            width: px(DialogSize::Medium.width()),
             dismissible: true,
             open: None,
             on_open_change: None,
@@ -199,7 +200,7 @@ impl Dialog {
 
     /// Limits the width of a centered dialog.
     pub fn size(mut self, size: DialogSize) -> Self {
-        self.size = size;
+        self.width = px(size.width());
         self
     }
 
@@ -253,7 +254,7 @@ impl Dialog {
             controlled: self.open.is_some(),
             change: self.on_open_change,
         };
-        let appearance = &self.appearance;
+        let appearance = &self.appearance.for_app(cx);
         let trigger = self.trigger.map(|label| {
             appearance
                 .button(
@@ -278,24 +279,21 @@ impl Dialog {
         }
 
         let viewport = window.viewport_size();
-        let spacing = appearance.spacing();
+        let spacing = appearance.spatial();
         let margin = if side.is_some() {
             px(0.)
         } else {
-            spacing.layout_gap()
+            spacing.layout_gap_sm()
         };
         let available_width = (viewport.width - margin * 2.).max(px(1.));
         let available_height = (viewport.height - margin * 2.).max(px(1.));
         let width = match side {
             Some(DrawerSide::Top | DrawerSide::Bottom) => available_width,
             Some(_) => px(448.).min(available_width),
-            None => px(self.size.width()).min(available_width),
+            None => self.width.min(available_width),
         };
         let full_height = side.is_some_and(DrawerSide::vertical);
-        let title = appearance
-            .text(TextRole::Heading)
-            .min_w_0()
-            .child(self.title.clone());
+        let title = appearance.text(TextRole::Heading).min_w_0().child(self.title.clone());
         let close = self.close_label.map(|label| {
             nav_control(
                 Button::new((self.id.clone(), "close")).accessibility_label(label.clone()),
@@ -313,7 +311,7 @@ impl Dialog {
             .flex()
             .justify_between()
             .items_start()
-            .gap(spacing.gap())
+            .gap(spacing.gap_md())
             .child(title)
             .children(close);
         let actions = self.actions.map(|actions| {
@@ -321,7 +319,7 @@ impl Dialog {
                 .flex()
                 .flex_wrap()
                 .justify_end()
-                .gap(spacing.gap())
+                .gap(spacing.gap_md())
                 .child(actions(handle.clone(), window, cx))
         });
         let panel = overlay(appearance, cx)
@@ -343,8 +341,8 @@ impl Dialog {
             .max_h(available_height)
             .flex()
             .flex_col()
-            .gap(spacing.layout_gap())
-            .p(spacing.section_inset())
+            .gap(spacing.layout_gap_sm())
+            .p(spacing.layout_gap_md())
             .rounded(if side.is_some() {
                 px(0.)
             } else {
@@ -360,6 +358,39 @@ impl Dialog {
             }))
             .children(self.content)
             .children(actions);
+        let slide_ms = appearance.motion_spec().slide_duration_ms;
+        let animated_panel: AnyElement = if slide_ms == 0 {
+            panel.into_any_element()
+        } else {
+            let panel_width = width;
+            panel
+                .with_animation(
+                    (self.id.clone(), "motion-enter"),
+                    Animation::new(Duration::from_millis(u64::from(slide_ms))),
+                    move |el, progress| {
+                        let remaining = (1.0 - progress).powi(3);
+                        match side {
+                            Some(DrawerSide::Right) => {
+                                el.relative().left(panel_width * remaining)
+                            }
+                            Some(DrawerSide::Left) => {
+                                el.relative().left(-panel_width * remaining)
+                            }
+                            Some(DrawerSide::Top) => {
+                                el.relative().top(px(-240.) * remaining)
+                            }
+                            Some(DrawerSide::Bottom) => {
+                                el.relative().top(px(240.) * remaining)
+                            }
+                            None => el
+                                .relative()
+                                .top(px(10.) * remaining)
+                                .opacity((1.0 - remaining).clamp(0.0, 1.0)),
+                        }
+                    },
+                )
+                .into_any_element()
+        };
         let palette = appearance.palette();
         let scrim = palette.scrim.unwrap_or(palette.ink).gpui().opacity(0.6);
         let native = KitDialog::new(cx)
@@ -374,7 +405,7 @@ impl Dialog {
                 }
             })
             .backdrop(DialogBackdrop::new().size_full().bg(scrim))
-            .popup(DialogPopup::new().child(panel));
+            .popup(DialogPopup::new().child(animated_panel));
         root = root.child(match side {
             Some(DrawerSide::Top) => native.items_start(),
             Some(DrawerSide::Right) => native.justify_end(),
@@ -402,7 +433,19 @@ pub struct Drawer {
 impl Drawer {
     /// Places the supplied dialog configuration on the chosen edge.
     pub fn new(dialog: Dialog, side: DrawerSide) -> Self {
+        let mut dialog = dialog;
+        dialog.appearance = dialog.appearance.form_controls();
         Self { dialog, side }
+    }
+
+    /// Build footer commands with the drawer's own standard size and close handle.
+    pub fn actions_with<E: IntoElement>(
+        mut self,
+        build: impl FnOnce(&Appearance, DialogPanel, &mut Window, &mut App) -> E + 'static,
+    ) -> Self {
+        let a = self.dialog.appearance.clone();
+        self.dialog = self.dialog.actions(move |panel, window, cx| build(&a, panel, window, cx));
+        self
     }
 }
 

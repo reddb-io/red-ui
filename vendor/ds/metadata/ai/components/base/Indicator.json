@@ -16,6 +16,36 @@
       "cssVariablePatterns": [],
       "cssVariables": [
         {
+          "name": "--reddb-composition-indicator-end",
+          "sources": [
+            "kits/base/src/indicator.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-composition-indicator-top",
+          "sources": [
+            "kits/base/src/indicator.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-composition-indicator-x",
+          "sources": [
+            "kits/base/src/indicator.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-composition-indicator-y",
+          "sources": [
+            "kits/base/src/indicator.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-composition-indicator-z",
+          "sources": [
+            "kits/base/src/indicator.variants.ts"
+          ]
+        },
+        {
           "name": "--reddb-layer-raised",
           "sources": [
             "kits/base/src/indicator.variants.ts"

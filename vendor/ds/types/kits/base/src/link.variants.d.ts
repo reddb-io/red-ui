@@ -1,4 +1,4 @@
-import { type VariantProps } from "tailwind-variants";
+import { type VariantProps } from "./tv";
 /**
  * Native-link appearance with a persistent non-colour affordance.
  *

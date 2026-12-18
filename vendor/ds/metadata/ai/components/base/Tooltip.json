@@ -7,11 +7,11 @@
   ],
   "related": [
     "base/Alert",
+    "base/Celebration",
     "base/ContentState",
     "base/EmptyState",
     "base/LoadingIndicator",
-    "base/Notification",
-    "base/Progress"
+    "base/Notification"
   ],
   "contract": {
     "category": "Feedback",
@@ -21,7 +21,7 @@
         {
           "name": "--reddb-color-control-edge",
           "sources": [
-            "kits/base/src/button.variants.ts"
+            "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
@@ -198,6 +198,7 @@
         {
           "name": "--reddb-color-foreground",
           "sources": [
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/button.variants.ts",
             "kits/base/src/quiet-control.variants.ts",
             "kits/base/src/tooltip.variants.ts",
@@ -207,20 +208,20 @@
         {
           "name": "--reddb-color-ink-muted",
           "sources": [
-            "kits/base/src/button.variants.ts",
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/quiet-control.variants.ts"
           ]
         },
         {
           "name": "--reddb-color-on-primary",
           "sources": [
-            "kits/base/src/button.variants.ts"
+            "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-color-primary",
           "sources": [
-            "kits/base/src/button.variants.ts"
+            "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
@@ -232,6 +233,7 @@
         {
           "name": "--reddb-color-state-hover",
           "sources": [
+            "kits/base/src/button.variants.ts",
             "kits/base/src/quiet-control.variants.ts"
           ]
         },
@@ -254,14 +256,30 @@
           ]
         },
         {
-          "name": "--reddb-font-size-base",
+          "name": "--reddb-composition-tooltip-flex",
           "sources": [
-            "kits/base/src/button.variants.ts"
+            "kits/base/react/src/Tooltip.tsx",
+            "kits/base/src/Tooltip.svelte"
+          ]
+        },
+        {
+          "name": "--reddb-composition-tooltip-width",
+          "sources": [
+            "kits/base/react/src/Tooltip.tsx",
+            "kits/base/src/Tooltip.svelte"
+          ]
+        },
+        {
+          "name": "--reddb-easing-spring",
+          "sources": [
+            "kits/base/src/button.variants.ts",
+            "kits/base/src/quiet-control.variants.ts"
           ]
         },
         {
           "name": "--reddb-font-weight-medium",
           "sources": [
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/button.variants.ts",
             "kits/base/src/quiet-control.variants.ts"
           ]
@@ -269,7 +287,7 @@
         {
           "name": "--reddb-glyph-gap",
           "sources": [
-            "kits/base/src/button.variants.ts"
+            "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
@@ -292,15 +310,29 @@
           ]
         },
         {
-          "name": "--reddb-line-height-normal",
+          "name": "--reddb-line-height-tight",
           "sources": [
             "kits/base/src/button.variants.ts"
           ]
         },
         {
-          "name": "--reddb-line-height-tight",
+          "name": "--reddb-motion-hover-lift",
           "sources": [
             "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-motion-press-duration",
+          "sources": [
+            "kits/base/src/button.variants.ts",
+            "kits/base/src/quiet-control.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-motion-press-scale",
+          "sources": [
+            "kits/base/src/button.variants.ts",
+            "kits/base/src/quiet-control.variants.ts"
           ]
         },
         {
@@ -312,7 +344,7 @@
         {
           "name": "--reddb-radius-md",
           "sources": [
-            "kits/base/src/button.variants.ts",
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/tooltip.variants.ts"
           ]
         },
@@ -326,39 +358,39 @@
         {
           "name": "--reddb-spatial-control-height-lg",
           "sources": [
-            "kits/base/src/button.variants.ts"
+            "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-control-height-md",
           "sources": [
-            "kits/base/src/button.variants.ts"
+            "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-control-height-sm",
           "sources": [
-            "kits/base/src/button.variants.ts",
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/tooltip.variants.ts"
           ]
         },
         {
           "name": "--reddb-spatial-inset-lg",
           "sources": [
-            "kits/base/src/button.variants.ts"
+            "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-inset-md",
           "sources": [
-            "kits/base/src/button.variants.ts",
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/popover.variants.ts"
           ]
         },
         {
           "name": "--reddb-spatial-inset-sm",
           "sources": [
-            "kits/base/src/button.variants.ts",
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/tooltip.variants.ts"
           ]
         },
@@ -371,6 +403,7 @@
         {
           "name": "--reddb-type-caption-font-size",
           "sources": [
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/tooltip.variants.ts",
             "kits/base/src/type-roles.ts"
           ]
@@ -378,13 +411,27 @@
         {
           "name": "--reddb-type-caption-font-weight",
           "sources": [
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/tooltip.variants.ts",
             "kits/base/src/type-roles.ts"
           ]
         },
         {
+          "name": "--reddb-type-caption-glyph-gap",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-caption-glyph-size",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
           "name": "--reddb-type-caption-letter-spacing",
           "sources": [
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/tooltip.variants.ts",
             "kits/base/src/type-roles.ts"
           ]
@@ -392,6 +439,7 @@
         {
           "name": "--reddb-type-caption-line-height",
           "sources": [
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/tooltip.variants.ts",
             "kits/base/src/type-roles.ts"
           ]
@@ -447,37 +495,37 @@
         {
           "name": "--reddb-type-label-font-size",
           "sources": [
-            "kits/base/src/button.variants.ts"
+            "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-font-weight",
           "sources": [
-            "kits/base/src/button.variants.ts"
+            "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-glyph-gap",
           "sources": [
-            "kits/base/src/button.variants.ts"
+            "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-glyph-size",
           "sources": [
-            "kits/base/src/button.variants.ts"
+            "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-letter-spacing",
           "sources": [
-            "kits/base/src/button.variants.ts"
+            "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-line-height",
           "sources": [
-            "kits/base/src/button.variants.ts"
+            "kits/base/src/button.spec-recipe.ts"
           ]
         }
       ],

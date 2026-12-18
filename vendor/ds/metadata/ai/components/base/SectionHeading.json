@@ -7,8 +7,8 @@
     "base/AudioMeter",
     "base/Avatar",
     "base/Badge",
-    "base/Card",
-    "base/Carousel"
+    "base/Blockquote",
+    "base/Callout"
   ],
   "contract": {
     "category": "Data display",
@@ -35,12 +35,6 @@
           ]
         },
         {
-          "name": "--reddb-font-size-base",
-          "sources": [
-            "kits/base/src/section-heading.variants.ts"
-          ]
-        },
-        {
           "name": "--reddb-font-weight-medium",
           "sources": [
             "kits/base/src/section-heading.variants.ts"
@@ -48,12 +42,6 @@
         },
         {
           "name": "--reddb-font-weight-regular",
-          "sources": [
-            "kits/base/src/section-heading.variants.ts"
-          ]
-        },
-        {
-          "name": "--reddb-line-height-normal",
           "sources": [
             "kits/base/src/section-heading.variants.ts"
           ]
@@ -115,24 +103,28 @@
         {
           "name": "--reddb-type-caption-font-size",
           "sources": [
+            "kits/base/src/section-heading.variants.ts",
             "kits/base/src/type-roles.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-font-weight",
           "sources": [
+            "kits/base/src/section-heading.variants.ts",
             "kits/base/src/type-roles.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-letter-spacing",
           "sources": [
+            "kits/base/src/section-heading.variants.ts",
             "kits/base/src/type-roles.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-line-height",
           "sources": [
+            "kits/base/src/section-heading.variants.ts",
             "kits/base/src/type-roles.ts"
           ]
         },

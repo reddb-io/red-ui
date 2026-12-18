@@ -1,4 +1,4 @@
-import { type VariantProps } from "tailwind-variants";
+import { type VariantProps } from "./tv";
 /** The canvas a slide is composed on, in rem: 60rem × 33.75rem (16:9). */
 export declare const SLIDE_CANVAS_WIDTH_REM = 60;
 export declare const slideFrame: import("tailwind-variants").TVReturnType<{

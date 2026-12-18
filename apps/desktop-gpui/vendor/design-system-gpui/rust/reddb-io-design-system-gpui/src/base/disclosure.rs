@@ -1,11 +1,11 @@
-use super::{label_size, navigation::nav_control};
+use super::navigation::nav_control;
 use crate::{Appearance, IconName, TextRole};
 use gpui_kit::{
     AnyElement, App, ElementId, InteractiveElement as _, IntoElement, ParentElement as _,
     RenderOnce, Role, SharedString, StatefulInteractiveElement as _, Styled as _,
     TestSupportExt as _, Window,
     base::{Button, Collapsible},
-    div,
+    div, px,
 };
 use std::rc::Rc;
 
@@ -72,7 +72,7 @@ impl Disclosure {
 
 impl RenderOnce for Disclosure {
     fn render(self, window: &mut Window, cx: &mut App) -> impl IntoElement {
-        let appearance = &self.appearance;
+        let appearance = &self.appearance.for_app(cx);
         let local = self
             .open
             .is_none()
@@ -103,12 +103,12 @@ impl RenderOnce for Disclosure {
         )
         .w_full()
         .justify_between()
-        .gap(appearance.spacing().gap())
+        .gap(appearance.spatial().gap_md())
         .child(
             div()
                 .flex_shrink_0()
                 .text_color(appearance.palette().muted.gpui())
-                .child(icon.render(label_size(appearance))),
+                .child(icon.render(appearance.text_size(appearance.label_role()))),
         )
         .on_click(move |_, window, cx| {
             let next = local.as_ref().map_or(!open, |state| {
@@ -131,18 +131,22 @@ impl RenderOnce for Disclosure {
             .border_color(rule)
             .rounded(appearance.radius())
             .child(trigger)
-            .content(
+            .content(super::motion::slide_reveal(
                 appearance
                     .text(TextRole::Body)
-                    .id((self.id, "panel"))
+                    .id((self.id.clone(), "panel"))
                     .test_support()
                     .role(Role::Region)
                     .aria_label(self.label)
                     .min_w_0()
-                    .p(appearance.spacing().cell_inset())
+                    .p(appearance.spatial().inset_md())
                     .border_t_1()
                     .border_color(rule)
                     .children(self.content),
-            )
+                (self.id, "panel-reveal"),
+                appearance,
+                px(0.),
+                px(-4.),
+            ))
     }
 }

@@ -1,18 +1,16 @@
-import { type VariantProps } from "tailwind-variants";
+import { type VariantProps } from "./tv";
 export declare const descriptionList: import("tailwind-variants").TVReturnType<{
     gap: {
-        sm: {
-            root: "gap-[var(--reddb-spatial-gap-sm)]";
-            item: "gap-[var(--reddb-spatial-gap-sm)]";
+        sm: {};
+        md: {};
+        lg: {};
+    };
+    dividers: {
+        true: {
+            root: string;
+            item: string;
         };
-        md: {
-            root: "gap-[var(--reddb-spatial-gap-md)]";
-            item: "gap-[var(--reddb-spatial-gap-md)]";
-        };
-        lg: {
-            root: "gap-[var(--reddb-spatial-gap-lg)]";
-            item: "gap-[var(--reddb-spatial-gap-lg)]";
-        };
+        false: {};
     };
 }, {
     root: string;
@@ -21,18 +19,16 @@ export declare const descriptionList: import("tailwind-variants").TVReturnType<{
     detail: string;
 }, undefined, {
     gap: {
-        sm: {
-            root: "gap-[var(--reddb-spatial-gap-sm)]";
-            item: "gap-[var(--reddb-spatial-gap-sm)]";
+        sm: {};
+        md: {};
+        lg: {};
+    };
+    dividers: {
+        true: {
+            root: string;
+            item: string;
         };
-        md: {
-            root: "gap-[var(--reddb-spatial-gap-md)]";
-            item: "gap-[var(--reddb-spatial-gap-md)]";
-        };
-        lg: {
-            root: "gap-[var(--reddb-spatial-gap-lg)]";
-            item: "gap-[var(--reddb-spatial-gap-lg)]";
-        };
+        false: {};
     };
 }, {
     root: string;
@@ -41,18 +37,16 @@ export declare const descriptionList: import("tailwind-variants").TVReturnType<{
     detail: string;
 }, import("tailwind-variants").TVReturnTypeLike<{
     gap: {
-        sm: {
-            root: "gap-[var(--reddb-spatial-gap-sm)]";
-            item: "gap-[var(--reddb-spatial-gap-sm)]";
+        sm: {};
+        md: {};
+        lg: {};
+    };
+    dividers: {
+        true: {
+            root: string;
+            item: string;
         };
-        md: {
-            root: "gap-[var(--reddb-spatial-gap-md)]";
-            item: "gap-[var(--reddb-spatial-gap-md)]";
-        };
-        lg: {
-            root: "gap-[var(--reddb-spatial-gap-lg)]";
-            item: "gap-[var(--reddb-spatial-gap-lg)]";
-        };
+        false: {};
     };
 }, {
     root: string;

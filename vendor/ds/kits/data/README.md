@@ -1,5 +1,81 @@
 # Data Kit
 
+## Linked dashboards
+
+Use one `VizSyncGroup` per compatible domain. A workload chart and its
+engine filter can share category ids. Give shards a separate group. Keep
+sample indices separate from epoch timestamps. A nested group scopes its
+children independently, even in expanded views.
+
+```ts
+import { createVizSyncStore, setVizCategory } from "@reddb-io/design-system/data/core";
+
+const engines = createVizSyncStore();
+setVizCategory(engines, "sql"); // Apply a toolbar / topology choice.
+engines.toggleCategory("sql"); // Activate the selected category again to clear it.
+setVizCategory(engines, null);  // Clear only this filter, keeping zoom and pins.
+```
+
+Pass `engines` as the group's `store` and derive the applied query from
+`selectedCategory`. Omit `selected` on linked pie and donut charts. Providing
+it explicitly gives the caller control, including `null` for the total.
+Keep the breakdown on the regional total when filtering by engine. The
+selected slice already represents the engine's contribution.
+
+Time series exchange a pinned instant. `compareSeriesAtPin` looks up both
+readings in the receiving series and returns `null` if a sample is absent.
+Use `resetAll()` to clear the group's transient state and restore its initial
+scale. Show scale controls only when the chart applies the transformation
+to data, bounds and annotations. Identify the baseline and keep raw units
+in exported tables.
+
+On a linked timeline, drag horizontally at least 14 logical pixels to zoom.
+A shorter gesture activates the nearest sample and can pin its instant.
+Enter and Space activate the focused sample even without a selection callback.
+A direct focus move between linked web timelines keeps the inspected instant.
+The readout and slider announce the difference from A in each series' own units.
+A zero baseline has no percentage. Missing readings and pins outside the current
+window suppress the difference. Clearing zoom restores an offscreen pin.
+Dragging never calls the sample selection callback. Escape cancels an
+unfinished brush. In the web adapters, pointer cancellation and leaving the
+plot also discard the unfinished gesture.
+
+Use the same inclusive time bounds for table rows and KPIs. Filter on
+timestamps before grouping, sorting or paging. A measured zero contributes
+to totals. No readings leave the total unset.
+
+```ts
+import { inTimeRange, summarizeDashboard } from "@reddb-io/design-system/data/core";
+
+const { selectedCategory, brushRange } = store.getSnapshot();
+const visible = rows.filter(row =>
+  (selectedCategory === null || row.region === selectedCategory) &&
+  inTimeRange(row.ms, brushRange));
+const volume = summarizeDashboard(visible, row => row.ms, row => row.requests);
+// volume.groups supplies the timestamped rows. volume.total supplies the KPI.
+```
+
+For GPUI timelines, create an `Entity<VizSyncStore>` in the parent view.
+Observe it with `cx.observe` and pass it to `VizSyncGroup::linked` and to
+each `TimeSeries::linked`. Give every chart a distinct element id. Read
+`store.read(cx).snapshot()` to derive the view and dispatch `VizSyncAction`
+from external filters. The group can clear zoom, category or pin independently.
+See [the native traffic example](../../native/gpui/examples/linked_series.rs).
+The [Showcase example](../../apps/showcase/src/routes/examples/linked-series/) uses
+the same samples in React and Svelte. Set `rowKey="ms"` and bind `inspectedRow` to
+the shared `hoverX`. Forward `onInspectedRowChange` (React) or
+`oninspectedrowchange` (Svelte) to `store.setHoverX(key, "traffic-table")` for
+numeric keys, including zero. The callback reports a row key on pointer entry
+or keyboard focus and `null` on exit or removal. Pass the same source on exit
+so a newer chart cursor survives. Use `selectedRow` separately for the pinned
+timestamp. Compute the metrics over the filtered interval before paging.
+
+For a standalone categorical composition in GPUI, keep a `VizSyncState` in the owning view. Pass it to
+`DonutChart::linked` or `PieChart::linked` with a stable category key per
+slice. Apply the callback's absolute selection via `set_category`, then
+notify the view. Use `VizPinnedPoint::compare_in_series` with a local
+sample lookup and `VizScaleMode::transform` for the same scale math.
+
 ## TerminalSession
 
 Import `TerminalSession` and its adapter types from
@@ -145,7 +221,7 @@ continues to determine whether a delta means improvement or regression.
 
 ## DataTable
 
-`DataTable` (formerly `Table`, ADR 0007) accepts caller-owned `rows` and a column model. Sorting, per-column
+`DataTable` (formerly `Table`) accepts caller-owned `rows` and a column model. Sorting, per-column
 filters, pagination, fixed-row virtualization, column visibility, and roving
 keyboard cell focus are local view state. Set `editable` to opt into the
 columns marked `editable: true`; each edit stages an immutable `TableChange[]`
@@ -270,7 +346,7 @@ out-of-range bytes or a non-positive `bytesPerRow`.
 
 ## RecordDiff
 
-`RecordDiff` (formerly `Diff`, ADR 0007) computes the comparison itself, unlike the Application Kit's `Diff`,
+`RecordDiff` (formerly `Diff`) computes the comparison itself, unlike the Application Kit's `Diff`,
 which renders rows the caller already computed. Pass `before` and `after`:
 
 - `mode="fields"` (default) flattens both values to dotted leaf paths and
@@ -431,7 +507,7 @@ full compositions; each component also has an individual `/kit/...` route.
 ## Lab Harvest: lists, drawing navigation and geography
 
 The labs supply interaction evidence, translated through the canonical DS
-contracts (ADR 0035). These capabilities introduce no runtime dependency. Import
+contracts. These capabilities introduce no runtime dependency. Import
 each through `@reddb-io/design-system/data/<Name>`; there is no Data barrel.
 
 `VirtualList` takes `items`, a stable unique `rowKey`, a visible `label` and a row
@@ -776,13 +852,75 @@ other on a fixed `valueDomain`. `annotations` add time references.
 
 Import `createDashboardFilterScope<Query>` from `@reddb-io/design-system/data/dashboard-filters` in a synced React or Svelte application. Declare the typed scope once at module level. Mount its `Provider` with an `initial` query in React, or call `scope.provide(initial)` during parent setup in Svelte. Each dashboard instance owns its state. Descendants read the nearest scope with `scope.useFilters()` (a hook in React and a Svelte readable store).
 
-`edit(next)` changes the draft. `apply()` commits it for all panels, `apply(query)` supports an immediate action, and `clear()` restores the initial query. Supply immutable query values. The application derives its series, metrics and rows from the applied query or uses it to request data. Pagination and chart inspection stay local to the corresponding view.
+In plain JavaScript, import `createDashboardFilters(initial)` from `@reddb-io/design-system/data/core`. Its store exposes the same operations as the two framework scopes. `getSnapshot()` returns the current draft and applied query. `subscribe(listener)` immediately emits the snapshot and returns an unsubscribe function.
 
-For an immediate filter, use a searchable `SearchSelect` per field and call `apply(nextQuery)` in its value-change handler. When the user clears a field, omit its key from the next query and keep the other applied values. The Svelte Showcase at `/examples/admin-operations` demonstrates independent period and park filters.
+`edit(next)` changes the draft. `apply()` commits it for all panels, `apply(query)` replaces both queries, and `clear()` restores the initial query. Derive rows, series and metrics from the applied query before sorting or paginating the table. Keep hover, chart inspection and page navigation local.
+
+Use `refine(update)` for an explicit selection that takes effect immediately while another field has pending edits. Return a new immutable query from the pure updater, or the original query for a no-op. The store updates the applied query and draft independently and publishes a single snapshot.
+
+```js
+import { createDashboardFilters } from "@reddb-io/design-system/data/core";
+
+const filters = createDashboardFilters({ project: "", recent: false });
+filters.edit({ project: "", recent: true });
+filters.refine(query => ({ ...query, project: "Design System" }));
+// Both queries include the project. Only the draft includes the period.
+filters.apply();
+```
+
+In the Worktree explorer, selecting a row, a project control below the chart or a KPI action focuses one project. **All projects** removes only that constraint. The KPI actions target the projects with the most measured storage and the most missing readings in the applied results. A measured zero contributes to the series. A missing reading contributes only to the pending count.
+
+For an immediate filter, use a searchable `SearchSelect` per field and call `apply(nextQuery)` in its value-change handler. When the user clears a field, omit its key from the next query and keep the other applied values. The React and Svelte Showcase at `/examples/admin-operations` uses a park filter and a report period. A selected day is stored separately so that **Restore period** keeps the current park. A new period clears the day. The sample uses a fixed UTC clock and exposes only periods supported by the daily data.
+
+| Panel | Filters | Explicit action |
+| --- | --- | --- |
+| Creation and retirement KPIs | Period, day and park | Focus the first day with the most creations from the creation KPI |
+| Time series and daily table | Period, day and park | Select a timestamp or a source row to focus its UTC day |
+| Creations by park | Period, day and park | Select a park with the buttons below the chart |
+| Inventory and current database count | Park | Select a database row or the largest park from the KPI |
+| Registered parks | None | Read the fleet-wide count |
+
+Use `TimeSeries` with `onSelect` in React or `onselect` in Svelte to commit a timestamp. Arrow keys, Home and End inspect it. Enter and Space select it. Resolve the given epoch milliseconds against the report samples before changing the query. Hover and cursor movement stay local. An empty period leaves the inventory available and displays a missing activity value.
+
+### Linking totals, charts and table rows
+
+Import `summarizeDashboard` and `dashboardLeader` from `@reddb-io/design-system/data/core` in JS, React or Svelte. Give the summary all rows matching the applied query. Table sorting and pagination happen afterwards. For a paginated API, compute the full summary on the server or request aggregates with the same filters.
+
+```js
+import { dashboardLeader, summarizeDashboard } from "@reddb-io/design-system/data/core";
+
+function panels(rows, refine) {
+  const size = summarizeDashboard(rows, row => row.project, row => row.storage);
+  const largest = dashboardLeader(size.groups, group => group.total);
+  const select = key => {
+    if (size.group(key)) refine(query => ({ ...query, project: key }));
+  };
+  return {
+    rows,
+    bars: size.groups.map(({ key, total }) => ({ id: key, label: key, value: total })),
+    measured: size.total,
+    pending: size.missing,
+    inspect: largest && (() => select(largest.key)),
+    select,
+  };
+}
+```
+
+Call `select(row.project)` for a table activation and `select(bar.id)` for a chart action. Wire `inspect` to the KPI when present. In a Svelte component, derive the panels from the applied rows and pass `filters.refine`. In React, read `refine` from the same filter scope as `applied`.
+
+Both the report and each group expose `count`, `missing` and `total`. A zero is measured. Null, undefined and non-finite readings count as missing. An empty sum is null. Use a stable primitive key and keep amounts in raw units until formatting. `group(key)` returns undefined for an unknown key. The lookup function belongs to the local report. Send the plain totals and group array across a serialization boundary.
+
+`dashboardLeader(choices, score)` selects the first highest finite score in input order when at least two choices exist. Return null to skip an ineligible choice. For example, `group => group.missing || null` suppresses a pending-work shortcut if nothing is missing. Use separate summaries when panels support different filters.
 
 ### Dashboard periods
 
-Use `DashboardPeriodFilter` from `@reddb-io/design-system/data/DashboardPeriodFilter` in either synced framework. Pass a visible `label`, a controlled `value` and `onvaluechange` (Svelte) or `onValueChange` (React). Opening the field shows the month grid. Use Day to choose one date, Week to choose its Monday through Sunday, or Range to choose two inclusive dates across months. In Range mode the heading keeps the inclusive start and end dates visible while browsing months. An ellipsis marks the end until the second date is chosen. Escape discards an unfinished range. The **Last** shortcuts (for example `24H`, `14D` and `12M`) select a rolling window. **Calendar** shortcuts include `D−1` for yesterday, `M−1` for the previous calendar month, `Q−1` for the previous quarter and `QTD` for the current quarter to date. Hover or focus a shortcut for its full label. Selecting one immediately updates the field. Reopening highlights the dates it covers while preserving the relative preset ID. Set `reportClock={{ timeZone, now }}` on web or `.report_clock(Some(now), zone)` on GPUI to preview the same dates as a frozen report. The inline clear button reports `null`. GPUI exposes `data::DashboardPeriodFilter` and emits `Option<DashboardPeriod>` on confirmed changes.
+Use `DashboardPeriodFilter` from `@reddb-io/design-system/data/DashboardPeriodFilter` in either synced framework. Pass a visible `label`, a controlled `value` and `onvaluechange` (Svelte) or `onValueChange` (React). The anchored popover keeps neighboring controls available. Choose a start date and an inclusive end date, even across months. After the first date, the shortcuts offer **Only this day** and **Whole week** (Monday through Sunday around the chosen date). A partial selection stays local until completed. The header keeps both bounds visible while browsing. Presets apply immediately.
+
+The default precision is a whole day. Set `precision="minute"` on the web or `.with_time(true)` in GPUI to edit both hours and minutes. A complete valid edit updates the filter while the picker stays open. Web values add `startTime` and `endTime` to the existing ISO dates, for example `{ start: "2026-11-28", startTime: "09:15", end: "2026-11-28", endTime: "10:30" }`. Rust emits `DashboardPeriod::Minutes`. The report zone interprets both clock values. The selected ending minute is included in full.
+
+In Svelte, React and GPUI, Range shows two consecutive months when space permits. The + beside the rolling shortcuts expands named periods in a third column, or below the calendars on narrow screens. Opening and closing the column preserves the visible month and the draft. Choosing a named period applies it immediately. Configure the choices through the report’s presets. GPUI also supports `.shortcuts_beside(true)` for positioning the rolling shortcuts.
+
+With minute precision the hour and minute fields sit beside each endpoint. Type or use the arrow keys to edit a segment. Switching between 12h and 24h preserves the interval. To start in 12-hour mode, use `hourCycle={12}` in Svelte or React, or `.hour_cycle(HourCycle::H12)` in GPUI. The default is 24 hours.
 
 Persist the preset ID (such as `last_24h`) or inclusive ISO calendar dates `{ start, end }`. For every report request, call `resolveDashboardPeriod(period, now, timeZone)` from `data/dashboard-period` or Rust's `period.resolve(now, zone)`. The returned UTC bounds include `from` and exclude `to`. On clear, omit both bounds. Hours are elapsed time. Days and months preserve local clock time. Previous week spans Monday through Sunday, and quarters use Gregorian calendar quarters. Today and quarter-to-date end at the supplied report clock. Restrict `presets` to the resolution your report supports. For a frozen report use its observation cutoff as the clock.
 
@@ -841,3 +979,60 @@ export const load: PageServerLoad = async ({ url, locals }) => {
 4. For multiple endpoints, project the same applied selection onto each endpoint's supported fields using `schema.params(applied, supportedKeys)`. For a fixed report pass `[]`. The resulting string is stable in field declaration order, so a loader can skip a refetch when its parameters stay the same. Scope any cache to the authorized organization and report. When fetching manually, cancel superseded requests or discard their responses so a slow prior query cannot overwrite the current one.
 
 `read` ignores undeclared names, treats empty as absent and throws a `RangeError` for invalid or repeated declared values. `params` creates fresh parameters, skips absent and empty values, and accepts a field's optional wire-name alias (`param`). Merge unrelated route parameters explicitly if the page owns other controls. Keep pagination, sort and chart inspection inside their own panels. Keep IDs as opaque strings and authorization in the application. To implement Reset to defaults after loading a deep link, navigate to the route's default query; the provider's `clear()` restores its mount-time initial value.
+
+## Dashboard panels and saved state
+
+Compose `DashboardGrid` with 4, 6 or 12 tracks. Give `DashboardToolbar` the
+applied filters and update them in the owner. Use `VizFrame` for a named panel,
+its loading or error state, and optional table or expanded view. Keep the same
+`VizSyncGroup` store when switching views.
+
+| Reading | Component | Input |
+| --- | --- | --- |
+| Current value against a scale | `GaugeChart` | `value` and a descriptive label |
+| Actual versus target | `BulletChart` | `items` with value and target in the same unit |
+| Change between two readings | `DumbbellChart` | `items` with before and after values |
+| Conversion between stages | `FunnelChart` | Ordered `stages` with stable IDs for selection |
+| Nested execution time | `FlameGraph` | One `root` with inclusive frame durations |
+| Aligned series in separate tiles | `SmallMultiples` | `series` with a shared sample order |
+| Variation over many series | `HorizonChart` | `series` with comparable units |
+| Latency distribution | `PercentileFan` | Ordered `data` with p50, p90, p95 and p99 |
+| Changes of state | `StateTimeline` | `rows` of bounded segments on the same time axis |
+
+Save `JSON.stringify(store.getSnapshot())` with the dashboard's data context.
+Restore a trusted snapshot with `createVizSyncStore(snapshot)`. The same JSON
+decodes as `VizSyncSnapshot` in Rust. Field names use camelCase. The compact
+unit is `duration-ms` and the compact legend placement is `inline-header`.
+When reopening a view, clear stale hover coordinates and their source.
+GPUI's `VizSyncStore::from_snapshot` already does this. The snapshot stores
+chart interaction state. Persist queries and dashboard filter values separately.
+
+## SummaryTable
+
+Use SummaryTable inside a SettingsSection for a short list of saved rules. Supply caption, columns, rows and rowKey. Omit priority on identity and the defining value. Medium priority columns appear at the xl container role and wide ones at 4xl. Cell renderers receive the DataTable context and current tier so narrow rows can fold status into the name. The panel width drives this choice.
+
+Row activation opens the record. Use selectionMode="multi", stable selectedRows and bulkActions for explicit management. Keep actions local and independent of the row activation callback. SummaryTable shares DataTable keyboard handling and density. Use Tiny for 28px rows or Compact for 32px on fine pointers.
+
+## Compact monitors and listings
+
+Import `TimeSeries` from `@reddb-io/design-system/data/TimeSeries` in the selected Svelte or React delivery. Pass the same data and monitor object in either framework.
+
+```ts
+const data = [
+  { id: "rx", label: "Download", shape: "step", data: download },
+  { id: "tx", label: "Upload", shape: "smooth", dashed: true, data: upload },
+] as const;
+const monitor = {
+  view: "sparkline", unit: "Kbps", window: 31,
+  counts: devices, countLabel: "Devices", placement: "overlay",
+  showPause: true, showAge: true, showTime: true,
+} as const;
+```
+
+The compact header always uses one row. The title stays pinned, with up to 60% of the available width. Set `titleIcon` to add a glyph, `icons` to replace series names by dataset id, and `countIcon` for the count. Keep descriptive labels in the data. The keyboard explorer and hover titles include them. `legendOverflow: "scroll"` lets the readings scroll horizontally. Choose `"truncate"` for a fixed list ending in an ellipsis when whole readings no longer fit.
+
+Measurements and counts are arrays of `{ x, y }` with epoch milliseconds for x. Supply a fresh array on updates. Share a single numeric scale across compatible line series. Use `step`, `linear` or `smooth` and set `dashed` independently. The application computes aggregates such as mean latency. Keep incompatible units on separate axes or charts. Choose `inspector` for compact axes or `activity` for a larger plot. The `sparkline` view keeps the latest 31 unique timestamps by default. Use a stable component key per device to isolate pause and hover state.
+
+For small integer counts, each square represents one unit. Use `overlay`, `separate`, `only` or `off`. Narrow plots sample the matrix by available width. The cursor reads original observations. Pause, time and age default off. Pause retains a snapshot while the owner continues supplying data. Age uses wall time or the supplied replay clock `now`. Use arrows, Home, End and Escape to inspect or return to the latest point.
+
+Import `emptyListing`, `readListing`, `writeListing` and `ListingSchema` from `@reddb-io/design-system/data/core`. Read from `readListing(url.searchParams, schema)` and pass the result to the view or serialize it with `JSON.stringify`. Use `writeListing(url, state, schema)` to obtain a new URL. The codec retains unrelated parameters and fragments. Repeated `f.<key>` values select alternatives, `q` holds search text, `min` is an integer and `sort` pairs with `dir`. Products own navigation, storage, authorization and remote queries. Keep sensitive text out of shared URLs.

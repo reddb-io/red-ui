@@ -49,8 +49,8 @@ impl Render for Links {
                 .flex()
                 .flex_col()
                 .items_start()
-                .p(appearance.spacing().layout_gap())
-                .gap(appearance.spacing().layout_gap())
+                .p(appearance.spatial().layout_gap_sm())
+                .gap(appearance.spatial().layout_gap_sm())
                 .child(appearance.button("outside", "Área externa", ButtonStyle::Outline, None))
                 .child(div().flex_1())
                 .child(link("guide", "Guia de início", "app://guide"))
@@ -136,7 +136,7 @@ mod tests {
     #[test]
     fn synced_links_preview_and_navigate_in_every_appearance() {
         let text = gpui::platform::current_platform(true).text_system();
-        let mut app = HeadlessAppContext::with_asset_source(text, Arc::new(gpui::assets::Assets));
+        let mut app = HeadlessAppContext::with_asset_source(text, Arc::new(reddb_design_system_gpui::Assets));
         let (handle, view) = app.update(|cx| {
             let appearance = Appearance::initialize(cx, Scheme::Light);
             open_window(
@@ -179,7 +179,7 @@ mod tests {
                         assert_eq!(docs.label.as_deref(), Some("Documentação"));
                         assert_eq!(
                             docs.height,
-                            view.read(cx).appearance.spacing().row().as_f32()
+                            view.read(cx).appearance.spatial().control_height_md().as_f32()
                         );
                         assert!(!target(&frame, "guide").can_click);
                         let locked = target(&frame, "locked");

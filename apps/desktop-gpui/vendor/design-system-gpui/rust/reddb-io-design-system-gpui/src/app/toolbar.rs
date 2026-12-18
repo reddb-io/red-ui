@@ -1,26 +1,49 @@
 use crate::Appearance;
-use crate::base::roving::RovingFocus;
+use crate::base::{IconButton, roving::RovingFocus};
 use gpui_kit::component::{Disableable as _, button::Button};
 use gpui_kit::prelude::FluentBuilder as _;
 use gpui_kit::{
     AnyElement, App, Axis, ElementId, InteractiveElement, IntoElement, ParentElement, Role,
-    SharedString, StatefulInteractiveElement, Styled, TestSupportExt, accesskit::Orientation, div,
+    SharedString, StatefulInteractiveElement, Styled, TestSupportExt, accesskit::Orientation, div, px,
 };
+
+enum Control {
+    Button(Button),
+    Icon(IconButton),
+}
 
 /// An action with a stable identifier inside its toolbar.
 pub struct ToolbarItem {
     id: usize,
-    button: Button,
+    control: Control,
     disabled: bool,
+    separator: bool,
 }
 
 impl ToolbarItem {
     pub fn new(id: usize, button: Button) -> Self {
         Self {
             id,
-            button,
+            control: Control::Button(button),
             disabled: false,
+            separator: false,
         }
+    }
+
+    /// A glyph whose label is its accessible name and tooltip.
+    pub fn icon(id: usize, button: IconButton) -> Self {
+        Self {
+            id,
+            control: Control::Icon(button),
+            disabled: false,
+            separator: false,
+        }
+    }
+
+    /// Draws a divider before this item to separate groups. It adds no focus stop.
+    pub fn separator_before(mut self) -> Self {
+        self.separator = true;
+        self
     }
 
     pub fn disabled(mut self, disabled: bool) -> Self {
@@ -62,18 +85,43 @@ impl Toolbar {
             None,
             cx,
         );
+        let axis = self.axis;
         let children: Vec<_> = items
             .into_iter()
-            .map(|item| {
-                let button = item.button.disabled(item.disabled);
-                if let Some((handle, stop)) = focus.target(item.id) {
-                    button.track_focus(handle).tab_stop(stop)
-                } else {
-                    button.tab_stop(false)
-                }
+            .enumerate()
+            .flat_map(|(index, item)| {
+                let target = focus.target(item.id);
+                let control = match item.control {
+                    Control::Button(button) => {
+                        let button = button.disabled(item.disabled);
+                        match target {
+                            Some((handle, stop)) => button.track_focus(handle).tab_stop(stop),
+                            None => button.tab_stop(false),
+                        }
+                        .into_any_element()
+                    }
+                    Control::Icon(button) => {
+                        let button = button.disabled(item.disabled);
+                        match target {
+                            Some((handle, stop)) => button.managed_focus(handle, stop),
+                            None => button,
+                        }
+                        .into_any_element()
+                    }
+                };
+                let separator = (item.separator && index > 0).then(|| {
+                    let line = div().flex_none().bg(a.palette().border.gpui());
+                    let length = a.spatial().icon_size_md();
+                    if axis == Axis::Horizontal {
+                        line.w(px(1.)).h(length)
+                    } else {
+                        line.h(px(1.)).w(length)
+                    }
+                    .into_any_element()
+                });
+                separator.into_iter().chain([control])
             })
             .collect();
-        let axis = self.axis;
         div()
             .id(self.id.clone())
             .test_support()
@@ -86,7 +134,7 @@ impl Toolbar {
             })
             .flex()
             .min_w_0()
-            .gap(a.spacing().gap())
+            .gap(a.spatial().gap_md())
             .when(axis == Axis::Horizontal, |bar| {
                 bar.items_center().flex_wrap()
             })

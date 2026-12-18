@@ -1,7 +1,7 @@
-use super::{label_size, roving::RovingFocus};
-use crate::{Appearance, IconName, TextRole};
+use super::roving::RovingFocus;
+use crate::{Appearance, IconName, TextRole, TypeRole as _};
 use gpui_kit::{
-    AnyElement, App, Axis, BoxShadow, ElementId, InteractiveElement as _, IntoElement,
+    AnyElement, App, Axis, ElementId, InteractiveElement as _, IntoElement,
     ParentElement as _, RenderOnce, Role, SharedString, StatefulInteractiveElement, Styled,
     TestSupportExt as _, Window,
     base::{Accordion as KitAccordion, AccordionHeader, AccordionTrigger, Button},
@@ -107,7 +107,7 @@ impl Accordion {
 
 impl RenderOnce for Accordion {
     fn render(self, window: &mut Window, cx: &mut App) -> impl IntoElement {
-        let appearance = &self.appearance;
+        let appearance = &self.appearance.for_app(cx);
         let palette = appearance.palette();
         let rule = appearance
             .system
@@ -156,13 +156,13 @@ impl RenderOnce for Accordion {
                     .items_center()
                     .justify_between()
                     .w_full()
-                    .gap(appearance.spacing().gap())
+                    .gap(appearance.spatial().gap_md())
                     .child(div().min_w_0().truncate().child(item.label))
                     .child(
                         div()
                             .flex_shrink_0()
                             .text_color(palette.muted.gpui())
-                            .child(icon.render(label_size(appearance))),
+                            .child(icon.render(appearance.text_size(appearance.label_role()))),
                     );
                 let header = if disabled {
                     div()
@@ -213,12 +213,7 @@ impl RenderOnce for Accordion {
                         header_style(trigger, appearance)
                             .cursor_pointer()
                             .hover(move |style| style.bg(hover))
-                            .focus_visible(move |style| {
-                                style.shadow(vec![
-                                    BoxShadow::new(px(0.), px(0.), focus_color)
-                                        .spread_radius(px(2.)),
-                                ])
-                            })
+                            .focus_visible(move |style| super::motion::focus_ring(style, focus_color))
                             .child(contents),
                     )
                     .id(heading)
@@ -230,16 +225,20 @@ impl RenderOnce for Accordion {
                     .when(index + 1 < count, |section| section.border_b_1())
                     .child(header)
                     .when(expanded, |section| {
-                        section.child(
+                        section.child(super::motion::slide_reveal(
                             appearance
                                 .text(TextRole::Body)
-                                .id((id, "panel"))
+                                .id((id.clone(), "panel"))
                                 .test_support()
                                 .role(Role::Region)
                                 .aria_label(label)
                                 .pb(appearance.control_inset())
                                 .child(item.panel),
-                        )
+                            (id, "panel-reveal"),
+                            appearance,
+                            px(0.),
+                            px(-4.),
+                        ))
                     })
             })
             .collect::<Vec<_>>();
@@ -264,8 +263,8 @@ fn header_style<T: Styled>(control: T, appearance: &Appearance) -> T {
         .flex()
         .items_center()
         .w_full()
-        .min_h(appearance.spacing().row())
+        .min_h(appearance.spatial().control_height_md())
         .font_family(appearance.sans_family())
-        .text_size(label_size(appearance))
+        .type_role(appearance, appearance.label_role())
         .text_color(appearance.palette().ink.gpui())
 }

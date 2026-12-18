@@ -1,4 +1,4 @@
-import { type VariantProps } from "tailwind-variants";
+import { type VariantProps } from "./tv";
 /** The complete daisyUI Mask shape and half-mask vocabulary. */
 export declare const CONTENT_MASK_SHAPES: readonly ["squircle", "heart", "hexagon", "hexagon-2", "decagon", "pentagon", "diamond", "square", "circle", "star", "star-2", "triangle", "triangle-2", "triangle-3", "triangle-4", "half-1", "half-2"];
 export type ContentMaskShape = (typeof CONTENT_MASK_SHAPES)[number];

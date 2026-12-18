@@ -150,6 +150,12 @@
           ]
         },
         {
+          "name": "--reddb-easing-spring",
+          "sources": [
+            "kits/base/src/quiet-control.variants.ts"
+          ]
+        },
+        {
           "name": "--reddb-font-weight-medium",
           "sources": [
             "kits/base/src/quiet-control.variants.ts"
@@ -159,6 +165,18 @@
           "name": "--reddb-line-height-tight",
           "sources": [
             "kits/app/src/primitives/pill.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-motion-press-duration",
+          "sources": [
+            "kits/base/src/quiet-control.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-motion-press-scale",
+          "sources": [
+            "kits/base/src/quiet-control.variants.ts"
           ]
         },
         {
@@ -335,7 +353,7 @@
           "props": [
             {
               "default": "\"neutral\"",
-              "description": "What the Pill means: the shared tone vocabulary (ADR 0026). Defaults to `neutral`.",
+              "description": "What the Pill means: the shared tone vocabulary. Defaults to `neutral`.",
               "name": "tone",
               "required": false,
               "type": "Tone",
@@ -426,7 +444,7 @@
       {
         "bindable": false,
         "default": "\"neutral\"",
-        "description": "What the Pill means: the shared tone vocabulary (ADR 0026). Defaults to `neutral`.",
+        "description": "What the Pill means: the shared tone vocabulary. Defaults to `neutral`.",
         "name": "tone",
         "required": false,
         "type": "Tone",

@@ -6,9 +6,9 @@
     "base/Accordion",
     "base/AudioMeter",
     "base/Avatar",
-    "base/Card",
-    "base/Carousel",
-    "base/Countdown"
+    "base/Blockquote",
+    "base/Callout",
+    "base/Card"
   ],
   "contract": {
     "category": "Data display",
@@ -113,15 +113,51 @@
           ]
         },
         {
-          "name": "--reddb-font-weight-medium",
+          "name": "--reddb-color-series-1",
           "sources": [
             "kits/base/src/badge.variants.ts"
           ]
         },
         {
-          "name": "--reddb-glyph-gap",
+          "name": "--reddb-color-series-2",
           "sources": [
             "kits/base/src/badge.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-series-3",
+          "sources": [
+            "kits/base/src/badge.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-series-4",
+          "sources": [
+            "kits/base/src/badge.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-series-5",
+          "sources": [
+            "kits/base/src/badge.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-series-6",
+          "sources": [
+            "kits/base/src/badge.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-font-weight-medium",
+          "sources": [
+            "kits/base/src/badge.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-glyph-gap",
+          "sources": [
+            "kits/base/src/badge.spec-recipe.ts"
           ]
         },
         {
@@ -133,52 +169,94 @@
         {
           "name": "--reddb-radius-md",
           "sources": [
-            "kits/base/src/badge.variants.ts"
+            "kits/base/src/badge.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-radius-sm",
+          "sources": [
+            "kits/base/src/badge.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-md",
+          "sources": [
+            "kits/base/src/badge.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-sm",
+          "sources": [
+            "kits/base/src/badge.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-xs",
+          "sources": [
+            "kits/base/src/badge.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-gap-md",
           "sources": [
-            "kits/base/src/badge.variants.ts"
+            "kits/base/src/badge.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-gap-sm",
+          "sources": [
+            "kits/base/src/badge.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-inset-md",
+          "sources": [
+            "kits/base/src/badge.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-inset-sm",
+          "sources": [
+            "kits/base/src/badge.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-font-size",
           "sources": [
-            "kits/base/src/badge.variants.ts",
+            "kits/base/src/badge.spec-recipe.ts",
             "kits/base/src/type-roles.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-font-weight",
           "sources": [
-            "kits/base/src/badge.variants.ts",
+            "kits/base/src/badge.spec-recipe.ts",
             "kits/base/src/type-roles.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-glyph-gap",
           "sources": [
-            "kits/base/src/badge.variants.ts"
+            "kits/base/src/badge.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-glyph-size",
           "sources": [
-            "kits/base/src/badge.variants.ts"
+            "kits/base/src/badge.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-letter-spacing",
           "sources": [
-            "kits/base/src/badge.variants.ts",
+            "kits/base/src/badge.spec-recipe.ts",
             "kits/base/src/type-roles.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-line-height",
           "sources": [
-            "kits/base/src/badge.variants.ts",
+            "kits/base/src/badge.spec-recipe.ts",
             "kits/base/src/type-roles.ts"
           ]
         },
@@ -229,9 +307,55 @@
           "sources": [
             "kits/base/src/type-roles.ts"
           ]
+        },
+        {
+          "name": "--reddb-type-label-font-size",
+          "sources": [
+            "kits/base/src/badge.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-label-font-weight",
+          "sources": [
+            "kits/base/src/badge.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-label-glyph-gap",
+          "sources": [
+            "kits/base/src/badge.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-label-glyph-size",
+          "sources": [
+            "kits/base/src/badge.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-label-letter-spacing",
+          "sources": [
+            "kits/base/src/badge.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-label-line-height",
+          "sources": [
+            "kits/base/src/badge.spec-recipe.ts"
+          ]
         }
       ],
       "types": [
+        {
+          "declaration": "export type BadgeSeries = (typeof BADGE_SERIES)[number];",
+          "name": "BadgeSeries",
+          "source": "kits/base/src/badge.variants.ts"
+        },
+        {
+          "declaration": "export type BadgeSize = (typeof BADGE_SIZES)[number];",
+          "name": "BadgeSize",
+          "source": "kits/base/src/badge.variants.ts"
+        },
         {
           "declaration": "export type BadgeVariant = (typeof BADGE_VARIANTS)[number];",
           "name": "BadgeVariant",
@@ -309,6 +433,33 @@
                 "filled",
                 "outline"
               ]
+            },
+            {
+              "default": "\"sm\"",
+              "description": "xs, sm (default), md or lg, each relative to Density.",
+              "name": "size",
+              "required": false,
+              "type": "BadgeSize",
+              "vocabulary": [
+                "xs",
+                "sm",
+                "md",
+                "lg"
+              ]
+            },
+            {
+              "description": "A categorical colour, series-1 to series-6, replacing the tone's colour.",
+              "name": "series",
+              "required": false,
+              "type": "BadgeSeries",
+              "vocabulary": [
+                "series-1",
+                "series-2",
+                "series-3",
+                "series-4",
+                "series-5",
+                "series-6"
+              ]
             }
           ],
           "source": "kits/base/react/src/Badge.tsx",
@@ -371,6 +522,35 @@
           "tinted",
           "filled",
           "outline"
+        ]
+      },
+      {
+        "bindable": false,
+        "default": "\"sm\"",
+        "description": "`xs`, `sm` (default), `md` or `lg`, each relative to Density.",
+        "name": "size",
+        "required": false,
+        "type": "BadgeSize",
+        "vocabulary": [
+          "xs",
+          "sm",
+          "md",
+          "lg"
+        ]
+      },
+      {
+        "bindable": false,
+        "description": "A categorical colour, `series-1` to `series-6`, that replaces the tone's colour for a Badge naming a kind.",
+        "name": "series",
+        "required": false,
+        "type": "BadgeSeries",
+        "vocabulary": [
+          "series-1",
+          "series-2",
+          "series-3",
+          "series-4",
+          "series-5",
+          "series-6"
         ]
       },
       {

@@ -2,16 +2,37 @@ use crate::{Color, Scheme, tokens::Tokens};
 use gpui_kit::component::theme::{ThemeConfig, ThemeSet};
 use gpui_kit::{App, Image, ImageFormat};
 use serde::Deserialize;
-use std::{borrow::Cow, fmt, sync::Arc};
+use std::{borrow::Cow, fmt, rc::Rc, sync::Arc};
 
 /// Schema version of the native Design System export accepted by this crate.
 pub const DESIGN_SYSTEM_SCHEMA_VERSION: u64 = 1;
+
+/// Visual direction, independent of the scheme, density and requested motion.
+#[derive(Debug, Default, Clone, Copy, PartialEq, Eq, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum ThemeDirection {
+    #[default]
+    Application,
+    Marketing,
+}
+
+impl ThemeDirection {
+    /// The density this direction starts at while no region declares one.
+    pub fn default_density(self) -> crate::Density {
+        match self {
+            Self::Application => crate::Density::Compact,
+            Self::Marketing => crate::Density::Comfortable,
+        }
+    }
+}
 
 /// Provenance of the palette, spacing, typography and Brand assets.
 #[derive(Debug, Deserialize)]
 #[non_exhaustive]
 pub struct DesignSystemSource {
     pub schema_version: u64,
+    #[serde(default)]
+    pub direction: ThemeDirection,
     pub revision: String,
     pub brand: String,
     pub reference_width: f32,
@@ -134,11 +155,16 @@ struct Export {
 /// A validated native export paired with its Brand assets.
 /// Install it once with [crate::Appearance::install] before opening windows.
 pub struct DesignSystemBundle {
+    pub(crate) primary: ThemeProjection,
+    pub(crate) alternate: Option<ThemeProjection>,
+    pub(crate) brand: BrandAssets,
+}
+
+pub(crate) struct ThemeProjection {
     pub(crate) source: DesignSystemSource,
     pub(crate) tokens: Tokens,
-    pub(crate) themes: [ThemeConfig; 2],
+    pub(crate) themes: [Rc<ThemeConfig>; 2],
     pub(crate) workspace: WorkspaceRoles,
-    pub(crate) brand: BrandAssets,
 }
 
 impl DesignSystemBundle {
@@ -153,8 +179,40 @@ impl DesignSystemBundle {
     /// Decode the native JSON export. Checks both themes, the four density
     /// levels and shared color roles before touching GPUI application state.
     pub fn from_json(json: &str, brand: BrandAssets) -> Result<Self, DesignSystemError> {
-        let document: serde_json::Value =
+        let mut document: serde_json::Value =
             serde_json::from_str(json).map_err(DesignSystemError::InvalidJson)?;
+        let other = document
+            .as_object_mut()
+            .and_then(|map| map.remove("alternate_theme"));
+        let primary = ThemeProjection::decode(document)?;
+        let alternate = other.map(ThemeProjection::decode).transpose()?;
+        if let Some(other) = &alternate {
+            let base = &primary.source;
+            let next = &other.source;
+            if base.direction == next.direction
+                || base.revision != next.revision
+                || base.brand != next.brand
+                || base.reference_width != next.reference_width
+            {
+                return Err(DesignSystemError::InvalidContract(
+                    "theme directions must differ and share the same release, brand and reference width".into(),
+                ));
+            }
+        }
+        Ok(Self {
+            primary,
+            alternate,
+            brand,
+        })
+    }
+
+    pub fn source(&self) -> &DesignSystemSource {
+        &self.primary.source
+    }
+}
+
+impl ThemeProjection {
+    fn decode(document: serde_json::Value) -> Result<Self, DesignSystemError> {
         let version = document["schema_version"].as_u64().ok_or_else(|| {
             DesignSystemError::InvalidContract("schema_version is required".into())
         })?;
@@ -197,14 +255,9 @@ impl DesignSystemBundle {
         Ok(Self {
             source,
             tokens,
-            themes,
+            themes: themes.map(Rc::new),
             workspace,
-            brand,
         })
-    }
-
-    pub fn source(&self) -> &DesignSystemSource {
-        &self.source
     }
 }
 
@@ -265,4 +318,30 @@ fn validate_theme(
         }
     }
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn legacy_exports_and_mismatched_alternates() {
+        let mut json: serde_json::Value =
+            serde_json::from_str(include_str!("../assets/tokens.json")).unwrap();
+        let object = json.as_object_mut().unwrap();
+        object.remove("alternate_theme");
+        object.remove("direction");
+        let load = |doc: &serde_json::Value| {
+            DesignSystemBundle::from_json(&doc.to_string(), BrandAssets::bundled())
+        };
+        let old = load(&json).unwrap();
+        assert_eq!(old.source().direction, ThemeDirection::Application);
+        assert!(old.alternate.is_none());
+
+        json["alternate_theme"] = json.clone();
+        assert!(load(&json).is_err());
+        json["alternate_theme"]["direction"] = "marketing".into();
+        json["alternate_theme"]["revision"] = "mismatched".into();
+        assert!(load(&json).is_err());
+    }
 }

@@ -1,14 +1,17 @@
 {
   "schemaVersion": 1,
   "id": "base/DescriptionList",
-  "topics": [],
+  "topics": [
+    "lista chave valor detalhes metadados organizacao perfil divisoria",
+    "key value description list metadata overview profile dividers"
+  ],
   "related": [
-    "base/Accordion",
-    "base/AudioMeter",
-    "base/Avatar",
-    "base/Badge",
     "base/Card",
-    "base/Carousel"
+    "base/Button",
+    "base/Stack",
+    "base/Badge",
+    "base/Accordion",
+    "base/AudioMeter"
   ],
   "contract": {
     "category": "Data display",
@@ -18,7 +21,8 @@
         {
           "name": "--reddb-color-foreground",
           "sources": [
-            "kits/base/src/description-list.appearance.ts"
+            "kits/base/src/description-list.appearance.ts",
+            "kits/base/src/type-roles.ts"
           ]
         },
         {
@@ -28,7 +32,13 @@
           ]
         },
         {
-          "name": "--reddb-font-weight-medium",
+          "name": "--reddb-composition-dl-cols",
+          "sources": [
+            "kits/base/src/description-list.appearance.ts"
+          ]
+        },
+        {
+          "name": "--reddb-composition-dl-detail-align",
           "sources": [
             "kits/base/src/description-list.appearance.ts"
           ]
@@ -47,6 +57,138 @@
         },
         {
           "name": "--reddb-spatial-gap-sm",
+          "sources": [
+            "kits/base/src/description-list.appearance.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-inset-md",
+          "sources": [
+            "kits/base/src/description-list.appearance.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-inset-sm",
+          "sources": [
+            "kits/base/src/description-list.appearance.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-body-font-size",
+          "sources": [
+            "kits/base/src/description-list.appearance.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-body-font-weight",
+          "sources": [
+            "kits/base/src/description-list.appearance.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-body-letter-spacing",
+          "sources": [
+            "kits/base/src/description-list.appearance.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-body-line-height",
+          "sources": [
+            "kits/base/src/description-list.appearance.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-caption-font-size",
+          "sources": [
+            "kits/base/src/type-roles.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-caption-font-weight",
+          "sources": [
+            "kits/base/src/type-roles.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-caption-letter-spacing",
+          "sources": [
+            "kits/base/src/type-roles.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-caption-line-height",
+          "sources": [
+            "kits/base/src/type-roles.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-display-font-size",
+          "sources": [
+            "kits/base/src/type-roles.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-display-font-weight",
+          "sources": [
+            "kits/base/src/type-roles.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-display-letter-spacing",
+          "sources": [
+            "kits/base/src/type-roles.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-display-line-height",
+          "sources": [
+            "kits/base/src/type-roles.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-eyebrow-font-size",
+          "sources": [
+            "kits/base/src/type-roles.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-eyebrow-font-weight",
+          "sources": [
+            "kits/base/src/type-roles.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-eyebrow-letter-spacing",
+          "sources": [
+            "kits/base/src/type-roles.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-eyebrow-line-height",
+          "sources": [
+            "kits/base/src/type-roles.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-label-font-size",
+          "sources": [
+            "kits/base/src/description-list.appearance.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-label-font-weight",
+          "sources": [
+            "kits/base/src/description-list.appearance.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-label-letter-spacing",
+          "sources": [
+            "kits/base/src/description-list.appearance.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-label-line-height",
           "sources": [
             "kits/base/src/description-list.appearance.ts"
           ]
@@ -118,6 +260,17 @@
                 "md",
                 "lg"
               ]
+            },
+            {
+              "default": "true",
+              "description": "Subtle hairline separators between consecutive rows. Defaults to `true`.",
+              "name": "dividers",
+              "required": false,
+              "type": "boolean",
+              "vocabulary": [
+                "true",
+                "false"
+              ]
             }
           ],
           "source": "kits/base/react/src/DescriptionList.tsx",
@@ -170,13 +323,25 @@
       },
       {
         "bindable": false,
+        "default": "true",
+        "description": "Subtle hairline separators between consecutive rows. Defaults to `true`.",
+        "name": "dividers",
+        "required": false,
+        "type": "boolean",
+        "vocabulary": [
+          "true",
+          "false"
+        ]
+      },
+      {
+        "bindable": false,
         "description": "Extra classes merged onto the `dl` root.",
         "name": "class",
         "required": false,
         "type": "string"
       }
     ],
-    "purpose": "Native term and detail pairs whose content stays caller-owned while Density controls their spacing.",
+    "purpose": "Native term and detail pairs with subtle row dividers, muted labels, foreground values, and Density-owned spacing.",
     "readiness": {
       "adoptionReadiness": "ready",
       "baselineDisposition": "implemented",

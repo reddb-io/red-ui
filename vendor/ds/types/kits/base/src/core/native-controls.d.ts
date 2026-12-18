@@ -10,4 +10,4 @@ export declare function fileNames(files: FileList | null | undefined): string[];
  */
 export declare function afterFormReset(form: HTMLFormElement | null | undefined, reconcile: () => void): () => void;
 /** Resolve explicit form ownership before a child snippet has patched its native attribute. */
-export declare function associatedForm(control: HTMLInputElement | HTMLFieldSetElement | null | undefined, formId?: string | null): HTMLFormElement | null;
+export declare function associatedForm(control: HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement | HTMLFieldSetElement | null | undefined, formId?: string | null): HTMLFormElement | null;

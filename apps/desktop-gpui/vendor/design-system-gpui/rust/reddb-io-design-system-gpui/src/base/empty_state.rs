@@ -1,7 +1,6 @@
-use super::label_size;
-use crate::{Appearance, IconName, TextRole};
+use crate::{Appearance, IconName, TextRole, TypeRole as _};
 use gpui_kit::{
-    AnyElement, App, ElementId, InteractiveElement as _, IntoElement, ParentElement, RenderOnce,
+    App, ElementId, FontWeight, InteractiveElement as _, IntoElement, ParentElement, RenderOnce,
     Role, SharedString, StatefulInteractiveElement as _, Styled as _, TestSupportExt as _, Window,
     component::empty::{
         Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle,
@@ -28,7 +27,7 @@ pub struct EmptyState {
     description: Option<SharedString>,
     hint: Option<SharedString>,
     icon: Option<IconName>,
-    actions: Vec<AnyElement>,
+    actions: crate::Children,
     size: EmptyStateSize,
     bordered: bool,
 }
@@ -47,7 +46,7 @@ impl EmptyState {
             description: None,
             hint: None,
             icon: None,
-            actions: Vec::new(),
+            actions: crate::Children::new(),
             size: EmptyStateSize::default(),
             bordered: true,
         }
@@ -93,7 +92,7 @@ impl EmptyState {
 impl RenderOnce for EmptyState {
     fn render(self, _: &mut Window, _: &mut App) -> impl IntoElement {
         let appearance = &self.appearance;
-        let spacing = appearance.spacing();
+        let spacing = appearance.spatial();
         let palette = appearance.palette();
         let rule = appearance
             .system
@@ -102,25 +101,29 @@ impl RenderOnce for EmptyState {
             .muted_surface
             .gpui();
         let mute = palette.muted.gpui();
-        let (heading, body, inset, gap) = match self.size {
+        // The same steps the web EmptyState reads.
+        let (heading, body, inset, rise, gap) = match self.size {
             EmptyStateSize::Small => (
-                label_size(appearance),
+                appearance.label_role(),
                 TextRole::Caption,
-                spacing.cell_inset(),
-                spacing.gap(),
+                spacing.inset_md(),
+                spacing.inset_lg(),
+                spacing.gap_md(),
             ),
             EmptyStateSize::Medium => (
-                appearance.text_size(TextRole::Heading),
+                TextRole::Heading,
                 TextRole::Body,
-                spacing.section_inset(),
-                spacing.layout_gap(),
+                spacing.inset_lg(),
+                gpui_kit::px(40.),
+                spacing.gap_lg(),
             ),
         };
         let title = EmptyTitle::new()
-            .text_size(heading)
+            .type_role(appearance, heading)
+            .font_weight(FontWeight::MEDIUM)
             .child(self.title.clone());
         let header = EmptyHeader::new()
-            .gap(spacing.gap())
+            .gap(spacing.gap_md())
             .title(title)
             .when_some(self.icon, |header, icon| {
                 let glyph = appearance
@@ -137,14 +140,14 @@ impl RenderOnce for EmptyState {
             .when_some(self.description.clone(), |header, description| {
                 header.description(
                     EmptyDescription::new()
-                        .text_size(appearance.text_size(body))
+                        .type_role(appearance, body)
                         .child(description),
                 )
             });
         let content = Empty::new()
             .flex_none()
             .px(inset)
-            .py(spacing.section_inset())
+            .py(rise)
             .gap(gap)
             .rounded(appearance.panel_radius())
             .border_1()
@@ -158,7 +161,7 @@ impl RenderOnce for EmptyState {
             .header(header)
             .when(!self.actions.is_empty() || self.hint.is_some(), |empty| {
                 let content = EmptyContent::new()
-                    .gap(spacing.gap())
+                    .gap(spacing.gap_md())
                     .when_some(self.hint, |content, hint| {
                         content.child(
                             appearance
@@ -179,7 +182,8 @@ impl RenderOnce for EmptyState {
                                 .flex()
                                 .flex_wrap()
                                 .justify_center()
-                                .gap(spacing.gap())
+                                .gap(spacing.gap_md())
+                                .pt(gpui_kit::px(4.))
                                 .children(self.actions),
                         )
                     });

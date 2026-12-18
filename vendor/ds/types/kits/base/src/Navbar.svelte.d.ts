@@ -2,7 +2,7 @@ export { arrangements, NAVBAR_ALIGNMENTS, NAVBAR_COLLAPSE, type NavbarLink, type
 import type { NavbarContract } from "./core/contracts/navbar";
 import { type Snippet } from "svelte";
 interface Props extends NavbarContract {
-    /** Called with the next open state (ADR 0026's open dialect). */
+    /** Called with the next open state. */
     onopenchange?: (open: boolean) => void;
     /** Custom identity rendered in place of the standard Logo in both arrangements. */
     brand?: Snippet;

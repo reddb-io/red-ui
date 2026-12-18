@@ -6,9 +6,9 @@
     "data/ActivityTimeline",
     "data/BarChart",
     "data/BreakdownBar",
+    "data/BulletChart",
     "data/Candlestick",
-    "data/CompositeChart",
-    "data/DataTable"
+    "data/CompositeChart"
   ],
   "contract": {
     "category": "Data display",
@@ -26,6 +26,25 @@
           "name": "--reddb-color-background",
           "sources": [
             "kits/data/src/visualization.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-elevation-overlay-border",
+          "sources": [
+            "kits/data/src/chart-tooltip.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-elevation-overlay-foreground",
+          "sources": [
+            "kits/data/src/chart-tooltip.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-elevation-overlay-surface",
+          "sources": [
+            "kits/data/src/chart-tooltip.variants.ts",
+            "kits/data/src/internal/ChartHoverTooltip.svelte"
           ]
         },
         {
@@ -50,6 +69,7 @@
             "kits/base/src/quiet-control.variants.ts",
             "kits/base/src/type-roles.ts",
             "kits/data/react/src/VisualizationFrame.tsx",
+            "kits/data/src/chart-tooltip.variants.ts",
             "kits/data/src/internal/VisualizationFrame.svelte",
             "kits/data/src/visualization.ts"
           ]
@@ -59,6 +79,7 @@
           "sources": [
             "kits/base/src/quiet-control.variants.ts",
             "kits/data/react/src/VisualizationFrame.tsx",
+            "kits/data/src/chart-tooltip.variants.ts",
             "kits/data/src/internal/VisualizationFrame.svelte",
             "kits/data/src/visualization.ts"
           ]
@@ -67,6 +88,7 @@
           "name": "--reddb-color-muted",
           "sources": [
             "kits/data/react/src/VisualizationFrame.tsx",
+            "kits/data/src/chart-tooltip.variants.ts",
             "kits/data/src/internal/VisualizationFrame.svelte",
             "kits/data/src/visualization.ts"
           ]
@@ -96,10 +118,12 @@
           ]
         },
         {
-          "name": "--reddb-font-family-mono",
+          "name": "--reddb-easing-spring",
           "sources": [
-            "kits/data/react/src/VisualizationFrame.tsx",
-            "kits/data/src/internal/VisualizationFrame.svelte"
+            "kits/base/src/quiet-control.variants.ts",
+            "kits/data/react/src/VisualizationMark.tsx",
+            "kits/data/src/chart-tooltip.variants.ts",
+            "kits/data/src/internal/VisualizationMark.svelte"
           ]
         },
         {
@@ -107,6 +131,7 @@
           "sources": [
             "kits/base/src/quiet-control.variants.ts",
             "kits/data/react/src/VisualizationFrame.tsx",
+            "kits/data/src/chart-tooltip.variants.ts",
             "kits/data/src/internal/VisualizationFrame.svelte"
           ]
         },
@@ -118,10 +143,44 @@
           ]
         },
         {
+          "name": "--reddb-layer-tooltip",
+          "sources": [
+            "kits/data/src/chart-tooltip.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-motion-press-duration",
+          "sources": [
+            "kits/base/src/quiet-control.variants.ts",
+            "kits/data/react/src/VisualizationMark.tsx",
+            "kits/data/src/chart-tooltip.variants.ts",
+            "kits/data/src/internal/VisualizationMark.svelte"
+          ]
+        },
+        {
+          "name": "--reddb-motion-press-scale",
+          "sources": [
+            "kits/base/src/quiet-control.variants.ts"
+          ]
+        },
+        {
           "name": "--reddb-radius-full",
           "sources": [
             "kits/data/react/src/VisualizationFrame.tsx",
+            "kits/data/src/chart-tooltip.variants.ts",
             "kits/data/src/internal/VisualizationFrame.svelte"
+          ]
+        },
+        {
+          "name": "--reddb-radius-md",
+          "sources": [
+            "kits/data/src/chart-tooltip.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-shadow-elevation-overlay",
+          "sources": [
+            "kits/data/src/chart-tooltip.variants.ts"
           ]
         },
         {
@@ -134,23 +193,23 @@
         {
           "name": "--reddb-spatial-control-height-sm",
           "sources": [
-            "kits/data/src/visualization-controls.variants.ts"
+            "kits/data/src/internal/frame-control-classes.ts"
           ]
         },
         {
           "name": "--reddb-spatial-gap-md",
           "sources": [
             "kits/data/react/src/VisualizationFrame.tsx",
-            "kits/data/src/internal/VisualizationFrame.svelte",
-            "kits/data/src/visualization-controls.variants.ts"
+            "kits/data/src/chart-tooltip.variants.ts",
+            "kits/data/src/internal/VisualizationFrame.svelte"
           ]
         },
         {
           "name": "--reddb-spatial-gap-sm",
           "sources": [
             "kits/data/react/src/VisualizationFrame.tsx",
-            "kits/data/src/internal/VisualizationFrame.svelte",
-            "kits/data/src/visualization-controls.variants.ts"
+            "kits/data/src/chart-tooltip.variants.ts",
+            "kits/data/src/internal/VisualizationFrame.svelte"
           ]
         },
         {
@@ -164,6 +223,7 @@
           "name": "--reddb-spatial-inset-sm",
           "sources": [
             "kits/data/react/src/VisualizationFrame.tsx",
+            "kits/data/src/chart-tooltip.variants.ts",
             "kits/data/src/internal/VisualizationFrame.svelte"
           ]
         },
@@ -172,7 +232,7 @@
           "sources": [
             "kits/data/react/src/VisualizationFrame.tsx",
             "kits/data/src/internal/VisualizationFrame.svelte",
-            "kits/data/src/visualization-controls.variants.ts"
+            "kits/data/src/internal/frame-control-classes.ts"
           ]
         },
         {
@@ -182,8 +242,8 @@
             "kits/data/react/src/Diagram.tsx",
             "kits/data/react/src/VisualizationFrame.tsx",
             "kits/data/src/Diagram.svelte",
-            "kits/data/src/internal/VisualizationFrame.svelte",
-            "kits/data/src/visualization-controls.variants.ts"
+            "kits/data/src/chart-tooltip.variants.ts",
+            "kits/data/src/internal/VisualizationFrame.svelte"
           ]
         },
         {
@@ -193,8 +253,8 @@
             "kits/data/react/src/Diagram.tsx",
             "kits/data/react/src/VisualizationFrame.tsx",
             "kits/data/src/Diagram.svelte",
-            "kits/data/src/internal/VisualizationFrame.svelte",
-            "kits/data/src/visualization-controls.variants.ts"
+            "kits/data/src/chart-tooltip.variants.ts",
+            "kits/data/src/internal/VisualizationFrame.svelte"
           ]
         },
         {
@@ -204,8 +264,8 @@
             "kits/data/react/src/Diagram.tsx",
             "kits/data/react/src/VisualizationFrame.tsx",
             "kits/data/src/Diagram.svelte",
-            "kits/data/src/internal/VisualizationFrame.svelte",
-            "kits/data/src/visualization-controls.variants.ts"
+            "kits/data/src/chart-tooltip.variants.ts",
+            "kits/data/src/internal/VisualizationFrame.svelte"
           ]
         },
         {
@@ -215,8 +275,8 @@
             "kits/data/react/src/Diagram.tsx",
             "kits/data/react/src/VisualizationFrame.tsx",
             "kits/data/src/Diagram.svelte",
-            "kits/data/src/internal/VisualizationFrame.svelte",
-            "kits/data/src/visualization-controls.variants.ts"
+            "kits/data/src/chart-tooltip.variants.ts",
+            "kits/data/src/internal/VisualizationFrame.svelte"
           ]
         },
         {
@@ -354,7 +414,7 @@
       "react": {
         "api": {
           "forwardsNativeProps": false,
-          "kind": "Composite",
+          "kind": "Primitive",
           "kit": "data",
           "name": "Diagram",
           "nativeAttributes": [],

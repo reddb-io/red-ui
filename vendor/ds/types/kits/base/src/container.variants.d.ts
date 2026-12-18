@@ -1,4 +1,4 @@
-import { type VariantProps } from "tailwind-variants";
+import { type VariantProps } from "./tv";
 export declare const container: import("tailwind-variants").TVReturnType<{
     size: {
         readonly prose: "max-w-prose";

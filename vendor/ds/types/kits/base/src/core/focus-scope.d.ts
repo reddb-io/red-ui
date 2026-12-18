@@ -7,3 +7,5 @@ export declare function trapScopeTab(scope: HTMLElement): () => void;
  * Restore the trigger only when focus still belongs to the popup or was lost.
  */
 export declare function focusMovedOutside(anchor: HTMLElement | undefined, popupSelector: string): boolean;
+/** Keep a portalled search surface in its own inline editor's focus boundary. */
+export declare function watchInlineEditExit(editor: HTMLElement, leave: () => void): () => void;

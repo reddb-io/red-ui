@@ -1,4 +1,4 @@
-import { type VariantProps } from "tailwind-variants";
+import { type VariantProps } from "./tv";
 export declare const DRAWER_SIDES: readonly ["top", "right", "bottom", "left"];
 export type DrawerSide = (typeof DRAWER_SIDES)[number];
 /** Dialog appearance specialized into an edge-anchored surface. */

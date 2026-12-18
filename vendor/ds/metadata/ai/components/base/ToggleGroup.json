@@ -8,17 +8,30 @@
     "base/Button",
     "base/Dialog",
     "base/DropdownMenu",
-    "base/Popover"
+    "base/ExpandableToolbar"
   ],
   "contract": {
     "category": "Actions",
     "documentation": {
-      "cssVariablePatterns": [],
+      "cssVariablePatterns": [
+        {
+          "name": "--reddb-color-${role}",
+          "sources": [
+            "kits/base/src/core/icon.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-icon-size-${size}",
+          "sources": [
+            "kits/base/src/core/icon.ts"
+          ]
+        }
+      ],
       "cssVariables": [
         {
           "name": "--reddb-color-control-edge",
           "sources": [
-            "kits/base/src/button.variants.ts",
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/toggle-group.variants.ts"
           ]
         },
@@ -178,6 +191,7 @@
         {
           "name": "--reddb-color-foreground",
           "sources": [
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/button.variants.ts",
             "kits/base/src/field.variants.ts",
             "kits/base/src/fieldset.variants.ts",
@@ -189,7 +203,7 @@
         {
           "name": "--reddb-color-ink-muted",
           "sources": [
-            "kits/base/src/button.variants.ts",
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/field.variants.ts",
             "kits/base/src/fieldset.variants.ts",
             "kits/base/src/quiet-control.variants.ts"
@@ -198,13 +212,13 @@
         {
           "name": "--reddb-color-on-primary",
           "sources": [
-            "kits/base/src/button.variants.ts"
+            "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-color-primary",
           "sources": [
-            "kits/base/src/button.variants.ts"
+            "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
@@ -216,6 +230,7 @@
         {
           "name": "--reddb-color-state-hover",
           "sources": [
+            "kits/base/src/button.variants.ts",
             "kits/base/src/quiet-control.variants.ts"
           ]
         },
@@ -239,18 +254,21 @@
           ]
         },
         {
-          "name": "--reddb-font-size-base",
+          "name": "--reddb-easing-spring",
           "sources": [
             "kits/base/src/button.variants.ts",
-            "kits/base/src/toggle-group.variants.ts"
+            "kits/base/src/quiet-control.variants.ts",
+            "kits/base/src/toggle-button.variants.ts"
           ]
         },
         {
           "name": "--reddb-font-weight-medium",
           "sources": [
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/button.variants.ts",
             "kits/base/src/quiet-control.variants.ts",
-            "kits/base/src/toggle-button.variants.ts"
+            "kits/base/src/toggle-button.variants.ts",
+            "kits/base/src/toggle-group.variants.ts"
           ]
         },
         {
@@ -262,20 +280,16 @@
         {
           "name": "--reddb-glyph-gap",
           "sources": [
-            "kits/base/src/button.variants.ts"
+            "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-glyph-size",
           "sources": [
-            "kits/base/src/button.variants.ts"
-          ]
-        },
-        {
-          "name": "--reddb-line-height-normal",
-          "sources": [
+            "kits/base/react/src/Button.tsx",
+            "kits/base/src/Button.svelte",
             "kits/base/src/button.variants.ts",
-            "kits/base/src/toggle-group.variants.ts"
+            "kits/base/src/core/icon.ts"
           ]
         },
         {
@@ -286,9 +300,31 @@
           ]
         },
         {
-          "name": "--reddb-radius-md",
+          "name": "--reddb-motion-hover-lift",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-motion-press-duration",
           "sources": [
             "kits/base/src/button.variants.ts",
+            "kits/base/src/quiet-control.variants.ts",
+            "kits/base/src/toggle-button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-motion-press-scale",
+          "sources": [
+            "kits/base/src/button.variants.ts",
+            "kits/base/src/quiet-control.variants.ts",
+            "kits/base/src/toggle-button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-radius-md",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/toggle-group.variants.ts"
           ]
         },
@@ -301,21 +337,21 @@
         {
           "name": "--reddb-spatial-control-height-lg",
           "sources": [
-            "kits/base/src/button.variants.ts",
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/toggle-group.variants.ts"
           ]
         },
         {
           "name": "--reddb-spatial-control-height-md",
           "sources": [
-            "kits/base/src/button.variants.ts",
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/toggle-group.variants.ts"
           ]
         },
         {
           "name": "--reddb-spatial-control-height-sm",
           "sources": [
-            "kits/base/src/button.variants.ts",
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/toggle-group.variants.ts"
           ]
         },
@@ -335,21 +371,21 @@
         {
           "name": "--reddb-spatial-inset-lg",
           "sources": [
-            "kits/base/src/button.variants.ts",
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/toggle-group.variants.ts"
           ]
         },
         {
           "name": "--reddb-spatial-inset-md",
           "sources": [
-            "kits/base/src/button.variants.ts",
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/toggle-group.variants.ts"
           ]
         },
         {
           "name": "--reddb-spatial-inset-sm",
           "sources": [
-            "kits/base/src/button.variants.ts",
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/toggle-group.variants.ts"
           ]
         },
@@ -369,24 +405,44 @@
         {
           "name": "--reddb-type-caption-font-size",
           "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/toggle-group.variants.ts",
             "kits/base/src/type-roles.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-font-weight",
           "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/toggle-group.variants.ts",
             "kits/base/src/type-roles.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-caption-glyph-gap",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-caption-glyph-size",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-letter-spacing",
           "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/toggle-group.variants.ts",
             "kits/base/src/type-roles.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-line-height",
           "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/toggle-group.variants.ts",
             "kits/base/src/type-roles.ts"
           ]
         },
@@ -441,7 +497,7 @@
         {
           "name": "--reddb-type-label-font-size",
           "sources": [
-            "kits/base/src/button.variants.ts",
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/field.variants.ts",
             "kits/base/src/fieldset.variants.ts",
             "kits/base/src/toggle-group.variants.ts"
@@ -450,7 +506,7 @@
         {
           "name": "--reddb-type-label-font-weight",
           "sources": [
-            "kits/base/src/button.variants.ts",
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/field.variants.ts",
             "kits/base/src/fieldset.variants.ts",
             "kits/base/src/toggle-group.variants.ts"
@@ -459,19 +515,19 @@
         {
           "name": "--reddb-type-label-glyph-gap",
           "sources": [
-            "kits/base/src/button.variants.ts"
+            "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-glyph-size",
           "sources": [
-            "kits/base/src/button.variants.ts"
+            "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-letter-spacing",
           "sources": [
-            "kits/base/src/button.variants.ts",
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/field.variants.ts",
             "kits/base/src/fieldset.variants.ts",
             "kits/base/src/toggle-group.variants.ts"
@@ -480,7 +536,7 @@
         {
           "name": "--reddb-type-label-line-height",
           "sources": [
-            "kits/base/src/button.variants.ts",
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/field.variants.ts",
             "kits/base/src/fieldset.variants.ts",
             "kits/base/src/toggle-group.variants.ts"
@@ -581,8 +637,7 @@
               "type": "string"
             },
             {
-              "default": "\"md\"",
-              "description": "The height step, matching Button's and the fields' `size` (default `md`), so the group sits level with peers of the same size (ADR 0054).",
+              "description": "The height step, matching Button's and the fields' `size` (default `md`), so the group sits level with peers of the same size.",
               "name": "size",
               "required": false,
               "type": "ToggleGroupSize",
@@ -594,7 +649,7 @@
             },
             {
               "default": "\"scroll\"",
-              "description": "What the group does when it is wider than its container: `scroll` (one line, the default) or `wrap` (ADR 0053).",
+              "description": "What the group does when it is wider than its container: `scroll` (one line, the default) or `wrap`.",
               "name": "overflow",
               "required": false,
               "type": "\"scroll\" | \"wrap\"",
@@ -620,6 +675,12 @@
               "name": "className",
               "required": false,
               "type": "string"
+            },
+            {
+              "description": "Non-interactive visual content per segment, e.g. an Icon. The option label stays its accessible name.",
+              "name": "optionContent",
+              "required": false,
+              "type": "(option: ToggleGroupOption) => ReactNode"
             },
             {
               "description": "Called with a newly selected option; reset does not emit a user change.",
@@ -718,8 +779,7 @@
       },
       {
         "bindable": false,
-        "default": "\"md\"",
-        "description": "The height step, matching Button's and the fields' `size` (default `md`), so the group sits level with peers of the same size (ADR 0054).",
+        "description": "The height step, matching Button's and the fields' `size` (default `md`), so the group sits level with peers of the same size.",
         "name": "size",
         "required": false,
         "type": "ToggleGroupSize",
@@ -732,7 +792,7 @@
       {
         "bindable": false,
         "default": "\"scroll\"",
-        "description": "What the group does when it is wider than its container: `scroll` (one line, the default) or `wrap` (ADR 0053).",
+        "description": "What the group does when it is wider than its container: `scroll` (one line, the default) or `wrap`.",
         "name": "overflow",
         "required": false,
         "type": "\"scroll\" | \"wrap\"",
@@ -764,6 +824,13 @@
       },
       {
         "bindable": false,
+        "description": "Non-interactive visual content per segment, e.g. an Icon. The option label stays its accessible name.",
+        "name": "optionContent",
+        "required": false,
+        "type": "Snippet<[ToggleGroupOption]>"
+      },
+      {
+        "bindable": false,
         "description": "Called with a newly selected option; reset does not emit a user change.",
         "name": "onvaluechange",
         "required": false,
@@ -785,9 +852,23 @@
       "tests": [
         "kits/base/test/framework-identity-controls.test.ts",
         "apps/showcase/test/component-flavors-identity.browser.test.ts"
-      ]
+      ],
+      "typeMappings": {
+        "optionContent": {
+          "react": "(option: ToggleGroupOption) => ReactNode",
+          "reason": "Both renderers receive the same option. ToggleButton keeps the label as its accessible name for icon-only segments.",
+          "svelte": "Snippet<[ToggleGroupOption]>"
+        }
+      }
     },
-    "snippets": [],
+    "snippets": [
+      {
+        "description": "Non-interactive visual content per segment, e.g. an Icon. The option label stays its accessible name.",
+        "name": "optionContent",
+        "required": false,
+        "type": "Snippet<[ToggleGroupOption]>"
+      }
+    ],
     "source": "kits/base/src/ToggleGroup.svelte",
     "specifier": "@reddb-io/design-system/base"
   }

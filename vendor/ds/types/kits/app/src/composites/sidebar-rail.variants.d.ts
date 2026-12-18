@@ -1,10 +1,11 @@
-import { type VariantProps } from "tailwind-variants";
+import { type VariantProps } from "@reddb-io/design-system/base/recipes";
 /** Token-only rail appearance; SidebarRail.svelte owns focus and selection emission. */
 export declare const sidebarRail: import("tailwind-variants").TVReturnType<{
     labelled: {
         false: {};
         true: {
             root: string;
+            entry: string;
             item: string;
             face: string;
             badgeAnchor: string;
@@ -23,6 +24,7 @@ export declare const sidebarRail: import("tailwind-variants").TVReturnType<{
     label: string;
     divider: string;
     list: string;
+    entry: string;
     item: string;
     fallback: string;
 }, undefined, {
@@ -30,6 +32,7 @@ export declare const sidebarRail: import("tailwind-variants").TVReturnType<{
         false: {};
         true: {
             root: string;
+            entry: string;
             item: string;
             face: string;
             badgeAnchor: string;
@@ -48,6 +51,7 @@ export declare const sidebarRail: import("tailwind-variants").TVReturnType<{
     label: string;
     divider: string;
     list: string;
+    entry: string;
     item: string;
     fallback: string;
 }, import("tailwind-variants").TVReturnTypeLike<{
@@ -55,6 +59,7 @@ export declare const sidebarRail: import("tailwind-variants").TVReturnType<{
         false: {};
         true: {
             root: string;
+            entry: string;
             item: string;
             face: string;
             badgeAnchor: string;
@@ -73,6 +78,7 @@ export declare const sidebarRail: import("tailwind-variants").TVReturnType<{
     label: string;
     divider: string;
     list: string;
+    entry: string;
     item: string;
     fallback: string;
 }>>;

@@ -63,6 +63,13 @@
           ]
         },
         {
+          "name": "--reddb-easing-spring",
+          "sources": [
+            "kits/app/src/primitives/nav-item.variants.ts",
+            "kits/base/src/quiet-control.variants.ts"
+          ]
+        },
+        {
           "name": "--reddb-font-weight-medium",
           "sources": [
             "kits/app/src/primitives/nav-item.variants.ts",
@@ -79,6 +86,20 @@
           "name": "--reddb-line-height-tight",
           "sources": [
             "kits/app/src/primitives/nav-item.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-motion-press-duration",
+          "sources": [
+            "kits/app/src/primitives/nav-item.variants.ts",
+            "kits/base/src/quiet-control.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-motion-press-scale",
+          "sources": [
+            "kits/app/src/primitives/nav-item.variants.ts",
+            "kits/base/src/quiet-control.variants.ts"
           ]
         },
         {
@@ -252,7 +273,7 @@
             },
             {
               "default": "false",
-              "description": "Is this the current destination (ADR 0026)? `true` announces it as the current `page`; a token names what it is current within — `step` inside a wizard, `location` inside a breadcrumb trail. Defaults to false.",
+              "description": "Is this the current destination? `true` announces it as the current `page`; a token names what it is current within — `step` inside a wizard, `location` inside a breadcrumb trail. Defaults to false.",
               "name": "current",
               "required": false,
               "type": "boolean | CurrentToken",
@@ -346,7 +367,7 @@
       {
         "bindable": false,
         "default": "false",
-        "description": "Is this the current destination (ADR 0026)? `true` announces it as the current `page`; a token names what it is current within — `step` inside a wizard, `location` inside a breadcrumb trail. Defaults to false.",
+        "description": "Is this the current destination? `true` announces it as the current `page`; a token names what it is current within — `step` inside a wizard, `location` inside a breadcrumb trail. Defaults to false.",
         "name": "current",
         "required": false,
         "type": "boolean | CurrentToken",

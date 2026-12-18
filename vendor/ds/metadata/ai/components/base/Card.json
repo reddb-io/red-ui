@@ -1,14 +1,17 @@
 {
   "schemaVersion": 1,
   "id": "base/Card",
-  "topics": [],
+  "topics": [
+    "cartao superficie cabecalho rodape barra acoes headerActions footer",
+    "card surface header footer action bar headerActions"
+  ],
   "related": [
-    "base/Accordion",
-    "base/AudioMeter",
-    "base/Avatar",
-    "base/Badge",
-    "base/Carousel",
-    "base/Countdown"
+    "base/Stack",
+    "base/DescriptionList",
+    "base/Form",
+    "base/Button",
+    "app/CardHeading",
+    "app/ActionPanel"
   ],
   "contract": {
     "category": "Data display",
@@ -24,18 +27,6 @@
           "name": "--reddb-spatial-icon-size-${size}",
           "sources": [
             "kits/base/src/core/icon.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-${name}-glyph-gap",
-          "sources": [
-            "kits/base/src/loading-indicator.variants.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-${name}-glyph-size",
-          "sources": [
-            "kits/base/src/loading-indicator.variants.ts"
           ]
         }
       ],
@@ -55,6 +46,12 @@
         },
         {
           "name": "--reddb-color-elevation-raised-surface",
+          "sources": [
+            "kits/base/src/card.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-elevation-sunken-surface",
           "sources": [
             "kits/base/src/card.variants.ts"
           ]
@@ -158,7 +155,13 @@
           ]
         },
         {
-          "name": "--reddb-font-size-base",
+          "name": "--reddb-easing-spring",
+          "sources": [
+            "kits/base/src/card.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-font-weight-regular",
           "sources": [
             "kits/base/src/loading-indicator.variants.ts"
           ]
@@ -184,16 +187,22 @@
           ]
         },
         {
-          "name": "--reddb-line-height-normal",
-          "sources": [
-            "kits/base/src/loading-indicator.variants.ts"
-          ]
-        },
-        {
           "name": "--reddb-line-height-tight",
           "sources": [
             "kits/base/src/card.variants.ts",
             "kits/base/src/loading-indicator.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-motion-hover-lift",
+          "sources": [
+            "kits/base/src/card.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-motion-slide-duration",
+          "sources": [
+            "kits/base/src/card.variants.ts"
           ]
         },
         {
@@ -261,46 +270,45 @@
         {
           "name": "--reddb-type-body-font-size",
           "sources": [
-            "kits/base/src/card.variants.ts",
             "kits/base/src/loading-indicator.variants.ts"
           ]
         },
         {
           "name": "--reddb-type-body-font-weight",
           "sources": [
-            "kits/base/src/card.variants.ts",
             "kits/base/src/loading-indicator.variants.ts"
           ]
         },
         {
           "name": "--reddb-type-body-glyph-gap",
           "sources": [
-            "kits/base/src/card.variants.ts"
+            "kits/base/src/card.variants.ts",
+            "kits/base/src/loading-indicator.variants.ts"
           ]
         },
         {
           "name": "--reddb-type-body-glyph-size",
           "sources": [
-            "kits/base/src/card.variants.ts"
+            "kits/base/src/card.variants.ts",
+            "kits/base/src/loading-indicator.variants.ts"
           ]
         },
         {
           "name": "--reddb-type-body-letter-spacing",
           "sources": [
-            "kits/base/src/card.variants.ts",
             "kits/base/src/loading-indicator.variants.ts"
           ]
         },
         {
           "name": "--reddb-type-body-line-height",
           "sources": [
-            "kits/base/src/card.variants.ts",
             "kits/base/src/loading-indicator.variants.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-font-size",
           "sources": [
+            "kits/base/src/card.variants.ts",
             "kits/base/src/loading-indicator.variants.ts",
             "kits/base/src/type-roles.ts"
           ]
@@ -308,13 +316,27 @@
         {
           "name": "--reddb-type-caption-font-weight",
           "sources": [
+            "kits/base/src/card.variants.ts",
             "kits/base/src/loading-indicator.variants.ts",
             "kits/base/src/type-roles.ts"
           ]
         },
         {
+          "name": "--reddb-type-caption-glyph-gap",
+          "sources": [
+            "kits/base/src/loading-indicator.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-caption-glyph-size",
+          "sources": [
+            "kits/base/src/loading-indicator.variants.ts"
+          ]
+        },
+        {
           "name": "--reddb-type-caption-letter-spacing",
           "sources": [
+            "kits/base/src/card.variants.ts",
             "kits/base/src/loading-indicator.variants.ts",
             "kits/base/src/type-roles.ts"
           ]
@@ -322,6 +344,7 @@
         {
           "name": "--reddb-type-caption-line-height",
           "sources": [
+            "kits/base/src/card.variants.ts",
             "kits/base/src/loading-indicator.variants.ts",
             "kits/base/src/type-roles.ts"
           ]
@@ -396,6 +419,42 @@
           "name": "--reddb-type-heading-line-height",
           "sources": [
             "kits/base/src/card.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-label-font-size",
+          "sources": [
+            "kits/base/src/loading-indicator.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-label-font-weight",
+          "sources": [
+            "kits/base/src/loading-indicator.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-label-glyph-gap",
+          "sources": [
+            "kits/base/src/loading-indicator.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-label-glyph-size",
+          "sources": [
+            "kits/base/src/loading-indicator.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-label-letter-spacing",
+          "sources": [
+            "kits/base/src/loading-indicator.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-label-line-height",
+          "sources": [
+            "kits/base/src/loading-indicator.variants.ts"
           ]
         }
       ],
@@ -555,7 +614,7 @@
             },
             {
               "default": "\"neutral\"",
-              "description": "What the Card means: the shared tone vocabulary (ADR 0026), each on its Feedback Role's surface and paired readable foreground. Defaults to `neutral`.",
+              "description": "What the Card means: the shared tone vocabulary, each on its Feedback Role's surface and paired readable foreground. Defaults to `neutral`.",
               "name": "tone",
               "required": false,
               "type": "CardTone",
@@ -580,8 +639,8 @@
               ]
             },
             {
-              "default": "\"start\"",
-              "description": "Main-axis alignment for footer actions. Defaults to `start`.",
+              "default": "\"end\"",
+              "description": "Main-axis alignment for footer actions. Defaults to `end`.",
               "name": "actionsAlign",
               "required": false,
               "type": "CardActionsAlign",
@@ -673,8 +732,14 @@
               "type": "string"
             },
             {
-              "description": "Full control over the header. Replaces `icon`, `title`, and `description`.",
+              "description": "Full control over the header. Replaces `icon`, `title`, `description`, and `headerActions`.",
               "name": "header",
+              "required": false,
+              "type": "ReactNode"
+            },
+            {
+              "description": "Optional action controls rendered at the trailing edge of the standard Card header.",
+              "name": "headerActions",
               "required": false,
               "type": "ReactNode"
             },
@@ -806,7 +871,7 @@
       {
         "bindable": false,
         "default": "\"neutral\"",
-        "description": "What the Card means: the shared tone vocabulary (ADR 0026), each on its Feedback Role's surface and paired readable foreground. Defaults to `neutral`.",
+        "description": "What the Card means: the shared tone vocabulary, each on its Feedback Role's surface and paired readable foreground. Defaults to `neutral`.",
         "name": "tone",
         "required": false,
         "type": "CardTone",
@@ -833,8 +898,8 @@
       },
       {
         "bindable": false,
-        "default": "\"start\"",
-        "description": "Main-axis alignment for footer actions. Defaults to `start`.",
+        "default": "\"end\"",
+        "description": "Main-axis alignment for footer actions. Defaults to `end`.",
         "name": "actionsAlign",
         "required": false,
         "type": "CardActionsAlign",
@@ -935,8 +1000,15 @@
       },
       {
         "bindable": false,
-        "description": "Full control over the header. Replaces `icon`, `title`, and `description`.",
+        "description": "Full control over the header. Replaces `icon`, `title`, `description`, and `headerActions`.",
         "name": "header",
+        "required": false,
+        "type": "Snippet"
+      },
+      {
+        "bindable": false,
+        "description": "Optional action controls rendered at the trailing edge of the standard Card header.",
+        "name": "headerActions",
         "required": false,
         "type": "Snippet"
       },
@@ -988,7 +1060,7 @@
         "type": "Snippet"
       }
     ],
-    "purpose": "A bounded surface whose header, body and footer stay in step through one variant.",
+    "purpose": "A bounded surface with title, description, optional headerActions, body, and a bordered footer action bar.",
     "readiness": {
       "adoptionReadiness": "ready",
       "baselineDisposition": "implemented",
@@ -1012,6 +1084,11 @@
           "reason": "Native renderable content; shared adapter scenarios verify slot precedence and placement.",
           "svelte": "Snippet"
         },
+        "headerActions": {
+          "react": "ReactNode",
+          "reason": "Native renderable content; shared adapter scenarios verify slot precedence and placement.",
+          "svelte": "Snippet"
+        },
         "media": {
           "react": "ReactNode",
           "reason": "Native renderable content; shared adapter scenarios verify slot precedence and placement.",
@@ -1021,8 +1098,14 @@
     },
     "snippets": [
       {
-        "description": "Full control over the header. Replaces `icon`, `title`, and `description`.",
+        "description": "Full control over the header. Replaces `icon`, `title`, `description`, and `headerActions`.",
         "name": "header",
+        "required": false,
+        "type": "Snippet"
+      },
+      {
+        "description": "Optional action controls rendered at the trailing edge of the standard Card header.",
+        "name": "headerActions",
         "required": false,
         "type": "Snippet"
       },

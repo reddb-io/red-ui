@@ -9,7 +9,7 @@ interface Props extends DocumentViewerContract {
     empty?: Snippet<[{
         clear: () => void;
     }]>;
-    /** Item activation (ADR 0026's sanctioned `onselect`): the document chosen from the list. */
+    /** Item activation: the document chosen from the list. */
     onselect?: (document: DocumentValue, index: number) => void;
     /** Reports the detail mode the reader switched to. */
     onmodechange?: (mode: DocumentMode) => void;

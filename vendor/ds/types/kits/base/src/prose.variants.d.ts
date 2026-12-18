@@ -1,4 +1,4 @@
-import { type VariantProps } from "tailwind-variants";
+import { type VariantProps } from "./tv";
 export declare const prose: import("tailwind-variants").TVReturnType<{
     measure: {
         readonly prose: "max-w-prose";

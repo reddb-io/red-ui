@@ -1,7 +1,7 @@
 use reddb_design_system_gpui::{
     automation::Runner,
     base::{
-        Appearance, Density, Scheme, Slider, SliderState, ToggleButton, ToggleGroup, ToggleOption,
+        Appearance, AppearanceSwitch, Density, Scheme, Slider, SliderState, ToggleButton, ToggleGroup, ToggleOption,
     },
     gpui::{
         AppContext as _, Context, ElementId, Entity, InteractiveElement as _, IntoElement,
@@ -42,7 +42,7 @@ impl Render for Controls {
                 .flex()
                 .flex_col()
                 .items_start()
-                .gap(self.appearance.spacing().gap())
+                .gap(self.appearance.spatial().gap_md())
                 .child(
                     ToggleButton::new(&self.appearance, "pin", "Fixar painel", self.pinned)
                         .on_change(cx.listener(|view, pressed, _, cx| {
@@ -86,6 +86,27 @@ impl Render for Controls {
                         Slider::new(&self.appearance, "locked", "Somente leitura", &self.locked)
                             .disabled(true),
                     ),
+                )
+                .child(
+                    AppearanceSwitch::new(&self.appearance, "appearance")
+                        .on_scheme({
+                            let owner = cx.weak_entity();
+                            move |scheme, _, cx| {
+                                let _ = owner.update(cx, |view, cx| {
+                                    view.appearance.set_scheme(scheme, cx);
+                                    cx.notify();
+                                });
+                            }
+                        })
+                        .on_density({
+                            let owner = cx.weak_entity();
+                            move |density, _, cx| {
+                                let _ = owner.update(cx, |view, cx| {
+                                    view.appearance = view.appearance.region(Some(density));
+                                    cx.notify();
+                                });
+                            }
+                        }),
                 ),
         )
     }
@@ -155,7 +176,7 @@ mod tests {
     #[test]
     fn synced_controls_use_reddb_geometry_and_native_actions_in_every_appearance() {
         let text = gpui::platform::current_platform(true).text_system();
-        let mut app = HeadlessAppContext::with_asset_source(text, Arc::new(gpui::assets::Assets));
+        let mut app = HeadlessAppContext::with_asset_source(text, Arc::new(reddb_design_system_gpui::Assets));
         let (handle, view) = app.update(|cx| {
             let appearance = Appearance::initialize(cx, Scheme::Light);
             open_window(
@@ -175,7 +196,7 @@ mod tests {
         });
         app.update_window(handle, |_, window, cx| {
             for scheme in Scheme::ALL {
-                for (density, thumb_size) in Density::ALL.into_iter().zip([12., 14., 16., 20.]) {
+                for (density, thumb_size) in Density::ALL.into_iter().zip([12., 16., 16., 20.]) {
                     view.update(cx, |view, cx| {
                         view.appearance.set_scheme(scheme, cx);
                         view.appearance = view.appearance.region(Some(density));
@@ -186,7 +207,7 @@ mod tests {
                         cx.notify();
                     });
                     let appearance = &view.read(cx).appearance;
-                    let row = appearance.spacing().row();
+                    let row = appearance.spatial().control_height_md();
                     let pressed_fill = appearance.palette().selected.gpui();
                     let accent = appearance.palette().primary.gpui();
                     let ink = appearance.palette().ink.gpui();
@@ -237,6 +258,13 @@ mod tests {
                         Err(Error::StaleObservation)
                     );
                     assert_eq!(window.find("pin").checked(), Some(true));
+                    let option = |key: &'static str| (ElementId::from("appearance"), key);
+                    for choice in Scheme::ALL {
+                        assert_eq!(window.find(option(choice.key())).checked(), Some(choice == scheme));
+                    }
+                    for choice in Density::ALL {
+                        assert_eq!(window.find(option(choice.key())).checked(), Some(choice == density));
+                    }
                     let quads = window.painted_quads();
                     let has_fill = |color: Hsla| {
                         quads
@@ -306,6 +334,23 @@ mod tests {
                     assert_eq!(window.find("range").value(), Some("50"));
                 }
             }
+
+            // Each axis has its own keyboard group and retains the other's selection.
+            let option = |key: &'static str| (ElementId::from("appearance"), key);
+            window.click(option("light"), cx);
+            window.render_frame(cx);
+            assert_eq!(view.read(cx).appearance.scheme(), Scheme::Light);
+            assert_eq!(view.read(cx).appearance.density(), Density::Spacious);
+            window.press("right", cx);
+            window.render_frame(cx);
+            assert_eq!(window.find(option("dark")).checked(), Some(true));
+            window.click(option("compact"), cx);
+            window.render_frame(cx);
+            assert_eq!(view.read(cx).appearance.density(), Density::Compact);
+            window.press("end", cx);
+            window.render_frame(cx);
+            assert_eq!(window.find(option("spacious")).checked(), Some(true));
+            assert_eq!(view.read(cx).appearance.scheme(), Scheme::Dark);
         })
         .unwrap();
     }

@@ -1,8 +1,8 @@
-use super::{label_size, navigation::nav_control};
-use crate::{Appearance, ButtonStyle, TextRole};
+use super::{motion::surface_pop, navigation::nav_control};
+use crate::{Appearance, ButtonStyle, TextRole, TypeRole as _};
 use gpui_kit::{
     AnyElement, App, Bounds, ClickEvent, ElementId, Entity, FocusHandle, Focusable as _,
-    HitboxBehavior, InteractiveElement as _, IntoElement, MouseMoveEvent, ParentElement as _,
+    FontWeight, HitboxBehavior, InteractiveElement as _, IntoElement, MouseMoveEvent, ParentElement as _,
     Pixels, RenderOnce, Role, SharedString, StatefulInteractiveElement as _, Styled as _,
     Subscription, TestSupportExt as _, WeakEntity, Window,
     base::{
@@ -38,8 +38,11 @@ pub struct Popover {
     appearance: Appearance,
     id: ElementId,
     trigger_label: SharedString,
+    trigger_icon: Option<gpui_kit::component::Icon>,
     content_label: SharedString,
     content: Option<Surface>,
+    field: Option<AnyElement>,
+    width: Pixels,
     open: Option<bool>,
     disabled: bool,
     placement: Placement,
@@ -61,8 +64,11 @@ impl Popover {
             appearance: appearance.clone(),
             id: id.into(),
             trigger_label: trigger_label.into(),
+            trigger_icon: None,
             content_label: content_label.into(),
             content: None,
+            field: None,
+            width: px(320.),
             open: None,
             disabled: false,
             placement: Placement::Bottom,
@@ -70,6 +76,19 @@ impl Popover {
             outside_closes: true,
             on_open_change: None,
         }
+    }
+
+    /// Use a compact icon button while keeping the accessible trigger name.
+    pub fn trigger_icon(mut self, icon: gpui_kit::component::Icon) -> Self {
+        self.trigger_icon = Some(icon);
+        self
+    }
+
+    /// Uses an existing field as the anchor. The field controls opening and focus.
+    pub(crate) fn anchored_to(mut self, field: impl IntoElement, width: Pixels) -> Self {
+        self.field = Some(field.into_any_element());
+        self.width = width;
+        self
     }
 
     /// Builds application-owned content on views of the open panel.
@@ -120,7 +139,7 @@ impl Popover {
 
 impl RenderOnce for Popover {
     fn render(self, window: &mut Window, cx: &mut App) -> impl IntoElement {
-        let appearance = &self.appearance;
+        let appearance = &self.appearance.for_app(cx);
         let state = window.use_keyed_state((self.id.clone(), "popover-state"), cx, |_, cx| {
             PopoverState::new(false, cx)
         });
@@ -144,28 +163,48 @@ impl RenderOnce for Popover {
             })
             .read(cx)
             .clone();
-        let trigger = appearance
-            .button(
-                (self.id.clone(), "trigger"),
-                self.trigger_label,
-                ButtonStyle::Outline,
-                None,
-            )
-            .disabled(self.disabled)
-            .aria_expanded(open)
-            .track_focus(&trigger_focus)
-            .on_click({
+        let external = self.field.is_some();
+        let trigger = self.field.unwrap_or_else(|| {
+            let toggle = {
                 let state = state.clone();
-                move |_, window, cx| {
+                let focus = trigger_focus.clone();
+                move |_: &ClickEvent, window: &mut Window, cx: &mut App| {
                     state.update(cx, |state, cx| {
                         if !state.is_open() {
-                            trigger_focus.focus(window, cx);
+                            focus.focus(window, cx);
                         }
                         state.toggle_open(window, cx);
                     });
                 }
-            })
+            };
+            if let Some(icon) = self.trigger_icon {
+                return super::IconButton::new(
+                    appearance, (self.id.clone(), "trigger"), self.trigger_label, icon,
+                )
+                .disabled(self.disabled)
+                .selected(open)
+                .expanded(open)
+                .managed_focus(&trigger_focus, true)
+                .on_click(toggle)
+                .into_any_element();
+            }
+            appearance
+                .button(
+                    (self.id.clone(), "trigger"),
+                    self.trigger_label,
+                    ButtonStyle::Outline,
+                    None,
+                )
+                .disabled(self.disabled)
+                .aria_expanded(open)
+                .track_focus(&trigger_focus)
+                .on_click(toggle)
+                .into_any_element()
+        });
+        let anchored = div()
             .relative()
+            .when(external, |el| el.w_full())
+            .child(trigger)
             .on_prepaint(move |bounds, _, cx| {
                 if *anchor.read(cx) != Some(bounds) {
                     anchor.update(cx, |current, cx| {
@@ -178,13 +217,19 @@ impl RenderOnce for Popover {
             let focus = state.read(cx).focus_handle(cx);
             let panel = PopoverPanel(state.downgrade());
             let content = self.content.map(|content| content(panel, window, cx));
-            let margin = appearance.spacing().gap();
+            let margin = appearance.spatial().gap_md();
             let available = window.viewport_size();
             let dialog = overlay(appearance, cx)
                 .id((self.id.clone(), "panel"))
                 .test_support()
                 .role(Role::Dialog)
                 .aria_label(self.content_label)
+                .when(external, |panel| {
+                    panel
+                        .bg(appearance.palette().sunken.gpui())
+                        .border_color(appearance.palette().border.gpui())
+                        .text_color(appearance.palette().ink.gpui())
+                })
                 .tab_group()
                 .track_focus(&focus)
                 .key_context("PopoverContent")
@@ -197,18 +242,29 @@ impl RenderOnce for Popover {
                         }
                     })
                 })
-                .w(px(320.).min((available.width - 2. * margin).max(px(1.))))
+                .w(self.width.min((available.width - 2. * margin).max(px(1.))))
                 .max_h((available.height - 2. * margin).max(px(1.)))
-                .p(appearance.spacing().cell_inset())
+                .p(if external {
+                    appearance.spatial().gap_md() + appearance.small_gap()
+                } else {
+                    appearance.spatial().inset_md()
+                })
                 .rounded(appearance.panel_radius())
                 .overflow_y_scroll()
-                .children(content)
-                .focus_trap((self.id.clone(), "panel"), &focus);
+                .children(content);
+            let dialog = if external {
+                dialog.into_any_element()
+            } else {
+                dialog
+                    .focus_trap((self.id.clone(), "panel"), &focus)
+                    .into_any_element()
+            };
+            let dialog = surface_pop(div().child(dialog), (self.id.clone(), "pop"), appearance);
             deferred(
                 Positioner::side(bounds)
                     .placement(self.placement)
                     .align(self.align)
-                    .offset(appearance.spacing().gap())
+                    .offset(appearance.spatial().gap_md())
                     .margin(margin)
                     .occlude()
                     .child(dialog),
@@ -220,7 +276,8 @@ impl RenderOnce for Popover {
             .id(self.id)
             .relative()
             .flex_none()
-            .child(trigger)
+            .when(external, |el| el.w_full())
+            .child(anchored)
             .children(surface)
     }
 }
@@ -232,6 +289,7 @@ pub struct Tooltip {
     id: ElementId,
     label: SharedString,
     description: SharedString,
+    pressed: Option<bool>,
     placement: Placement,
     disabled: bool,
     on_click: Option<Click>,
@@ -251,10 +309,17 @@ impl Tooltip {
             id: id.into(),
             label: label.into(),
             description: description.into(),
+            pressed: None,
             placement: Placement::Top,
             disabled: false,
             on_click: None,
         }
+    }
+
+    /// Shows and announces the pressed state when the trigger is a toggle.
+    pub fn pressed(mut self, pressed: bool) -> Self {
+        self.pressed = Some(pressed);
+        self
     }
 
     /// Prefers a side of the trigger, flipping when that side has insufficient room.
@@ -350,34 +415,36 @@ fn hint_state(id: &ElementId, window: &mut Window, cx: &mut App) -> Entity<HintS
 
 impl RenderOnce for Tooltip {
     fn render(self, window: &mut Window, cx: &mut App) -> impl IntoElement {
-        let appearance = &self.appearance;
+        let appearance = &self.appearance.for_app(cx);
         let state = hint_state(&self.id, window, cx);
         let hint = state.read(cx);
         let active = !self.disabled && !window.last_input_was_touch() && hint.active(window);
         let surface = active.then_some(hint.trigger).flatten().map(|bounds| {
             let popup_bounds = hint.popup.clone();
             let max_width =
-                (window.viewport_size().width - 2. * appearance.spacing().gap()).max(px(1.));
+                (window.viewport_size().width - 2. * appearance.spatial().gap_md()).max(px(1.));
             deferred(
                 Positioner::side(bounds)
                     .placement(self.placement)
-                    .offset(appearance.spacing().gap())
-                    .margin(appearance.spacing().gap())
+                    .offset(appearance.spatial().gap_md())
+                    .margin(appearance.spatial().gap_md())
                     .on_position(move |position| popup_bounds.set(Some(position.bounds)))
-                    .child(
+                    .child(surface_pop(
                         overlay(appearance, cx)
                             .id((self.id.clone(), "hint"))
                             .test_support()
                             .role(Role::Tooltip)
                             .aria_label(self.description.clone())
                             .max_w(max_width)
-                            .min_h(appearance.spacing().row())
+                            .min_h(appearance.spatial().control_height_md())
                             .flex()
                             .items_center()
                             .px(appearance.control_inset())
-                            .text_size(appearance.text_size(TextRole::Caption))
+                            .type_role(appearance, TextRole::Caption)
                             .child(self.description.clone()),
-                    ),
+                        (self.id.clone(), "hint-pop"),
+                        appearance,
+                    )),
             )
             .with_priority(POPUP_PRIORITY * 2)
         });
@@ -386,22 +453,36 @@ impl RenderOnce for Tooltip {
             .disabled(self.disabled)
             .track_focus(&hint.focus)
             .aria_description(self.description);
-        let trigger = nav_control(trigger, appearance, self.label, false, self.disabled)
-            .when_some(self.on_click, |trigger, click| trigger.on_click(click))
-            .when(!self.disabled, |trigger| {
-                trigger.on_key_down({
-                    let state = state.clone();
-                    move |event, window, cx| {
-                        if event.keystroke.key == "escape" && state.read(cx).active(window) {
-                            state.update(cx, |state, cx| {
-                                state.dismissed = true;
-                                cx.notify();
-                            });
-                            cx.stop_propagation();
-                        }
+        let trigger = trigger.when_some(self.pressed, |button, pressed| {
+            use gpui_kit::accesskit::Toggled;
+            button.aria_toggled(if pressed {
+                Toggled::True
+            } else {
+                Toggled::False
+            })
+        });
+        let trigger = nav_control(
+            trigger,
+            appearance,
+            self.label,
+            self.pressed.unwrap_or(false),
+            self.disabled,
+        )
+        .when_some(self.on_click, |trigger, click| trigger.on_click(click))
+        .when(!self.disabled, |trigger| {
+            trigger.on_key_down({
+                let state = state.clone();
+                move |event, window, cx| {
+                    if event.keystroke.key == "escape" && state.read(cx).active(window) {
+                        state.update(cx, |state, cx| {
+                            state.dismissed = true;
+                            cx.notify();
+                        });
+                        cx.stop_propagation();
                     }
-                })
-            });
+                }
+            })
+        });
         let disabled = self.disabled;
 
         let trigger = trigger.child(
@@ -466,5 +547,6 @@ pub(super) fn overlay(appearance: &Appearance, cx: &App) -> gpui_kit::Div {
         .border_color(cx.theme().list_active_border)
         .rounded(appearance.radius())
         .font_family(appearance.sans_family())
-        .text_size(label_size(appearance))
+        .type_role_tight(appearance, appearance.label_role())
+        .font_weight(FontWeight::NORMAL)
 }

@@ -1,26 +1,33 @@
-use super::label_size;
-use crate::{Appearance, Density, IconName, TextRole};
+use super::{CollectionQuery, Field};
+use crate::{Appearance, Density, IconName, TextRole, TypeRole as _};
 use gpui::{
-    AnyElement, App, AppContext as _, Context, Div, ElementId, Entity, FontWeight,
-    InteractiveElement as _, IntoElement, ParentElement, RenderOnce, Role, SharedString,
-    StatefulInteractiveElement as _, Styled, Subscription, Task, TestSupportExt as _, Window,
+    AnyElement, App, AppContext as _, Context, ElementId, Entity, FocusHandle, Focusable as _,
+    FontWeight, InteractiveElement as _, IntoElement, ParentElement, RenderOnce, Role,
+    SharedString, StatefulInteractiveElement as _, Styled, Subscription, Task, TestSupportExt as _,
+    Window,
+    base::ElementExt as _,
     component::{
         IndexPath, Sizable as _, Size,
-        searchable_list::{SearchableListDelegate, SearchableListItem, SearchableVec},
+        searchable_list::{SearchableListDelegate, SearchableListItem},
         select::{Select as NativeSelect, SelectEvent, SelectState as NativeSelection},
+        tooltip::Tooltip,
     },
     div,
     prelude::FluentBuilder as _,
     px,
 };
 use gpui_kit as gpui;
-use std::{cell::RefCell, rc::Rc};
+use std::{
+    cell::{Cell, RefCell},
+    rc::Rc,
+};
 
 /// A choice with a stable value and a visible label.
 #[derive(Clone)]
 pub struct SelectOption {
     value: SharedString,
     label: SharedString,
+    keywords: Vec<SharedString>,
     disabled: bool,
 }
 
@@ -30,8 +37,15 @@ impl SelectOption {
         Self {
             value: value.into(),
             label: label.into(),
+            keywords: Vec::new(),
             disabled: false,
         }
+    }
+
+    /// Adds searchable aliases, descriptions or codes to this choice.
+    pub fn keywords(mut self, keywords: impl IntoIterator<Item = impl Into<SharedString>>) -> Self {
+        self.keywords = keywords.into_iter().map(Into::into).collect();
+        self
     }
 
     /// Shows the choice without allowing it to be selected.
@@ -57,20 +71,56 @@ impl SearchableListItem for SelectOption {
     }
 }
 
+mod multiple;
+pub use multiple::SearchSelect;
+
+type Search = Rc<dyn Fn(&str, &mut Window, &mut App) -> Task<()>>;
+
 struct Options {
-    items: SearchableVec<SelectOption>,
+    remote: Option<Search>,
+    multiple: bool,
+    items: Vec<SelectOption>,
+    visible: Vec<usize>,
     appearance: Rc<RefCell<Appearance>>,
+}
+
+impl Options {
+    fn longest_label(&self) -> usize {
+        self.items
+            .iter()
+            .map(|item| item.label.chars().count())
+            .max()
+            .unwrap_or(0)
+    }
+
+    fn new(
+        items: impl IntoIterator<Item = SelectOption>,
+        appearance: Rc<RefCell<Appearance>>,
+    ) -> Self {
+        let items: Vec<_> = items.into_iter().collect();
+        Self {
+            remote: None,
+            multiple: false,
+            visible: (0..items.len()).collect(),
+            items,
+            appearance,
+        }
+    }
 }
 
 impl SearchableListDelegate for Options {
     type Item = SelectOption;
 
-    fn items_count(&self, section: usize) -> usize {
-        self.items.items_count(section)
+    fn items_count(&self, _: usize) -> usize {
+        self.visible.len()
     }
 
     fn item(&self, ix: IndexPath) -> Option<&Self::Item> {
-        self.items.item(ix)
+        // Section one is addressable only for restoring values hidden by a search.
+        if self.multiple && ix.section == 1 {
+            return self.items.get(ix.row);
+        }
+        self.visible.get(ix.row).map(|index| &self.items[*index])
     }
 
     fn position<V>(&self, value: &V) -> Option<IndexPath>
@@ -78,11 +128,40 @@ impl SearchableListDelegate for Options {
         Self::Item: SearchableListItem<Value = V>,
         V: PartialEq,
     {
-        self.items.position(value)
+        self.visible
+            .iter()
+            .position(|index| !self.items[*index].disabled && self.items[*index].value() == value)
+            .map(IndexPath::new)
+            .or_else(|| {
+                if !self.multiple {
+                    return None;
+                }
+                self.items
+                    .iter()
+                    .position(|item| !item.disabled && item.value() == value)
+                    .map(|row| IndexPath::new(row).section(1))
+            })
     }
 
     fn perform_search(&mut self, query: &str, window: &mut Window, cx: &mut App) -> Task<()> {
-        self.items.perform_search(query, window, cx)
+        if let Some(search) = &self.remote {
+            self.visible.clear();
+            return search(query, window, cx);
+        }
+        let query = CollectionQuery::new(query);
+        let mut matches: Vec<_> = self
+            .items
+            .iter()
+            .enumerate()
+            .filter_map(|(index, item)| {
+                let fields = std::iter::once(item.label.as_ref())
+                    .chain(item.keywords.iter().map(|k| k.as_ref()));
+                query.score(fields).map(|score| (score, index))
+            })
+            .collect();
+        matches.sort_unstable();
+        self.visible = matches.into_iter().map(|(_, index)| index).collect();
+        Task::ready(())
     }
 
     fn render_item(
@@ -94,7 +173,7 @@ impl SearchableListDelegate for Options {
         _: &mut App,
     ) -> Option<AnyElement> {
         let appearance = self.appearance.borrow();
-        let spacing = appearance.spacing();
+        let spacing = appearance.spatial();
         let choice = appearance
             .system
             .tokens
@@ -104,18 +183,22 @@ impl SearchableListDelegate for Options {
                 .flex()
                 .w_full()
                 .min_w_0()
-                .min_h(spacing.row())
+                .min_h(spacing.control_height_md())
                 .items_center()
                 .justify_between()
-                .gap(spacing.gap())
+                .gap(spacing.gap_md())
                 .font_family(appearance.sans_family())
-                .text_size(label_size(&appearance))
+                .type_role(&appearance, TextRole::Body)
                 .child(
                     div()
                         .truncate()
                         .id(item.value.clone())
                         .role(Role::Label)
                         .aria_value(item.label.clone())
+                        .tooltip({
+                            let label = item.label.clone();
+                            move |window, cx| Tooltip::new(label.clone()).build(window, cx)
+                        })
                         .when(checked, |label| label.font_weight(FontWeight::MEDIUM))
                         .child(item.label.clone())
                         .test_support(),
@@ -131,6 +214,8 @@ impl SearchableListDelegate for Options {
 /// Persistent selection state for a Select or Combobox.
 #[derive(Clone)]
 pub struct Selection {
+    trigger: FocusHandle,
+    longest_label: Rc<Cell<usize>>,
     native: Entity<NativeSelection<Options>>,
     appearance: Rc<RefCell<Appearance>>,
 }
@@ -139,18 +224,19 @@ impl Selection {
     fn new(
         appearance: &Appearance,
         options: impl IntoIterator<Item = SelectOption>,
-        searchable: bool,
         window: &mut Window,
         cx: &mut App,
     ) -> Self {
         let appearance = Rc::new(RefCell::new(appearance.clone()));
-        let delegate = Options {
-            items: SearchableVec::new(options.into_iter().collect::<Vec<_>>()),
-            appearance: Rc::clone(&appearance),
-        };
-        let native =
-            cx.new(|cx| NativeSelection::new(delegate, None, window, cx).searchable(searchable));
-        Self { native, appearance }
+        let delegate = Options::new(options, Rc::clone(&appearance));
+        let longest_label = Rc::new(Cell::new(delegate.longest_label()));
+        let native = cx.new(|cx| NativeSelection::new(delegate, None, window, cx).searchable(true));
+        Self {
+            trigger: native.focus_handle(cx),
+            native,
+            appearance,
+            longest_label,
+        }
     }
 
     /// Returns the committed value. An empty selection returns None.
@@ -158,7 +244,7 @@ impl Selection {
         self.native.read(cx).selected_value()
     }
 
-    /// Selects a value programmatically. An unknown value clears the selection.
+    /// Selects a value programmatically. An unknown or disabled value clears the selection.
     pub fn set_value(&self, value: Option<&str>, window: &mut Window, cx: &mut App) {
         self.native.update(cx, |state, cx| {
             if let Some(value) = value {
@@ -170,23 +256,17 @@ impl Selection {
         });
     }
 
-    /// Replaces the options and preserves a selected value that still exists.
+    /// Replaces the options and preserves a selected value that is still enabled.
     pub fn set_options(
         &self,
         options: impl IntoIterator<Item = SelectOption>,
         window: &mut Window,
         cx: &mut App,
     ) {
-        self.native.update(cx, |state, cx| {
-            state.set_items(
-                Options {
-                    items: SearchableVec::new(options.into_iter().collect::<Vec<_>>()),
-                    appearance: Rc::clone(&self.appearance),
-                },
-                window,
-                cx,
-            )
-        });
+        let delegate = Options::new(options, Rc::clone(&self.appearance));
+        self.longest_label.set(delegate.longest_label());
+        self.native
+            .update(cx, |state, cx| state.set_items(delegate, window, cx));
     }
 
     /// Subscribes to user-confirmed values. Keep the returned subscription in the view.
@@ -208,12 +288,16 @@ impl Selection {
         id: impl Into<ElementId>,
         label: impl Into<SharedString>,
     ) -> SelectionField {
+        self.in_field(Field::new(appearance, id, label))
+    }
+
+    /// Renders this selection with the field's label, requirement and validation feedback.
+    pub fn in_field(&self, field: Field) -> SelectionField {
         SelectionField {
             selection: self.clone(),
-            appearance: appearance.clone(),
-            id: id.into(),
-            label: label.into(),
+            field,
             placeholder: None,
+            clearable: false,
             disabled: false,
         }
     }
@@ -230,7 +314,7 @@ impl Select {
         window: &mut Window,
         cx: &mut App,
     ) -> Self {
-        Self(Selection::new(appearance, options, false, window, cx))
+        Self(Selection::new(appearance, options, window, cx))
     }
 
     /// Exposes the value, option updates and selection events.
@@ -260,7 +344,7 @@ impl Combobox {
         window: &mut Window,
         cx: &mut App,
     ) -> Self {
-        Self(Selection::new(appearance, options, true, window, cx))
+        Self(Selection::new(appearance, options, window, cx))
     }
 
     /// Exposes the value, option updates and selection events.
@@ -283,10 +367,9 @@ impl Combobox {
 #[derive(IntoElement)]
 pub struct SelectionField {
     selection: Selection,
-    appearance: Appearance,
-    id: ElementId,
-    label: SharedString,
+    field: Field,
     placeholder: Option<SharedString>,
+    clearable: bool,
     disabled: bool,
 }
 
@@ -294,6 +377,12 @@ impl SelectionField {
     /// Supplies the text shown before a choice is selected.
     pub fn placeholder(mut self, placeholder: impl Into<SharedString>) -> Self {
         self.placeholder = Some(placeholder.into());
+        self
+    }
+
+    /// Shows a clear button and accepts Delete on the focused trigger. Both report `None` through `on_change`.
+    pub fn clearable(mut self, clearable: bool) -> Self {
+        self.clearable = clearable;
         self
     }
 
@@ -305,55 +394,73 @@ impl SelectionField {
 }
 
 impl RenderOnce for SelectionField {
-    fn render(self, _: &mut Window, _: &mut App) -> impl IntoElement {
-        *self.selection.appearance.borrow_mut() = self.appearance.clone();
-        let appearance = &self.appearance;
-        let spacing = appearance.spacing();
+    fn render(self, window: &mut Window, cx: &mut App) -> impl IntoElement {
+        *self.selection.appearance.borrow_mut() = self.field.appearance.clone();
+        let appearance = &self.field.appearance;
+        let spacing = appearance.spatial();
         let palette = appearance.palette();
-        let row = spacing.row();
+        let height = appearance.control_height(None);
+        let anchor_width =
+            window.use_keyed_state((self.field.id.clone(), "anchor-width"), cx, |_, _| px(0.));
+        let body = appearance.text_size(TextRole::Body);
+        // Allow long paths to use the space beside a narrow toolbar trigger.
+        let preferred =
+            body * (self.selection.longest_label.get() as f32 * 0.6 + 4.).clamp(24., 64.);
+        let available = (window.viewport_size().width - 2. * spacing.gap_md()).max(px(1.));
+        let menu_width = preferred.max(*anchor_width.read(cx)).min(available);
         let popup_size = match appearance.density() {
-            Density::Tiny => Size::XSmall,
-            Density::Compact => Size::Small,
+            Density::Tiny => Size::Small,
+            Density::Compact => Size::Medium,
             Density::Comfortable => Size::Medium,
             Density::Spacious => Size::Large,
         };
         let control = NativeSelect::new(&self.selection.native)
-            .id(self.id)
-            .accessibility_label(self.label.clone())
+            .id(self.field.id.clone())
+            .accessibility_label(self.field.control_label())
             .when_some(self.placeholder, |control, value| {
                 control.placeholder(value)
             })
+            .cleanable(self.clearable)
             .disabled(self.disabled)
             .with_size(popup_size)
-            .menu_max_h(row * 8.)
-            .h(row)
-            .px(appearance.control_inset())
+            .menu_width(menu_width)
+            .menu_max_h(spacing.control_height_md() * 8.)
+            .h(height)
+            .px(appearance.inset_for(None))
             .py_0()
             .rounded(appearance.radius())
-            .border_color(appearance.workspace_colors().edge.gpui())
+            .border_color(self.field.border_color().gpui())
             .bg(palette.canvas.gpui())
             .font_family(appearance.sans_family())
-            .text_size(appearance.text_size(TextRole::Body))
+            .type_role(appearance, TextRole::Body)
             .text_color(palette.ink.gpui());
-        div()
-            .flex()
-            .flex_col()
-            .min_w_0()
-            .gap(px(appearance
-                .system
-                .tokens
-                .choice_spacing(appearance.density())
-                .gap))
-            .child(field_label(appearance, self.label))
-            .child(div().h(row).child(control))
+        let selection = self.selection.clone();
+        let can_clear = self.clearable && !self.disabled && selection.value(cx).is_some();
+        self.field.control(
+            (!self.disabled).then(|| self.selection.native.focus_handle(cx)),
+            div()
+                .h(height)
+                .when(can_clear, |el| {
+                    el.on_key_down(move |event, window, cx| {
+                        if event.keystroke.key == "delete" && selection.trigger.is_focused(window) {
+                            selection.native.update(cx, |state, cx| {
+                                state.set_selected_index(None, window, cx);
+                                cx.emit(SelectEvent::Confirm(None));
+                                cx.notify();
+                            });
+                            cx.stop_propagation();
+                        }
+                    })
+                })
+                .on_prepaint(move |bounds, _, cx| {
+                    if *anchor_width.read(cx) != bounds.size.width {
+                        anchor_width.update(cx, |width, cx| {
+                            *width = bounds.size.width;
+                            cx.notify();
+                        });
+                    }
+                })
+                .child(control),
+        )
     }
-}
-
-fn field_label(appearance: &Appearance, label: SharedString) -> Div {
-    div()
-        .font_family(appearance.sans_family())
-        .font_weight(FontWeight::MEDIUM)
-        .text_size(label_size(appearance))
-        .text_color(appearance.palette().ink.gpui())
-        .child(label)
 }

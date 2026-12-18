@@ -1,4 +1,4 @@
-import { type VariantProps } from "tailwind-variants";
+import { type VariantProps } from "./tv";
 import { type Tone } from "./tone";
 /** Every tone an Alert accepts: the shared vocabulary. */
 export declare const ALERT_TONES: readonly ["neutral", "info", "success", "warning", "danger"];

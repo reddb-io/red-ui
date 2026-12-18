@@ -1,4 +1,4 @@
-import { type VariantProps } from "tailwind-variants";
+import { type VariantProps } from "./tv";
 export interface ToggleGroupOption {
     value: string;
     label: string;

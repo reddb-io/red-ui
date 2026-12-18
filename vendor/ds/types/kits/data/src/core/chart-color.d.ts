@@ -28,3 +28,22 @@ export declare function automaticChartColors<T extends {
     color?: ColorToken;
     series?: number;
 }>(items: readonly T[]): T[];
+/** Named palette presets that re-theme every chart inside a dashboard scope via CSS cascade. */
+export type ChartColorPreset = "series" | "brand" | "theme" | "monochrome";
+/** Canonical semantic tokens for primary, brand, and secondary chart accents. */
+export declare const BRAND_COLOR_TOKEN: ColorToken;
+export declare const PRIMARY_COLOR_TOKEN: ColorToken;
+export declare const SECONDARY_COLOR_TOKEN: ColorToken;
+/**
+ * Resolves either a CSS custom property (`ColorToken`, e.g. `"--reddb-color-brand-primary"`)
+ * or an already-resolved CSS color expression (`"var(...)"`), falling back to a DS series token.
+ */
+export declare function resolveChartColor(color: string | undefined, fallback: string): string;
+/**
+ * Returns scoped CSS custom-property overrides (`--reddb-color-series-1..6`) for a
+ * {@link ChartColorPreset}. Apply to a `DashboardGrid` or wrapper so all descendant
+ * charts inherit Brand, Theme (primary/feedback), or Monochrome palettes automatically.
+ */
+export declare function chartPresetStyleObject(preset?: ChartColorPreset): Readonly<Record<string, string>>;
+/** Serializes {@link chartPresetStyleObject} as an inline style string for Svelte templates. */
+export declare function chartPresetStyleVars(preset?: ChartColorPreset): string | undefined;

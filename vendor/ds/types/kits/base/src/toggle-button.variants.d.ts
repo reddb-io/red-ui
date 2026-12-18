@@ -1,4 +1,4 @@
-import { type VariantProps } from "tailwind-variants";
+import { type VariantProps } from "./tv";
 export declare const toggleButton: import("tailwind-variants").TVReturnType<{
     pressed: {
         true: "font-medium";

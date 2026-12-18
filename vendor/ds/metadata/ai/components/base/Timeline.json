@@ -7,8 +7,8 @@
     "base/AudioMeter",
     "base/Avatar",
     "base/Badge",
-    "base/Card",
-    "base/Carousel"
+    "base/Blockquote",
+    "base/Callout"
   ],
   "contract": {
     "category": "Data display",

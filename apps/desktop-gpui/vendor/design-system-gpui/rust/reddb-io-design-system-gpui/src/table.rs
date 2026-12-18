@@ -1,4 +1,4 @@
-use super::{Appearance, TextRole};
+use super::{Appearance, TextRole, TypeRole as _};
 use gpui_kit::prelude::FluentBuilder as _;
 use gpui_kit::{
     AnyElement, App, Div, ElementId, FocusHandle, FontWeight, InteractiveElement, IntoElement,
@@ -16,13 +16,18 @@ pub(crate) struct GridPosition {
 }
 
 pub(crate) enum GridGesture {
-    Click(GridPosition),
+    Click(GridPosition, usize),
+    Page(usize),
     Key(SharedString, bool),
 }
 
 pub(crate) type GridListener = Rc<dyn Fn(GridGesture, &mut Window, &mut App)>;
 
+pub(crate) type RowHoverListener = Rc<dyn Fn(usize, bool, &mut Window, &mut App)>;
+
 pub(crate) struct GridNavigation {
+    pub inspected_row: Option<usize>,
+    pub on_row_hover: Option<RowHoverListener>,
     pub focus: FocusHandle,
     pub scroll: ScrollHandle,
     pub cursor: Option<GridPosition>,
@@ -33,7 +38,7 @@ pub(crate) struct GridNavigation {
 pub(crate) const NUMBER_WIDTH: f32 = 56.;
 
 pub(crate) fn min_cell_width(appearance: &Appearance) -> gpui_kit::Pixels {
-    px(100.) + appearance.spacing().cell_inset() * 2.
+    px(100.) + appearance.spatial().inset_md() * 2.
 }
 
 /// Accessible name and view factory for a data cell.
@@ -86,12 +91,29 @@ impl Error for TableError {}
 ///
 /// Keep a table and its rows in the view when its data is stable. Use a colocated
 /// [UniformListScrollHandle] when the caller needs to control vertical scrolling.
+/// Row and column divider treatment mirroring Web `TableDividers`.
+#[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
+pub enum TableDividers {
+    /// Negative-space rows with no visible horizontal or vertical hairlines.
+    None,
+    /// Clean horizontal row hairlines with no vertical column dividers.
+    #[default]
+    Horizontal,
+    /// Full horizontal and vertical cell gridlines for dense SQL/spreadsheet views.
+    Grid,
+}
+
 pub struct Table {
     id: ElementId,
     label: SharedString,
     columns: Vec<SharedString>,
     rows: Rc<[Vec<TableCell>]>,
     numbered: bool,
+    striped: bool,
+    dividers: TableDividers,
+    selected_row: Option<usize>,
+    offset: usize,
+    total: usize,
     scroll: Option<UniformListScrollHandle>,
 }
 
@@ -120,10 +142,37 @@ impl Table {
             id: id.into(),
             label: label.into(),
             columns,
+            selected_row: None,
+            offset: 0,
+            total: rows.len(),
             rows: rows.into(),
             numbered: false,
+            striped: false,
+            dividers: TableDividers::Horizontal,
             scroll: None,
         })
+    }
+
+    /// Alternate the background of displayed body rows with a subtle tint. Disabled by default.
+    pub fn striped(mut self, striped: bool) -> Self {
+        self.striped = striped;
+        self
+    }
+
+    /// Controls horizontal/vertical divider visibility (`None`, `Horizontal`, `Grid`).
+    pub fn dividers(mut self, dividers: TableDividers) -> Self {
+        self.dividers = dividers;
+        self
+    }
+
+    pub(crate) fn set_selected_row(&mut self, selected: Option<usize>) {
+        self.selected_row = selected;
+    }
+
+    pub(crate) fn with_page_range(mut self, offset: usize, total: usize) -> Self {
+        self.offset = offset;
+        self.total = total;
+        self
     }
 
     /// Adds the leading row-number column. Its values count the displayed rows.
@@ -154,8 +203,8 @@ impl Table {
         navigation: Option<GridNavigation>,
     ) -> Stateful<Div> {
         let palette = appearance.palette();
-        let spacing = appearance.spacing();
-        let caption = appearance.text_size(TextRole::Caption);
+        let spacing = appearance.spatial();
+        let row_height = table_row_height(appearance);
         let min_cell_width = min_cell_width(appearance);
         let numbered = self.numbered;
         let number_width = px(NUMBER_WIDTH);
@@ -188,7 +237,7 @@ impl Table {
                 })
                 .h_full()
                 .items_center()
-                .px(spacing.cell_inset())
+                .px(spacing.inset_md())
                 .overflow_hidden()
                 .child(
                     div()
@@ -207,9 +256,13 @@ impl Table {
                                 .border_b_2()
                         })
                         .cursor_pointer()
-                        .on_click(move |_, window, cx| {
+                        .on_click(move |event, window, cx| {
                             grid.focus.focus(window, cx);
-                            (grid.on_gesture)(GridGesture::Click(position), window, cx);
+                            (grid.on_gesture)(
+                                GridGesture::Click(position, event.click_count()),
+                                window,
+                                cx,
+                            );
                         })
                 })
         };
@@ -222,7 +275,7 @@ impl Table {
                 .flex()
                 .flex_none()
                 .w_full()
-                .h(spacing.row())
+                .h(row_height)
                 .items_center()
         };
         let header = row("column-headings".into(), 0)
@@ -230,9 +283,9 @@ impl Table {
             .border_color(border)
             .bg(palette.sunken.gpui())
             .text_color(palette.ink.gpui())
-            .font_family(appearance.mono_family())
-            .text_size(caption)
-            .font_weight(FontWeight::SEMIBOLD)
+            .font_family(appearance.sans_family())
+            .type_role(appearance, TextRole::Caption)
+            .font_weight(FontWeight::MEDIUM)
             .children(
                 numbered
                     .then(|| SharedString::from("#"))
@@ -247,16 +300,30 @@ impl Table {
         let minimum_width = min_cell_width * self.columns.len() as f32
             + if numbered { number_width } else { px(0.) };
         let canvas = palette.canvas.gpui();
+        let stripe = appearance
+            .system
+            .tokens
+            .measure_colors(appearance.scheme())
+            .muted_surface
+            .gpui()
+            .opacity(0.22);
+        let striped = self.striped;
+        let dividers = self.dividers;
+        let offset = self.offset;
         let hover = palette.hover.gpui();
+        let selection = palette.selected.gpui();
+        let selected_row = self.selected_row;
+        let inspected = navigation.as_ref().and_then(|nav| nav.inspected_row);
+        let row_hover = navigation.as_ref().and_then(|nav| nav.on_row_hover.clone());
         let muted = palette.muted.gpui();
         let row_count = self.rows.len();
         let rows = self.rows.clone();
-        let row_appearance = appearance.clone();
+        let row_appearance = appearance.with_control_size(crate::ControlSize::Sm);
         let body = uniform_list("table-rows", row_count, move |range, _, _| {
             range
                 .map(|index| {
                     let number_cell = numbered.then(|| {
-                        let number = SharedString::from((index + 1).to_string());
+                        let number = SharedString::from((offset + index + 1).to_string());
                         let content = row_appearance
                             .text(TextRole::Caption)
                             .font_family(row_appearance.mono_family())
@@ -273,11 +340,25 @@ impl Table {
                             (data.content)(&row_appearance),
                         )
                     });
-                    row(("result", index).into(), index + 1)
-                        .bg(canvas)
-                        .border_b_1()
-                        .border_color(border)
-                        .hover(|style| style.bg(hover))
+                    row(("result", index).into(), offset + index + 1)
+                        .bg(if striped && (offset + index) % 2 == 1 {
+                            stripe
+                        } else {
+                            canvas
+                        })
+                        .when(dividers != TableDividers::None, |r| {
+                            r.border_b_1().border_color(border)
+                        })
+                        .when(selected_row == Some(index), |row| {
+                            row.bg(selection).aria_selected(true)
+                        })
+                        .when(selected_row != Some(index), |row| {
+                            row.when(inspected == Some(index), |row| row.bg(hover))
+                                .hover(|style| style.bg(hover))
+                        })
+                        .when_some(row_hover.clone(), |row, listener| {
+                            row.on_hover(move |over, window, cx| listener(index, *over, window, cx))
+                        })
                         .children(number_cell.into_iter().chain(data_cells))
                 })
                 .collect()
@@ -300,8 +381,8 @@ impl Table {
             .when(row_count == 0, |view| {
                 view.child(
                     div()
-                        .px(spacing.cell_inset())
-                        .py(spacing.layout_gap())
+                        .px(spacing.inset_md())
+                        .py(spacing.layout_gap_sm())
                         .text_color(muted)
                         .child(empty_message),
                 )
@@ -314,7 +395,7 @@ impl Table {
                 Role::Table
             })
             .aria_label(self.label.clone())
-            .aria_row_count(row_count + 1)
+            .aria_row_count(self.total + 1)
             .aria_column_count(column_count)
             .flex_1()
             .min_h_0()
@@ -357,4 +438,9 @@ impl Table {
                     })
             })
     }
+}
+
+/// One row height per Density stop, the same one the web table uses.
+pub fn table_row_height(a: &Appearance) -> gpui_kit::Pixels {
+    a.spatial().table_row()
 }

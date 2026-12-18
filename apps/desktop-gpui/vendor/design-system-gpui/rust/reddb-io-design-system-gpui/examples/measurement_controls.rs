@@ -77,13 +77,13 @@ impl Render for Limits {
                 .flex()
                 .flex_col()
                 .items_start()
-                .gap(appearance.spacing().layout_gap())
+                .gap(appearance.spatial().layout_gap_sm())
                 .child(
                     div()
                         .w(px(330.))
                         .flex()
                         .flex_col()
-                        .gap(appearance.spacing().gap())
+                        .gap(appearance.spatial().gap_md())
                         .child(
                             NumberField::new(
                                 appearance,
@@ -178,7 +178,7 @@ mod tests {
     #[test]
     fn synced_number_field_steps_and_updates_the_meter_in_every_appearance() {
         let text = gpui::platform::current_platform(true).text_system();
-        let mut app = HeadlessAppContext::with_asset_source(text, Arc::new(gpui::assets::Assets));
+        let mut app = HeadlessAppContext::with_asset_source(text, Arc::new(reddb_design_system_gpui::Assets));
         let (handle, view) = app.update(|cx| {
             let appearance = Appearance::initialize(cx, Scheme::Light);
             open_window(
@@ -228,7 +228,7 @@ mod tests {
                     assert_eq!(window.find("inline-meter").value(), Some("75%"));
                     let appearance = &view.read(cx).appearance;
                     let fill = appearance.palette().success.gpui();
-                    let thickness = appearance.spacing().gap().as_f32() * window.scale_factor();
+                    let thickness = appearance.spatial().gap_md().as_f32() * window.scale_factor();
                     assert!(window.painted_quads().iter().any(|quad| {
                         quad.background.as_solid() == Some(fill)
                             && (quad.bounds.size.height.0 - thickness).abs() < 0.5

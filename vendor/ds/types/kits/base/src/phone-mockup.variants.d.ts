@@ -1,4 +1,4 @@
-import { type VariantProps } from "tailwind-variants";
+import { type VariantProps } from "./tv";
 export declare const DEFAULT_PHONE_MOCKUP_RATIO: number;
 export declare const phoneMockup: import("tailwind-variants").TVReturnType<{
     [key: string]: {

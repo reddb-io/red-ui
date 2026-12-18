@@ -1,4 +1,4 @@
-import { type VariantProps } from "tailwind-variants";
+import { type VariantProps } from "./tv";
 export declare const DEFAULT_BROWSER_MOCKUP_RATIO: number;
 export declare const browserMockup: import("tailwind-variants").TVReturnType<{
     [key: string]: {

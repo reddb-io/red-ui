@@ -11,6 +11,17 @@ export interface SelectOption {
     /** Other searchable terms, such as codes or aliases. */
     keywords?: readonly string[];
 }
+/**
+ * Single-choice controls that require an enabled choice prefer the first usable
+ * candidate, then the first enabled option. An empty string is a real key.
+ * Optional selections (radios, clearable selects) keep their own empty state.
+ */
+export declare function enabledChoiceValue(options: readonly {
+    value: string;
+    disabled?: boolean;
+}[], ...candidates: (string | null | undefined)[]): string | undefined;
+/** Stable empty list so the native option observer survives unrelated renders. */
+export declare const emptySelectOptions: readonly SelectOption[];
 /** Native selected values; multiple selections preserve option order. */
 export type SelectValue = string | number | readonly string[];
 /** Read native selection for binding and reset; callbacks keep their first-value dialect. */
@@ -25,5 +36,9 @@ export declare function selectLabel(element: HTMLSelectElement): string;
 export declare function commitSelectValue(element: HTMLSelectElement, value: string | string[]): void;
 /** Focus the visible picker from the native label, tab, ref or validation path. */
 export declare function focusSelectTrigger(element: HTMLSelectElement): void;
-/** Respect native validation order, including controls associated by a form ID. */
+/**
+ * Forward only the first invalid control, including controls associated by form ID.
+ * Leave the invalid event uncanceled. Canceling would make browsers skip ahead to
+ * a later invalid text field after our trigger receives focus.
+ */
 export declare function isFirstInvalidSelect(element: HTMLSelectElement): boolean;

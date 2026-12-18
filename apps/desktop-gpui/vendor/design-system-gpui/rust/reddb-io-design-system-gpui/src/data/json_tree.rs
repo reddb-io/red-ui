@@ -101,7 +101,7 @@ impl gpui_kit::Render for JsonTree {
                     .flex_none()
                     .border_t_1()
                     .border_color(a.palette().border.gpui())
-                    .p(a.spacing().gap())
+                    .p(a.spatial().gap_md())
                     .child(
                         a.text(TextRole::Caption)
                             .font_family(a.mono_family())

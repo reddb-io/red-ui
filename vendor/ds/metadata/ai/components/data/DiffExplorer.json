@@ -6,9 +6,9 @@
     "data/ActivityTimeline",
     "data/BarChart",
     "data/BreakdownBar",
+    "data/BulletChart",
     "data/Candlestick",
-    "data/CompositeChart",
-    "data/DataTable"
+    "data/CompositeChart"
   ],
   "contract": {
     "category": "Data display",
@@ -56,6 +56,7 @@
         {
           "name": "--reddb-color-foreground",
           "sources": [
+            "kits/base/src/checkbox.variants.ts",
             "kits/base/src/field.variants.ts",
             "kits/base/src/input.variants.ts",
             "kits/base/src/label.variants.ts",
@@ -93,6 +94,12 @@
           ]
         },
         {
+          "name": "--reddb-color-primary-active",
+          "sources": [
+            "kits/base/src/checkbox.variants.ts"
+          ]
+        },
+        {
           "name": "--reddb-color-state-hover",
           "sources": [
             "kits/base/src/quiet-control.variants.ts"
@@ -117,6 +124,13 @@
           ]
         },
         {
+          "name": "--reddb-easing-spring",
+          "sources": [
+            "kits/base/src/checkbox.variants.ts",
+            "kits/base/src/quiet-control.variants.ts"
+          ]
+        },
+        {
           "name": "--reddb-editable-text-lg",
           "sources": [
             "kits/base/src/input.variants.ts"
@@ -135,12 +149,6 @@
           ]
         },
         {
-          "name": "--reddb-font-family-mono",
-          "sources": [
-            "kits/data/src/diff-explorer.variants.ts"
-          ]
-        },
-        {
           "name": "--reddb-font-weight-medium",
           "sources": [
             "kits/base/src/quiet-control.variants.ts"
@@ -156,6 +164,20 @@
           "name": "--reddb-line-height-normal",
           "sources": [
             "kits/base/src/input.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-motion-press-duration",
+          "sources": [
+            "kits/base/src/checkbox.variants.ts",
+            "kits/base/src/quiet-control.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-motion-press-scale",
+          "sources": [
+            "kits/base/src/checkbox.variants.ts",
+            "kits/base/src/quiet-control.variants.ts"
           ]
         },
         {
@@ -257,6 +279,30 @@
           "name": "--reddb-type-caption-line-height",
           "sources": [
             "kits/base/src/type-roles.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-code-font-size",
+          "sources": [
+            "kits/data/src/diff-explorer.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-code-font-weight",
+          "sources": [
+            "kits/data/src/diff-explorer.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-code-letter-spacing",
+          "sources": [
+            "kits/data/src/diff-explorer.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-code-line-height",
+          "sources": [
+            "kits/data/src/diff-explorer.variants.ts"
           ]
         },
         {

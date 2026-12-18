@@ -1,17 +1,17 @@
-import { type VariantProps } from "tailwind-variants";
+import { type VariantProps } from "./tv";
 export declare const radialProgress: import("tailwind-variants").TVReturnType<{
     size: {
         readonly sm: {
-            readonly root: "size-[calc(var(--reddb-spatial-control-height-sm)*2)]";
-            readonly value: "text-xs";
+            readonly root: "size-[max(var(--reddb-spatial-control-height-sm)*2,var(--reddb-type-caption-font-size)*4)]";
+            readonly value: "text-caption";
         };
         readonly md: {
-            readonly root: "size-[calc(var(--reddb-spatial-control-height-md)*2)]";
+            readonly root: "size-[max(var(--reddb-spatial-control-height-md)*2,var(--reddb-type-label-font-size)*4)]";
             readonly value: "text-label";
         };
         readonly lg: {
-            readonly root: "size-[calc(var(--reddb-spatial-control-height-lg)*2.4)]";
-            readonly value: "text-base";
+            readonly root: "size-[max(var(--reddb-spatial-control-height-lg)*2.4,var(--reddb-type-body-font-size)*4)]";
+            readonly value: "text-body";
         };
     };
     tone: {
@@ -50,16 +50,16 @@ export declare const radialProgress: import("tailwind-variants").TVReturnType<{
 }, undefined, {
     size: {
         readonly sm: {
-            readonly root: "size-[calc(var(--reddb-spatial-control-height-sm)*2)]";
-            readonly value: "text-xs";
+            readonly root: "size-[max(var(--reddb-spatial-control-height-sm)*2,var(--reddb-type-caption-font-size)*4)]";
+            readonly value: "text-caption";
         };
         readonly md: {
-            readonly root: "size-[calc(var(--reddb-spatial-control-height-md)*2)]";
+            readonly root: "size-[max(var(--reddb-spatial-control-height-md)*2,var(--reddb-type-label-font-size)*4)]";
             readonly value: "text-label";
         };
         readonly lg: {
-            readonly root: "size-[calc(var(--reddb-spatial-control-height-lg)*2.4)]";
-            readonly value: "text-base";
+            readonly root: "size-[max(var(--reddb-spatial-control-height-lg)*2.4,var(--reddb-type-body-font-size)*4)]";
+            readonly value: "text-body";
         };
     };
     tone: {
@@ -98,16 +98,16 @@ export declare const radialProgress: import("tailwind-variants").TVReturnType<{
 }, import("tailwind-variants").TVReturnTypeLike<{
     size: {
         readonly sm: {
-            readonly root: "size-[calc(var(--reddb-spatial-control-height-sm)*2)]";
-            readonly value: "text-xs";
+            readonly root: "size-[max(var(--reddb-spatial-control-height-sm)*2,var(--reddb-type-caption-font-size)*4)]";
+            readonly value: "text-caption";
         };
         readonly md: {
-            readonly root: "size-[calc(var(--reddb-spatial-control-height-md)*2)]";
+            readonly root: "size-[max(var(--reddb-spatial-control-height-md)*2,var(--reddb-type-label-font-size)*4)]";
             readonly value: "text-label";
         };
         readonly lg: {
-            readonly root: "size-[calc(var(--reddb-spatial-control-height-lg)*2.4)]";
-            readonly value: "text-base";
+            readonly root: "size-[max(var(--reddb-spatial-control-height-lg)*2.4,var(--reddb-type-body-font-size)*4)]";
+            readonly value: "text-body";
         };
     };
     tone: {

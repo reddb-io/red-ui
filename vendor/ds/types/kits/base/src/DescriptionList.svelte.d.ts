@@ -8,6 +8,8 @@ interface Props extends Omit<HTMLAttributes<HTMLDListElement>, "class"> {
     items?: readonly DescriptionListItem[];
     /** Density-owned space between and within items: `sm`, `md` (the default) or `lg`. */
     gap?: DescriptionListGap;
+    /** Subtle hairline separators between consecutive rows. Defaults to `true`. */
+    dividers?: boolean;
     /** Extra classes merged onto the `dl` root. */
     class?: string;
 }

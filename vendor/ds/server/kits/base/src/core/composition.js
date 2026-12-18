@@ -1,0 +1,1 @@
+const o=["default","bare"],e=["base","raised","sunken","overlay"],t={inset:"--reddb-composition-inset",accent:"--reddb-composition-accent"};export{o as COMPOSITION_CHROMES,t as COMPOSITION_CSS_VARS,e as COMPOSITION_SURFACES};

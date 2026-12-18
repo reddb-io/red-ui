@@ -4,8 +4,8 @@ use gpui_kit::component::{
 };
 use gpui_kit::prelude::FluentBuilder as _;
 use gpui_kit::{
-    App, AppContext, Axis, Context, Div, ElementId, FocusHandle, InteractiveElement, IntoElement,
-    MouseButton, ParentElement, Pixels, Point, Render, Role, SharedString, Stateful,
+    App, AppContext, Axis, Context, Div, ElementId, Entity, FocusHandle, InteractiveElement,
+    IntoElement, MouseButton, ParentElement, Pixels, Point, Render, Role, SharedString, Stateful,
     StatefulInteractiveElement, Styled, TestSupportExt, Window, accesskit::Orientation, div, px,
 };
 use std::ops::RangeInclusive;
@@ -31,6 +31,7 @@ pub struct SplitView {
     extent: Pixels,
     limits: RangeInclusive<Pixels>,
     focus: FocusHandle,
+    reset_extent: Option<Pixels>,
 }
 
 impl SplitView {
@@ -50,7 +51,29 @@ impl SplitView {
             extent,
             limits,
             focus,
+            reset_extent: None,
         }
+    }
+
+    /// Let Enter, Space or a double-click restore the original pane size.
+    pub fn reset_extent(mut self, extent: Pixels) -> Self {
+        self.reset_extent = Some(extent);
+        self
+    }
+
+    /// Renders two persistent `Entity` panes automatically wrapped in
+    /// [`super::cached_view`] Blink-style containment under `gpui-fast`.
+    pub fn render_views<A: Render + 'static, B: Render + 'static>(
+        self,
+        first: Entity<A>,
+        second: Entity<B>,
+        on_resize: impl Fn(Pixels, &mut Window, &mut App) + 'static,
+    ) -> Stateful<Div> {
+        self.render(
+            super::cached_view(first),
+            super::cached_view(second),
+            on_resize,
+        )
     }
 
     /// Renders the panes. Dragging or using arrows, Home or End reports a
@@ -74,6 +97,8 @@ impl SplitView {
             }
         });
         let on_drag = resize.clone();
+        let reset = self.reset_extent;
+        let on_reset = resize.clone();
         let step = px(8.);
         let click_focus = self.focus.clone();
         let paint_focus = self.focus.clone();
@@ -92,8 +117,11 @@ impl SplitView {
                     default_appearance(handle, window, cx)
                 }
             }))
-            .on_mouse_down(MouseButton::Left, move |_, window, cx| {
-                click_focus.focus(window, cx)
+            .on_mouse_down(MouseButton::Left, move |event, window, cx| {
+                click_focus.focus(window, cx);
+                if let Some(size) = reset.filter(|_| event.click_count == 2) {
+                    on_reset(size, window, cx);
+                }
             })
             .on_drag(SplitDrag(self.id.clone()), |_, _, _, cx| {
                 cx.new(|_| InvisibleDrag)
@@ -125,6 +153,10 @@ impl SplitView {
                 let target = match (horizontal, event.keystroke.key.as_str()) {
                     (true, "left") | (false, "up") => extent - step,
                     (true, "right") | (false, "down") => extent + step,
+                    (_, "enter" | "space") => match reset {
+                        Some(size) => size,
+                        None => return,
+                    },
                     (_, "home") => min,
                     (_, "end") => max,
                     _ => return,

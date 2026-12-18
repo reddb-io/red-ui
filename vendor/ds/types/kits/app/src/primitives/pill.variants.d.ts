@@ -1,9 +1,9 @@
 import { type Tone } from "@reddb-io/design-system/base/recipes";
-import { type VariantProps } from "tailwind-variants";
+import { type VariantProps } from "@reddb-io/design-system/base/recipes";
 /** How strongly a Pill's tone is drawn — its emphasis axis. */
 export declare const PILL_VARIANTS: readonly ["tinted", "filled", "outline"];
 export type PillVariant = (typeof PILL_VARIANTS)[number];
-/** The tones a Pill accepts: the shared vocabulary (ADR 0026). */
+/** The tones a Pill accepts: the shared vocabulary. */
 export declare const PILL_TONES: readonly ["neutral", "info", "success", "warning", "danger"];
 export type PillTone = Tone;
 declare const SIZE: {
@@ -64,9 +64,8 @@ export declare const pill: import("tailwind-variants").TVReturnType<{
 }, undefined>>;
 /**
  * The dismiss affordance, styled to inherit the Pill's own colour. The glyph
- * stays small, but its hit area is the target floor centred on it (`hitArea`,
- * ADR 0054): 24px under a fine pointer (WCAG 2.2 SC 2.5.8), 44px under a
- * coarse one (ADR 0022). Its rest, hover,
+ * stays small, but its hit area is the target floor centred on it (`hitArea`): 24px under a fine pointer (WCAG 2.2 SC 2.5.8), 44px under a
+ * coarse one. Its rest, hover,
  * pressed and focus states are the quiet-control contract the component wraps
  * it in (wave 6A).
  */

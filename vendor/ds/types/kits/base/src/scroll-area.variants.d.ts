@@ -1,4 +1,4 @@
-import { type VariantProps } from "tailwind-variants";
+import { type VariantProps } from "./tv";
 export declare const scrollArea: import("tailwind-variants").TVReturnType<{
     orientation: {
         readonly vertical: "overflow-x-hidden overflow-y-auto";

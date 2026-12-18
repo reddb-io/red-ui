@@ -1,7 +1,6 @@
-use super::label_size;
-use crate::{Appearance, TextRole};
+use crate::{Appearance, TextRole, TypeRole as _};
 use gpui_kit::{
-    AnyElement, App, Axis, BoxShadow, ElementId, FontWeight, InteractiveElement as _, IntoElement,
+    AnyElement, App, Axis, ElementId, FontWeight, InteractiveElement as _, IntoElement,
     ParentElement, RenderOnce, Role, SharedString, StatefulInteractiveElement, Styled,
     TestSupportExt as _, Window,
     base::{
@@ -108,8 +107,8 @@ impl Tabs {
 }
 
 impl RenderOnce for Tabs {
-    fn render(self, _: &mut Window, cx: &mut App) -> impl IntoElement {
-        let appearance = &self.appearance;
+    fn render(self, window: &mut Window, cx: &mut App) -> impl IntoElement {
+        let appearance = &self.appearance.for_app(cx);
         let selected = self
             .value
             .filter(|value| {
@@ -135,7 +134,7 @@ impl RenderOnce for Tabs {
             .axis(self.axis)
             .aria_label(self.label)
             .min_w_0()
-            .gap(appearance.spacing().gap())
+            .gap(appearance.spatial().gap_md())
             .border_color(rule)
             .when(horizontal, |list| {
                 list.flex_row_dir(cx).flex_wrap().border_b_1()
@@ -157,8 +156,11 @@ impl RenderOnce for Tabs {
                     let value = item.value;
                     tab.on_click(move |_, window, cx| change(&value, window, cx))
                 });
+            let (tab, motion) = super::motion::selection_motion(
+                tab, id.clone(), appearance, disabled, window, cx,
+            );
             list = list.child(
-                nav_control(tab, appearance, item.label.clone(), active, disabled)
+                nav_control_surface(tab, appearance, item.label.clone(), active, disabled, Some(motion))
                     .when(horizontal, |tab| tab.rounded_b(px(0.)).mb(px(-1.)))
                     .when(active, |tab| {
                         let edge = if horizontal {
@@ -176,10 +178,10 @@ impl RenderOnce for Tabs {
                     }),
             );
             if active {
-                panel = Some(
+                panel = Some(super::motion::slide_reveal(
                     appearance
                         .text(TextRole::Body)
-                        .id((id, "panel"))
+                        .id((id.clone(), "panel"))
                         .test_support()
                         .role(Role::TabPanel)
                         .aria_label(item.label)
@@ -187,7 +189,11 @@ impl RenderOnce for Tabs {
                         .flex_1()
                         .py(appearance.control_inset())
                         .child(item.panel),
-                );
+                    (id, "panel-reveal"),
+                    appearance,
+                    px(0.),
+                    px(4.),
+                ));
             }
         }
         div()
@@ -195,7 +201,7 @@ impl RenderOnce for Tabs {
             .min_w_0()
             .when(horizontal, |root| root.flex_col())
             .when(!horizontal, |root| {
-                root.flex_row_dir(cx).gap(appearance.spacing().gap())
+                root.flex_row_dir(cx).gap(appearance.spatial().gap_md())
             })
             .child(list)
             .children(panel)
@@ -296,7 +302,7 @@ impl Pagination {
             .border_1()
             .border_color(self.appearance.workspace_colors().edge.gpui())
             .when(selected, |button| button.child(underline(&self.appearance)))
-            .min_w(self.appearance.spacing().row())
+            .min_w(self.appearance.spatial().control_height_md())
     }
 }
 
@@ -326,8 +332,8 @@ impl RenderOnce for Pagination {
             PaginationItem::Ellipsis(_) => appearance
                 .text(TextRole::Caption)
                 .text_color(appearance.palette().muted.gpui())
-                .px(appearance.spacing().gap())
-                .child("â€¦")
+                .px(appearance.spatial().gap_md())
+                .child("…")
                 .into_any_element(),
         });
         KitPagination::new(self.id.clone(), self.state.clone())
@@ -335,7 +341,7 @@ impl RenderOnce for Pagination {
             .flex_row_dir(cx)
             .flex_wrap()
             .items_center()
-            .gap(appearance.spacing().gap())
+            .gap(appearance.spatial().gap_md())
             .child(self.button(
                 "previous",
                 self.previous.clone(),
@@ -375,34 +381,44 @@ pub(super) fn nav_control<
     selected: bool,
     disabled: bool,
 ) -> T {
+    nav_control_surface(control, appearance, label, selected, disabled, None)
+}
+
+fn nav_control_surface<T: Styled + StatefulInteractiveElement + ParentElement + FluentBuilder>(
+    control: T,
+    appearance: &Appearance,
+    label: SharedString,
+    selected: bool,
+    disabled: bool,
+    motion: Option<super::motion::ControlFrame>,
+) -> T {
     let palette = appearance.palette();
     let focus = appearance.workspace_colors().focus.gpui();
     let ink = palette.ink.gpui();
     let hover = palette.hover.gpui();
     control
-        .h(appearance.spacing().row())
+        .h(appearance.spatial().control_height_md())
         .flex_shrink_0()
         .px(appearance.control_inset())
         .rounded(appearance.radius())
         .relative()
         .font_family(appearance.sans_family())
-        .text_size(label_size(appearance))
+        .type_role(appearance, appearance.label_role())
         .text_color(ink)
-        .when(selected, |control| control.bg(palette.selected.gpui()))
+        .when(selected && motion.is_none(), |control| control.bg(palette.selected.gpui()))
+        .when_some(motion, |control, frame| control.child(frame.selection_face(appearance, selected)))
         .when(disabled, |control| {
             control.opacity(0.5).cursor_not_allowed()
         })
         .when(!disabled, |control| {
+            let tactile = motion.is_none() && appearance.motion_spec().press_scale < 0.999;
             control
                 .cursor_pointer()
-                .when(!selected, |control| {
+                .when(tactile, |control| control.active(|style| style.top(px(1.))))
+                .when(!selected && motion.is_none(), |control| {
                     control.hover(move |style| style.bg(hover))
                 })
-                .focus_visible(move |style| {
-                    style.shadow(vec![
-                        BoxShadow::new(px(0.), px(0.), focus).spread_radius(px(2.)),
-                    ])
-                })
+                .focus_visible(move |style| super::motion::focus_ring(style, focus))
         })
         .child(
             div()

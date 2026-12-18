@@ -1,14 +1,14 @@
-import { type VariantProps } from "tailwind-variants";
+import { type VariantProps } from "./tv";
 export declare const avatar: import("tailwind-variants").TVReturnType<{
     size: {
         readonly sm: {
-            readonly root: "size-[var(--reddb-spatial-control-height-sm)] text-xs";
+            readonly root: "size-[var(--reddb-spatial-control-height-sm)] text-caption";
         };
         readonly md: {
             readonly root: "size-[var(--reddb-spatial-control-height-md)] text-label";
         };
         readonly lg: {
-            readonly root: "size-[var(--reddb-spatial-control-height-lg)] text-base";
+            readonly root: "size-[var(--reddb-spatial-control-height-lg)] text-body";
         };
     };
 }, {
@@ -18,13 +18,13 @@ export declare const avatar: import("tailwind-variants").TVReturnType<{
 }, undefined, {
     size: {
         readonly sm: {
-            readonly root: "size-[var(--reddb-spatial-control-height-sm)] text-xs";
+            readonly root: "size-[var(--reddb-spatial-control-height-sm)] text-caption";
         };
         readonly md: {
             readonly root: "size-[var(--reddb-spatial-control-height-md)] text-label";
         };
         readonly lg: {
-            readonly root: "size-[var(--reddb-spatial-control-height-lg)] text-base";
+            readonly root: "size-[var(--reddb-spatial-control-height-lg)] text-body";
         };
     };
 }, {
@@ -34,13 +34,13 @@ export declare const avatar: import("tailwind-variants").TVReturnType<{
 }, import("tailwind-variants").TVReturnTypeLike<{
     size: {
         readonly sm: {
-            readonly root: "size-[var(--reddb-spatial-control-height-sm)] text-xs";
+            readonly root: "size-[var(--reddb-spatial-control-height-sm)] text-caption";
         };
         readonly md: {
             readonly root: "size-[var(--reddb-spatial-control-height-md)] text-label";
         };
         readonly lg: {
-            readonly root: "size-[var(--reddb-spatial-control-height-lg)] text-base";
+            readonly root: "size-[var(--reddb-spatial-control-height-lg)] text-body";
         };
     };
 }, {

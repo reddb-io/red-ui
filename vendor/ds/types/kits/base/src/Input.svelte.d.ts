@@ -3,7 +3,7 @@ import { type InputSize } from "./input.variants";
 interface Props extends Omit<HTMLInputAttributes, "class" | "value" | "size"> {
     /** The current value. Bindable: `bind:value` follows every keystroke. */
     value?: HTMLInputAttributes["value"];
-    /** Called with the new value on every input (ADR 0026's value dialect); the native `oninput` still receives the Event. */
+    /** Called with the new value on every input; the native `oninput` still receives the Event. */
     onvaluechange?: (value: HTMLInputAttributes["value"]) => void;
     /** The native input element, available for imperative focus or selection. */
     ref?: HTMLInputElement;

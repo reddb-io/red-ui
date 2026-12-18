@@ -7,8 +7,8 @@
     "base/AudioMeter",
     "base/Avatar",
     "base/Badge",
-    "base/Card",
-    "base/Carousel"
+    "base/Blockquote",
+    "base/Callout"
   ],
   "contract": {
     "category": "Data display",
@@ -18,7 +18,8 @@
         {
           "name": "--reddb-color-foreground",
           "sources": [
-            "kits/base/src/kbd.variants.ts"
+            "kits/base/src/kbd.variants.ts",
+            "kits/base/src/type-roles.ts"
           ]
         },
         {
@@ -29,24 +30,6 @@
         },
         {
           "name": "--reddb-color-muted",
-          "sources": [
-            "kits/base/src/kbd.variants.ts"
-          ]
-        },
-        {
-          "name": "--reddb-font-family-mono",
-          "sources": [
-            "kits/base/src/kbd.variants.ts"
-          ]
-        },
-        {
-          "name": "--reddb-font-size-xs",
-          "sources": [
-            "kits/base/src/kbd.variants.ts"
-          ]
-        },
-        {
-          "name": "--reddb-line-height-normal",
           "sources": [
             "kits/base/src/kbd.variants.ts"
           ]
@@ -67,6 +50,82 @@
           "name": "--reddb-spatial-gap-sm",
           "sources": [
             "kits/base/src/kbd.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-caption-font-size",
+          "sources": [
+            "kits/base/src/kbd.variants.ts",
+            "kits/base/src/type-roles.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-caption-font-weight",
+          "sources": [
+            "kits/base/src/kbd.variants.ts",
+            "kits/base/src/type-roles.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-caption-letter-spacing",
+          "sources": [
+            "kits/base/src/kbd.variants.ts",
+            "kits/base/src/type-roles.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-caption-line-height",
+          "sources": [
+            "kits/base/src/kbd.variants.ts",
+            "kits/base/src/type-roles.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-display-font-size",
+          "sources": [
+            "kits/base/src/type-roles.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-display-font-weight",
+          "sources": [
+            "kits/base/src/type-roles.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-display-letter-spacing",
+          "sources": [
+            "kits/base/src/type-roles.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-display-line-height",
+          "sources": [
+            "kits/base/src/type-roles.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-eyebrow-font-size",
+          "sources": [
+            "kits/base/src/type-roles.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-eyebrow-font-weight",
+          "sources": [
+            "kits/base/src/type-roles.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-eyebrow-letter-spacing",
+          "sources": [
+            "kits/base/src/type-roles.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-eyebrow-line-height",
+          "sources": [
+            "kits/base/src/type-roles.ts"
           ]
         }
       ],

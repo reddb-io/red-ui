@@ -1,4 +1,4 @@
-import { type VariantProps } from "tailwind-variants";
+import { type VariantProps } from "./tv";
 export declare const GRID_LIST_COLUMNS: readonly [1, 2, 3, 4];
 export type GridListColumn = (typeof GRID_LIST_COLUMNS)[number];
 export declare const gridList: import("tailwind-variants").TVReturnType<{

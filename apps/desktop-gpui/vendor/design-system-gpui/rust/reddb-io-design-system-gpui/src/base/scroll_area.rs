@@ -34,7 +34,7 @@ pub struct ScrollArea {
     viewport: Size<Pixels>,
     orientation: ScrollAreaOrientation,
     variant: ScrollAreaVariant,
-    children: Vec<AnyElement>,
+    children: crate::Children,
 }
 
 impl ScrollArea {
@@ -52,7 +52,7 @@ impl ScrollArea {
             viewport,
             orientation: ScrollAreaOrientation::default(),
             variant: ScrollAreaVariant::default(),
-            children: Vec::new(),
+            children: crate::Children::new(),
         }
     }
 
@@ -86,7 +86,7 @@ impl RenderOnce for ScrollArea {
             .clone();
         let keyboard_scroll = scroll.clone();
         let orientation = self.orientation;
-        let line = appearance.spacing().row();
+        let line = appearance.spatial().control_height_md();
         let palette = appearance.palette();
         let focus_color = appearance.workspace_colors().focus.gpui();
         let muted_surface = appearance

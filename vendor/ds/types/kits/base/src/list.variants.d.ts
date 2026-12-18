@@ -1,4 +1,4 @@
-import { type VariantProps } from "tailwind-variants";
+import { type VariantProps } from "./tv";
 export declare const list: import("tailwind-variants").TVReturnType<{
     gap: {
         readonly sm: "gap-[var(--reddb-spatial-gap-sm)]";

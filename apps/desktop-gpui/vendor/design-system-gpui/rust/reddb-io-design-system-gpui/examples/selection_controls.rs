@@ -4,6 +4,7 @@ use reddb_design_system_gpui::{
         AppContext, Context, IntoElement, ParentElement, Render, SharedString, Subscription,
         TitlebarOptions, Window, WindowBounds, WindowOptions, open_window, px, size,
     },
+    gpui::{Styled as _, div},
     run,
 };
 
@@ -33,7 +34,8 @@ impl Preferences {
             &appearance,
             [
                 SelectOption::new("gru", "São Paulo"),
-                SelectOption::new("lis", "Lisboa"),
+                SelectOption::new("lis", "Lisboa · C:/Projects/RedDB/design-system")
+                    .keywords(["Portugal"]),
                 SelectOption::new("fra", "Frankfurt"),
             ],
             window,
@@ -69,9 +71,11 @@ impl Render for Preferences {
                     .render(&appearance, "environment", "Ambiente"),
             )
             .child(
-                self.region
-                    .render(&appearance, "region", "Região")
-                    .placeholder("Selecione uma região"),
+                div().w(px(150.)).child(
+                    self.region
+                        .render(&appearance, "region", "Região")
+                        .placeholder("Selecione uma região"),
+                ),
             )
     }
 }
@@ -109,7 +113,7 @@ mod tests {
     #[test]
     fn vendored_base_selects_and_filters_in_every_appearance() {
         let text = gpui::platform::current_platform(true).text_system();
-        let mut app = HeadlessAppContext::with_asset_source(text, Arc::new(gpui::assets::Assets));
+        let mut app = HeadlessAppContext::with_asset_source(text, Arc::new(reddb_design_system_gpui::Assets));
         let (handle, view) = app.update(|cx| {
             let appearance = Appearance::initialize(cx, Scheme::Light);
             open_window(
@@ -142,7 +146,7 @@ mod tests {
                     });
                     window.render_frame(cx);
                     let appearance = view.read(cx).appearance.region(Some(density));
-                    let height = appearance.spacing().row();
+                    let height = appearance.control_height(None);
                     assert_eq!(cx.theme().background, appearance.palette().canvas.gpui());
                     assert_eq!(cx.theme().list_active, appearance.palette().selected.gpui());
                     for id in ["environment", "region"] {
@@ -176,7 +180,14 @@ mod tests {
                     let search = window.find_all_by_role(Role::TextInput);
                     assert_eq!(search.len(), 1);
                     assert_eq!(search[0].focused(), Some(true));
-                    window.input("Lis", cx);
+                    let trigger = window.within("region").find("input").bounds();
+                    let input = search[0].bounds();
+                    assert!(
+                        input.size.width > trigger.size.width,
+                        "popup inherits narrow toolbar width"
+                    );
+                    assert!(input.right() <= window.viewport_size().width);
+                    window.input("portgual", cx);
                 })
                 .unwrap();
                 app.advance_clock(Duration::from_secs(1));
@@ -205,5 +216,34 @@ mod tests {
                 .unwrap();
             }
         }
+        app.update_window(handle, |_, window, cx| {
+            let options = || [
+                SelectOption::new("local", "Local"),
+                SelectOption::new("staging", "Homologação").disabled(true),
+            ];
+            let single = view.read(cx).environment.selection().clone();
+            single.set_value(Some("staging"), window, cx);
+            assert!(single.value(cx).is_none());
+
+            let combo = view.read(cx).region.selection().clone();
+            combo.set_options(options(), window, cx);
+            combo.set_value(Some("local"), window, cx);
+            combo.set_options(options(), window, cx);
+            assert_eq!(combo.value(cx).map(AsRef::as_ref), Some("local"));
+            combo.set_options([SelectOption::new("local", "Local").disabled(true)], window, cx);
+            assert!(combo.value(cx).is_none());
+
+            let appearance = view.read(cx).appearance.clone();
+            let multi = reddb_design_system_gpui::base::SearchSelect::new(
+                &appearance, options(), window, cx,
+            );
+            multi.set_values(
+                &["staging".into(), "local".into(), "missing".into(), "local".into()],
+                window,
+                cx,
+            );
+            assert_eq!(multi.values(cx), vec![SharedString::from("local")]);
+        })
+        .unwrap();
     }
 }

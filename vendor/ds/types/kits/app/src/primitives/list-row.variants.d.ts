@@ -1,4 +1,4 @@
-import { type VariantProps } from "tailwind-variants";
+import { type VariantProps } from "@reddb-io/design-system/base/recipes";
 export declare const listRow: import("tailwind-variants").TVReturnType<{
     size: {
         /** The default: a row you can hit with a thumb. */
@@ -12,7 +12,7 @@ export declare const listRow: import("tailwind-variants").TVReturnType<{
     };
     interactive: {
         readonly true: {
-            readonly root: "cursor-pointer";
+            readonly root: "cursor-pointer transition-none";
         };
         readonly false: {
             readonly root: "";
@@ -48,7 +48,7 @@ export declare const listRow: import("tailwind-variants").TVReturnType<{
     };
     interactive: {
         readonly true: {
-            readonly root: "cursor-pointer";
+            readonly root: "cursor-pointer transition-none";
         };
         readonly false: {
             readonly root: "";
@@ -84,7 +84,7 @@ export declare const listRow: import("tailwind-variants").TVReturnType<{
     };
     interactive: {
         readonly true: {
-            readonly root: "cursor-pointer";
+            readonly root: "cursor-pointer transition-none";
         };
         readonly false: {
             readonly root: "";

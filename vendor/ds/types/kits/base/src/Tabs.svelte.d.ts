@@ -1,7 +1,7 @@
 import type { TabsContract } from "./core/contracts/tabs";
 import { type Snippet } from "svelte";
 interface Props extends TabsContract {
-    /** Called with the newly selected value (ADR 0026's value dialect). */
+    /** Called with the newly selected value. */
     onvaluechange?: (value: string) => void;
     /**
      * Panel content, rendered once per item inside that tab's panel; receives `{ value }`, the

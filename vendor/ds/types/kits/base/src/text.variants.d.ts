@@ -1,38 +1,60 @@
-import { type VariantProps } from "tailwind-variants";
-export declare const text: import("tailwind-variants").TVReturnType<{
+import { type VariantProps } from "./tv";
+export declare const text: import("tailwind-variants").TVReturnType<{} | {
     role: {
-        readonly body: "text-body";
-        readonly label: "text-label";
-        readonly code: "text-code";
-        readonly caption: "text-caption";
+        body: import("tailwind-variants").ClassValue | {};
+        label: import("tailwind-variants").ClassValue | {};
+        code: import("tailwind-variants").ClassValue | {};
+        caption: import("tailwind-variants").ClassValue | {};
     };
     ink: {
-        readonly default: "text-foreground";
-        readonly muted: "text-ink-muted";
+        default: import("tailwind-variants").ClassValue | {};
+        muted: import("tailwind-variants").ClassValue | {};
+    };
+}, undefined, undefined, {
+    role: {
+        body: "text-body";
+        label: "text-label";
+        code: "text-code";
+        caption: "text-caption";
+    };
+    ink: {
+        default: "text-foreground";
+        muted: "text-ink-muted";
+    };
+}, undefined, import("tailwind-variants").TVReturnType<{
+    role: {
+        body: "text-body";
+        label: "text-label";
+        code: "text-code";
+        caption: "text-caption";
+    };
+    ink: {
+        default: "text-foreground";
+        muted: "text-ink-muted";
     };
 }, undefined, "", {
     role: {
-        readonly body: "text-body";
-        readonly label: "text-label";
-        readonly code: "text-code";
-        readonly caption: "text-caption";
+        body: "text-body";
+        label: "text-label";
+        code: "text-code";
+        caption: "text-caption";
     };
     ink: {
-        readonly default: "text-foreground";
-        readonly muted: "text-ink-muted";
+        default: "text-foreground";
+        muted: "text-ink-muted";
     };
 }, undefined, import("tailwind-variants").TVReturnTypeLike<{
     role: {
-        readonly body: "text-body";
-        readonly label: "text-label";
-        readonly code: "text-code";
-        readonly caption: "text-caption";
+        body: "text-body";
+        label: "text-label";
+        code: "text-code";
+        caption: "text-caption";
     };
     ink: {
-        readonly default: "text-foreground";
-        readonly muted: "text-ink-muted";
+        default: "text-foreground";
+        muted: "text-ink-muted";
     };
-}, undefined>>;
+}, undefined>>>;
 export type TextVariants = VariantProps<typeof text>;
 export type TextRole = NonNullable<TextVariants["role"]>;
 export type TextInk = NonNullable<TextVariants["ink"]>;

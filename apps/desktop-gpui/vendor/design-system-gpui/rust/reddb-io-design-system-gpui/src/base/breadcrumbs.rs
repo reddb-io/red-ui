@@ -1,5 +1,5 @@
 use super::{Link, Popover, link::Navigate};
-use crate::{Appearance, TextRole};
+use crate::{Appearance, TextRole, TypeRole as _};
 use gpui_kit::{
     AnyElement, App, ClickEvent, ElementId, InteractiveElement as _, IntoElement,
     ParentElement as _, Pixels, RenderOnce, Role, SharedString, StatefulInteractiveElement as _,
@@ -131,14 +131,14 @@ impl RenderOnce for Breadcrumbs {
             .w_full()
             .min_w_0()
             .font_family(appearance.sans_family())
-            .text_size(appearance.text_size(TextRole::Caption))
+            .type_role(appearance, TextRole::Caption)
             .text_color(appearance.palette().muted.gpui());
 
         if matches!(self.overflow, BreadcrumbOverflow::Collapse) && self.items.len() > 2 {
             let width =
                 window.use_keyed_state((self.id.clone(), "width"), cx, |_, _| None::<Pixels>);
             if let Some(available) = width.read(cx).filter(|available| *available > px(0.)) {
-                let row = appearance.spacing().row();
+                let row = appearance.spatial().control_height_md();
                 let widths = self
                     .items
                     .iter()
@@ -206,7 +206,7 @@ impl RenderOnce for Breadcrumbs {
                             .role(Role::List)
                             .flex()
                             .flex_col()
-                            .gap(appearance.spacing().gap())
+                            .gap(appearance.spatial().gap_md())
                             .children(hidden_items.into_iter().enumerate().map(|(index, item)| {
                                 render_crumb(
                                     &appearance,
@@ -269,7 +269,7 @@ fn render_crumb(
         .whitespace_nowrap()
         .overflow_hidden()
         .text_ellipsis()
-        .text_size(appearance.text_size(TextRole::Caption))
+        .type_role(appearance, TextRole::Caption)
         .child(item.label.clone());
     let row = div().min_w_0().max_w_full();
     if let (false, Some(href), Some(navigate)) = (item.current, item.href, navigate) {

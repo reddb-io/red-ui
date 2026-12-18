@@ -26,12 +26,12 @@ impl Render for Profile {
                 .test_support()
                 .flex()
                 .flex_col()
-                .gap(appearance.spacing().gap())
+                .gap(appearance.spatial().gap_md())
                 .child(
                     div()
                         .flex()
                         .items_center()
-                        .gap(appearance.spacing().gap())
+                        .gap(appearance.spatial().gap_md())
                         .child(Avatar::new(appearance, "avatar", "Ana Costa", "AC"))
                         .child(
                             Avatar::new(appearance, "avatar-lg", "Bruno Reis", "BR")
@@ -194,7 +194,7 @@ mod tests {
     #[test]
     fn synced_content_has_accessible_names_and_scrolls_in_every_appearance() {
         let text = gpui::platform::current_platform(true).text_system();
-        let mut app = HeadlessAppContext::with_asset_source(text, Arc::new(gpui::assets::Assets));
+        let mut app = HeadlessAppContext::with_asset_source(text, Arc::new(reddb_design_system_gpui::Assets));
         let (handle, view) = app.update(|cx| {
             let appearance = Appearance::initialize(cx, Scheme::Light);
             open_window(
@@ -241,7 +241,7 @@ mod tests {
                     );
                     assert_eq!(
                         window.find("avatar").bounds().size.height,
-                        view.read(cx).appearance.spacing().row()
+                        view.read(cx).appearance.spatial().control_height_md()
                     );
                     let large = window.find("avatar-lg").bounds().size.height;
                     assert!(large > window.find("avatar").bounds().size.height);
@@ -255,8 +255,7 @@ mod tests {
                     assert_eq!(sync.label(), Some("Sincronizando"));
                     let expected = match density {
                         Density::Tiny => 12.,
-                        Density::Compact => 14.,
-                        Density::Comfortable => 16.,
+                        Density::Compact | Density::Comfortable => 16.,
                         Density::Spacious => 20.,
                     };
                     assert_eq!(sync.bounds().size, size(px(expected), px(expected)));

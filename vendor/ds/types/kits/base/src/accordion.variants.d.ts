@@ -1,4 +1,4 @@
-import { type VariantProps } from "tailwind-variants";
+import { type VariantProps } from "./tv";
 export interface AccordionItem {
     value: string;
     label: string;
@@ -7,24 +7,24 @@ export interface AccordionItem {
 export declare const accordion: import("tailwind-variants").TVReturnType<{
     [key: string]: {
         [key: string]: import("tailwind-variants").ClassValue | {
-            root?: import("tailwind-variants").ClassValue;
-            content?: import("tailwind-variants").ClassValue;
             label?: import("tailwind-variants").ClassValue;
+            root?: import("tailwind-variants").ClassValue;
             item?: import("tailwind-variants").ClassValue;
             header?: import("tailwind-variants").ClassValue;
             indicator?: import("tailwind-variants").ClassValue;
+            content?: import("tailwind-variants").ClassValue;
             trigger?: import("tailwind-variants").ClassValue;
         };
     };
 } | {
     [x: string]: {
         [x: string]: import("tailwind-variants").ClassValue | {
-            root?: import("tailwind-variants").ClassValue;
-            content?: import("tailwind-variants").ClassValue;
             label?: import("tailwind-variants").ClassValue;
+            root?: import("tailwind-variants").ClassValue;
             item?: import("tailwind-variants").ClassValue;
             header?: import("tailwind-variants").ClassValue;
             indicator?: import("tailwind-variants").ClassValue;
+            content?: import("tailwind-variants").ClassValue;
             trigger?: import("tailwind-variants").ClassValue;
         };
     };
@@ -39,12 +39,12 @@ export declare const accordion: import("tailwind-variants").TVReturnType<{
 }, undefined, {
     [key: string]: {
         [key: string]: import("tailwind-variants").ClassValue | {
-            root?: import("tailwind-variants").ClassValue;
-            content?: import("tailwind-variants").ClassValue;
             label?: import("tailwind-variants").ClassValue;
+            root?: import("tailwind-variants").ClassValue;
             item?: import("tailwind-variants").ClassValue;
             header?: import("tailwind-variants").ClassValue;
             indicator?: import("tailwind-variants").ClassValue;
+            content?: import("tailwind-variants").ClassValue;
             trigger?: import("tailwind-variants").ClassValue;
         };
     };

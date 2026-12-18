@@ -72,9 +72,27 @@
           ]
         },
         {
+          "name": "--reddb-easing-spring",
+          "sources": [
+            "kits/base/src/quiet-control.variants.ts"
+          ]
+        },
+        {
           "name": "--reddb-font-weight-medium",
           "sources": [
             "kits/base/src/pagination.variants.ts",
+            "kits/base/src/quiet-control.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-motion-press-duration",
+          "sources": [
+            "kits/base/src/quiet-control.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-motion-press-scale",
+          "sources": [
             "kits/base/src/quiet-control.variants.ts"
           ]
         },
@@ -233,14 +251,26 @@
               "type": "(page: number) => void"
             },
             {
-              "description": "Visible name of a Previous button before the pages; with `onPageChange` only. Disabled on the first page.",
+              "description": "Visible name of a Previous control before the pages (link with `rel=\"prev\"` or button with `onPageChange`).",
               "name": "previousLabel",
               "required": false,
               "type": "string"
             },
             {
-              "description": "Visible name of a Next button after the pages; with `onPageChange` only. Disabled on the last page.",
+              "description": "Visible name of a Next control after the pages (link with `rel=\"next\"` or button with `onPageChange`).",
               "name": "nextLabel",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "Explicit Previous destination in link mode; defaults to the previous listed page's `href`.",
+              "name": "previousHref",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "Explicit Next destination in link mode; defaults to the next listed page's `href`.",
+              "name": "nextHref",
               "required": false,
               "type": "string"
             },
@@ -314,15 +344,29 @@
       },
       {
         "bindable": false,
-        "description": "Visible name of a Previous button before the pages; with `onpagechange` only. Disabled on the first page.",
+        "description": "Visible name of a Previous control before the pages (link with `rel=\"prev\"` or button with `onpagechange`).",
         "name": "previousLabel",
         "required": false,
         "type": "string"
       },
       {
         "bindable": false,
-        "description": "Visible name of a Next button after the pages; with `onpagechange` only. Disabled on the last page.",
+        "description": "Visible name of a Next control after the pages (link with `rel=\"next\"` or button with `onpagechange`).",
         "name": "nextLabel",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "bindable": false,
+        "description": "Explicit Previous destination in link mode; defaults to the previous listed page's `href`.",
+        "name": "previousHref",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "bindable": false,
+        "description": "Explicit Next destination in link mode; defaults to the next listed page's `href`.",
+        "name": "nextHref",
         "required": false,
         "type": "string"
       },

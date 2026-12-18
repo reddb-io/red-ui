@@ -97,7 +97,7 @@ impl Render for Gallery {
             .flex()
             .items_center()
             .justify_between()
-            .gap(a.spacing().layout_gap())
+            .gap(a.spatial().layout_gap_sm())
             .child(div().w(px(230.)).child(a.field(
                 "gallery-search",
                 &self.search,
@@ -127,8 +127,8 @@ impl Render for Gallery {
             .size_full()
             .flex()
             .flex_col()
-            .gap(a.spacing().layout_gap())
-            .p(a.spacing().section_inset())
+            .gap(a.spatial().layout_gap_sm())
+            .p(a.spatial().layout_gap_md())
             .child(title)
             .child(
                 div()
@@ -150,8 +150,8 @@ impl Render for Gallery {
                 a.panel()
                     .flex_1()
                     .min_h_0()
-                    .gap(a.spacing().gap())
-                    .p(a.spacing().layout_gap())
+                    .gap(a.spatial().gap_md())
+                    .p(a.spatial().layout_gap_sm())
                     .child(controls)
                     .child(
                         Table::new("gallery-table", "Componentes", ["Componente", "API"], rows)
@@ -164,7 +164,7 @@ impl Render for Gallery {
 
 fn main() {
     application()
-        .with_assets(reddb_design_system_gpui::gpui::assets::Assets)
+        .with_assets(reddb_design_system_gpui::Assets)
         .run(|cx| {
             let appearance = Appearance::initialize(cx, Scheme::Light);
             let bounds = Bounds::centered(None, size(px(820.), px(530.)), cx);
@@ -205,7 +205,7 @@ mod tests {
     fn a_second_screen_can_use_the_same_theme_density_and_components() {
         let text_system = gpui_kit::platform::current_platform(true).text_system();
         let mut app =
-            HeadlessAppContext::with_asset_source(text_system, Arc::new(gpui_kit::assets::Assets));
+            HeadlessAppContext::with_asset_source(text_system, Arc::new(reddb_design_system_gpui::Assets));
         let (handle, gallery) = app.update(|cx| {
             let appearance = Appearance::initialize(cx, Scheme::Light);
             gpui_kit::open_window(
@@ -236,10 +236,10 @@ mod tests {
                 for density in Density::ALL {
                     window.click(density.key(), cx);
                     let appearance = &gallery.read(cx).appearance;
-                    let row_height = appearance.region(Some(density)).spacing().row();
+                    let s = appearance.region(Some(density)).spatial();
                     assert_eq!(
                         window.find("column-headings").bounds().size.height,
-                        row_height
+                        s.table_row()
                     );
                     assert_eq!(window.find("gallery-search").bounds(), controls);
                 }
