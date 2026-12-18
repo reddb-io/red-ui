@@ -1,5 +1,15 @@
 # @reddb-io/ui
 
+## 0.8.13
+
+### Patch Changes
+
+- 5cdd1e1: Adopt Design System 2026.12.51. Result tables use the dense table-row token (32 px rows at Compact instead of 42 px), button labels drop to 12 px, the navigation rail narrows, and the workspace and MCP hosts declare `text-scale`. The GPUI pilot moves from Design System 2026.11.41 to the same release.
+- 1d40133: Adopt Design System 2026.12.53. The workspace opens at Tiny density: text drops to 12 px, result rows are 28 px, and the navigation rail is icon-only with 32 px items. The ASK view's executed steps use the Design System Disclosure.
+- Updated dependencies [5cdd1e1]
+- Updated dependencies [1d40133]
+  - @reddb-io/ui-mcp@0.8.13
+
 ## 0.8.12
 
 ### Patch Changes
