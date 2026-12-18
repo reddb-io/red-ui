@@ -1,5 +1,4 @@
-use super::label_size;
-use crate::{Appearance, TextRole};
+use crate::{Appearance, TextRole, TypeRole as _};
 use gpui_kit::{
     AnyElement, App, ElementId, InteractiveElement as _, IntoElement, ParentElement as _,
     RenderOnce, Role, SharedString, StatefulInteractiveElement as _, Styled as _,
@@ -101,7 +100,7 @@ impl RenderOnce for Fieldset {
     fn render(self, _: &mut Window, _: &mut App) -> impl IntoElement {
         let appearance = &self.appearance;
         let palette = appearance.palette();
-        let gap = appearance.spacing().layout_gap();
+        let gap = appearance.spatial().layout_gap_sm();
         let description = match (&self.help, &self.error) {
             (Some(help), Some(error)) => Some(format!("{help}\n{error}").into()),
             (help, error) => help.clone().or_else(|| error.clone()),
@@ -112,7 +111,7 @@ impl RenderOnce for Fieldset {
             description: description.clone(),
         };
         let legend = div()
-            .text_size(label_size(appearance))
+            .type_role(appearance, appearance.label_role())
             .text_color(
                 if self.disabled {
                     palette.muted

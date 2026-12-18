@@ -68,9 +68,27 @@
           ]
         },
         {
+          "name": "--reddb-easing-spring",
+          "sources": [
+            "kits/base/src/quiet-control.variants.ts"
+          ]
+        },
+        {
           "name": "--reddb-font-weight-medium",
           "sources": [
             "kits/app/src/primitives/list-row.variants.ts",
+            "kits/base/src/quiet-control.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-motion-press-duration",
+          "sources": [
+            "kits/base/src/quiet-control.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-motion-press-scale",
+          "sources": [
             "kits/base/src/quiet-control.variants.ts"
           ]
         },

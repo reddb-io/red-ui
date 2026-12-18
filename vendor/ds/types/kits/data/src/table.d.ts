@@ -14,6 +14,77 @@ export interface TableQuery {
     filters: TableFilters;
 }
 export type TableColumnAlign = "start" | "end";
+/** Optional sticky edge pinning during horizontal scroll. */
+export type TableColumnPin = "start" | "end";
+/** Row and column border treatment (`"none"` negative-space lines, `"horizontal"` clean rows, or `"grid"`). */
+export type TableDividers = "none" | "horizontal" | "grid";
+/** Controls when per-row action buttons become visible (`"always"` or `"hover"` reveal). */
+export type TableActionsReveal = "always" | "hover";
+/** Multi-row checkbox selection mode (`"none"` or `"multi"`). */
+export type TableSelectionMode = "none" | "multi";
+/** Placement for the contextual multi-select bulk actions bar (`"inline"` above table or `"floating"` dock at bottom). */
+export type TableBulkBarPosition = "inline" | "floating";
+/** Action item used by table-level `Actions` dropdown and per-row compact `⋯` menus. */
+export interface TableActionItem {
+    readonly id: string;
+    readonly label: string;
+    /** Optional section heading used to visually group items with separators. */
+    readonly section?: string;
+    /** Optional right-aligned keyboard shortcut hint (e.g. `"C"`, `"⌘E"`). */
+    readonly shortcut?: string;
+    /** Semantic tone (`"danger"` renders destructive ink). */
+    readonly tone?: "default" | "danger";
+    /** Optional navigation URL; renders as a semantic anchor menuitem. */
+    readonly href?: string;
+    /** Optional link target when `href` is supplied. */
+    readonly target?: string;
+    /** Prevents activation when true. */
+    readonly disabled?: boolean;
+    /** Callback invoked on activation. */
+    readonly onSelect?: () => void;
+}
+/** One selectable option inside a faceted filter. */
+export interface TableFacetOption {
+    readonly value: string;
+    readonly label: string;
+    /** Optional count badge; calculated from current rows when omitted. */
+    readonly count?: number;
+}
+/** Declarative faceted filter exposed via the compact `+ Filter` popover and removable chips. */
+export interface TableFacet {
+    /** Column key (or custom id when `match` is supplied). */
+    readonly key: string;
+    /** Visible facet title (e.g. `"Status"`, `"Region"`). */
+    readonly label: string;
+    /** Available filter options. */
+    readonly options: readonly TableFacetOption[];
+    /** Custom row predicate; defaults to exact string match on `row[key]`. */
+    readonly match?: (row: TableRow, selectedValues: readonly string[]) => boolean;
+}
+/** Active facet selections keyed by `TableFacet.key`. */
+export type TableFacetSelection = Readonly<Record<string, readonly string[]>>;
+/** Collapsible group bucket produced by `groupTableRows`. */
+export interface TableRowGroup<Row extends TableRow = TableRow> {
+    readonly key: string;
+    readonly label: string;
+    readonly rows: readonly Row[];
+}
+/** Context supplied to caller-owned `expandedRow` and `rowActions` renderers. */
+export interface TableRowRenderContext<Row extends TableRow = TableRow> {
+    readonly row: Row;
+    readonly key: TableRowKey;
+    readonly rowIndex: number;
+    readonly expanded: boolean;
+    readonly selected: boolean;
+    /** Resolved detail-page URL from `rowHref`, when configured. */
+    readonly href?: string;
+}
+/** Context supplied to caller-owned `bulkActions` bar when one or more rows are checked. */
+export interface TableBulkActionsContext<Row extends TableRow = TableRow> {
+    readonly selectedKeys: readonly TableRowKey[];
+    readonly selectedRows: readonly Row[];
+    readonly clear: () => void;
+}
 /** What a caller-owned `cell` snippet receives for one read-only body cell. */
 export interface TableCellContext<Row extends TableRow = TableRow> {
     column: TableColumn<Row>;
@@ -22,6 +93,8 @@ export interface TableCellContext<Row extends TableRow = TableRow> {
     value: unknown;
     /** The column's formatted text for `value`. */
     text: string;
+    /** Resolved detail-page URL from `rowHref`, when configured. */
+    href?: string;
 }
 /** Read-only state supplied to caller-owned Table toolbar actions. */
 export interface TableActionsContext {
@@ -55,6 +128,10 @@ export interface TableColumn<Row extends TableRow = TableRow> {
     filterPlaceholder?: string;
     /** Inline alignment. `end` also sets tabular numerals, for quantities that compare by column. */
     align?: TableColumnAlign;
+    /** Marks this column as the row's primary link target when `rowHref` is provided. */
+    primaryLink?: boolean;
+    /** Pins this column to the start or end edge during horizontal scroll. */
+    pin?: TableColumnPin;
     /** Allow this column to enter edit mode when the Table has editing capability. */
     editable?: boolean;
     /** Caller-owned comparison for values in this column. */
@@ -128,3 +205,11 @@ export declare function stageChange<Value>(changes: readonly TableChange[], next
 export declare function valueWithChanges(value: unknown, changes: readonly TableChange[], rowKey: TableRowKey, columnKey: string): unknown;
 /** Materialize a change-set into new objects, leaving untouched rows referentially intact. */
 export declare function applyChanges<Row extends TableRow>(rows: readonly Row[], changes: readonly TableChange[], rowKey: (row: Row, index: number) => TableRowKey): readonly Row[];
+/** Apply active faceted filters with AND across facets and OR across options of the same facet. */
+export declare function filterByFacets<Row extends TableRow>(rows: readonly Row[], facets: readonly TableFacet[] | undefined, selection: TableFacetSelection | undefined): readonly Row[];
+/** Group rows by a column key while preserving encounter order. */
+export declare function groupTableRows<Row extends TableRow>(rows: readonly Row[], groupBy: string | null | undefined): readonly TableRowGroup<Row>[];
+/** Serialize rows and visible columns to RFC 4180 CSV text. */
+export declare function rowsToCsv<Row extends TableRow>(rows: readonly Row[], columns: readonly TableColumn<Row>[]): string;
+/** Serialize rows and visible columns to a GitHub-flavored Markdown table. */
+export declare function rowsToMarkdown<Row extends TableRow>(rows: readonly Row[], columns: readonly TableColumn<Row>[]): string;

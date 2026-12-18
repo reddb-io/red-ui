@@ -166,6 +166,42 @@
           ]
         },
         {
+          "name": "--reddb-color-series-1",
+          "sources": [
+            "kits/base/src/badge.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-series-2",
+          "sources": [
+            "kits/base/src/badge.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-series-3",
+          "sources": [
+            "kits/base/src/badge.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-series-4",
+          "sources": [
+            "kits/base/src/badge.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-series-5",
+          "sources": [
+            "kits/base/src/badge.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-series-6",
+          "sources": [
+            "kits/base/src/badge.variants.ts"
+          ]
+        },
+        {
           "name": "--reddb-color-state-hover",
           "sources": [
             "kits/base/src/quiet-control.variants.ts"
@@ -191,10 +227,47 @@
           ]
         },
         {
+          "name": "--reddb-composition-indicator-end",
+          "sources": [
+            "kits/base/src/indicator.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-composition-indicator-top",
+          "sources": [
+            "kits/base/src/indicator.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-composition-indicator-x",
+          "sources": [
+            "kits/base/src/indicator.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-composition-indicator-y",
+          "sources": [
+            "kits/base/src/indicator.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-composition-indicator-z",
+          "sources": [
+            "kits/base/src/indicator.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-easing-spring",
+          "sources": [
+            "kits/app/src/primitives/nav-item.variants.ts",
+            "kits/base/src/quiet-control.variants.ts"
+          ]
+        },
+        {
           "name": "--reddb-font-weight-medium",
           "sources": [
             "kits/app/src/primitives/nav-item.variants.ts",
-            "kits/base/src/badge.variants.ts",
+            "kits/base/src/badge.spec-recipe.ts",
             "kits/base/src/quiet-control.variants.ts"
           ]
         },
@@ -208,7 +281,7 @@
           "name": "--reddb-glyph-gap",
           "sources": [
             "kits/app/src/primitives/nav-item.variants.ts",
-            "kits/base/src/badge.variants.ts",
+            "kits/base/src/badge.spec-recipe.ts",
             "kits/base/src/status-indicator.variants.ts"
           ]
         },
@@ -232,6 +305,20 @@
           ]
         },
         {
+          "name": "--reddb-motion-press-duration",
+          "sources": [
+            "kits/app/src/primitives/nav-item.variants.ts",
+            "kits/base/src/quiet-control.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-motion-press-scale",
+          "sources": [
+            "kits/app/src/primitives/nav-item.variants.ts",
+            "kits/base/src/quiet-control.variants.ts"
+          ]
+        },
+        {
           "name": "--reddb-radius-full",
           "sources": [
             "kits/app/src/composites/bottom-navigation.variants.ts",
@@ -242,7 +329,7 @@
           "name": "--reddb-radius-md",
           "sources": [
             "kits/app/src/primitives/nav-item.variants.ts",
-            "kits/base/src/badge.variants.ts"
+            "kits/base/src/badge.spec-recipe.ts"
           ]
         },
         {
@@ -250,6 +337,12 @@
           "sources": [
             "kits/app/src/composites/bottom-navigation.variants.ts",
             "kits/app/src/primitives/nav-item.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-radius-sm",
+          "sources": [
+            "kits/base/src/badge.spec-recipe.ts"
           ]
         },
         {
@@ -261,19 +354,33 @@
         {
           "name": "--reddb-spatial-control-height-md",
           "sources": [
-            "kits/app/src/primitives/nav-item.variants.ts"
+            "kits/app/src/primitives/nav-item.variants.ts",
+            "kits/base/src/badge.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-sm",
+          "sources": [
+            "kits/base/src/badge.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-xs",
+          "sources": [
+            "kits/base/src/badge.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-gap-md",
           "sources": [
-            "kits/base/src/badge.variants.ts"
+            "kits/base/src/badge.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-gap-sm",
           "sources": [
-            "kits/app/src/composites/bottom-navigation.variants.ts"
+            "kits/app/src/composites/bottom-navigation.variants.ts",
+            "kits/base/src/badge.spec-recipe.ts"
           ]
         },
         {
@@ -283,10 +390,23 @@
           ]
         },
         {
+          "name": "--reddb-spatial-inset-md",
+          "sources": [
+            "kits/base/src/badge.spec-recipe.ts"
+          ]
+        },
+        {
           "name": "--reddb-spatial-inset-sm",
           "sources": [
             "kits/app/src/composites/bottom-navigation.variants.ts",
-            "kits/app/src/primitives/nav-item.variants.ts"
+            "kits/app/src/primitives/nav-item.variants.ts",
+            "kits/base/src/badge.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-target-min",
+          "sources": [
+            "kits/app/src/composites/bottom-navigation.variants.ts"
           ]
         },
         {
@@ -317,7 +437,7 @@
           "name": "--reddb-type-caption-font-size",
           "sources": [
             "kits/app/src/composites/bottom-navigation.variants.ts",
-            "kits/base/src/badge.variants.ts",
+            "kits/base/src/badge.spec-recipe.ts",
             "kits/base/src/type-roles.ts"
           ]
         },
@@ -325,27 +445,27 @@
           "name": "--reddb-type-caption-font-weight",
           "sources": [
             "kits/app/src/composites/bottom-navigation.variants.ts",
-            "kits/base/src/badge.variants.ts",
+            "kits/base/src/badge.spec-recipe.ts",
             "kits/base/src/type-roles.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-glyph-gap",
           "sources": [
-            "kits/base/src/badge.variants.ts"
+            "kits/base/src/badge.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-glyph-size",
           "sources": [
-            "kits/base/src/badge.variants.ts"
+            "kits/base/src/badge.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-letter-spacing",
           "sources": [
             "kits/app/src/composites/bottom-navigation.variants.ts",
-            "kits/base/src/badge.variants.ts",
+            "kits/base/src/badge.spec-recipe.ts",
             "kits/base/src/type-roles.ts"
           ]
         },
@@ -353,7 +473,7 @@
           "name": "--reddb-type-caption-line-height",
           "sources": [
             "kits/app/src/composites/bottom-navigation.variants.ts",
-            "kits/base/src/badge.variants.ts",
+            "kits/base/src/badge.spec-recipe.ts",
             "kits/base/src/type-roles.ts"
           ]
         },
@@ -408,12 +528,14 @@
         {
           "name": "--reddb-type-label-font-size",
           "sources": [
+            "kits/base/src/badge.spec-recipe.ts",
             "kits/base/src/status-indicator.variants.ts"
           ]
         },
         {
           "name": "--reddb-type-label-font-weight",
           "sources": [
+            "kits/base/src/badge.spec-recipe.ts",
             "kits/base/src/status-indicator.variants.ts"
           ]
         },
@@ -421,6 +543,7 @@
           "name": "--reddb-type-label-glyph-gap",
           "sources": [
             "kits/app/src/primitives/nav-item.variants.ts",
+            "kits/base/src/badge.spec-recipe.ts",
             "kits/base/src/status-indicator.variants.ts"
           ]
         },
@@ -428,18 +551,21 @@
           "name": "--reddb-type-label-glyph-size",
           "sources": [
             "kits/app/src/primitives/nav-item.variants.ts",
+            "kits/base/src/badge.spec-recipe.ts",
             "kits/base/src/status-indicator.variants.ts"
           ]
         },
         {
           "name": "--reddb-type-label-letter-spacing",
           "sources": [
+            "kits/base/src/badge.spec-recipe.ts",
             "kits/base/src/status-indicator.variants.ts"
           ]
         },
         {
           "name": "--reddb-type-label-line-height",
           "sources": [
+            "kits/base/src/badge.spec-recipe.ts",
             "kits/base/src/status-indicator.variants.ts"
           ]
         }
@@ -471,7 +597,7 @@
           "source": "kits/app/src/composites/navigation.behavior.ts"
         },
         {
-          "declaration": "/** A primary destination. Without href, activation opens its contextual menu. */\nexport interface PrimaryNavigationItem extends NavigationMarkers {\n  /** Stable section identity; distinct from whether its menu is open. */\n  id: string;\n  /** Visible label on the mobile bar and accessible desktop name. */\n  label: string;\n  /** Native link destination. Omit for a section with a contextual sidebar. */\n  href?: string;\n  /** Decorative glyph rendered through Base Icon. */\n  icon?: IconGlyph;\n  /** Optional initials when there is no glyph. */\n  fallback?: string;\n  /** Unavailable entries retain their place and cannot be activated. */\n  disabled?: boolean;\n  /** Optional action when activated; routing and currentId remain application-owned. */\n  onselect?: () => void;\n}",
+          "declaration": "/** A primary destination. Without href, or with `menu`, it owns a contextual menu. */\nexport interface PrimaryNavigationItem extends NavigationMarkers {\n  /** Stable section identity; distinct from whether its menu is open. */\n  id: string;\n  /** Visible label on the mobile bar and accessible desktop name. */\n  label: string;\n  /** Native link destination. Omit for a section that only opens a contextual sidebar. */\n  href?: string;\n  /** Pair a link with a contextual sidebar: it opens with the page, and choosing the current area again folds it away. */\n  menu?: boolean;\n  /** Decorative glyph rendered through Base Icon. */\n  icon?: IconGlyph;\n  /** Optional initials when there is no glyph. */\n  fallback?: string;\n  /** Unavailable entries retain their place and cannot be activated. */\n  disabled?: boolean;\n  /** Optional action when activated; routing and currentId remain application-owned. */\n  onselect?: () => void;\n}",
           "name": "PrimaryNavigationItem",
           "source": "kits/app/src/composites/navigation.behavior.ts"
         },
@@ -510,9 +636,9 @@
               "type": "readonly BottomNavigationItem[]"
             },
             {
-              "description": "The `id` of the item for the current page. It must match exactly one entry in `items`, or the component throws.",
+              "description": "The `id` of the item for the current page. When given, it must match exactly one entry in `items`, or the component throws. Omit it on a page that is none of these destinations.",
               "name": "currentId",
-              "required": true,
+              "required": false,
               "type": "string"
             },
             {
@@ -565,9 +691,9 @@
       },
       {
         "bindable": false,
-        "description": "The `id` of the item for the current page. It must match exactly one entry in `items`, or the component throws.",
+        "description": "The `id` of the item for the current page. When given, it must match exactly one entry in `items`, or the component throws. Omit it on a page that is none of these destinations.",
         "name": "currentId",
-        "required": true,
+        "required": false,
         "type": "string"
       },
       {

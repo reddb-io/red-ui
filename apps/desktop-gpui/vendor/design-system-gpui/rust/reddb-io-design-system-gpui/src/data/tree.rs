@@ -290,7 +290,7 @@ impl Render for TreeView {
             .when(rows == 0, |tree| {
                 tree.child(
                     a.text(TextRole::Caption)
-                        .p(a.spacing().cell_inset())
+                        .p(a.spatial().inset_md())
                         .child(self.empty_label.clone()),
                 )
             })
@@ -301,7 +301,7 @@ impl Render for TreeView {
                         rows,
                         cx.processor(move |view, range: std::ops::Range<usize>, _, cx| {
                             let a = &view.appearance;
-                            let gap = a.spacing().gap();
+                            let gap = a.spatial().gap_md();
                             let p = a.palette();
                             range
                                 .map(|index| {
@@ -331,13 +331,13 @@ impl Render for TreeView {
                                         .hover(|style| style.bg(p.hover.gpui()))
                                         .cursor_pointer()
                                         .overflow_hidden()
-                                        .h(a.spacing().row())
+                                        .h(a.spatial().control_height_md())
                                         .w_full()
                                         .flex()
                                         .items_center()
                                         .gap(gap)
-                                        .pl(a.spacing().cell_inset() + gap * row.level as f32 * 2.)
-                                        .pr(a.spacing().cell_inset())
+                                        .pl(a.spatial().inset_md() + gap * row.level as f32 * 2.)
+                                        .pr(a.spatial().inset_md())
                                         .child(div().w(gap * 2.).flex_none().child(
                                             match expanded {
                                                 Some(true) => "▾",

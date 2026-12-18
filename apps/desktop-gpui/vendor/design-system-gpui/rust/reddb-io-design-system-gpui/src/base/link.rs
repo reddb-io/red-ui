@@ -1,7 +1,7 @@
 use super::overlays::overlay;
-use crate::{Appearance, TextRole};
+use crate::{Appearance, TextRole, TypeRole as _};
 use gpui_kit::{
-    Anchor, AnyElement, App, BoxShadow, ClickEvent, ElementId, FocusHandle,
+    Anchor, AnyElement, App, ClickEvent, ElementId, FocusHandle,
     InteractiveElement as _, IntoElement, KeyboardButton, ParentElement as _, RenderOnce, Role,
     SharedString, StatefulInteractiveElement as _, Styled as _, Subscription, TestSupportExt as _,
     UnderlineStyle, Window,
@@ -76,11 +76,11 @@ impl Link {
             .role(Role::Link)
             .accessibility_label(self.label.clone())
             .disabled(self.disabled)
-            .min_h(appearance.spacing().row())
-            .min_w(appearance.spacing().row())
+            .min_h(appearance.spatial().control_height_md())
+            .min_w(appearance.spatial().control_height_md())
             .rounded(appearance.radius())
             .font_family(appearance.sans_family())
-            .text_size(appearance.text_size(role))
+            .type_role(appearance, role)
             .text_color(if caption { palette.muted.gpui() } else { ink })
             .when(caption, |link| link.max_w_full())
             .underline()
@@ -101,9 +101,7 @@ impl Link {
                         if caption {
                             style.text_style().color = Some(ink);
                         }
-                        style.shadow(vec![
-                            BoxShadow::new(px(0.), px(0.), focus).spread_radius(px(2.)),
-                        ])
+                        super::motion::focus_ring(style, focus)
                     })
             })
             .on_click(move |event, window, cx| {
@@ -205,7 +203,7 @@ impl RenderOnce for LinkPreview {
                 _escape: escape,
             }
         });
-        let appearance = self.link.appearance.clone();
+        let appearance = self.link.appearance.for_app(cx);
         let panel_id = (self.id.clone(), "panel");
         let surface_id = (self.id.clone(), "surface");
         let preview = state.read(cx);
@@ -230,10 +228,11 @@ impl RenderOnce for LinkPreview {
                 })
                 .trigger(trigger)
                 .content(move |_, window, cx| {
-                    let inset = appearance.spacing().cell_inset();
-                    let margin = appearance.spacing().gap();
+                    let inset = appearance.spatial().inset_md();
+                    let margin = appearance.spatial().gap_md();
                     let viewport = window.viewport_size();
-                    div().id(surface_id).child(
+                    let pop_id: ElementId = (panel_id.0.clone(), "panel-pop").into();
+                    div().id(surface_id).child(super::motion::surface_pop(
                         overlay(&appearance, cx)
                             .id(panel_id)
                             .test_support()
@@ -245,7 +244,9 @@ impl RenderOnce for LinkPreview {
                             .rounded(appearance.panel_radius())
                             .overflow_y_scroll()
                             .child(self.content),
-                    )
+                        pop_id,
+                        &appearance,
+                    ))
                 })
                 .into_any_element()
         };

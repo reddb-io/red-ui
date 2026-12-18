@@ -1,13 +1,16 @@
-import type { Snippet } from "svelte";
+import { type Snippet } from "svelte";
 import type { HTMLAnchorAttributes, HTMLButtonAttributes } from "svelte/elements";
 import { type ButtonSize, type ButtonTone, type ButtonVariant } from "./button.variants";
+import type { BuiltinIconName } from "./core/icon";
 interface Common {
     /** Emphasis. Defaults to `secondary`; choose `primary` for the leading action. */
     variant?: ButtonVariant;
-    /** What the action means: the shared tone vocabulary (ADR 0026). Defaults to `neutral`. */
+    /** What the action means: the shared tone vocabulary. Defaults to `neutral`. */
     tone?: ButtonTone;
-    /** Control height and padding. Defaults to `md`. */
+    /** Control height and padding. Inherits enclosing Card/Toolbar size (`sm`), or defaults to `md`. */
     size?: ButtonSize;
+    /** Optional built-in leading icon rendered at the label's glyph scale (hidden while `loading`). */
+    icon?: BuiltinIconName;
     /** Waiting state: keep the label, show a spinner, and become inert. */
     loading?: boolean;
     /** Full width, for a control that should fill its column. */

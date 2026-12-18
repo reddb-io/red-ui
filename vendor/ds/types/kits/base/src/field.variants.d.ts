@@ -1,4 +1,4 @@
-import { type VariantProps } from "tailwind-variants";
+import { type VariantProps } from "./tv";
 export { FIELD_LAYOUTS, type FieldLayout, type FieldControlProps } from "./core/field";
 export declare const field: import("tailwind-variants").TVReturnType<{
     layout: {

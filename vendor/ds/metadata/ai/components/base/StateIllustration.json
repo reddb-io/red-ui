@@ -9,9 +9,9 @@
     "base/EmptyState",
     "base/Button",
     "base/Alert",
+    "base/Celebration",
     "base/ContentState",
-    "base/LoadingIndicator",
-    "base/Notification"
+    "base/LoadingIndicator"
   ],
   "contract": {
     "category": "Feedback",

@@ -1,4 +1,4 @@
-// red-ui's light/dark choice is the DS Color Scheme axis (DS ADR 0008):
+// red-ui's light/dark choice is the DS Color Scheme axis:
 // `data-color-scheme` carries it, while `data-theme` names the DS Theme
 // direction, which for red-ui is always "application".
 import type { KeyValueStorage } from "./connection-history";

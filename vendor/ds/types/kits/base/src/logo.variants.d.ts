@@ -1,8 +1,8 @@
-import { type VariantProps } from "tailwind-variants";
+import { type VariantProps } from "./tv";
 export declare const logo: import("tailwind-variants").TVReturnType<{
     interactive: {
         /**
-         * The `href` form. The ink focus outline (ADR 0023) is drawn on this
+         * The `href` form. The ink focus outline is drawn on this
          * element — the box that already INCLUDES the clearspace — so it falls
          * outside the clearspace by construction; its 2px offset only moves it
          * further out.
@@ -14,7 +14,7 @@ export declare const logo: import("tailwind-variants").TVReturnType<{
 }, undefined, string, {
     interactive: {
         /**
-         * The `href` form. The ink focus outline (ADR 0023) is drawn on this
+         * The `href` form. The ink focus outline is drawn on this
          * element — the box that already INCLUDES the clearspace — so it falls
          * outside the clearspace by construction; its 2px offset only moves it
          * further out.
@@ -26,7 +26,7 @@ export declare const logo: import("tailwind-variants").TVReturnType<{
 }, undefined, import("tailwind-variants").TVReturnTypeLike<{
     interactive: {
         /**
-         * The `href` form. The ink focus outline (ADR 0023) is drawn on this
+         * The `href` form. The ink focus outline is drawn on this
          * element — the box that already INCLUDES the clearspace — so it falls
          * outside the clearspace by construction; its 2px offset only moves it
          * further out.

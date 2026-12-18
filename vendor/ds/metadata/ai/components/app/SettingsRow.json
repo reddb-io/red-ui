@@ -5,9 +5,10 @@
   "related": [
     "app/CategoryFilter",
     "app/CheckoutForm",
+    "app/ConfigPicker",
     "app/Filter",
-    "app/PromptComposer",
-    "app/ShoppingCart"
+    "app/FilterPanel",
+    "app/PromptComposer"
   ],
   "contract": {
     "category": "Data input",
@@ -36,12 +37,6 @@
         },
         {
           "name": "--reddb-color-muted",
-          "sources": [
-            "kits/app/src/composites/settings-row.variants.ts"
-          ]
-        },
-        {
-          "name": "--reddb-font-family-mono",
           "sources": [
             "kits/app/src/composites/settings-row.variants.ts"
           ]

@@ -7,11 +7,11 @@
   ],
   "related": [
     "base/Alert",
+    "base/Celebration",
     "base/ContentState",
     "base/EmptyState",
     "base/LoadingIndicator",
-    "base/Notification",
-    "base/RadialProgress"
+    "base/Notification"
   ],
   "contract": {
     "category": "Feedback",
@@ -66,6 +66,13 @@
         },
         {
           "name": "--reddb-font-weight-regular",
+          "sources": [
+            "kits/base/src/meter.variants.ts",
+            "kits/base/src/progress.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-motion-slide-duration",
           "sources": [
             "kits/base/src/meter.variants.ts",
             "kits/base/src/progress.variants.ts"
@@ -369,7 +376,7 @@
       {
         "bindable": false,
         "default": "\"neutral\"",
-        "description": "What the progress means: the shared tone vocabulary (ADR 0026). Defaults to `neutral` (ink).",
+        "description": "What the progress means: the shared tone vocabulary. Defaults to `neutral` (ink).",
         "name": "tone",
         "required": false,
         "type": "Tone",

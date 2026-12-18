@@ -65,7 +65,7 @@ impl Render for Schedule {
                 .size_full()
                 .flex()
                 .items_start()
-                .gap(appearance.spacing().layout_gap())
+                .gap(appearance.spatial().layout_gap_sm())
                 .child(
                     Calendar::new(appearance, "single", "Data de início")
                         .options(options().disable_dates(|day| day == date(11, 18)))
@@ -175,7 +175,7 @@ mod tests {
     #[test]
     fn synced_calendars_support_keyboard_range_and_picker_in_every_appearance() {
         let text = gpui::platform::current_platform(true).text_system();
-        let mut app = HeadlessAppContext::with_asset_source(text, Arc::new(gpui::assets::Assets));
+        let mut app = HeadlessAppContext::with_asset_source(text, Arc::new(reddb_design_system_gpui::Assets));
         let (handle, view) = app.update(|cx| {
             let appearance = Appearance::initialize(cx, Scheme::Light);
             open_window(
@@ -209,7 +209,7 @@ mod tests {
                     if window.find(control("range", "month")).label() == Some("dezembro de 2026") {
                         window.click(control("range", "previous"), cx);
                     }
-                    let row = view.read(cx).appearance.spacing().row();
+                    let row = view.read(cx).appearance.spatial().control_height_md();
                     let accent = view.read(cx).appearance.palette().primary.gpui();
                     let mut agent = Automation::new(window, "schedule").allow_clicks([
                         control("single", "2026-11-18"),
@@ -265,6 +265,22 @@ mod tests {
                             start: Some(date(11, 27)),
                             end: None
                         }
+                    );
+                    window.hover(control("range", "2026-11-24"), cx);
+                    window.render_frame(cx);
+                    assert_eq!(view.read(cx).range.end, None);
+                    assert_eq!(
+                        window.find(control("range", "2026-11-25")).selected(),
+                        Some(false)
+                    );
+                    let hover = view.read(cx).appearance.palette().hover.gpui();
+                    assert!(
+                        window
+                            .painted_quads()
+                            .iter()
+                            .filter(|quad| quad.background.as_solid() == Some(hover))
+                            .count()
+                            >= 2
                     );
                     window.click(control("range", "next"), cx);
                     window.click(control("range", "2026-12-02"), cx);

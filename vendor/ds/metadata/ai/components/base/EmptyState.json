@@ -9,9 +9,9 @@
     "base/StateIllustration",
     "base/Button",
     "base/Alert",
+    "base/Celebration",
     "base/ContentState",
-    "base/LoadingIndicator",
-    "base/Notification"
+    "base/LoadingIndicator"
   ],
   "contract": {
     "category": "Feedback",
@@ -33,12 +33,6 @@
         },
         {
           "name": "--reddb-color-muted",
-          "sources": [
-            "kits/base/src/empty-state.variants.ts"
-          ]
-        },
-        {
-          "name": "--reddb-font-family-mono",
           "sources": [
             "kits/base/src/empty-state.variants.ts"
           ]

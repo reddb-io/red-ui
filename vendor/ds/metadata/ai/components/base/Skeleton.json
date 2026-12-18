@@ -7,11 +7,11 @@
   ],
   "related": [
     "base/Alert",
+    "base/Celebration",
     "base/ContentState",
     "base/EmptyState",
     "base/LoadingIndicator",
-    "base/Notification",
-    "base/Progress"
+    "base/Notification"
   ],
   "contract": {
     "category": "Feedback",

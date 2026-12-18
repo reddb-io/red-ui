@@ -31,7 +31,7 @@ export interface Mark {
      * How much of that height the SYMBOL — the red glyph — occupies.
      *
      * The symbol is the same drawing in every layout, which is what makes it the
-     * thing to measure: clearspace is 25% of symbol height (ADR 0004), and one
+     * thing to measure: clearspace is 25% of symbol height, and one
      * minimum on the symbol gives every lockup a minimum without several numbers
      * anyone has to keep in step. In the horizontal, icon and symbol Marks the
      * symbol spans the full height; in the stacked one it sits above the

@@ -1,7 +1,7 @@
-use super::{label_size, roving::RovingFocus};
-use crate::{Appearance, IconName, TextRole};
+use super::roving::RovingFocus;
+use crate::{Appearance, IconName, TextRole, TypeRole as _};
 use gpui_kit::{
-    App, AppContext as _, BoxShadow, ElementId, Entity, FontWeight, InteractiveElement as _,
+    App, AppContext as _, ElementId, Entity, FontWeight, InteractiveElement as _,
     IntoElement, KeyDownEvent, ParentElement as _, RenderOnce, Role, SharedString,
     StatefulInteractiveElement as _, Styled, TestSupportExt as _, Window,
     base::{
@@ -272,6 +272,14 @@ impl RangeCalendar {
         }
     }
 
+    /// Lets the seven columns divide the available width of the host panel.
+    pub(crate) fn in_period_picker(mut self, two_months: bool) -> Self {
+        self.grid.frame = false;
+        self.grid.two_months = two_months;
+        self.grid.full_width = true;
+        self
+    }
+
     /// Supplies a controlled range, including an incomplete selection.
     pub fn value(mut self, value: DateRange) -> Self {
         self.grid.controlled = Some(value.into_kit());
@@ -311,12 +319,15 @@ struct CalendarGrid {
     controlled: Option<KitDate>,
     on_change: Option<Change<KitDate>>,
     frame: bool,
+    full_width: bool,
+    two_months: bool,
     prevent_deselect: bool,
 }
 
 struct CalendarMemory {
     calendar: Entity<KitState>,
     cursor: Option<Date>,
+    preview: Option<Date>,
     focus: RovingFocus<Date>,
 }
 
@@ -331,6 +342,8 @@ impl CalendarGrid {
             controlled: None,
             on_change: None,
             frame: true,
+            full_width: false,
+            two_months: false,
             prevent_deselect: false,
         }
     }
@@ -352,6 +365,7 @@ impl CalendarGrid {
             CalendarMemory {
                 calendar,
                 cursor: None,
+                preview: None,
                 focus: RovingFocus::default(),
             }
         });
@@ -371,16 +385,35 @@ impl CalendarGrid {
         let month = displayed_month(model);
         let today = model.today();
         let value = model.date();
-        let start = i64::from(month.weekday().since(options.first_weekday));
-        let days: Vec<_> = (0..42)
-            .map(|day| month.checked_add(Span::new().days(day - start)).ok())
+        let pending = matches!(value, KitDate::Range(Some(_), None));
+        let candidate = memory.read(cx).preview.filter(|_| pending);
+        let preview = value
+            .start()
+            .zip(candidate)
+            .map(|(first, last)| DateRange::between(first, last).into_kit());
+        let second = month
+            .checked_add(Span::new().months(1))
+            .ok()
+            .filter(|date| self.two_months && options.admits_month(*date));
+        let pages: Vec<_> = std::iter::once(month)
+            .chain(second)
+            .map(|month| {
+                let start = i64::from(month.weekday().since(options.first_weekday));
+                let days: Vec<_> = (0..42)
+                    .map(|day| month.checked_add(Span::new().days(day - start)).ok())
+                    .collect();
+                (month, days)
+            })
             .collect();
-        let enabled: Vec<_> = days
+        let enabled = pages
             .iter()
-            .flatten()
-            .copied()
-            .filter(|date| date.month() == month.month() && options.allows(*date))
-            .collect();
+            .flat_map(|(month, days)| {
+                days.iter()
+                    .flatten()
+                    .copied()
+                    .filter(|date| date.month() == month.month() && options.allows(*date))
+            })
+            .collect::<Vec<_>>();
         let preferred = memory
             .read(cx)
             .cursor
@@ -390,10 +423,9 @@ impl CalendarGrid {
         let focus = memory.read(cx).focus.prepare(enabled, preferred, cx);
 
         let appearance = &self.appearance;
-        let side = appearance.spacing().row();
-        let inset = appearance.spacing().cell_inset();
+        let side = appearance.spatial().control_height_md();
+        let inset = appearance.spatial().inset_md();
         let palette = appearance.palette();
-        let role_label = (options.labels.month_label)(month);
         let previous = month
             .checked_add(Span::new().months(-1))
             .ok()
@@ -403,175 +435,279 @@ impl CalendarGrid {
             .ok()
             .filter(|date| options.admits_month(*date));
         let rtl = LayoutDirection::global(cx).is_rtl();
-        let header = div()
-            .flex_row_dir(cx)
-            .items_center()
-            .justify_between()
-            .gap(appearance.spacing().gap())
-            .child(self.navigation(
-                "previous",
-                options.labels.previous_month,
-                previous,
-                !rtl,
-                &memory,
-            ))
-            .child(
-                div()
-                    .id((self.id.clone(), "month"))
-                    .test_support()
-                    .role(Role::Status)
-                    .aria_label(role_label.clone())
-                    .font_weight(FontWeight::MEDIUM)
-                    .child(role_label.clone()),
-            )
-            .child(self.navigation("next", options.labels.next_month, next, rtl, &memory));
-        let headings = div()
-            .id("weekdays")
-            .role(Role::Row)
-            .flex_row_dir(cx)
-            .children((0..7).map(|index| {
-                let index = (options.first_weekday.to_sunday_zero_offset() as usize + index) % 7;
-                appearance
-                    .text(TextRole::Caption)
-                    .id(index)
-                    .role(Role::ColumnHeader)
-                    .min_w_0()
-                    .flex_1()
-                    .h(side)
-                    .flex()
-                    .items_center()
-                    .justify_center()
-                    .text_color(palette.muted.gpui())
-                    .child(options.labels.weekdays[index])
-            }));
-        let weeks: Vec<_> = days
-            .chunks(7)
+        // Keep the browsing height stable while giving the space to actual dates.
+        let week_count = if self.frame {
+            6
+        } else {
+            pages
+                .iter()
+                .filter_map(|(month, days)| {
+                    days.iter()
+                        .rposition(|date| date.is_some_and(|date| date.month() == month.month()))
+                        .map(|last| last / 7 + 1)
+                })
+                .max()
+                .unwrap_or(6)
+        };
+        let week_height = side * 6. / week_count as f32;
+        let month_views = pages
+            .iter()
             .enumerate()
-            .map(|(row, week)| {
-                div()
-                    .id(("week", row))
+            .map(|(index, (month, days))| {
+                let role_label = (options.labels.month_label)(*month);
+                let header = div()
+                    .flex_row_dir(cx)
+                    .items_center()
+                    .justify_between()
+                    .gap(appearance.spatial().gap_md())
+                    .child(if index == 0 {
+                        self.navigation(
+                            "previous",
+                            options.labels.previous_month,
+                            previous,
+                            !rtl,
+                            &memory,
+                        )
+                        .into_any_element()
+                    } else {
+                        div().size(side).into_any_element()
+                    })
+                    .child(
+                        div()
+                            .id((
+                                self.id.clone(),
+                                if index == 0 { "month" } else { "next-month" },
+                            ))
+                            .test_support()
+                            .role(Role::Status)
+                            .aria_label(role_label.clone())
+                            .type_role(appearance, appearance.label_role())
+                            .child(role_label.clone()),
+                    )
+                    .child(if index + 1 == pages.len() {
+                        self.navigation("next", options.labels.next_month, next, rtl, &memory)
+                            .into_any_element()
+                    } else {
+                        div().size(side).into_any_element()
+                    });
+                let headings = div()
+                    .id("weekdays")
                     .role(Role::Row)
                     .flex_row_dir(cx)
-                    .children(week.iter().enumerate().map(|(column, date)| {
-                        let cell = div()
-                            .id(column)
-                            .role(Role::GridCell)
-                            .flex()
-                            .flex_1()
+                    .children((0..7).map(|index| {
+                        let index =
+                            (options.first_weekday.to_sunday_zero_offset() as usize + index) % 7;
+                        appearance
+                            .text(TextRole::Caption)
+                            .id(index)
+                            .role(Role::ColumnHeader)
                             .min_w_0()
-                            .h(side);
-                        let Some(date) = *date else {
-                            return cell.into_any_element();
-                        };
-                        let outside = date.month() != month.month();
-                        let disabled = outside || !options.allows(date);
-                        let selected = value.is_active(&date);
-                        let in_range = value.is_in_range(&date);
-                        let ink = if selected {
-                            palette.on_primary.gpui()
-                        } else if disabled {
-                            palette.muted.gpui()
-                        } else {
-                            palette.ink.gpui()
-                        };
-                        let focus_color = appearance.workspace_colors().focus.gpui();
-                        let button = Button::new((self.id.clone(), date.to_string()))
-                            .accessibility_label((options.labels.day_label)(date))
-                            .aria_selected(selected || in_range)
-                            .disabled(disabled)
-                            .when_some(focus.target(date), |button, (handle, stop)| {
-                                button.track_focus(handle).tab_stop(stop)
-                            })
-                            .when(!disabled, |button| {
-                                let memory = memory.clone();
-                                let change = self.on_change.clone();
-                                button
-                                    .cursor_pointer()
-                                    .when(!selected, |button| {
-                                        button.hover(|style| style.bg(palette.hover.gpui()))
+                            .flex_1()
+                            .h(side)
+                            .flex()
+                            .items_center()
+                            .justify_center()
+                            .text_color(palette.muted.gpui())
+                            .child(options.labels.weekdays[index])
+                    }));
+                let weeks: Vec<_> = days
+                    .chunks(7)
+                    .take(week_count)
+                    .enumerate()
+                    .map(|(row, week)| {
+                        let row_start = (week_height * row as f32).round();
+                        let row_end = (week_height * (row + 1) as f32).round();
+                        let row_height = row_end - row_start;
+                        div()
+                            .id(("week", row))
+                            .role(Role::Row)
+                            .flex_row_dir(cx)
+                            .children(week.iter().enumerate().map(|(column, date)| {
+                                let cell = div()
+                                    .id(column)
+                                    .role(Role::GridCell)
+                                    .flex()
+                                    .flex_1()
+                                    .min_w_0()
+                                    .h(row_height);
+                                let Some(date) = *date else {
+                                    return cell.into_any_element();
+                                };
+                                let outside = date.month() != month.month();
+                                if outside && !self.frame {
+                                    return cell.into_any_element();
+                                }
+                                let disabled = outside || !options.allows(date);
+                                let selected = value.is_active(&date);
+                                let in_range = value.is_in_range(&date);
+                                let ink = if selected {
+                                    palette.on_primary.gpui()
+                                } else if disabled {
+                                    palette.muted.gpui()
+                                } else {
+                                    palette.ink.gpui()
+                                };
+                                let focus_color = appearance.workspace_colors().focus.gpui();
+                                let button = Button::new((self.id.clone(), date.to_string()))
+                                    .accessibility_label((options.labels.day_label)(date))
+                                    .aria_selected(selected || in_range)
+                                    .disabled(disabled)
+                                    .when_some(focus.target(date), |button, (handle, stop)| {
+                                        button.track_focus(handle).tab_stop(stop)
                                     })
-                                    .focus_visible(move |style| {
-                                        style.shadow(vec![
-                                            BoxShadow::new(px(0.), px(0.), focus_color)
-                                                .spread_radius(px(2.)),
-                                        ])
+                                    .when(!disabled, |button| {
+                                        let memory = memory.clone();
+                                        let change = self.on_change.clone();
+                                        button
+                                            .cursor_pointer()
+                                            .when(!selected, |button| {
+                                                button.hover(|style| style.bg(palette.hover.gpui()))
+                                            })
+                                            .focus_visible(move |style| super::motion::focus_ring(style, focus_color))
+                                            .on_click({
+                                                let prevent_deselect = self.prevent_deselect;
+                                                move |_, window, cx| {
+                                                    activate(
+                                                        &memory,
+                                                        date,
+                                                        prevent_deselect,
+                                                        &change,
+                                                        window,
+                                                        cx,
+                                                    )
+                                                }
+                                            })
                                     })
-                                    .on_click({
-                                        let prevent_deselect = self.prevent_deselect;
-                                        move |_, window, cx| {
-                                            activate(
-                                                &memory,
-                                                date,
-                                                prevent_deselect,
-                                                &change,
-                                                window,
-                                                cx,
-                                            )
+                                    .relative()
+                                    .flex_1()
+                                    .min_w_0()
+                                    .h(row_height)
+                                    .rounded(appearance.radius())
+                                    .text_color(ink)
+                                    .when(in_range && !selected, |button| {
+                                        button
+                                            .bg(if self.frame {
+                                                palette.selected.gpui()
+                                            } else {
+                                                palette.primary.gpui().opacity(0.25)
+                                            })
+                                            .rounded(px(0.))
+                                    })
+                                    .when(
+                                        in_range
+                                            && value.start() == Some(date)
+                                            && value.end() != Some(date),
+                                        |button| button.rounded_e(px(0.), cx),
+                                    )
+                                    .when(
+                                        in_range
+                                            && value.end() == Some(date)
+                                            && value.start() != Some(date),
+                                        |button| button.rounded_s(px(0.), cx),
+                                    )
+                                    .when(
+                                        !selected
+                                            && preview
+                                                .is_some_and(|range| range.is_in_range(&date)),
+                                        |button| {
+                                            button
+                                                .bg(if self.frame {
+                                                    palette.hover.gpui()
+                                                } else {
+                                                    palette.primary.gpui().opacity(0.14)
+                                                })
+                                                .rounded(px(0.))
+                                        },
+                                    )
+                                    .when(!selected && candidate == Some(date), |button| {
+                                        button
+                                            .border_1()
+                                            .border_color(appearance.workspace_colors().edge.gpui())
+                                            .rounded(appearance.radius())
+                                    })
+                                    .when(selected, |button| {
+                                        button.bg(palette.primary.gpui()).font_weight(
+                                            if matches!(value, KitDate::Range(..)) {
+                                                FontWeight::BOLD
+                                            } else {
+                                                FontWeight::MEDIUM
+                                            },
+                                        )
+                                    })
+                                    .when(outside, |button| button.opacity(0.5))
+                                    .child(date.day().to_string())
+                                    .when(today == date, |button| {
+                                        let dot = appearance.spatial().gap_md() / 2.;
+                                        button.child(
+                                            div()
+                                                .absolute()
+                                                .bottom(dot)
+                                                .left(gpui_kit::relative(0.5))
+                                                .ml(-dot / 2.)
+                                                .size(dot)
+                                                .rounded_full()
+                                                .bg(ink),
+                                        )
+                                    });
+                                cell.when(pending && !disabled, |cell| {
+                                    let memory = memory.clone();
+                                    cell.on_hover(move |over, _, cx| {
+                                        let current = memory.read(cx).preview;
+                                        if (*over && current != Some(date))
+                                            || (!over && current == Some(date))
+                                        {
+                                            memory.update(cx, |memory, cx| {
+                                                memory.preview = over.then_some(date);
+                                                cx.notify();
+                                            });
                                         }
                                     })
-                            })
-                            .relative()
-                            .flex_1()
-                            .min_w_0()
-                            .h(side)
-                            .rounded(appearance.radius())
-                            .text_color(ink)
-                            .when(in_range && !selected, |button| {
-                                button
-                                    .bg(palette.selected.gpui())
-                                    .rounded(px(0.))
-                                    .border_y_1()
-                                    .border_color(palette.primary.gpui())
-                            })
-                            .when(
-                                in_range
-                                    && value.start() == Some(date)
-                                    && value.end() != Some(date),
-                                |button| button.rounded_e(px(0.), cx),
-                            )
-                            .when(
-                                in_range
-                                    && value.end() == Some(date)
-                                    && value.start() != Some(date),
-                                |button| button.rounded_s(px(0.), cx),
-                            )
-                            .when(selected, |button| {
-                                button
-                                    .bg(palette.primary.gpui())
-                                    .font_weight(FontWeight::MEDIUM)
-                            })
-                            .when(outside, |button| button.opacity(0.5))
-                            .child(date.day().to_string())
-                            .when(today == date, |button| {
-                                let dot = appearance.spacing().gap() / 2.;
-                                button.child(
-                                    div()
-                                        .absolute()
-                                        .bottom(dot)
-                                        .left(gpui_kit::relative(0.5))
-                                        .ml(-dot / 2.)
-                                        .size(dot)
-                                        .rounded_full()
-                                        .bg(ink),
-                                )
-                            });
-                        cell.aria_selected(selected || in_range)
-                            .child(button)
-                            .into_any_element()
-                    }))
+                                })
+                                .aria_selected(selected || in_range)
+                                .child(button)
+                                .into_any_element()
+                            }))
+                    })
+                    .collect();
+                let grid_id = ElementId::from((
+                    self.id.clone(),
+                    if index == 0 { "grid" } else { "next-grid" },
+                ));
+                div()
+                    .flex()
+                    .flex_col()
+                    .min_w_0()
+                    .flex_1()
+                    .gap(appearance.spatial().gap_md())
+                    .child(header)
+                    .child(
+                        div()
+                            .id(grid_id)
+                            .test_support()
+                            .role(Role::Grid)
+                            .aria_label(format!("{}, {}", self.label, role_label))
+                            .flex()
+                            .flex_col()
+                            .child(headings)
+                            .children(weeks),
+                    )
             })
-            .collect();
-        let grid_id = ElementId::from((self.id.clone(), "grid"));
+            .collect::<Vec<_>>();
         div()
             .id(self.id)
             .test_support()
-            .flex()
-            .flex_col()
+            .flex_row_dir(cx)
             .w(side * 7. + if self.frame { inset * 2. } else { px(0.) })
+            .when(self.full_width, |root| root.w_full())
             .max_w_full()
-            .gap(appearance.spacing().gap())
+            .gap(if self.frame {
+                appearance.spatial().layout_gap_md()
+            } else {
+                appearance.spatial().gap_md()
+            })
             .font_family(appearance.sans_family())
-            .text_size(label_size(appearance))
+            .type_role(appearance, appearance.label_role())
+            .font_weight(FontWeight::NORMAL)
             .text_color(palette.ink.gpui())
             .when(self.frame, |root| {
                 root.p(inset)
@@ -580,18 +716,7 @@ impl CalendarGrid {
                     .border_color(palette.border.gpui())
                     .bg(palette.canvas.gpui())
             })
-            .child(header)
-            .child(
-                div()
-                    .id(grid_id)
-                    .test_support()
-                    .role(Role::Grid)
-                    .aria_label(format!("{}, {}", self.label, role_label))
-                    .flex()
-                    .flex_col()
-                    .child(headings)
-                    .children(weeks),
-            )
+            .children(month_views)
             .on_key_down(move |event, window, cx| {
                 let Some(from) = focus.focused_id(window) else {
                     return;
@@ -599,7 +724,8 @@ impl CalendarGrid {
                 let Some(to) = key_target(from, event, &options, rtl) else {
                     return;
                 };
-                move_cursor(&memory, to, Some(window), cx);
+                let keep_month = second == Some(to.first_of_month());
+                move_cursor(&memory, to, Some(window), keep_month, cx);
                 cx.stop_propagation();
             })
     }
@@ -628,8 +754,13 @@ impl CalendarGrid {
         Button::new((self.id.clone(), id))
             .accessibility_label(label.to_owned())
             .disabled(month.is_none())
-            .size(appearance.spacing().row())
+            .size(appearance.spatial().control_height_md())
             .rounded(appearance.radius())
+            .bg(if self.frame {
+                appearance.palette().canvas.gpui()
+            } else {
+                appearance.palette().sunken.gpui()
+            })
             .text_color(appearance.palette().ink.gpui())
             .when(month.is_none(), |button| button.opacity(0.5))
             .when_some(month, |button, month| {
@@ -637,12 +768,8 @@ impl CalendarGrid {
                 button
                     .cursor_pointer()
                     .hover(move |style| style.bg(hover))
-                    .focus_visible(move |style| {
-                        style.shadow(vec![
-                            BoxShadow::new(px(0.), px(0.), focus).spread_radius(px(2.)),
-                        ])
-                    })
-                    .on_click(move |_, _, cx| move_cursor(&memory, month, None, cx))
+                    .focus_visible(move |style| super::motion::focus_ring(style, focus))
+                    .on_click(move |_, _, cx| move_cursor(&memory, month, None, false, cx))
             })
             .child(icon.render(glyph))
     }
@@ -661,14 +788,18 @@ fn move_cursor(
     memory: &Entity<CalendarMemory>,
     date: Date,
     focus_window: Option<&mut Window>,
+    keep_month: bool,
     cx: &mut App,
 ) {
     memory.update(cx, |memory, cx| {
         memory.cursor = Some(date);
+        memory.preview = focus_window.as_ref().map(|_| date);
         if let Some(window) = focus_window {
             memory.focus.ensure_target(date, cx).focus(window, cx);
         }
-        memory.calendar.update(cx, |state, _| go_to(state, date));
+        if !keep_month {
+            memory.calendar.update(cx, |state, _| go_to(state, date));
+        }
         cx.notify();
     });
 }
@@ -683,7 +814,9 @@ fn activate(
 ) {
     let value = memory.update(cx, |memory, cx| {
         memory.cursor = Some(date);
+        memory.preview = None;
         let value = memory.calendar.update(cx, |calendar, _| {
+            let month = displayed_month(calendar);
             match calendar.date() {
                 KitDate::Single(Some(current)) if current == date && !prevent_deselect => {
                     calendar.apply_date(KitDate::Single(None));
@@ -696,7 +829,7 @@ fn activate(
                     calendar.select_date(date);
                 }
             }
-            go_to(calendar, date);
+            go_to(calendar, month);
             calendar.date()
         });
         cx.notify();

@@ -10,5 +10,5 @@ export interface GraphEngineController {
     focusNode(id: string | null): void;
     setData(data: ShapedGraphData, options?: GraphEngineOptions): void;
 }
-/** Create the canvas renderer. This module is reached only by Graph's on-mount import. */
-export declare function mountGraphEngine(host: HTMLElement, initialData: ShapedGraphData, interact?: (kind: "node" | "edge", id: string) => void, initialOptions?: GraphEngineOptions): GraphEngineController;
+/** Keep the optional engines lazy even when a bundler inlines this module into the SSR entry. */
+export declare function loadGraphEngine(): Promise<(host: HTMLElement, initialData: ShapedGraphData, interact?: ((kind: "node" | "edge", id: string) => void) | undefined, initialOptions?: GraphEngineOptions | undefined) => GraphEngineController>;

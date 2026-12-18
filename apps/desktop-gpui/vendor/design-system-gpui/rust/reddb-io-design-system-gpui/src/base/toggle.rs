@@ -1,7 +1,7 @@
-use super::{label_size, roving::RovingFocus};
-use crate::Appearance;
+use super::roving::RovingFocus;
+use crate::{Appearance, ControlSize, TextRole, TypeRole as _};
 use gpui_kit::{
-    App, Axis, BoxShadow, ElementId, FontWeight, InteractiveElement as _, IntoElement,
+    App, Axis, ElementId, FontWeight, InteractiveElement as _, IntoElement,
     ParentElement as _, RenderOnce, ScrollHandle, SharedString, StatefulInteractiveElement as _,
     Styled as _, Window,
     base::{LayoutDirection, LogicalStyledExt as _, Toggle, ToggleGroup as KitToggleGroup},
@@ -20,7 +20,9 @@ pub struct ToggleButton {
     id: ElementId,
     label: SharedString,
     pressed: bool,
+    icon: Option<crate::IconName>,
     disabled: bool,
+    size: Option<ControlSize>,
     on_change: Option<Change<bool>>,
 }
 
@@ -36,10 +38,18 @@ impl ToggleButton {
             appearance: appearance.clone(),
             id: id.into(),
             label: label.into(),
+            icon: None,
             pressed,
             disabled: false,
+            size: None,
             on_change: None,
         }
+    }
+
+    /// Overrides the inherited `Appearance::control_size()` for this toggle.
+    pub fn size(mut self, size: ControlSize) -> Self {
+        self.size = Some(size);
+        self
     }
 
     /// Prevents pointer, keyboard and assistive technology activation.
@@ -54,42 +64,37 @@ impl ToggleButton {
         self
     }
 
-    fn native(self) -> Toggle {
-        let appearance = &self.appearance;
+    fn native(self, window: &mut Window, cx: &mut App) -> Toggle {
+        let appearance = &self.appearance.for_app(cx);
         let palette = appearance.palette();
         let focus = appearance.workspace_colors().focus.gpui();
         let ink = palette.ink.gpui();
-        Toggle::new(self.id)
+        let effective_size = self.size.unwrap_or(appearance.control_size());
+        let role = if effective_size == ControlSize::Sm { TextRole::Caption } else { appearance.label_role() };
+        let (button, motion) = super::motion::selection_motion(
+            Toggle::new(self.id.clone()), self.id, appearance, self.disabled, window, cx,
+        );
+        button
             .accessibility_label(self.label.clone())
             .pressed(self.pressed)
             .disabled(self.disabled)
-            .h(appearance.spacing().row())
+            .h(appearance.control_height(self.size))
             .flex_shrink_0()
-            .px(appearance.control_inset())
+            .px(appearance.inset_for(self.size))
             .font_family(appearance.sans_family())
-            .text_size(label_size(appearance))
+            .type_role_tight(appearance, role)
+            .font_weight(FontWeight::MEDIUM)
             .text_color(ink)
-            .styles(|state| {
-                state
-                    .pressed(|style| style.bg(palette.selected.gpui()).text_color(ink))
-                    .disabled(|style| style.opacity(0.5))
-            })
+            .styles(|state| state.disabled(|style| style.opacity(0.5)))
             .when(!self.disabled, |button| {
-                let hover = palette.hover.gpui();
                 button
                     .cursor_pointer()
-                    .when(!self.pressed, |button| {
-                        button.hover(move |style| style.bg(hover))
-                    })
-                    .focus_visible(move |style| {
-                        style.shadow(vec![
-                            BoxShadow::new(px(0.), px(0.), focus).spread_radius(px(2.)),
-                        ])
-                    })
+                    .focus_visible(move |style| super::motion::focus_ring(style, focus))
             })
             .when_some(self.on_change, |button, change| {
                 button.on_change(move |pressed, _, window, cx| change(&pressed, window, cx))
             })
+            .child(motion.selection_face(appearance, self.pressed))
             .child(
                 div()
                     .absolute()
@@ -106,18 +111,19 @@ impl ToggleButton {
                     } else {
                         FontWeight::NORMAL
                     })
-                    .child(self.label),
+                    .when_some(self.icon, |face, icon| face.child(super::Icon::new(appearance, icon).size(super::IconSize::Text)))
+                    .when(self.icon.is_none(), |face| face.child(self.label)),
             )
             .relative()
     }
 }
 
 impl RenderOnce for ToggleButton {
-    fn render(self, _: &mut Window, _: &mut App) -> impl IntoElement {
+    fn render(self, window: &mut Window, cx: &mut App) -> impl IntoElement {
         let radius = self.appearance.radius();
         let edge = self.appearance.workspace_colors().edge.gpui();
         let canvas = self.appearance.palette().canvas.gpui();
-        self.native()
+        self.native(window, cx)
             .rounded(radius)
             .border_1()
             .border_color(edge)
@@ -129,6 +135,7 @@ impl RenderOnce for ToggleButton {
 pub struct ToggleOption {
     value: SharedString,
     label: SharedString,
+    icon: Option<crate::IconName>,
     disabled: bool,
 }
 
@@ -138,8 +145,15 @@ impl ToggleOption {
         Self {
             value: value.into(),
             label: label.into(),
+            icon: None,
             disabled: false,
         }
+    }
+
+    /// Replace the visible text with a glyph, retaining the accessible label.
+    pub fn icon(mut self, icon: crate::IconName) -> Self {
+        self.icon = Some(icon);
+        self
     }
 
     /// Skips this segment during selection and keyboard navigation.
@@ -155,9 +169,13 @@ pub struct ToggleGroup {
     appearance: Appearance,
     id: ElementId,
     legend: SharedString,
+    option_parent: Option<ElementId>,
+    columns: Option<usize>,
     options: Vec<ToggleOption>,
     value: Option<SharedString>,
     disabled: bool,
+    label_hidden: bool,
+    size: Option<ControlSize>,
     on_change: Option<Change<SharedString>>,
 }
 
@@ -173,11 +191,21 @@ impl ToggleGroup {
             appearance: appearance.clone(),
             id: id.into(),
             legend: legend.into(),
+            option_parent: None,
+            columns: None,
             options: options.into_iter().collect(),
             value: None,
             disabled: false,
+            label_hidden: false,
+            size: None,
             on_change: None,
         }
+    }
+
+    /// A composite can keep existing option IDs while separating its keyboard groups.
+    pub(super) fn option_parent(mut self, id: ElementId) -> Self {
+        self.option_parent = Some(id);
+        self
     }
 
     /// Selects an enabled option. An unavailable value resolves to the first enabled option.
@@ -189,6 +217,25 @@ impl ToggleGroup {
     /// Disables all segment activation while keeping the selected state visible.
     pub fn disabled(mut self, disabled: bool) -> Self {
         self.disabled = disabled;
+        self
+    }
+
+    /// Lay out the segments in equal columns, wrapping them to fit a narrow panel.
+    /// Omit for a single horizontally scrollable row.
+    pub fn columns(mut self, columns: usize) -> Self {
+        self.columns = Some(columns.max(1));
+        self
+    }
+
+    /// Hides the visible legend while keeping the accessible group name.
+    pub fn label_hidden(mut self, hidden: bool) -> Self {
+        self.label_hidden = hidden;
+        self
+    }
+
+    /// Overrides the inherited `Appearance::control_size()` for this group.
+    pub fn size(mut self, size: ControlSize) -> Self {
+        self.size = Some(size);
         self
     }
 
@@ -241,6 +288,10 @@ impl RenderOnce for ToggleGroup {
             .map(|option| option.value.clone())
             .collect();
         let count = order.len();
+        let columns = self.columns.unwrap_or(count).min(count).max(1);
+        let rows = count.div_ceil(columns).max(1);
+        let parent = self.option_parent.as_ref().unwrap_or(&self.id);
+        let height = appearance.control_height(self.size);
         let segments = self
             .options
             .into_iter()
@@ -252,11 +303,13 @@ impl RenderOnce for ToggleGroup {
                 let change = self.on_change.clone();
                 let button = ToggleButton::new(
                     appearance,
-                    (self.id.clone(), value.to_string()),
+                    (parent.clone(), value.to_string()),
                     option.label,
                     pressed,
                 )
+                .map(|mut button| { button.icon = option.icon; button })
                 .disabled(self.disabled || option.disabled)
+                .when_some(self.size, |button, size| button.size(size))
                 .when_some(change, |button, change| {
                     button.on_change(move |pressed, window, cx| {
                         if *pressed {
@@ -264,11 +317,13 @@ impl RenderOnce for ToggleGroup {
                         }
                     })
                 })
-                .native()
-                .h(appearance.spacing().row() - px(2.))
+                .native(window, cx)
+                .h(height - px(2.))
+                .when(self.columns.is_some(), |el| el.w(gpui_kit::relative(1. / columns as f32)))
+                .when(index / columns + 1 < rows, |el| el.border_b_1())
                 .flex_shrink_0()
                 .border_color(edge)
-                .when(index + 1 < count, |button| button.border_e(px(1.), cx))
+                .when((index + 1) % columns != 0 && index + 1 < count, |button| button.border_e(px(1.), cx))
                 .when(index == 0, |button| button.rounded_s(radius, cx))
                 .when(index + 1 == count, |button| button.rounded_e(radius, cx))
                 .when_some(tab, |button, (handle, stop)| {
@@ -281,9 +336,9 @@ impl RenderOnce for ToggleGroup {
             .aria_label(self.legend.clone())
             .flex_row_dir(cx)
             .max_w_full()
-            .overflow_x_scroll()
-            .track_scroll(&scroll)
-            .h(appearance.spacing().row())
+            .when(self.columns.is_none(), |group| group.overflow_x_scroll().track_scroll(&scroll))
+            .when(self.columns.is_some(), |group| group.flex_wrap().w_full())
+            .h((height - px(2.)) * rows as f32 + px(2.))
             .border_1()
             .border_color(edge)
             .rounded(radius)
@@ -312,16 +367,21 @@ impl RenderOnce for ToggleGroup {
                 }
             })
             .children(segments);
+        if self.label_hidden {
+            return group.into_any_element();
+        }
         div()
             .flex()
             .flex_col()
             .items_start()
+            .when(self.columns.is_some(), |el| el.w_full())
             .max_w_full()
-            .gap(appearance.spacing().gap())
+            .gap(appearance.spatial().gap_md())
             .font_family(appearance.sans_family())
-            .text_size(label_size(appearance))
+            .type_role(appearance, appearance.label_role())
             .text_color(appearance.palette().ink.gpui())
             .child(self.legend)
             .child(group)
+            .into_any_element()
     }
 }

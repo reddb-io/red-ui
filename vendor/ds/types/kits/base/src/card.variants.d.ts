@@ -1,4 +1,4 @@
-import { type VariantProps } from "tailwind-variants";
+import { type VariantProps } from "./tv";
 import { type Tone } from "./tone";
 export declare const card: import("tailwind-variants").TVReturnType<{
     variant: {
@@ -12,7 +12,7 @@ export declare const card: import("tailwind-variants").TVReturnType<{
     raised: {
         readonly false: {};
         readonly true: {
-            readonly root: "shadow-elevation-raised";
+            readonly root: "shadow-elevation-raised motion-safe:hover:translate-y-[var(--reddb-motion-hover-lift)]";
         };
     };
     tone: {
@@ -156,6 +156,9 @@ export declare const card: import("tailwind-variants").TVReturnType<{
     media: string;
     content: string;
     header: string;
+    headerRow: string;
+    headerMeta: string;
+    headerActions: string;
     titleRow: string;
     icon: string;
     title: string;
@@ -174,7 +177,7 @@ export declare const card: import("tailwind-variants").TVReturnType<{
     raised: {
         readonly false: {};
         readonly true: {
-            readonly root: "shadow-elevation-raised";
+            readonly root: "shadow-elevation-raised motion-safe:hover:translate-y-[var(--reddb-motion-hover-lift)]";
         };
     };
     tone: {
@@ -318,6 +321,9 @@ export declare const card: import("tailwind-variants").TVReturnType<{
     media: string;
     content: string;
     header: string;
+    headerRow: string;
+    headerMeta: string;
+    headerActions: string;
     titleRow: string;
     icon: string;
     title: string;
@@ -336,7 +342,7 @@ export declare const card: import("tailwind-variants").TVReturnType<{
     raised: {
         readonly false: {};
         readonly true: {
-            readonly root: "shadow-elevation-raised";
+            readonly root: "shadow-elevation-raised motion-safe:hover:translate-y-[var(--reddb-motion-hover-lift)]";
         };
     };
     tone: {
@@ -480,6 +486,9 @@ export declare const card: import("tailwind-variants").TVReturnType<{
     media: string;
     content: string;
     header: string;
+    headerRow: string;
+    headerMeta: string;
+    headerActions: string;
     titleRow: string;
     icon: string;
     title: string;
@@ -498,7 +507,7 @@ export type CardMediaPosition = NonNullable<CardVariants["position"]>;
 export type CardMediaRatio = NonNullable<CardVariants["ratio"]>;
 export type CardMediaSpan = NonNullable<CardVariants["span"]>;
 export declare const CARD_VARIANTS: readonly CardVariant[];
-/** The tones a Card accepts: the shared vocabulary (ADR 0026). */
+/** The tones a Card accepts: the shared vocabulary. */
 export declare const CARD_TONES: readonly ["neutral", "info", "success", "warning", "danger"];
 export declare const CARD_PADDINGS: readonly CardPadding[];
 export declare const CARD_ACTIONS_ALIGNMENTS: readonly CardActionsAlign[];

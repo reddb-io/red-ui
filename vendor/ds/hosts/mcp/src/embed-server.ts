@@ -155,6 +155,7 @@ export function renderHostHtml(): string {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="text-scale" content="scale" />
     <title>red-ui (local)</title>
     <style>
       html, body { margin: 0; height: 100%; background: #050607; color: #f7f8fa; }

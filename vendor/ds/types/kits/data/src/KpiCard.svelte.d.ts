@@ -1,6 +1,6 @@
 export * from "./core/kpi-card";
 import type { KpiCardContract } from "./core/contracts/kpicard";
-import type { Snippet } from "svelte";
+import { type Snippet } from "svelte";
 interface Props extends KpiCardContract {
     /** Optional chart content, normally a Sparkline imported by the caller. */
     sparkline?: Snippet;

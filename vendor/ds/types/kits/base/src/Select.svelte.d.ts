@@ -1,10 +1,13 @@
 export type { SelectOption } from "./core/choices";
 import { type SelectOption } from "./core/choices";
 import type { SearchOptions } from "./core/choice-search";
+import type { SearchSelectContract } from "./core/contracts/searchselect";
 import type { Snippet } from "svelte";
 import type { HTMLSelectAttributes } from "svelte/elements";
 import { type SelectSize } from "./select.variants";
-interface Props extends Omit<HTMLSelectAttributes, "children" | "class" | "value" | "size"> {
+interface Props extends Omit<HTMLSelectAttributes, "children" | "class" | "value" | "size" | "placeholder">, Pick<SearchSelectContract, "searchPlaceholder" | "emptyText"> {
+    /** Hint for the empty trigger. Null uses the empty option label or the default hint. */
+    placeholder?: string | null;
     /** The native option and optgroup content. */
     children?: Snippet;
     /** Flat caller-owned choices for compositions that do not need custom option markup. */
@@ -17,7 +20,7 @@ interface Props extends Omit<HTMLSelectAttributes, "children" | "class" | "value
     value?: HTMLSelectAttributes["value"];
     /** Initial uncontrolled native value, including arrays for multiple selection. */
     defaultValue?: HTMLSelectAttributes["value"];
-    /** Called with the newly selected value (ADR 0026's value dialect); the native `onchange` still receives the Event. */
+    /** Called with the newly selected value; the native `onchange` still receives the Event. */
     onvaluechange?: (value: string) => void;
     /** The control height step, matching Button's `size` (default `md`). */
     size?: SelectSize | null;

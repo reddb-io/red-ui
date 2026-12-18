@@ -6,12 +6,12 @@
     "alert feedback message"
   ],
   "related": [
+    "base/Celebration",
     "base/ContentState",
     "base/EmptyState",
     "base/LoadingIndicator",
     "base/Notification",
-    "base/Progress",
-    "base/RadialProgress"
+    "base/Progress"
   ],
   "contract": {
     "category": "Feedback",
@@ -289,7 +289,7 @@
           ],
           "props": [
             {
-              "description": "What the message means: the shared tone vocabulary (ADR 0026). Defaults to `neutral`.",
+              "description": "What the message means: the shared tone vocabulary. Defaults to `neutral`.",
               "name": "tone",
               "required": false,
               "type": "Tone",
@@ -349,7 +349,7 @@
     "props": [
       {
         "bindable": false,
-        "description": "What the message means: the shared tone vocabulary (ADR 0026). Defaults to `neutral`.",
+        "description": "What the message means: the shared tone vocabulary. Defaults to `neutral`.",
         "name": "tone",
         "required": false,
         "type": "Tone",

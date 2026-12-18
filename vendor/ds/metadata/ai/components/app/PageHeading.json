@@ -1,14 +1,17 @@
 {
   "schemaVersion": 1,
   "id": "app/PageHeading",
-  "topics": [],
+  "topics": [
+    "cabecalho pagina titulo h1 breadcrumb acoes perfil",
+    "page heading h1 title breadcrumbs actions profile"
+  ],
   "related": [
-    "app/ActivityFeed",
-    "app/CardHeading",
-    "app/ChangeReview",
-    "app/ChatMessage",
-    "app/Diff",
-    "app/EntityInspector"
+    "base/Breadcrumbs",
+    "base/Badge",
+    "base/Button",
+    "base/Stack",
+    "base/Card",
+    "app/ActivityFeed"
   ],
   "contract": {
     "category": "Data display",
@@ -24,7 +27,7 @@
         {
           "name": "--reddb-color-foreground",
           "sources": [
-            "kits/base/src/heading.variants.ts",
+            "kits/base/src/heading.spec-recipe.ts",
             "kits/base/src/type-roles.ts"
           ]
         },
@@ -38,20 +41,20 @@
           "name": "--reddb-spatial-gap-lg",
           "sources": [
             "kits/app/src/composites/page-heading.variants.ts",
-            "kits/base/src/stack.variants.ts"
+            "kits/base/src/stack.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-gap-md",
           "sources": [
             "kits/app/src/composites/page-heading.variants.ts",
-            "kits/base/src/stack.variants.ts"
+            "kits/base/src/stack.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-gap-sm",
           "sources": [
-            "kits/base/src/stack.variants.ts"
+            "kits/base/src/stack.spec-recipe.ts"
           ]
         },
         {
@@ -63,25 +66,25 @@
         {
           "name": "--reddb-spatial-layout-gap-lg",
           "sources": [
-            "kits/base/src/stack.variants.ts"
+            "kits/base/src/stack.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-layout-gap-md",
           "sources": [
-            "kits/base/src/stack.variants.ts"
+            "kits/base/src/stack.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-layout-gap-sm",
           "sources": [
-            "kits/base/src/stack.variants.ts"
+            "kits/base/src/stack.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-section-gap",
           "sources": [
-            "kits/base/src/stack.variants.ts"
+            "kits/base/src/stack.spec-recipe.ts"
           ]
         },
         {
@@ -135,28 +138,28 @@
         {
           "name": "--reddb-type-display-font-size",
           "sources": [
-            "kits/base/src/heading.variants.ts",
+            "kits/base/src/heading.spec-recipe.ts",
             "kits/base/src/type-roles.ts"
           ]
         },
         {
           "name": "--reddb-type-display-font-weight",
           "sources": [
-            "kits/base/src/heading.variants.ts",
+            "kits/base/src/heading.spec-recipe.ts",
             "kits/base/src/type-roles.ts"
           ]
         },
         {
           "name": "--reddb-type-display-letter-spacing",
           "sources": [
-            "kits/base/src/heading.variants.ts",
+            "kits/base/src/heading.spec-recipe.ts",
             "kits/base/src/type-roles.ts"
           ]
         },
         {
           "name": "--reddb-type-display-line-height",
           "sources": [
-            "kits/base/src/heading.variants.ts",
+            "kits/base/src/heading.spec-recipe.ts",
             "kits/base/src/type-roles.ts"
           ]
         },
@@ -187,49 +190,49 @@
         {
           "name": "--reddb-type-heading-font-size",
           "sources": [
-            "kits/base/src/heading.variants.ts"
+            "kits/base/src/heading.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-heading-font-weight",
           "sources": [
-            "kits/base/src/heading.variants.ts"
+            "kits/base/src/heading.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-heading-letter-spacing",
           "sources": [
-            "kits/base/src/heading.variants.ts"
+            "kits/base/src/heading.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-heading-line-height",
           "sources": [
-            "kits/base/src/heading.variants.ts"
+            "kits/base/src/heading.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-title-font-size",
           "sources": [
-            "kits/base/src/heading.variants.ts"
+            "kits/base/src/heading.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-title-font-weight",
           "sources": [
-            "kits/base/src/heading.variants.ts"
+            "kits/base/src/heading.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-title-letter-spacing",
           "sources": [
-            "kits/base/src/heading.variants.ts"
+            "kits/base/src/heading.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-title-line-height",
           "sources": [
-            "kits/base/src/heading.variants.ts"
+            "kits/base/src/heading.spec-recipe.ts"
           ]
         }
       ],

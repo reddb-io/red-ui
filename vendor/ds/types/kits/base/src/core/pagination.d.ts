@@ -29,3 +29,13 @@ export declare function paginationWindow(page: number, pageCount: number, size?:
 export declare function validatePagination(pages: readonly PaginationPage[], reportsPages: boolean): void;
 /** The current page and the pages Previous and Next lead to. `pageCount` defaults to the highest listed page. */
 export declare function paginationSteps(pages: readonly PaginationPage[], pageCount?: number): PaginationSteps;
+/** Semantic `rel` token for an adjacent pagination link (`prev` or `next`). */
+export declare function paginationPageRel(page: number, steps: PaginationSteps): "prev" | "next" | undefined;
+/** Resolves the Previous and Next anchor URLs for crawlable link pagination. */
+export declare function paginationStepHrefs(pages: readonly PaginationPage[], steps: PaginationSteps, explicit?: {
+    previousHref?: string;
+    nextHref?: string;
+}): {
+    previousHref?: string;
+    nextHref?: string;
+};

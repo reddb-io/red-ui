@@ -1,4 +1,4 @@
-import { type VariantProps } from "tailwind-variants";
+import { type VariantProps } from "./tv";
 export declare const glyphLabel: import("tailwind-variants").TVReturnType<{
     role: {
         display: "[--reddb-glyph-size:var(--reddb-type-display-glyph-size)] [--reddb-glyph-gap:var(--reddb-type-display-glyph-gap)]";

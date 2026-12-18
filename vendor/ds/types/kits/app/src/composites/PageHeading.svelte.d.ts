@@ -1,5 +1,5 @@
 import type { PageHeadingContract } from "../core/contracts/pageheading";
-import type { Snippet } from "svelte";
+import { type Snippet } from "svelte";
 import type { HTMLAttributes } from "svelte/elements";
 interface Props extends PageHeadingContract, Omit<HTMLAttributes<HTMLDivElement>, keyof PageHeadingContract | "class" | "title"> {
     /** Caller-owned context such as canonical Breadcrumbs. */

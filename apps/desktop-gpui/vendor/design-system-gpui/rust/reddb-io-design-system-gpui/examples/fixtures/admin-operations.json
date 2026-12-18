@@ -1,0 +1,127 @@
+{
+  "asOf": "2026-11-30",
+  "presets": ["last_24h", "last_3d", "last_7d", "last_14d", "last_30d", "last_12m", "yesterday", "last_week", "last_month", "this_quarter", "last_quarter"],
+  "parks": [
+    "red-na-east-oci-01",
+    "red-sa-east-oci-01"
+  ],
+  "days": [
+    {
+      "date": "2026-11-25",
+      "parks": [
+        {
+          "park": "red-na-east-oci-01",
+          "created": 6,
+          "retired": 1
+        },
+        {
+          "park": "red-sa-east-oci-01",
+          "created": 2,
+          "retired": 0
+        }
+      ]
+    },
+    {
+      "date": "2026-11-26",
+      "parks": [
+        {
+          "park": "red-na-east-oci-01",
+          "created": 4,
+          "retired": 0
+        },
+        {
+          "park": "red-sa-east-oci-01",
+          "created": 5,
+          "retired": 2
+        }
+      ]
+    },
+    {
+      "date": "2026-11-27",
+      "parks": [
+        {
+          "park": "red-na-east-oci-01",
+          "created": 5,
+          "retired": 2
+        },
+        {
+          "park": "red-sa-east-oci-01",
+          "created": 3,
+          "retired": 1
+        }
+      ]
+    },
+    {
+      "date": "2026-11-28",
+      "parks": [
+        {
+          "park": "red-na-east-oci-01",
+          "created": 2,
+          "retired": 1
+        },
+        {
+          "park": "red-sa-east-oci-01",
+          "created": 4,
+          "retired": 0
+        }
+      ]
+    },
+    {
+      "date": "2026-11-29",
+      "parks": [
+        {
+          "park": "red-na-east-oci-01",
+          "created": 7,
+          "retired": 0
+        },
+        {
+          "park": "red-sa-east-oci-01",
+          "created": 1,
+          "retired": 1
+        }
+      ]
+    },
+    {
+      "date": "2026-11-30",
+      "parks": [
+        {
+          "park": "red-na-east-oci-01",
+          "created": 3,
+          "retired": 1
+        },
+        {
+          "park": "red-sa-east-oci-01",
+          "created": 6,
+          "retired": 0
+        }
+      ]
+    }
+  ],
+  "databases": [
+    {
+      "name": "billing",
+      "park": "red-na-east-oci-01",
+      "status": "Ready"
+    },
+    {
+      "name": "events",
+      "park": "red-sa-east-oci-01",
+      "status": "Ready"
+    },
+    {
+      "name": "ledger",
+      "park": "red-na-east-oci-01",
+      "status": "Paused"
+    },
+    {
+      "name": "search",
+      "park": "red-sa-east-oci-01",
+      "status": "Ready"
+    },
+    {
+      "name": "support",
+      "park": "red-na-east-oci-01",
+      "status": "Ready"
+    }
+  ]
+}

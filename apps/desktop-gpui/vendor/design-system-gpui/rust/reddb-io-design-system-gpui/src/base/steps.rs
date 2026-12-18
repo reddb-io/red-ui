@@ -1,5 +1,5 @@
-use super::{Link, label_size, link::Navigate};
-use crate::{Appearance, IconName, TextRole};
+use super::{Link, link::Navigate};
+use crate::{Appearance, IconName, TextRole, TypeRole as _};
 use gpui_kit::{
     App, ClickEvent, ElementId, FontWeight, InteractiveElement as _, IntoElement,
     ParentElement as _, RenderOnce, Role, SharedString, StatefulInteractiveElement as _,
@@ -139,7 +139,7 @@ impl RenderOnce for Steps {
                 .rounded_full()
                 .border_1()
                 .border_color(colors.muted_surface.gpui())
-                .text_size(label_size(appearance))
+                .type_role(appearance, appearance.label_role())
                 .child(if item.state == StepState::Complete {
                     IconName::check(appearance.text_size(TextRole::Caption)).into_any_element()
                 } else {
@@ -210,7 +210,7 @@ impl RenderOnce for Steps {
             .min_w_0()
             .font_family(appearance.sans_family())
             .text_color(palette.ink.gpui())
-            .text_size(appearance.text_size(TextRole::Body))
+            .type_role(appearance, TextRole::Body)
             .child(
                 div()
                     .id("step-list")
@@ -218,7 +218,7 @@ impl RenderOnce for Steps {
                     .flex()
                     .flex_col()
                     .items_start()
-                    .gap(appearance.spacing().gap())
+                    .gap(appearance.spatial().gap_md())
                     .children(rows),
             )
     }

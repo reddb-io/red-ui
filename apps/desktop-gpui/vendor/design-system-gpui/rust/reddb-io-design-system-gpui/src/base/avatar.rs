@@ -1,4 +1,4 @@
-use crate::{Appearance, TextRole};
+use crate::{Appearance, TextRole, TypeRole as _};
 use gpui::{
     App, ElementId, FontWeight, ImageSource, InteractiveElement as _, IntoElement, ObjectFit,
     ParentElement as _, RenderOnce, Role, SharedString, StatefulInteractiveElement as _,
@@ -66,10 +66,13 @@ impl RenderOnce for Avatar {
             .system
             .tokens
             .content_control_heights(appearance.density());
-        let (extent, text) = match self.size {
-            AvatarSize::Small => (small, appearance.text_size(TextRole::Caption)),
-            AvatarSize::Medium => (appearance.spacing().row(), super::label_size(appearance)),
-            AvatarSize::Large => (large, appearance.text_size(TextRole::Body)),
+        let (extent, role) = match self.size {
+            AvatarSize::Small => (small, TextRole::Caption),
+            AvatarSize::Medium => (
+                appearance.spatial().control_height_md(),
+                appearance.label_role(),
+            ),
+            AvatarSize::Large => (large, TextRole::Body),
         };
         let fallback = move || {
             div()
@@ -109,7 +112,7 @@ impl RenderOnce for Avatar {
                 .muted_surface
                 .gpui())
             .font_family(appearance.sans_family())
-            .text_size(text)
+            .type_role(appearance, role)
             .text_color(appearance.palette().ink.gpui())
             .font_weight(FontWeight::MEDIUM)
             .child(KitAvatar::new().fallback(AvatarFallback::new().child(content)))

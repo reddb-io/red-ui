@@ -1,16 +1,16 @@
-import { type VariantProps } from "tailwind-variants";
+import { type VariantProps } from "./tv";
 export declare const button: import("tailwind-variants").TVReturnType<{
     variant: {
         /** The affirmative action of a view — at most one per view. */
-        readonly primary: "bg-primary text-on-primary";
+        readonly primary: "reddb-sheen";
         /** Everything else that is still an action: outlined, not filled. */
-        readonly secondary: "border-control-edge bg-transparent text-foreground hover:border-foreground";
+        readonly secondary: "reddb-sheen hover:border-foreground hover:bg-state-hover";
         /**
          * An action that should not compete for attention. It is the quiet-control
          * contract (quiet-control.variants.ts, wave 6A): transparent at rest, the
          * quiet fill on hover, the stronger one pressed or holding a popup open.
          */
-        readonly ghost: "bg-transparent text-ink-muted hover:text-foreground hover:bg-state-hover active:bg-state-pressed [&[aria-haspopup][aria-expanded=true]]:bg-state-open";
+        readonly ghost: "hover:text-foreground hover:bg-state-hover active:bg-state-pressed [&[aria-haspopup][aria-expanded=true]]:bg-state-open";
     };
     tone: {
         readonly neutral: "";
@@ -20,9 +20,9 @@ export declare const button: import("tailwind-variants").TVReturnType<{
         readonly danger: "";
     };
     size: {
-        readonly sm: "min-h-[var(--reddb-spatial-control-height-sm)] px-[var(--reddb-spatial-inset-sm)] text-label";
-        readonly md: "min-h-[var(--reddb-spatial-control-height-md)] px-[var(--reddb-spatial-inset-md)] text-label";
-        readonly lg: "min-h-[var(--reddb-spatial-control-height-lg)] px-[var(--reddb-spatial-inset-lg)] text-base";
+        readonly sm: "font-medium leading-tight";
+        readonly md: "leading-tight";
+        readonly lg: "leading-tight";
     };
     block: {
         /** Fills its column — a form's submit, a drawer's confirm, a mobile action. */
@@ -32,70 +32,52 @@ export declare const button: import("tailwind-variants").TVReturnType<{
     };
 }, undefined, string, {
     variant: {
-        /** The affirmative action of a view — at most one per view. */
-        readonly primary: "bg-primary text-on-primary";
-        /** Everything else that is still an action: outlined, not filled. */
-        readonly secondary: "border-control-edge bg-transparent text-foreground hover:border-foreground";
-        /**
-         * An action that should not compete for attention. It is the quiet-control
-         * contract (quiet-control.variants.ts, wave 6A): transparent at rest, the
-         * quiet fill on hover, the stronger one pressed or holding a popup open.
-         */
-        readonly ghost: "bg-transparent text-ink-muted hover:text-foreground hover:bg-state-hover active:bg-state-pressed [&[aria-haspopup][aria-expanded=true]]:bg-state-open";
-    };
-    tone: {
-        readonly neutral: "";
-        readonly info: "";
-        readonly success: "";
-        readonly warning: "";
-        readonly danger: "";
+        primary: "bg-primary border border-transparent text-on-primary";
+        secondary: "bg-transparent border border-control-edge text-foreground";
+        ghost: "bg-transparent border border-transparent text-ink-muted";
     };
     size: {
-        readonly sm: "min-h-[var(--reddb-spatial-control-height-sm)] px-[var(--reddb-spatial-inset-sm)] text-label";
-        readonly md: "min-h-[var(--reddb-spatial-control-height-md)] px-[var(--reddb-spatial-inset-md)] text-label";
-        readonly lg: "min-h-[var(--reddb-spatial-control-height-lg)] px-[var(--reddb-spatial-inset-lg)] text-base";
+        sm: "gap-[var(--reddb-glyph-gap)] [--reddb-glyph-size:var(--reddb-type-caption-glyph-size)] [--reddb-glyph-gap:var(--reddb-type-caption-glyph-gap)] px-[var(--reddb-spatial-inset-sm)] min-h-[var(--reddb-spatial-control-height-sm)] text-caption";
+        md: "px-[var(--reddb-spatial-inset-md)] min-h-[var(--reddb-spatial-control-height-md)]";
+        lg: "px-[var(--reddb-spatial-inset-lg)] min-h-[var(--reddb-spatial-control-height-lg)]";
     };
-    block: {
-        /** Fills its column — a form's submit, a drawer's confirm, a mobile action. */
-        readonly true: "w-full";
-        /** The default: as wide as what it says. */
-        readonly false: "";
+}, undefined, import("tailwind-variants").TVReturnType<{
+    variant: {
+        primary: "bg-primary border border-transparent text-on-primary";
+        secondary: "bg-transparent border border-control-edge text-foreground";
+        ghost: "bg-transparent border border-transparent text-ink-muted";
+    };
+    size: {
+        sm: "gap-[var(--reddb-glyph-gap)] [--reddb-glyph-size:var(--reddb-type-caption-glyph-size)] [--reddb-glyph-gap:var(--reddb-type-caption-glyph-gap)] px-[var(--reddb-spatial-inset-sm)] min-h-[var(--reddb-spatial-control-height-sm)] text-caption";
+        md: "px-[var(--reddb-spatial-inset-md)] min-h-[var(--reddb-spatial-control-height-md)]";
+        lg: "px-[var(--reddb-spatial-inset-lg)] min-h-[var(--reddb-spatial-control-height-lg)]";
+    };
+}, undefined, "inline-flex flex-row items-center justify-center gap-[var(--reddb-glyph-gap)] [--reddb-glyph-size:var(--reddb-type-label-glyph-size)] [--reddb-glyph-gap:var(--reddb-type-label-glyph-gap)] rounded-md text-label font-medium", {
+    variant: {
+        primary: "bg-primary border border-transparent text-on-primary";
+        secondary: "bg-transparent border border-control-edge text-foreground";
+        ghost: "bg-transparent border border-transparent text-ink-muted";
+    };
+    size: {
+        sm: "gap-[var(--reddb-glyph-gap)] [--reddb-glyph-size:var(--reddb-type-caption-glyph-size)] [--reddb-glyph-gap:var(--reddb-type-caption-glyph-gap)] px-[var(--reddb-spatial-inset-sm)] min-h-[var(--reddb-spatial-control-height-sm)] text-caption";
+        md: "px-[var(--reddb-spatial-inset-md)] min-h-[var(--reddb-spatial-control-height-md)]";
+        lg: "px-[var(--reddb-spatial-inset-lg)] min-h-[var(--reddb-spatial-control-height-lg)]";
     };
 }, undefined, import("tailwind-variants").TVReturnTypeLike<{
     variant: {
-        /** The affirmative action of a view — at most one per view. */
-        readonly primary: "bg-primary text-on-primary";
-        /** Everything else that is still an action: outlined, not filled. */
-        readonly secondary: "border-control-edge bg-transparent text-foreground hover:border-foreground";
-        /**
-         * An action that should not compete for attention. It is the quiet-control
-         * contract (quiet-control.variants.ts, wave 6A): transparent at rest, the
-         * quiet fill on hover, the stronger one pressed or holding a popup open.
-         */
-        readonly ghost: "bg-transparent text-ink-muted hover:text-foreground hover:bg-state-hover active:bg-state-pressed [&[aria-haspopup][aria-expanded=true]]:bg-state-open";
-    };
-    tone: {
-        readonly neutral: "";
-        readonly info: "";
-        readonly success: "";
-        readonly warning: "";
-        readonly danger: "";
+        primary: "bg-primary border border-transparent text-on-primary";
+        secondary: "bg-transparent border border-control-edge text-foreground";
+        ghost: "bg-transparent border border-transparent text-ink-muted";
     };
     size: {
-        readonly sm: "min-h-[var(--reddb-spatial-control-height-sm)] px-[var(--reddb-spatial-inset-sm)] text-label";
-        readonly md: "min-h-[var(--reddb-spatial-control-height-md)] px-[var(--reddb-spatial-inset-md)] text-label";
-        readonly lg: "min-h-[var(--reddb-spatial-control-height-lg)] px-[var(--reddb-spatial-inset-lg)] text-base";
+        sm: "gap-[var(--reddb-glyph-gap)] [--reddb-glyph-size:var(--reddb-type-caption-glyph-size)] [--reddb-glyph-gap:var(--reddb-type-caption-glyph-gap)] px-[var(--reddb-spatial-inset-sm)] min-h-[var(--reddb-spatial-control-height-sm)] text-caption";
+        md: "px-[var(--reddb-spatial-inset-md)] min-h-[var(--reddb-spatial-control-height-md)]";
+        lg: "px-[var(--reddb-spatial-inset-lg)] min-h-[var(--reddb-spatial-control-height-lg)]";
     };
-    block: {
-        /** Fills its column — a form's submit, a drawer's confirm, a mobile action. */
-        readonly true: "w-full";
-        /** The default: as wide as what it says. */
-        readonly false: "";
-    };
-}, undefined>>;
+}, undefined>>>;
 /**
  * The loading indicator, inheriting the Button variant's current colour. It
- * sits beside the label, so it takes the label's glyph size (ADR 0054), the
+ * sits beside the label, so it takes the label's glyph size, the
  * size a leading `Icon size="text"` takes: the two match at every Density
  * stop and type scale.
  */

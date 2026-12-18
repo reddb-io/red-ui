@@ -3,8 +3,8 @@ export declare const applicationWorkspace: import("tailwind-variants").TVReturnT
     [key: string]: {
         [key: string]: import("tailwind-variants").ClassValue | {
             root?: import("tailwind-variants").ClassValue;
-            navigation?: import("tailwind-variants").ClassValue;
             content?: import("tailwind-variants").ClassValue;
+            navigation?: import("tailwind-variants").ClassValue;
             toolbar?: import("tailwind-variants").ClassValue;
         };
     };
@@ -12,8 +12,8 @@ export declare const applicationWorkspace: import("tailwind-variants").TVReturnT
     [x: string]: {
         [x: string]: import("tailwind-variants").ClassValue | {
             root?: import("tailwind-variants").ClassValue;
-            navigation?: import("tailwind-variants").ClassValue;
             content?: import("tailwind-variants").ClassValue;
+            navigation?: import("tailwind-variants").ClassValue;
             toolbar?: import("tailwind-variants").ClassValue;
         };
     };
@@ -26,8 +26,8 @@ export declare const applicationWorkspace: import("tailwind-variants").TVReturnT
     [key: string]: {
         [key: string]: import("tailwind-variants").ClassValue | {
             root?: import("tailwind-variants").ClassValue;
-            navigation?: import("tailwind-variants").ClassValue;
             content?: import("tailwind-variants").ClassValue;
+            navigation?: import("tailwind-variants").ClassValue;
             toolbar?: import("tailwind-variants").ClassValue;
         };
     };

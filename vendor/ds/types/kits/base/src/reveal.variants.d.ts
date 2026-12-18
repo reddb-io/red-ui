@@ -1,4 +1,4 @@
-import { type VariantProps } from "tailwind-variants";
+import { type VariantProps } from "./tv";
 export declare const reveal: import("tailwind-variants").TVReturnType<{
     direction: {
         up: "[--reveal-x:0px] [--reveal-y:var(--reddb-spatial-inset-lg)]";

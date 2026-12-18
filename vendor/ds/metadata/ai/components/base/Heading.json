@@ -7,8 +7,8 @@
     "base/AudioMeter",
     "base/Avatar",
     "base/Badge",
-    "base/Card",
-    "base/Carousel"
+    "base/Blockquote",
+    "base/Callout"
   ],
   "contract": {
     "category": "Data display",
@@ -18,7 +18,7 @@
         {
           "name": "--reddb-color-foreground",
           "sources": [
-            "kits/base/src/heading.variants.ts",
+            "kits/base/src/heading.spec-recipe.ts",
             "kits/base/src/type-roles.ts"
           ]
         },
@@ -49,28 +49,28 @@
         {
           "name": "--reddb-type-display-font-size",
           "sources": [
-            "kits/base/src/heading.variants.ts",
+            "kits/base/src/heading.spec-recipe.ts",
             "kits/base/src/type-roles.ts"
           ]
         },
         {
           "name": "--reddb-type-display-font-weight",
           "sources": [
-            "kits/base/src/heading.variants.ts",
+            "kits/base/src/heading.spec-recipe.ts",
             "kits/base/src/type-roles.ts"
           ]
         },
         {
           "name": "--reddb-type-display-letter-spacing",
           "sources": [
-            "kits/base/src/heading.variants.ts",
+            "kits/base/src/heading.spec-recipe.ts",
             "kits/base/src/type-roles.ts"
           ]
         },
         {
           "name": "--reddb-type-display-line-height",
           "sources": [
-            "kits/base/src/heading.variants.ts",
+            "kits/base/src/heading.spec-recipe.ts",
             "kits/base/src/type-roles.ts"
           ]
         },
@@ -101,49 +101,49 @@
         {
           "name": "--reddb-type-heading-font-size",
           "sources": [
-            "kits/base/src/heading.variants.ts"
+            "kits/base/src/heading.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-heading-font-weight",
           "sources": [
-            "kits/base/src/heading.variants.ts"
+            "kits/base/src/heading.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-heading-letter-spacing",
           "sources": [
-            "kits/base/src/heading.variants.ts"
+            "kits/base/src/heading.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-heading-line-height",
           "sources": [
-            "kits/base/src/heading.variants.ts"
+            "kits/base/src/heading.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-title-font-size",
           "sources": [
-            "kits/base/src/heading.variants.ts"
+            "kits/base/src/heading.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-title-font-weight",
           "sources": [
-            "kits/base/src/heading.variants.ts"
+            "kits/base/src/heading.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-title-letter-spacing",
           "sources": [
-            "kits/base/src/heading.variants.ts"
+            "kits/base/src/heading.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-title-line-height",
           "sources": [
-            "kits/base/src/heading.variants.ts"
+            "kits/base/src/heading.spec-recipe.ts"
           ]
         }
       ],

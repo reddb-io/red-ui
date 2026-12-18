@@ -6,24 +6,24 @@
     "data/ActivityTimeline",
     "data/BarChart",
     "data/BreakdownBar",
+    "data/BulletChart",
     "data/Candlestick",
-    "data/CompositeChart",
-    "data/DataTable"
+    "data/CompositeChart"
   ],
   "contract": {
     "category": "Data display",
     "documentation": {
       "cssVariablePatterns": [
         {
-          "name": "--reddb-type-${name}-glyph-gap",
+          "name": "--reddb-color-${role}",
           "sources": [
-            "kits/base/src/loading-indicator.variants.ts"
+            "kits/base/src/core/icon.ts"
           ]
         },
         {
-          "name": "--reddb-type-${name}-glyph-size",
+          "name": "--reddb-spatial-icon-size-${size}",
           "sources": [
-            "kits/base/src/loading-indicator.variants.ts"
+            "kits/base/src/core/icon.ts"
           ]
         }
       ],
@@ -41,13 +41,14 @@
         {
           "name": "--reddb-color-control-edge",
           "sources": [
-            "kits/base/src/button.variants.ts",
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/checkbox.variants.ts",
             "kits/base/src/input.variants.ts",
             "kits/base/src/pagination.variants.ts",
             "kits/data/react/src/DataTable.tsx",
             "kits/data/src/DataTable.svelte",
-            "kits/data/src/diff-explorer.variants.ts"
+            "kits/data/src/diff-explorer.variants.ts",
+            "kits/data/src/table-appearance.ts"
           ]
         },
         {
@@ -57,24 +58,41 @@
           ]
         },
         {
+          "name": "--reddb-color-elevation-base-surface",
+          "sources": [
+            "kits/data/src/table-appearance.ts"
+          ]
+        },
+        {
           "name": "--reddb-color-elevation-overlay-border",
           "sources": [
             "kits/data/react/src/DataTable.tsx",
-            "kits/data/src/DataTable.svelte"
+            "kits/data/src/DataTable.svelte",
+            "kits/data/src/table-appearance.ts"
           ]
         },
         {
           "name": "--reddb-color-elevation-overlay-foreground",
           "sources": [
             "kits/data/react/src/DataTable.tsx",
-            "kits/data/src/DataTable.svelte"
+            "kits/data/src/DataTable.svelte",
+            "kits/data/src/table-appearance.ts"
           ]
         },
         {
           "name": "--reddb-color-elevation-overlay-surface",
           "sources": [
             "kits/data/react/src/DataTable.tsx",
-            "kits/data/src/DataTable.svelte"
+            "kits/data/src/DataTable.svelte",
+            "kits/data/src/table-appearance.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-elevation-raised-surface",
+          "sources": [
+            "kits/data/react/src/DataTable.tsx",
+            "kits/data/src/DataTable.svelte",
+            "kits/data/src/table-appearance.ts"
           ]
         },
         {
@@ -109,7 +127,9 @@
           "sources": [
             "kits/base/src/alert.variants.ts",
             "kits/base/src/button.variants.ts",
-            "kits/base/src/field.variants.ts"
+            "kits/base/src/field.variants.ts",
+            "kits/data/react/src/DataTable.tsx",
+            "kits/data/src/DataTable.svelte"
           ]
         },
         {
@@ -261,7 +281,9 @@
           "name": "--reddb-color-foreground",
           "sources": [
             "kits/base/src/alert.variants.ts",
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/button.variants.ts",
+            "kits/base/src/checkbox.variants.ts",
             "kits/base/src/empty-state.variants.ts",
             "kits/base/src/field.variants.ts",
             "kits/base/src/input.variants.ts",
@@ -281,7 +303,7 @@
         {
           "name": "--reddb-color-ink-muted",
           "sources": [
-            "kits/base/src/button.variants.ts",
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/empty-state.variants.ts",
             "kits/base/src/field.variants.ts",
             "kits/base/src/input.variants.ts",
@@ -303,6 +325,8 @@
             "kits/base/src/empty-state.variants.ts",
             "kits/base/src/scroll-area.variants.ts",
             "kits/base/src/skeleton.variants.ts",
+            "kits/data/react/src/DataTable.tsx",
+            "kits/data/src/DataTable.svelte",
             "kits/data/src/diff-explorer.variants.ts",
             "kits/data/src/table-appearance.ts"
           ]
@@ -310,23 +334,29 @@
         {
           "name": "--reddb-color-on-primary",
           "sources": [
-            "kits/base/src/button.variants.ts",
-            "kits/base/src/checkbox.variants.ts"
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/checkbox.variants.ts",
+            "kits/data/react/src/DataTable.tsx",
+            "kits/data/src/DataTable.svelte"
           ]
         },
         {
           "name": "--reddb-color-primary",
           "sources": [
-            "kits/base/src/button.variants.ts",
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/checkbox.variants.ts",
             "kits/base/src/core/state-illustration.ts",
-            "kits/data/src/diff-explorer.variants.ts"
+            "kits/data/react/src/DataTable.tsx",
+            "kits/data/src/DataTable.svelte",
+            "kits/data/src/diff-explorer.variants.ts",
+            "kits/data/src/table-appearance.ts"
           ]
         },
         {
           "name": "--reddb-color-primary-active",
           "sources": [
-            "kits/base/src/button.variants.ts"
+            "kits/base/src/button.variants.ts",
+            "kits/base/src/checkbox.variants.ts"
           ]
         },
         {
@@ -338,6 +368,7 @@
         {
           "name": "--reddb-color-state-hover",
           "sources": [
+            "kits/base/src/button.variants.ts",
             "kits/base/src/quiet-control.variants.ts",
             "kits/data/src/table-appearance.ts"
           ]
@@ -364,6 +395,21 @@
           ]
         },
         {
+          "name": "--reddb-color-state-subtle",
+          "sources": [
+            "kits/data/src/table-appearance.ts"
+          ]
+        },
+        {
+          "name": "--reddb-easing-spring",
+          "sources": [
+            "kits/base/src/button.variants.ts",
+            "kits/base/src/checkbox.variants.ts",
+            "kits/base/src/quiet-control.variants.ts",
+            "kits/base/src/toggle-button.variants.ts"
+          ]
+        },
+        {
           "name": "--reddb-editable-text-lg",
           "sources": [
             "kits/base/src/input.variants.ts"
@@ -382,25 +428,16 @@
           ]
         },
         {
-          "name": "--reddb-font-family-mono",
+          "name": "--reddb-font-family-sans",
           "sources": [
-            "kits/base/src/empty-state.variants.ts",
-            "kits/data/react/src/TableExplorer.tsx",
-            "kits/data/src/TableExplorer.svelte",
-            "kits/data/src/diff-explorer.variants.ts"
-          ]
-        },
-        {
-          "name": "--reddb-font-size-base",
-          "sources": [
-            "kits/base/src/button.variants.ts",
-            "kits/base/src/loading-indicator.variants.ts"
+            "kits/data/src/table-appearance.ts"
           ]
         },
         {
           "name": "--reddb-font-weight-medium",
           "sources": [
             "kits/base/src/Alert.svelte",
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/button.variants.ts",
             "kits/base/src/empty-state.variants.ts",
             "kits/base/src/pagination.variants.ts",
@@ -414,21 +451,32 @@
         {
           "name": "--reddb-font-weight-regular",
           "sources": [
-            "kits/base/src/field.variants.ts"
+            "kits/base/src/field.variants.ts",
+            "kits/base/src/loading-indicator.variants.ts"
           ]
         },
         {
           "name": "--reddb-glyph-gap",
           "sources": [
-            "kits/base/src/button.variants.ts",
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/loading-indicator.variants.ts"
           ]
         },
         {
           "name": "--reddb-glyph-size",
           "sources": [
+            "kits/base/src/Button.svelte",
             "kits/base/src/button.variants.ts",
+            "kits/base/src/core/icon.ts",
             "kits/base/src/loading-indicator.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-layer-dropdown",
+          "sources": [
+            "kits/data/react/src/DataTable.tsx",
+            "kits/data/src/DataTable.svelte",
+            "kits/data/src/table-appearance.ts"
           ]
         },
         {
@@ -440,11 +488,23 @@
           ]
         },
         {
+          "name": "--reddb-layer-toast",
+          "sources": [
+            "kits/data/src/table-appearance.ts"
+          ]
+        },
+        {
+          "name": "--reddb-letter-spacing-wide",
+          "sources": [
+            "kits/data/react/src/DataTable.tsx",
+            "kits/data/src/DataTable.svelte",
+            "kits/data/src/table-appearance.ts"
+          ]
+        },
+        {
           "name": "--reddb-line-height-normal",
           "sources": [
-            "kits/base/src/button.variants.ts",
-            "kits/base/src/input.variants.ts",
-            "kits/base/src/loading-indicator.variants.ts"
+            "kits/base/src/input.variants.ts"
           ]
         },
         {
@@ -452,7 +512,35 @@
           "sources": [
             "kits/base/src/button.variants.ts",
             "kits/base/src/empty-state.variants.ts",
-            "kits/base/src/loading-indicator.variants.ts"
+            "kits/base/src/loading-indicator.variants.ts",
+            "kits/data/react/src/DataTable.tsx",
+            "kits/data/src/DataTable.svelte"
+          ]
+        },
+        {
+          "name": "--reddb-motion-hover-lift",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-motion-press-duration",
+          "sources": [
+            "kits/base/src/button.variants.ts",
+            "kits/base/src/checkbox.variants.ts",
+            "kits/base/src/quiet-control.variants.ts",
+            "kits/base/src/toggle-button.variants.ts",
+            "kits/data/react/src/DataTable.tsx",
+            "kits/data/src/DataTable.svelte"
+          ]
+        },
+        {
+          "name": "--reddb-motion-press-scale",
+          "sources": [
+            "kits/base/src/button.variants.ts",
+            "kits/base/src/checkbox.variants.ts",
+            "kits/base/src/quiet-control.variants.ts",
+            "kits/base/src/toggle-button.variants.ts"
           ]
         },
         {
@@ -464,14 +552,15 @@
         {
           "name": "--reddb-radius-lg",
           "sources": [
-            "kits/base/src/empty-state.variants.ts"
+            "kits/base/src/empty-state.variants.ts",
+            "kits/data/src/table-appearance.ts"
           ]
         },
         {
           "name": "--reddb-radius-md",
           "sources": [
             "kits/base/src/alert.variants.ts",
-            "kits/base/src/button.variants.ts",
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/empty-state.variants.ts",
             "kits/base/src/input.variants.ts",
             "kits/base/src/pagination.variants.ts",
@@ -489,20 +578,22 @@
             "kits/base/src/link.variants.ts",
             "kits/data/react/src/DataTable.tsx",
             "kits/data/src/DataTable.svelte",
-            "kits/data/src/diff-explorer.variants.ts"
+            "kits/data/src/diff-explorer.variants.ts",
+            "kits/data/src/table-appearance.ts"
           ]
         },
         {
           "name": "--reddb-shadow-elevation-overlay",
           "sources": [
             "kits/data/react/src/DataTable.tsx",
-            "kits/data/src/DataTable.svelte"
+            "kits/data/src/DataTable.svelte",
+            "kits/data/src/table-appearance.ts"
           ]
         },
         {
           "name": "--reddb-spatial-control-height-lg",
           "sources": [
-            "kits/base/src/button.variants.ts",
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/core/skeleton.ts",
             "kits/base/src/input.variants.ts",
             "kits/base/src/skeleton.variants.ts"
@@ -511,31 +602,33 @@
         {
           "name": "--reddb-spatial-control-height-md",
           "sources": [
-            "kits/base/src/button.variants.ts",
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/core/skeleton.ts",
             "kits/base/src/input.variants.ts",
             "kits/base/src/skeleton.variants.ts",
             "kits/base/src/state-illustration.variants.ts",
-            "kits/data/react/src/DataTable.tsx",
-            "kits/data/src/DataTable.svelte"
+            "kits/data/src/table-appearance.ts"
           ]
         },
         {
           "name": "--reddb-spatial-control-height-sm",
           "sources": [
-            "kits/base/src/button.variants.ts",
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/checkbox.variants.ts",
             "kits/base/src/input.variants.ts",
             "kits/base/src/pagination.variants.ts",
             "kits/data/react/src/DataTable.tsx",
             "kits/data/src/DataTable.svelte",
-            "kits/data/src/diff-explorer.variants.ts"
+            "kits/data/src/diff-explorer.variants.ts",
+            "kits/data/src/table-appearance.ts"
           ]
         },
         {
           "name": "--reddb-spatial-gap-lg",
           "sources": [
-            "kits/base/src/empty-state.variants.ts"
+            "kits/base/src/empty-state.variants.ts",
+            "kits/data/react/src/DataTable.tsx",
+            "kits/data/src/DataTable.svelte"
           ]
         },
         {
@@ -543,6 +636,8 @@
           "sources": [
             "kits/base/src/empty-state.variants.ts",
             "kits/base/src/field.variants.ts",
+            "kits/data/react/src/DataTable.tsx",
+            "kits/data/src/DataTable.svelte",
             "kits/data/src/diff-explorer.variants.ts",
             "kits/data/src/table-appearance.ts"
           ]
@@ -552,6 +647,7 @@
           "sources": [
             "kits/base/src/Alert.svelte",
             "kits/base/src/ContentState.svelte",
+            "kits/base/src/control-group.spec-recipe.ts",
             "kits/base/src/field.variants.ts",
             "kits/base/src/link.variants.ts",
             "kits/base/src/pagination.variants.ts",
@@ -583,7 +679,7 @@
         {
           "name": "--reddb-spatial-inset-lg",
           "sources": [
-            "kits/base/src/button.variants.ts",
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/empty-state.variants.ts",
             "kits/base/src/input.variants.ts"
           ]
@@ -592,7 +688,7 @@
           "name": "--reddb-spatial-inset-md",
           "sources": [
             "kits/base/src/alert.variants.ts",
-            "kits/base/src/button.variants.ts",
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/empty-state.variants.ts",
             "kits/base/src/input.variants.ts",
             "kits/data/react/src/DataTable.tsx",
@@ -605,7 +701,7 @@
           "name": "--reddb-spatial-inset-sm",
           "sources": [
             "kits/base/src/alert.variants.ts",
-            "kits/base/src/button.variants.ts",
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/input.variants.ts",
             "kits/base/src/pagination.variants.ts",
             "kits/base/src/scroll-area.variants.ts",
@@ -626,8 +722,7 @@
           "sources": [
             "kits/base/src/button.variants.ts",
             "kits/base/src/link.variants.ts",
-            "kits/data/react/src/DataTable.tsx",
-            "kits/data/src/DataTable.svelte"
+            "kits/data/src/table-appearance.ts"
           ]
         },
         {
@@ -655,13 +750,15 @@
         {
           "name": "--reddb-type-body-glyph-gap",
           "sources": [
-            "kits/base/src/alert.variants.ts"
+            "kits/base/src/alert.variants.ts",
+            "kits/base/src/loading-indicator.variants.ts"
           ]
         },
         {
           "name": "--reddb-type-body-glyph-size",
           "sources": [
-            "kits/base/src/alert.variants.ts"
+            "kits/base/src/alert.variants.ts",
+            "kits/base/src/loading-indicator.variants.ts"
           ]
         },
         {
@@ -689,37 +786,87 @@
         {
           "name": "--reddb-type-caption-font-size",
           "sources": [
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/empty-state.variants.ts",
             "kits/base/src/loading-indicator.variants.ts",
             "kits/base/src/type-roles.ts",
+            "kits/data/react/src/DataTable.tsx",
+            "kits/data/src/DataTable.svelte",
             "kits/data/src/table-appearance.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-font-weight",
           "sources": [
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/empty-state.variants.ts",
             "kits/base/src/loading-indicator.variants.ts",
             "kits/base/src/type-roles.ts",
+            "kits/data/react/src/DataTable.tsx",
+            "kits/data/src/DataTable.svelte",
             "kits/data/src/table-appearance.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-caption-glyph-gap",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/loading-indicator.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-caption-glyph-size",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/loading-indicator.variants.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-letter-spacing",
           "sources": [
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/empty-state.variants.ts",
             "kits/base/src/loading-indicator.variants.ts",
             "kits/base/src/type-roles.ts",
+            "kits/data/react/src/DataTable.tsx",
+            "kits/data/src/DataTable.svelte",
             "kits/data/src/table-appearance.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-line-height",
           "sources": [
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/empty-state.variants.ts",
             "kits/base/src/loading-indicator.variants.ts",
             "kits/base/src/type-roles.ts",
+            "kits/data/react/src/DataTable.tsx",
+            "kits/data/src/DataTable.svelte",
             "kits/data/src/table-appearance.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-code-font-size",
+          "sources": [
+            "kits/data/src/diff-explorer.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-code-font-weight",
+          "sources": [
+            "kits/data/src/diff-explorer.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-code-letter-spacing",
+          "sources": [
+            "kits/data/src/diff-explorer.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-code-line-height",
+          "sources": [
+            "kits/data/src/diff-explorer.variants.ts"
           ]
         },
         {
@@ -797,57 +944,67 @@
         {
           "name": "--reddb-type-label-font-size",
           "sources": [
-            "kits/base/src/button.variants.ts",
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/empty-state.variants.ts",
             "kits/base/src/field.variants.ts",
             "kits/base/src/label.variants.ts",
+            "kits/base/src/loading-indicator.variants.ts",
             "kits/data/react/src/DataTable.tsx",
-            "kits/data/src/DataTable.svelte"
+            "kits/data/src/DataTable.svelte",
+            "kits/data/src/table-appearance.ts"
           ]
         },
         {
           "name": "--reddb-type-label-font-weight",
           "sources": [
-            "kits/base/src/button.variants.ts",
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/empty-state.variants.ts",
             "kits/base/src/field.variants.ts",
             "kits/base/src/label.variants.ts",
+            "kits/base/src/loading-indicator.variants.ts",
             "kits/data/react/src/DataTable.tsx",
-            "kits/data/src/DataTable.svelte"
+            "kits/data/src/DataTable.svelte",
+            "kits/data/src/table-appearance.ts"
           ]
         },
         {
           "name": "--reddb-type-label-glyph-gap",
           "sources": [
-            "kits/base/src/button.variants.ts"
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/loading-indicator.variants.ts"
           ]
         },
         {
           "name": "--reddb-type-label-glyph-size",
           "sources": [
-            "kits/base/src/button.variants.ts"
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/loading-indicator.variants.ts"
           ]
         },
         {
           "name": "--reddb-type-label-letter-spacing",
           "sources": [
-            "kits/base/src/button.variants.ts",
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/empty-state.variants.ts",
             "kits/base/src/field.variants.ts",
             "kits/base/src/label.variants.ts",
+            "kits/base/src/loading-indicator.variants.ts",
             "kits/data/react/src/DataTable.tsx",
-            "kits/data/src/DataTable.svelte"
+            "kits/data/src/DataTable.svelte",
+            "kits/data/src/table-appearance.ts"
           ]
         },
         {
           "name": "--reddb-type-label-line-height",
           "sources": [
-            "kits/base/src/button.variants.ts",
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/empty-state.variants.ts",
             "kits/base/src/field.variants.ts",
             "kits/base/src/label.variants.ts",
+            "kits/base/src/loading-indicator.variants.ts",
             "kits/data/react/src/DataTable.tsx",
-            "kits/data/src/DataTable.svelte"
+            "kits/data/src/DataTable.svelte",
+            "kits/data/src/table-appearance.ts"
           ]
         }
       ],
@@ -863,13 +1020,18 @@
           "source": "kits/data/src/table.ts"
         },
         {
-          "declaration": "export interface TableColumn<Row extends TableRow = TableRow> {\n  /** Stable property key used to read this column from a row. */\n  key: keyof Row & string;\n  /** Visible column heading. */\n  header: string;\n  /** Include this column in the sort cycle. */\n  sortable?: boolean;\n  /** Server sort field for this column. Defaults to key. */\n  sortField?: string;\n  /** Server filter field for this column. Defaults to key. */\n  filterField?: string;\n  /** Include a text field for this column in the filter row. */\n  filterable?: boolean;\n  /** Example query shown in this column's empty filter field. */\n  filterPlaceholder?: string;\n  /** Inline alignment. `end` also sets tabular numerals, for quantities that compare by column. */\n  align?: TableColumnAlign;\n  /** Allow this column to enter edit mode when the Table has editing capability. */\n  editable?: boolean;\n  /** Caller-owned comparison for values in this column. */\n  compare?: (left: unknown, right: unknown, leftRow: Row, rightRow: Row) => number;\n  /** Caller-owned filter predicate. The query has already been trimmed. */\n  filter?: (value: unknown, query: string, row: Row) => boolean;\n  /** Convert an editor's text back to the row's value type. */\n  parse?: (input: string, previous: unknown, row: Row) => unknown;\n  /** Format a value for read-only display and the initial editor text. */\n  format?: (value: unknown, row: Row) => string;\n}",
+          "declaration": "export interface TableColumn<Row extends TableRow = TableRow> {\n  /** Stable property key used to read this column from a row. */\n  key: keyof Row & string;\n  /** Visible column heading. */\n  header: string;\n  /** Include this column in the sort cycle. */\n  sortable?: boolean;\n  /** Server sort field for this column. Defaults to key. */\n  sortField?: string;\n  /** Server filter field for this column. Defaults to key. */\n  filterField?: string;\n  /** Include a text field for this column in the filter row. */\n  filterable?: boolean;\n  /** Example query shown in this column's empty filter field. */\n  filterPlaceholder?: string;\n  /** Inline alignment. `end` also sets tabular numerals, for quantities that compare by column. */\n  align?: TableColumnAlign;\n  /** Marks this column as the row's primary link target when `rowHref` is provided. */\n  primaryLink?: boolean;\n  /** Pins this column to the start or end edge during horizontal scroll. */\n  pin?: TableColumnPin;\n  /** Allow this column to enter edit mode when the Table has editing capability. */\n  editable?: boolean;\n  /** Caller-owned comparison for values in this column. */\n  compare?: (left: unknown, right: unknown, leftRow: Row, rightRow: Row) => number;\n  /** Caller-owned filter predicate. The query has already been trimmed. */\n  filter?: (value: unknown, query: string, row: Row) => boolean;\n  /** Convert an editor's text back to the row's value type. */\n  parse?: (input: string, previous: unknown, row: Row) => unknown;\n  /** Format a value for read-only display and the initial editor text. */\n  format?: (value: unknown, row: Row) => string;\n}",
           "name": "TableColumn",
           "source": "kits/data/src/table.ts"
         },
         {
           "declaration": "export type TableColumnAlign = \"start\" | \"end\";",
           "name": "TableColumnAlign",
+          "source": "kits/data/src/table.ts"
+        },
+        {
+          "declaration": "/** Optional sticky edge pinning during horizontal scroll. */\nexport type TableColumnPin = \"start\" | \"end\";",
+          "name": "TableColumnPin",
           "source": "kits/data/src/table.ts"
         },
         {

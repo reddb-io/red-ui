@@ -1,4 +1,4 @@
-import { type VariantProps } from "tailwind-variants";
+import { type VariantProps } from "./tv";
 export declare const navbar: import("tailwind-variants").TVReturnType<{
     align: {
         readonly start: {

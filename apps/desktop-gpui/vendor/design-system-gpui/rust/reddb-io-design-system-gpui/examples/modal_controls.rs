@@ -58,8 +58,8 @@ impl Render for Modals {
                 .flex()
                 .flex_col()
                 .items_start()
-                .p(appearance.spacing().layout_gap())
-                .gap(appearance.spacing().gap())
+                .p(appearance.spatial().layout_gap_sm())
+                .gap(appearance.spatial().gap_md())
                 .child(
                     appearance
                         .button("background", "Área externa", ButtonStyle::Outline, None)
@@ -191,9 +191,11 @@ mod tests {
     #[test]
     fn synced_dialog_and_drawer_share_modal_focus_in_every_appearance() {
         let text = gpui::platform::current_platform(true).text_system();
-        let mut app = HeadlessAppContext::with_asset_source(text, Arc::new(gpui::assets::Assets));
+        let mut app = HeadlessAppContext::with_asset_source(text, Arc::new(reddb_design_system_gpui::Assets));
         let (handle, view) = app.update(|cx| {
-            let appearance = Appearance::initialize(cx, Scheme::Light);
+            // Measure the settled layout and colours, independent of the entry animation.
+            let appearance = Appearance::initialize(cx, Scheme::Light)
+                .with_motion(reddb_design_system_gpui::MotionLevel::Calm);
             open_window(
                 WindowOptions {
                     window_bounds: Some(WindowBounds::Windowed(Bounds {
@@ -289,7 +291,7 @@ mod tests {
                     }
                     assert_eq!(
                         window.find(part("settings", "close")).bounds().size.height,
-                        view.read(cx).appearance.spacing().row()
+                        view.read(cx).appearance.spatial().control_height_md()
                     );
                     window.click("done", cx);
                 })

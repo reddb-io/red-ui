@@ -1,4 +1,4 @@
-import { type VariantProps } from "tailwind-variants";
+import { type VariantProps } from "./tv";
 export declare const skeleton: import("tailwind-variants").TVReturnType<{
     shape: {
         readonly text: "h-4 w-full rounded-md";
@@ -23,7 +23,7 @@ export declare const skeleton: import("tailwind-variants").TVReturnType<{
         readonly card: "grid w-full overflow-hidden";
     };
     animated: {
-        true: "motion-safe:animate-pulse motion-reduce:opacity-75";
+        true: "motion-safe:animate-pulse reddb-motion-loop motion-reduce:opacity-75";
         false: "";
     };
 }, undefined, "relative min-w-0", {
@@ -50,7 +50,7 @@ export declare const skeleton: import("tailwind-variants").TVReturnType<{
         readonly card: "grid w-full overflow-hidden";
     };
     animated: {
-        true: "motion-safe:animate-pulse motion-reduce:opacity-75";
+        true: "motion-safe:animate-pulse reddb-motion-loop motion-reduce:opacity-75";
         false: "";
     };
 }, undefined, import("tailwind-variants").TVReturnTypeLike<{
@@ -77,7 +77,7 @@ export declare const skeleton: import("tailwind-variants").TVReturnType<{
         readonly card: "grid w-full overflow-hidden";
     };
     animated: {
-        true: "motion-safe:animate-pulse motion-reduce:opacity-75";
+        true: "motion-safe:animate-pulse reddb-motion-loop motion-reduce:opacity-75";
         false: "";
     };
 }, undefined>>;

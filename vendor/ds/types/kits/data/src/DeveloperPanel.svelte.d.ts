@@ -1,4 +1,4 @@
-import type { Snippet } from "svelte";
+import { type Snippet } from "svelte";
 import type { DeveloperPanelContract } from "./core/contracts/developerpanel";
 interface Props extends DeveloperPanelContract {
     /** Called when the expanded state changes. */

@@ -1,4 +1,4 @@
-import { type VariantProps } from "tailwind-variants";
+import { type VariantProps } from "@reddb-io/design-system/base/recipes";
 export declare const splitView: import("tailwind-variants").TVReturnType<{
     orientation: {
         /** Panes side by side, divided by a vertical rule. */

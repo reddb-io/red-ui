@@ -16,12 +16,25 @@
   "contract": {
     "category": "Navigation",
     "documentation": {
-      "cssVariablePatterns": [],
+      "cssVariablePatterns": [
+        {
+          "name": "--reddb-color-${role}",
+          "sources": [
+            "kits/base/src/core/icon.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-icon-size-${size}",
+          "sources": [
+            "kits/base/src/core/icon.ts"
+          ]
+        }
+      ],
       "cssVariables": [
         {
           "name": "--reddb-color-control-edge",
           "sources": [
-            "kits/base/src/button.variants.ts"
+            "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
@@ -179,6 +192,7 @@
         {
           "name": "--reddb-color-foreground",
           "sources": [
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/button.variants.ts",
             "kits/base/src/quiet-control.variants.ts",
             "kits/base/src/tabs.variants.ts",
@@ -188,7 +202,7 @@
         {
           "name": "--reddb-color-ink-muted",
           "sources": [
-            "kits/base/src/button.variants.ts",
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/quiet-control.variants.ts",
             "kits/base/src/tabs.variants.ts"
           ]
@@ -202,13 +216,13 @@
         {
           "name": "--reddb-color-on-primary",
           "sources": [
-            "kits/base/src/button.variants.ts"
+            "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-color-primary",
           "sources": [
-            "kits/base/src/button.variants.ts"
+            "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
@@ -220,6 +234,7 @@
         {
           "name": "--reddb-color-state-hover",
           "sources": [
+            "kits/base/src/button.variants.ts",
             "kits/base/src/quiet-control.variants.ts"
           ]
         },
@@ -243,14 +258,23 @@
           ]
         },
         {
-          "name": "--reddb-font-size-base",
+          "name": "--reddb-easing-emphasized",
           "sources": [
-            "kits/base/src/button.variants.ts"
+            "kits/base/src/tabs.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-easing-spring",
+          "sources": [
+            "kits/base/src/button.variants.ts",
+            "kits/base/src/quiet-control.variants.ts",
+            "kits/base/src/tabs.variants.ts"
           ]
         },
         {
           "name": "--reddb-font-weight-medium",
           "sources": [
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/button.variants.ts",
             "kits/base/src/quiet-control.variants.ts",
             "kits/base/src/tabs.variants.ts"
@@ -259,19 +283,16 @@
         {
           "name": "--reddb-glyph-gap",
           "sources": [
-            "kits/base/src/button.variants.ts"
+            "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-glyph-size",
           "sources": [
-            "kits/base/src/button.variants.ts"
-          ]
-        },
-        {
-          "name": "--reddb-line-height-normal",
-          "sources": [
-            "kits/base/src/button.variants.ts"
+            "kits/base/react/src/Button.tsx",
+            "kits/base/src/Button.svelte",
+            "kits/base/src/button.variants.ts",
+            "kits/base/src/core/icon.ts"
           ]
         },
         {
@@ -281,9 +302,31 @@
           ]
         },
         {
-          "name": "--reddb-radius-md",
+          "name": "--reddb-motion-hover-lift",
           "sources": [
             "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-motion-press-duration",
+          "sources": [
+            "kits/base/src/button.variants.ts",
+            "kits/base/src/quiet-control.variants.ts",
+            "kits/base/src/tabs.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-motion-press-scale",
+          "sources": [
+            "kits/base/src/button.variants.ts",
+            "kits/base/src/quiet-control.variants.ts",
+            "kits/base/src/tabs.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-radius-md",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
@@ -295,21 +338,21 @@
         {
           "name": "--reddb-spatial-control-height-lg",
           "sources": [
-            "kits/base/src/button.variants.ts",
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/tabs.variants.ts"
           ]
         },
         {
           "name": "--reddb-spatial-control-height-md",
           "sources": [
-            "kits/base/src/button.variants.ts",
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/tabs.variants.ts"
           ]
         },
         {
           "name": "--reddb-spatial-control-height-sm",
           "sources": [
-            "kits/base/src/button.variants.ts",
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/tabs.variants.ts"
           ]
         },
@@ -322,20 +365,20 @@
         {
           "name": "--reddb-spatial-inset-lg",
           "sources": [
-            "kits/base/src/button.variants.ts"
+            "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-inset-md",
           "sources": [
-            "kits/base/src/button.variants.ts",
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/tabs.variants.ts"
           ]
         },
         {
           "name": "--reddb-spatial-inset-sm",
           "sources": [
-            "kits/base/src/button.variants.ts"
+            "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
@@ -347,24 +390,40 @@
         {
           "name": "--reddb-type-caption-font-size",
           "sources": [
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/type-roles.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-font-weight",
           "sources": [
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/type-roles.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-caption-glyph-gap",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-caption-glyph-size",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-letter-spacing",
           "sources": [
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/type-roles.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-line-height",
           "sources": [
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/type-roles.ts"
           ]
         },
@@ -419,37 +478,37 @@
         {
           "name": "--reddb-type-label-font-size",
           "sources": [
-            "kits/base/src/button.variants.ts"
+            "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-font-weight",
           "sources": [
-            "kits/base/src/button.variants.ts"
+            "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-glyph-gap",
           "sources": [
-            "kits/base/src/button.variants.ts"
+            "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-glyph-size",
           "sources": [
-            "kits/base/src/button.variants.ts"
+            "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-letter-spacing",
           "sources": [
-            "kits/base/src/button.variants.ts"
+            "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-line-height",
           "sources": [
-            "kits/base/src/button.variants.ts"
+            "kits/base/src/button.spec-recipe.ts"
           ]
         }
       ],
@@ -473,7 +532,7 @@
     },
     "events": [
       {
-        "description": "Called with the newly selected value (ADR 0026's value dialect).",
+        "description": "Called with the newly selected value.",
         "dialect": "value",
         "name": "onvaluechange",
         "type": "(value: string) => void"
@@ -501,7 +560,6 @@
               "type": "readonly TabItem[]"
             },
             {
-              "default": "\"\"",
               "description": "Selected tab value; defaults to the first enabled tab.",
               "name": "value",
               "required": false,
@@ -542,7 +600,7 @@
             },
             {
               "default": "\"sm\"",
-              "description": "The trigger height step, matching Button's and the fields' `size` (default `sm`, the compact tablist Tabs always drew; pass `md` beside default-size controls), so the tablist sits level with peers of the same size (ADR 0054).",
+              "description": "The trigger height step, matching Button's and the fields' `size` (default `sm`, the compact tablist Tabs always drew; pass `md` beside default-size controls), so the tablist sits level with peers of the same size.",
               "name": "size",
               "required": false,
               "type": "TabsSize",
@@ -554,7 +612,7 @@
             },
             {
               "default": "\"wrap\"",
-              "description": "What a tab list wider than its container does: `wrap` (more lines, the default) or `scroll` (one line, ADR 0053).",
+              "description": "What a tab list wider than its container does: `wrap` (more lines, the default) or `scroll` (one line).",
               "name": "overflow",
               "required": false,
               "type": "\"wrap\" | \"scroll\"",
@@ -562,6 +620,18 @@
                 "wrap",
                 "scroll"
               ]
+            },
+            {
+              "description": "Extra classes merged onto the inner Tabs container wrapping header and panels.",
+              "name": "innerClass",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "Extra classes merged onto the Tabs header bar when leading or actions are rendered.",
+              "name": "headerClass",
+              "required": false,
+              "type": "string"
             },
             {
               "description": "Extra classes merged onto the tablist.",
@@ -655,7 +725,6 @@
       },
       {
         "bindable": true,
-        "default": "\"\"",
         "description": "Selected tab value; defaults to the first enabled tab.",
         "name": "value",
         "required": false,
@@ -700,7 +769,7 @@
       {
         "bindable": false,
         "default": "\"sm\"",
-        "description": "The trigger height step, matching Button's and the fields' `size` (default `sm`, the compact tablist Tabs always drew; pass `md` beside default-size controls), so the tablist sits level with peers of the same size (ADR 0054).",
+        "description": "The trigger height step, matching Button's and the fields' `size` (default `sm`, the compact tablist Tabs always drew; pass `md` beside default-size controls), so the tablist sits level with peers of the same size.",
         "name": "size",
         "required": false,
         "type": "TabsSize",
@@ -713,7 +782,7 @@
       {
         "bindable": false,
         "default": "\"wrap\"",
-        "description": "What a tab list wider than its container does: `wrap` (more lines, the default) or `scroll` (one line, ADR 0053).",
+        "description": "What a tab list wider than its container does: `wrap` (more lines, the default) or `scroll` (one line).",
         "name": "overflow",
         "required": false,
         "type": "\"wrap\" | \"scroll\"",
@@ -721,6 +790,20 @@
           "wrap",
           "scroll"
         ]
+      },
+      {
+        "bindable": false,
+        "description": "Extra classes merged onto the inner Tabs container wrapping header and panels.",
+        "name": "innerClass",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "bindable": false,
+        "description": "Extra classes merged onto the Tabs header bar when leading or actions are rendered.",
+        "name": "headerClass",
+        "required": false,
+        "type": "string"
       },
       {
         "bindable": false,
@@ -745,7 +828,7 @@
       },
       {
         "bindable": false,
-        "description": "Called with the newly selected value (ADR 0026's value dialect).",
+        "description": "Called with the newly selected value.",
         "name": "onvaluechange",
         "required": false,
         "type": "(value: string) => void"

@@ -1,0 +1,32 @@
+[
+  {
+    "name": "empty", "rows": [], "groups": [],
+    "total": null, "missing": 0, "largest": null, "waiting": null
+  },
+  {
+    "name": "single choice", "rows": [{"key": "A", "value": 3}, {"key": "A", "value": null}],
+    "groups": [{"key": "A", "count": 2, "total": 3, "missing": 1}],
+    "total": 3, "missing": 1, "largest": null, "waiting": null
+  },
+  {
+    "name": "measured zero", "rows": [{"key": "A", "value": null}, {"key": "B", "value": 0}],
+    "groups": [{"key": "A", "count": 1, "total": null, "missing": 1}, {"key": "B", "count": 1, "total": 0, "missing": 0}],
+    "total": 0, "missing": 1, "largest": "B", "waiting": "A"
+  },
+  {
+    "name": "all missing", "rows": [{"key": "B", "value": null}, {"key": "A", "value": null}],
+    "groups": [{"key": "B", "count": 1, "total": null, "missing": 1}, {"key": "A", "count": 1, "total": null, "missing": 1}],
+    "total": null, "missing": 2, "largest": null, "waiting": "B"
+  },
+  {
+    "name": "stable tie before pagination",
+    "rows": [{"key": "B", "value": 2}, {"key": "A", "value": 3}, {"key": "B", "value": null}, {"key": "B", "value": 1}],
+    "groups": [{"key": "B", "count": 3, "total": 3, "missing": 1}, {"key": "A", "count": 1, "total": 3, "missing": 0}],
+    "total": 6, "missing": 1, "largest": "B", "waiting": "B"
+  },
+  {
+    "name": "negative readings", "rows": [{"key": "A", "value": -7}, {"key": "B", "value": -1}],
+    "groups": [{"key": "A", "count": 1, "total": -7, "missing": 0}, {"key": "B", "count": 1, "total": -1, "missing": 0}],
+    "total": -8, "missing": 0, "largest": "B", "waiting": null
+  }
+]

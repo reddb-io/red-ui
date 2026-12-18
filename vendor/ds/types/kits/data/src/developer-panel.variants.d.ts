@@ -7,10 +7,14 @@ export declare const developerPanelClasses: {
     collapsedToolbar: string;
     toolbar: string;
     contexts: string;
+    contextsInner: string;
+    contextsHeader: string;
     contextBody: string;
     contextToolbar: string;
+    title: string;
     headerActions: string;
     customBody: string;
+    inspector: string;
     content: string;
     list: string;
     listToolbar: string;
@@ -23,6 +27,8 @@ export declare const developerPanelClasses: {
     rowRequest: string;
     rowStatus: string;
     tabs: string;
+    tabsInner: string;
+    tabsHeader: string;
     summary: string;
     summaryTarget: string;
     requestActions: string;

@@ -1,4 +1,4 @@
-use super::{Calendar, CalendarOptions, Date, Popover};
+use super::{Calendar, CalendarOptions, Date, DateRange, Popover, RangeCalendar};
 use crate::{Appearance, TextRole};
 use gpui_kit::{
     App, ElementId, InteractiveElement as _, IntoElement, ParentElement as _, RenderOnce, Role,
@@ -108,7 +108,7 @@ impl RenderOnce for DatePicker {
             .flex_col()
             .items_start()
             .max_w_full()
-            .gap(appearance.spacing().gap())
+            .gap(appearance.spatial().gap_md())
             .font_family(appearance.sans_family())
             .child(appearance.text(TextRole::Caption).child(self.label))
             .child(
@@ -155,5 +155,94 @@ impl RenderOnce for DatePicker {
                         })
                 }),
             )
+    }
+}
+
+/// A labeled date range field with a calendar popover. The caller can control
+/// the range or let the picker retain it. Completing both bounds dismisses the popover.
+#[derive(IntoElement)]
+pub struct DateRangePicker {
+    appearance: Appearance,
+    id: ElementId,
+    label: SharedString,
+    placeholder: SharedString,
+    value: Option<DateRange>,
+    options: CalendarOptions,
+    on_change: Option<Rc<dyn Fn(&DateRange, &mut Window, &mut App)>>,
+}
+impl DateRangePicker {
+    pub fn new(a: &Appearance, id: impl Into<ElementId>, label: impl Into<SharedString>) -> Self {
+        Self {
+            appearance: a.clone(),
+            id: id.into(),
+            label: label.into(),
+            placeholder: "—".into(),
+            value: None,
+            options: CalendarOptions::default(),
+            on_change: None,
+        }
+    }
+    pub fn value(mut self, value: DateRange) -> Self {
+        self.value = Some(value);
+        self
+    }
+    pub fn options(mut self, options: CalendarOptions) -> Self {
+        self.options = options;
+        self
+    }
+    pub fn placeholder(mut self, text: impl Into<SharedString>) -> Self {
+        self.placeholder = text.into();
+        self
+    }
+    /// Reports the first bound immediately, then both bounds on completion.
+    pub fn on_change(mut self, f: impl Fn(&DateRange, &mut Window, &mut App) + 'static) -> Self {
+        self.on_change = Some(Rc::new(f));
+        self
+    }
+}
+impl RenderOnce for DateRangePicker {
+    fn render(self, window: &mut Window, cx: &mut App) -> impl IntoElement {
+        let a = self.appearance;
+        let stored =
+            window.use_keyed_state((self.id.clone(), "range"), cx, |_, _| DateRange::default());
+        let current = self.value.unwrap_or(*stored.read(cx));
+        let day = &self.options.labels.day_label;
+        let text = match (current.start, current.end) {
+            (Some(start), Some(end)) => format!("{} – {}", day(start), day(end)).into(),
+            (Some(start), None) => format!("{} – …", day(start)).into(),
+            _ => self.placeholder,
+        };
+        let popup = Popover::new(&a, (self.id.clone(), "picker"), text, self.label.clone())
+            .disabled(self.options.disabled);
+        let group = div()
+            .id(self.id.clone())
+            .test_support()
+            .role(Role::Group)
+            .aria_label(self.label.clone())
+            .flex()
+            .flex_col()
+            .items_start()
+            .max_w_full()
+            .gap(a.spatial().gap_md())
+            .child(a.text(TextRole::Caption).child(self.label.clone()));
+        group.child(popup.content(move |panel, _, _| {
+            RangeCalendar::new(&a, (self.id, "calendar"), self.label)
+                .options(self.options)
+                .value(current)
+                .on_change(move |range, window, cx| {
+                    if self.value.is_none() {
+                        stored.update(cx, |stored, cx| {
+                            *stored = *range;
+                            cx.notify();
+                        });
+                    }
+                    if let Some(change) = &self.on_change {
+                        change(range, window, cx);
+                    }
+                    if range.start.is_some() && range.end.is_some() {
+                        panel.dismiss(window, cx);
+                    }
+                })
+        }))
     }
 }

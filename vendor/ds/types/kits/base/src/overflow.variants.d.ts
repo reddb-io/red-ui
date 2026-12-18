@@ -1,4 +1,4 @@
-import { type VariantProps } from "tailwind-variants";
+import { type VariantProps } from "./tv";
 /**
  * Text: `wrap` breaks between words and inside one only when it alone is wider
  * than the box; `truncate` clamps to 1–3 lines with an ellipsis (the caller

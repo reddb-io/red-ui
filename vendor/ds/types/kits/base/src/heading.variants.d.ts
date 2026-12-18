@@ -1,23 +1,41 @@
-import { type VariantProps } from "tailwind-variants";
-export declare const heading: import("tailwind-variants").TVReturnType<{
+import { type VariantProps } from "./tv";
+export declare const heading: import("tailwind-variants").TVReturnType<{} | {
     role: {
-        readonly display: "text-display";
-        readonly title: "text-title";
-        readonly heading: "text-heading";
+        display: import("tailwind-variants").ClassValue | {
+            base?: import("tailwind-variants").ClassValue;
+        };
+        title: import("tailwind-variants").ClassValue | {
+            base?: import("tailwind-variants").ClassValue;
+        };
+        heading: import("tailwind-variants").ClassValue | {
+            base?: import("tailwind-variants").ClassValue;
+        };
     };
-}, undefined, "text-foreground text-balance", {
+}, undefined, "text-balance", {
     role: {
-        readonly display: "text-display";
-        readonly title: "text-title";
-        readonly heading: "text-heading";
+        display: "text-display";
+        title: "text-title";
+        heading: "text-heading";
+    };
+}, undefined, import("tailwind-variants").TVReturnType<{
+    role: {
+        display: "text-display";
+        title: "text-title";
+        heading: "text-heading";
+    };
+}, undefined, "text-foreground", {
+    role: {
+        display: "text-display";
+        title: "text-title";
+        heading: "text-heading";
     };
 }, undefined, import("tailwind-variants").TVReturnTypeLike<{
     role: {
-        readonly display: "text-display";
-        readonly title: "text-title";
-        readonly heading: "text-heading";
+        display: "text-display";
+        title: "text-title";
+        heading: "text-heading";
     };
-}, undefined>>;
+}, undefined>>>;
 export type HeadingVariants = VariantProps<typeof heading>;
 export type HeadingRole = NonNullable<HeadingVariants["role"]>;
 export declare const HEADING_ROLES: readonly HeadingRole[];

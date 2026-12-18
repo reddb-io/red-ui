@@ -13,12 +13,25 @@
   "contract": {
     "category": "Data display",
     "documentation": {
-      "cssVariablePatterns": [],
+      "cssVariablePatterns": [
+        {
+          "name": "--reddb-color-${role}",
+          "sources": [
+            "kits/base/src/core/icon.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-icon-size-${size}",
+          "sources": [
+            "kits/base/src/core/icon.ts"
+          ]
+        }
+      ],
       "cssVariables": [
         {
           "name": "--reddb-color-control-edge",
           "sources": [
-            "kits/base/src/button.variants.ts",
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/status-indicator.variants.ts"
           ]
         },
@@ -192,6 +205,7 @@
           "name": "--reddb-color-foreground",
           "sources": [
             "kits/app/src/change-review.variants.ts",
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/button.variants.ts",
             "kits/base/src/quiet-control.variants.ts",
             "kits/base/src/status-indicator.variants.ts",
@@ -202,7 +216,7 @@
           "name": "--reddb-color-ink-muted",
           "sources": [
             "kits/app/src/change-review.variants.ts",
-            "kits/base/src/button.variants.ts",
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/quiet-control.variants.ts",
             "kits/base/src/status-indicator.variants.ts"
           ]
@@ -216,13 +230,13 @@
         {
           "name": "--reddb-color-on-primary",
           "sources": [
-            "kits/base/src/button.variants.ts"
+            "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-color-primary",
           "sources": [
-            "kits/base/src/button.variants.ts"
+            "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
@@ -234,6 +248,7 @@
         {
           "name": "--reddb-color-state-hover",
           "sources": [
+            "kits/base/src/button.variants.ts",
             "kits/base/src/quiet-control.variants.ts"
           ]
         },
@@ -256,21 +271,17 @@
           ]
         },
         {
-          "name": "--reddb-font-family-mono",
+          "name": "--reddb-easing-spring",
           "sources": [
-            "kits/app/src/change-review.variants.ts"
-          ]
-        },
-        {
-          "name": "--reddb-font-size-base",
-          "sources": [
-            "kits/base/src/button.variants.ts"
+            "kits/base/src/button.variants.ts",
+            "kits/base/src/quiet-control.variants.ts"
           ]
         },
         {
           "name": "--reddb-font-weight-medium",
           "sources": [
             "kits/app/src/change-review.variants.ts",
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/button.variants.ts",
             "kits/base/src/quiet-control.variants.ts"
           ]
@@ -284,26 +295,42 @@
         {
           "name": "--reddb-glyph-gap",
           "sources": [
-            "kits/base/src/button.variants.ts",
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/status-indicator.variants.ts"
           ]
         },
         {
           "name": "--reddb-glyph-size",
           "sources": [
-            "kits/base/src/button.variants.ts"
-          ]
-        },
-        {
-          "name": "--reddb-line-height-normal",
-          "sources": [
-            "kits/base/src/button.variants.ts"
+            "kits/base/src/Button.svelte",
+            "kits/base/src/button.variants.ts",
+            "kits/base/src/core/icon.ts"
           ]
         },
         {
           "name": "--reddb-line-height-tight",
           "sources": [
             "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-motion-hover-lift",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-motion-press-duration",
+          "sources": [
+            "kits/base/src/button.variants.ts",
+            "kits/base/src/quiet-control.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-motion-press-scale",
+          "sources": [
+            "kits/base/src/button.variants.ts",
+            "kits/base/src/quiet-control.variants.ts"
           ]
         },
         {
@@ -315,7 +342,7 @@
         {
           "name": "--reddb-radius-md",
           "sources": [
-            "kits/base/src/button.variants.ts"
+            "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
@@ -327,19 +354,19 @@
         {
           "name": "--reddb-spatial-control-height-lg",
           "sources": [
-            "kits/base/src/button.variants.ts"
+            "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-control-height-md",
           "sources": [
-            "kits/base/src/button.variants.ts"
+            "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-control-height-sm",
           "sources": [
-            "kits/base/src/button.variants.ts"
+            "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
@@ -357,21 +384,21 @@
         {
           "name": "--reddb-spatial-inset-lg",
           "sources": [
-            "kits/base/src/button.variants.ts"
+            "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-inset-md",
           "sources": [
             "kits/app/src/change-review.variants.ts",
-            "kits/base/src/button.variants.ts"
+            "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-inset-sm",
           "sources": [
             "kits/app/src/change-review.variants.ts",
-            "kits/base/src/button.variants.ts"
+            "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
@@ -414,6 +441,7 @@
           "name": "--reddb-type-caption-font-size",
           "sources": [
             "kits/app/src/change-review.variants.ts",
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/type-roles.ts"
           ]
         },
@@ -421,13 +449,27 @@
           "name": "--reddb-type-caption-font-weight",
           "sources": [
             "kits/app/src/change-review.variants.ts",
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/type-roles.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-caption-glyph-gap",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-caption-glyph-size",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-letter-spacing",
           "sources": [
             "kits/app/src/change-review.variants.ts",
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/type-roles.ts"
           ]
         },
@@ -435,7 +477,32 @@
           "name": "--reddb-type-caption-line-height",
           "sources": [
             "kits/app/src/change-review.variants.ts",
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/type-roles.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-code-font-size",
+          "sources": [
+            "kits/app/src/change-review.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-code-font-weight",
+          "sources": [
+            "kits/app/src/change-review.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-code-letter-spacing",
+          "sources": [
+            "kits/app/src/change-review.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-code-line-height",
+          "sources": [
+            "kits/app/src/change-review.variants.ts"
           ]
         },
         {
@@ -513,42 +580,42 @@
         {
           "name": "--reddb-type-label-font-size",
           "sources": [
-            "kits/base/src/button.variants.ts",
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/status-indicator.variants.ts"
           ]
         },
         {
           "name": "--reddb-type-label-font-weight",
           "sources": [
-            "kits/base/src/button.variants.ts",
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/status-indicator.variants.ts"
           ]
         },
         {
           "name": "--reddb-type-label-glyph-gap",
           "sources": [
-            "kits/base/src/button.variants.ts",
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/status-indicator.variants.ts"
           ]
         },
         {
           "name": "--reddb-type-label-glyph-size",
           "sources": [
-            "kits/base/src/button.variants.ts",
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/status-indicator.variants.ts"
           ]
         },
         {
           "name": "--reddb-type-label-letter-spacing",
           "sources": [
-            "kits/base/src/button.variants.ts",
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/status-indicator.variants.ts"
           ]
         },
         {
           "name": "--reddb-type-label-line-height",
           "sources": [
-            "kits/base/src/button.variants.ts",
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/status-indicator.variants.ts"
           ]
         }

@@ -19,7 +19,7 @@ interface Props {
     items?: readonly DropdownMenuEntry[];
     /** Whether the menu is open, bindable. Defaults to closed. */
     open?: boolean;
-    /** Called with the next open state (ADR 0026's open dialect). */
+    /** Called with the next open state. */
     onopenchange?: (open: boolean) => void;
     /** Button emphasis for the trigger. Defaults to `secondary`. */
     variant?: ButtonVariant;

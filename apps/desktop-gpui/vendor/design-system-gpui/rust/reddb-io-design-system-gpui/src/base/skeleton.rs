@@ -49,7 +49,7 @@ impl Skeleton {
 
 impl RenderOnce for Skeleton {
     fn render(self, _: &mut Window, cx: &mut App) -> impl IntoElement {
-        let appearance = &self.appearance;
+        let appearance = &self.appearance.for_app(cx);
         let tokens = &appearance.system.tokens;
         let color = tokens
             .measure_colors(appearance.scheme())
@@ -71,7 +71,7 @@ impl RenderOnce for Skeleton {
                 .rounded(appearance.radius()),
             SkeletonShape::Circle => root.size(tokens.skeleton_circle()).rounded_full(),
         };
-        let fill = if self.animated && !cx.reduce_motion() {
+        let fill = if self.animated && appearance.motion() != crate::MotionLevel::Calm {
             KitSkeleton::new().size_full().bg(color).into_any_element()
         } else {
             div().size_full().bg(color).into_any_element()

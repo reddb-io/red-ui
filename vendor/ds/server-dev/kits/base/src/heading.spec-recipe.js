@@ -1,0 +1,1 @@
+import{tv as t}from"./tv.js";import{typeRoleMerge as e}from"./type-roles.js";const r=t({base:"text-foreground",variants:{role:{display:"text-display",title:"text-title",heading:"text-heading"}},defaultVariants:{role:"heading"}},e),o=["display","title","heading"];export{o as HEADING_SPEC_ROLE_OPTIONS,r as headingSpec};

@@ -1,4 +1,4 @@
-import { type VariantProps } from "tailwind-variants";
+import { type VariantProps } from "./tv";
 /**
  * Token-only anchored surface appearance; positioning and focus remain in Popover.svelte.
  * Its width never exceeds the space the positioner reports beside the anchor
@@ -8,7 +8,7 @@ import { type VariantProps } from "tailwind-variants";
 export declare const popover: import("tailwind-variants").TVReturnType<{} | {} | {}, undefined, string, {} | {}, undefined, import("tailwind-variants").TVReturnTypeLike<unknown, undefined>>;
 export type PopoverVariants = VariantProps<typeof popover>;
 /**
- * The stacking layer of an anchored surface's positioned wrapper (ADR 0057).
+ * The stacking layer of an anchored surface's positioned wrapper.
  * A floating surface is positioned by a wrapper, so its layer belongs there: a
  * z-index on the static surface inside does not stack, and a sticky header or
  * a raised region would paint over the open menu.

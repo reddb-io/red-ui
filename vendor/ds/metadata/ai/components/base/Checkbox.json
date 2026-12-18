@@ -48,6 +48,7 @@
         {
           "name": "--reddb-color-foreground",
           "sources": [
+            "kits/base/src/checkbox.variants.ts",
             "kits/base/src/field.variants.ts",
             "kits/base/src/label.variants.ts",
             "kits/base/src/type-roles.ts"
@@ -72,9 +73,33 @@
           ]
         },
         {
+          "name": "--reddb-color-primary-active",
+          "sources": [
+            "kits/base/src/checkbox.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-easing-spring",
+          "sources": [
+            "kits/base/src/checkbox.variants.ts"
+          ]
+        },
+        {
           "name": "--reddb-font-weight-regular",
           "sources": [
             "kits/base/src/field.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-motion-press-duration",
+          "sources": [
+            "kits/base/src/checkbox.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-motion-press-scale",
+          "sources": [
+            "kits/base/src/checkbox.variants.ts"
           ]
         },
         {
@@ -212,7 +237,7 @@
     },
     "events": [
       {
-        "description": "Called with the next checked state after every toggle (ADR 0026). The native `onchange` still receives the Event.",
+        "description": "Called with the next checked state after every toggle. The native `onchange` still receives the Event.",
         "dialect": "state",
         "name": "oncheckedchange",
         "type": "(checked: boolean) => void"
@@ -364,7 +389,7 @@
       },
       {
         "bindable": false,
-        "description": "Called with the next checked state after every toggle (ADR 0026). The native `onchange` still receives the Event.",
+        "description": "Called with the next checked state after every toggle. The native `onchange` still receives the Event.",
         "name": "oncheckedchange",
         "required": false,
         "type": "(checked: boolean) => void"

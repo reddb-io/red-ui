@@ -7,8 +7,8 @@
     "base/AudioMeter",
     "base/Avatar",
     "base/Badge",
-    "base/Card",
-    "base/Carousel"
+    "base/Blockquote",
+    "base/Callout"
   ],
   "contract": {
     "category": "Data display",
@@ -36,6 +36,11 @@
         }
       ],
       "types": [
+        {
+          "declaration": "export type BuiltinIconName = (typeof BUILTIN_ICON_NAMES)[number];",
+          "name": "BuiltinIconName",
+          "source": "kits/base/src/core/icon.ts"
+        },
         {
           "declaration": "export type IconColor = (typeof ICON_COLORS)[number];",
           "name": "IconColor",
@@ -84,11 +89,35 @@
               "description": "Consumer-supplied Lucide glyph, or a built-in glyph without the optional icon package.",
               "name": "icon",
               "required": true,
-              "type": "IconGlyph | \"menu\" | \"chevron-down\" | \"x\" | \"maximize\" | \"restore\" | \"mic\""
+              "type": "IconGlyph | BuiltinIconName",
+              "vocabulary": [
+                "menu",
+                "chevron-down",
+                "arrow-left-from-line",
+                "arrow-right-from-line",
+                "x",
+                "maximize",
+                "restore",
+                "mic",
+                "eye",
+                "pencil",
+                "check",
+                "copy",
+                "trash",
+                "plus",
+                "refresh",
+                "external-link",
+                "search",
+                "funnel",
+                "funnel-x",
+                "window-minimize",
+                "window-maximize",
+                "window-restore"
+              ]
             },
             {
               "default": "\"md\"",
-              "description": "Density-responsive DS size for a glyph alone in a control, or `text` to follow the label it sits beside (ADR 0054).",
+              "description": "Density-responsive DS size for a glyph alone in a control, or `text` to follow the label it sits beside.",
               "name": "size",
               "required": false,
               "type": "IconSize",
@@ -101,7 +130,7 @@
             },
             {
               "default": "\"current\"",
-              "description": "Semantic Theme ink role; `current` (the default, ADR 0054) follows the surrounding ink.",
+              "description": "Semantic Theme ink role; `current` (the default) follows the surrounding ink.",
               "name": "color",
               "required": false,
               "type": "IconColor",
@@ -150,12 +179,36 @@
         "description": "A consumer-supplied Lucide glyph, or a built-in glyph without loading the optional icon package.",
         "name": "icon",
         "required": true,
-        "type": "IconGlyph | \"menu\" | \"chevron-down\" | \"x\" | \"maximize\" | \"restore\" | \"mic\""
+        "type": "IconGlyph | BuiltinIconName",
+        "vocabulary": [
+          "menu",
+          "chevron-down",
+          "arrow-left-from-line",
+          "arrow-right-from-line",
+          "x",
+          "maximize",
+          "restore",
+          "mic",
+          "eye",
+          "pencil",
+          "check",
+          "copy",
+          "trash",
+          "plus",
+          "refresh",
+          "external-link",
+          "search",
+          "funnel",
+          "funnel-x",
+          "window-minimize",
+          "window-maximize",
+          "window-restore"
+        ]
       },
       {
         "bindable": false,
         "default": "\"md\"",
-        "description": "Density-responsive DS size for a glyph alone in a control, or `text` to follow the label it sits beside (ADR 0054).",
+        "description": "Density-responsive DS size for a glyph alone in a control, or `text` to follow the label it sits beside.",
         "name": "size",
         "required": false,
         "type": "IconSize",
@@ -169,7 +222,7 @@
       {
         "bindable": false,
         "default": "\"current\"",
-        "description": "Semantic Theme color; raw color values are deliberately not accepted. `current` inherits the surrounding ink, so a glyph follows its control's hover and selected states or a caller's token-backed text class. It is the default (ADR 0054); `foreground` keeps full ink inside muted text.",
+        "description": "Semantic Theme color; raw color values are deliberately not accepted. `current` inherits the surrounding ink, so a glyph follows its control's hover and selected states or a caller's token-backed text class. It is the default; `foreground` keeps full ink inside muted text.",
         "name": "color",
         "required": false,
         "type": "IconColor",

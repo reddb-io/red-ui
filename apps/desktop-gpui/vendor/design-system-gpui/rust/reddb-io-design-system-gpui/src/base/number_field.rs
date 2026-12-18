@@ -1,5 +1,5 @@
-use super::label_size;
-use crate::{Appearance, IconName, TextRole};
+use super::Field;
+use crate::{Appearance, IconName};
 use gpui_kit::{
     App, AppContext as _, Context, ElementId, Entity, Focusable as _, InteractiveElement as _,
     IntoElement, ParentElement as _, RenderOnce, SharedString, StatefulInteractiveElement as _,
@@ -118,9 +118,7 @@ fn number_text(value: Option<f64>) -> String {
 /// A labeled RedDB number editor with native keyboard and pointer stepping.
 #[derive(IntoElement)]
 pub struct NumberField {
-    appearance: Appearance,
-    id: ElementId,
-    label: SharedString,
+    field: Field,
     state: NumberFieldState,
     decrement: SharedString,
     increment: SharedString,
@@ -136,10 +134,13 @@ impl NumberField {
         label: impl Into<SharedString>,
         state: &NumberFieldState,
     ) -> Self {
+        Self::in_field(Field::new(appearance, id, label), state)
+    }
+
+    /// Renders an editor with the field's requirement and validation feedback.
+    pub fn in_field(field: Field, state: &NumberFieldState) -> Self {
         Self {
-            appearance: appearance.clone(),
-            id: id.into(),
-            label: label.into(),
+            field,
             state: state.clone(),
             decrement: "Decrease value".into(),
             increment: "Increase value".into(),
@@ -167,63 +168,56 @@ impl NumberField {
 
 impl RenderOnce for NumberField {
     fn render(self, window: &mut Window, cx: &mut App) -> impl IntoElement {
-        let appearance = &self.appearance;
+        let appearance = &self.field.appearance;
         let palette = appearance.palette();
         let workspace = appearance.workspace_colors();
-        let size = appearance.spacing().row();
+        let size = appearance.spatial().control_height_md();
         let focused = self.state.0.focus_handle(cx).is_focused(window);
         let edge = if focused && !self.disabled {
             workspace.focus
         } else {
-            workspace.edge
+            self.field.border_color()
         };
         let stepper = |part, label, icon| {
-            step_button((self.id.clone(), part).into(), label, icon, appearance)
+            step_button(
+                (self.field.id.clone(), part).into(),
+                label,
+                icon,
+                appearance,
+            )
         };
         let decrement = stepper("decrement", self.decrement, IconName::ChevronDown);
         let increment = stepper("increment", self.increment, IconName::ChevronUp);
         let input = NumberInput::new(&self.state.0)
             .disabled(self.disabled)
-            .accessibility_label(self.label.clone())
+            .accessibility_label(self.field.control_label())
             .size_full()
             .decrement_button(move |_| decrement)
             .increment_button(move |_| increment)
             .input(
                 Input::new(&self.state.0)
+                    .aria_label(self.field.control_label())
                     .appearance(false)
                     .with_size(Size::Size(size))
                     .disabled(self.disabled)
                     .h_full()
                     .text_align(TextAlign::Center),
             );
+        let control = div()
+            .h(size)
+            .min_w_0()
+            .rounded(appearance.radius())
+            .border_1()
+            .border_color(edge.gpui())
+            .bg(palette.canvas.gpui())
+            .child(input);
         div()
-            .id(self.id)
+            .id(self.field.id.clone())
             .test_support()
-            .flex()
-            .flex_col()
-            .gap(px(appearance
-                .system
-                .tokens
-                .choice_spacing(appearance.density())
-                .gap))
-            .font_family(appearance.sans_family())
-            .text_color(palette.ink.gpui())
-            .child(
-                appearance
-                    .text(TextRole::Body)
-                    .text_size(label_size(appearance))
-                    .child(self.label),
-            )
-            .child(
-                div()
-                    .h(size)
-                    .min_w_0()
-                    .rounded(appearance.radius())
-                    .border_1()
-                    .border_color(edge.gpui())
-                    .bg(palette.canvas.gpui())
-                    .child(input),
-            )
+            .child(self.field.control(
+                (!self.disabled).then(|| self.state.0.focus_handle(cx)),
+                control,
+            ))
     }
 }
 
@@ -244,7 +238,7 @@ fn step_button(
     Button::new(id)
         .accessibility_label(label)
         .h_full()
-        .w(appearance.spacing().row())
+        .w(appearance.spatial().control_height_md())
         .text_color(palette.ink.gpui())
         .hover(move |style| style.bg(hover))
         .active(move |style| style.bg(pressed))

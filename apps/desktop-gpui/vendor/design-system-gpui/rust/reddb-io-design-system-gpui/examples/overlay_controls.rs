@@ -31,7 +31,7 @@ impl Render for Overlays {
                 .flex()
                 .flex_col()
                 .items_start()
-                .gap(appearance.spacing().layout_gap())
+                .gap(appearance.spatial().layout_gap_sm())
                 .child(
                     div()
                         .flex()
@@ -77,7 +77,7 @@ impl Render for Overlays {
                             div()
                                 .flex()
                                 .flex_col()
-                                .gap(appearance.spacing().gap())
+                                .gap(appearance.spatial().gap_md())
                                 .child(
                                     appearance
                                         .text(TextRole::Body)
@@ -166,9 +166,11 @@ mod tests {
     #[test]
     fn synced_overlays_flip_restore_focus_and_expose_semantics_in_every_appearance() {
         let text = gpui::platform::current_platform(true).text_system();
-        let mut app = HeadlessAppContext::with_asset_source(text, Arc::new(gpui::assets::Assets));
+        let mut app = HeadlessAppContext::with_asset_source(text, Arc::new(reddb_design_system_gpui::Assets));
         let (handle, view) = app.update(|cx| {
-            let appearance = Appearance::initialize(cx, Scheme::Light);
+            // Measure the settled layout and colours, independent of the entry animation.
+            let appearance = Appearance::initialize(cx, Scheme::Light)
+                .with_motion(reddb_design_system_gpui::MotionLevel::Calm);
             open_window(
                 WindowOptions {
                     window_bounds: Some(WindowBounds::Windowed(Bounds {
@@ -241,7 +243,7 @@ mod tests {
                     assert_eq!(tip.label(), Some("Ajusta o relatório"));
                     assert_eq!(
                         tip.bounds().size.height,
-                        view.read(cx).appearance.spacing().row()
+                        view.read(cx).appearance.spatial().control_height_md()
                     );
                     let color = cx.theme().popover;
                     assert!(

@@ -1,8 +1,8 @@
-use crate::{Appearance, TextRole};
+use crate::{Appearance, TextRole, TypeRole as _};
 use gpui::{
     App, ElementId, InteractiveElement as _, IntoElement, Keystroke, ParentElement as _,
     RenderOnce, Role, SharedString, StatefulInteractiveElement as _, Styled as _,
-    TestSupportExt as _, Window, component::kbd::Kbd as KitKbd, div, px, relative,
+    TestSupportExt as _, Window, component::kbd::Kbd as KitKbd, div, px,
 };
 use gpui_kit as gpui;
 
@@ -84,10 +84,9 @@ impl RenderOnce for Kbd {
                     .choice_radius
                     .map_or_else(|| appearance.radius(), px),
             )
+            .type_role_tight(appearance, TextRole::Caption)
             .font_family(appearance.mono_family())
-            .text_size(appearance.text_size(TextRole::Caption))
             .text_color(appearance.palette().ink.gpui())
-            .line_height(relative(1.))
             .whitespace_nowrap()
             .child(text)
     }

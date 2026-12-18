@@ -1,4 +1,4 @@
-import { type VariantProps } from "tailwind-variants";
+import { type VariantProps } from "./tv";
 /**
  * The Image's appearance: a block that never overflows its container, whose
  * box is reserved before the bytes arrive (the intrinsic `width`/`height` or

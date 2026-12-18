@@ -11,12 +11,25 @@
     "data/ActivityTimeline",
     "data/BarChart",
     "data/BreakdownBar",
-    "data/DataTable"
+    "data/BulletChart"
   ],
+  "dashboardFilters": {
+    "core": "@reddb-io/design-system/data/core",
+    "scope": "@reddb-io/design-system/data/dashboard-filters",
+    "query": "@reddb-io/design-system/data/dashboard-query",
+    "period": "@reddb-io/design-system/data/dashboard-period",
+    "usage": "Declare allowed fields with defineDashboardQuery and share the applied query via createDashboardFilterScope. Project with schema.params(applied, supportedKeys) before loading each report. Use summarizeDashboard on all applied rows before pagination. Use dashboardLeader for KPI targets and refine the same key from table and chart actions. See the Data Kit README, Dashboard filters."
+  },
   "contract": {
     "category": "Data display",
     "documentation": {
       "cssVariablePatterns": [
+        {
+          "name": "--reddb-color-${role}",
+          "sources": [
+            "kits/base/src/core/icon.ts"
+          ]
+        },
         {
           "name": "--reddb-color-series-${item.series ?? 1}",
           "sources": [
@@ -29,46 +42,251 @@
             "kits/data/react/src/TimeSeries.tsx",
             "kits/data/src/TimeSeries.svelte"
           ]
+        },
+        {
+          "name": "--reddb-spatial-icon-size-${size}",
+          "sources": [
+            "kits/base/src/core/icon.ts"
+          ]
         }
       ],
       "cssVariables": [
         {
           "name": "--reddb-color-background",
           "sources": [
-            "kits/data/src/chart.variants.ts"
+            "kits/data/react/src/TimeSeries.tsx",
+            "kits/data/src/TimeSeries.svelte",
+            "kits/data/src/chart.variants.ts",
+            "kits/data/src/core/chart-color.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-brand-hover",
+          "sources": [
+            "kits/data/src/core/chart-color.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-brand-primary",
+          "sources": [
+            "kits/data/src/core/chart-color.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-control-edge",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-elevation-overlay-border",
+          "sources": [
+            "kits/data/src/chart-tooltip.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-elevation-overlay-foreground",
+          "sources": [
+            "kits/data/src/chart-tooltip.variants.ts"
           ]
         },
         {
           "name": "--reddb-color-elevation-overlay-surface",
           "sources": [
-            "kits/data/src/chart-layout.variants.ts"
+            "kits/data/src/chart-layout.variants.ts",
+            "kits/data/src/chart-tooltip.variants.ts",
+            "kits/data/src/internal/ChartHoverTooltip.svelte"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-danger-border",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-danger-fill",
+          "sources": [
+            "kits/base/src/button.variants.ts",
+            "kits/data/src/core/chart-color.ts",
+            "kits/data/src/core/timeseries-overlays.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-danger-fill-active",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-danger-foreground",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-danger-on-fill",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-danger-surface",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-info-border",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-info-fill",
+          "sources": [
+            "kits/base/src/button.variants.ts",
+            "kits/data/src/core/chart-color.ts",
+            "kits/data/src/core/timeseries-overlays.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-info-fill-active",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-info-foreground",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-info-on-fill",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-info-surface",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-success-border",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-success-fill",
+          "sources": [
+            "kits/base/src/button.variants.ts",
+            "kits/data/src/core/chart-color.ts",
+            "kits/data/src/core/timeseries-overlays.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-success-fill-active",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-success-foreground",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-success-on-fill",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-success-surface",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-warning-border",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-warning-fill",
+          "sources": [
+            "kits/base/src/button.variants.ts",
+            "kits/data/src/core/chart-color.ts",
+            "kits/data/src/core/timeseries-overlays.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-warning-fill-active",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-warning-foreground",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-warning-on-fill",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-warning-surface",
+          "sources": [
+            "kits/base/src/button.variants.ts"
           ]
         },
         {
           "name": "--reddb-color-focus",
           "sources": [
+            "kits/base/src/button.variants.ts",
             "kits/base/src/quiet-control.variants.ts",
             "kits/data/react/src/TimeSeries.tsx",
-            "kits/data/src/TimeSeries.svelte"
+            "kits/data/src/TimeSeries.svelte",
+            "kits/data/src/monitor.variants.ts"
           ]
         },
         {
           "name": "--reddb-color-foreground",
           "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/button.variants.ts",
             "kits/base/src/quiet-control.variants.ts",
             "kits/base/src/type-roles.ts",
             "kits/data/react/src/TimeSeries.tsx",
             "kits/data/src/TimeSeries.svelte",
-            "kits/data/src/chart.variants.ts"
+            "kits/data/src/chart-tooltip.variants.ts",
+            "kits/data/src/chart.variants.ts",
+            "kits/data/src/core/chart-color.ts",
+            "kits/data/src/monitor.variants.ts"
           ]
         },
         {
           "name": "--reddb-color-ink-muted",
           "sources": [
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/quiet-control.variants.ts",
             "kits/data/react/src/TimeSeries.tsx",
             "kits/data/src/TimeSeries.svelte",
-            "kits/data/src/chart.variants.ts"
+            "kits/data/src/chart-tooltip.variants.ts",
+            "kits/data/src/chart.variants.ts",
+            "kits/data/src/core/chart-color.ts",
+            "kits/data/src/core/timeseries-overlays.ts",
+            "kits/data/src/monitor.variants.ts"
           ]
         },
         {
@@ -77,21 +295,42 @@
             "kits/base/src/core/skeleton.ts",
             "kits/base/src/skeleton.variants.ts",
             "kits/data/src/chart-layout.variants.ts",
+            "kits/data/src/chart-tooltip.variants.ts",
             "kits/data/src/chart.ts",
-            "kits/data/src/chart.variants.ts"
+            "kits/data/src/chart.variants.ts",
+            "kits/data/src/monitor.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-on-primary",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/data/react/src/TimeSeries.tsx",
+            "kits/data/src/TimeSeries.svelte"
           ]
         },
         {
           "name": "--reddb-color-primary",
           "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/data/react/src/TimeSeries.tsx",
+            "kits/data/src/TimeSeries.svelte",
             "kits/data/src/chart.ts",
+            "kits/data/src/core/chart-color.ts",
             "kits/data/src/time-series.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-primary-active",
+          "sources": [
+            "kits/base/src/button.variants.ts"
           ]
         },
         {
           "name": "--reddb-color-series-1",
           "sources": [
-            "kits/data/src/chart.variants.ts"
+            "kits/data/src/chart.variants.ts",
+            "kits/data/src/monitor.variants.ts"
           ]
         },
         {
@@ -127,6 +366,7 @@
         {
           "name": "--reddb-color-state-hover",
           "sources": [
+            "kits/base/src/button.variants.ts",
             "kits/base/src/quiet-control.variants.ts"
           ]
         },
@@ -149,11 +389,41 @@
           ]
         },
         {
-          "name": "--reddb-font-weight-medium",
+          "name": "--reddb-composition-accent",
           "sources": [
+            "kits/data/src/chart.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-composition-inset",
+          "sources": [
+            "kits/data/src/chart.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-easing-spring",
+          "sources": [
+            "kits/base/src/button.variants.ts",
             "kits/base/src/quiet-control.variants.ts",
+            "kits/data/src/chart-tooltip.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-font-weight-bold",
+          "sources": [
             "kits/data/react/src/TimeSeries.tsx",
             "kits/data/src/TimeSeries.svelte"
+          ]
+        },
+        {
+          "name": "--reddb-font-weight-medium",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/button.variants.ts",
+            "kits/base/src/quiet-control.variants.ts",
+            "kits/data/react/src/TimeSeries.tsx",
+            "kits/data/src/TimeSeries.svelte",
+            "kits/data/src/chart-tooltip.variants.ts"
           ]
         },
         {
@@ -163,9 +433,56 @@
           ]
         },
         {
+          "name": "--reddb-glyph-gap",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-glyph-size",
+          "sources": [
+            "kits/base/src/Button.svelte",
+            "kits/base/src/button.variants.ts",
+            "kits/base/src/core/icon.ts"
+          ]
+        },
+        {
           "name": "--reddb-layer-raised",
           "sources": [
             "kits/data/src/chart-layout.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-layer-tooltip",
+          "sources": [
+            "kits/data/src/chart-tooltip.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-line-height-tight",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-motion-hover-lift",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-motion-press-duration",
+          "sources": [
+            "kits/base/src/button.variants.ts",
+            "kits/base/src/quiet-control.variants.ts",
+            "kits/data/src/chart-tooltip.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-motion-press-scale",
+          "sources": [
+            "kits/base/src/button.variants.ts",
+            "kits/base/src/quiet-control.variants.ts"
           ]
         },
         {
@@ -173,7 +490,8 @@
           "sources": [
             "kits/base/src/skeleton.variants.ts",
             "kits/data/react/src/TimeSeries.tsx",
-            "kits/data/src/TimeSeries.svelte"
+            "kits/data/src/TimeSeries.svelte",
+            "kits/data/src/chart-tooltip.variants.ts"
           ]
         },
         {
@@ -186,14 +504,23 @@
         {
           "name": "--reddb-radius-md",
           "sources": [
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/skeleton.variants.ts",
             "kits/data/react/src/TimeSeries.tsx",
-            "kits/data/src/TimeSeries.svelte"
+            "kits/data/src/TimeSeries.svelte",
+            "kits/data/src/chart-tooltip.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-shadow-elevation-overlay",
+          "sources": [
+            "kits/data/src/chart-tooltip.variants.ts"
           ]
         },
         {
           "name": "--reddb-spatial-control-height-lg",
           "sources": [
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/core/skeleton.ts",
             "kits/base/src/skeleton.variants.ts"
           ]
@@ -201,16 +528,19 @@
         {
           "name": "--reddb-spatial-control-height-md",
           "sources": [
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/core/skeleton.ts",
             "kits/base/src/skeleton.variants.ts",
             "kits/data/react/src/TimeSeries.tsx",
             "kits/data/src/TimeSeries.svelte",
-            "kits/data/src/chart-layout.variants.ts"
+            "kits/data/src/chart-layout.variants.ts",
+            "kits/data/src/monitor.variants.ts"
           ]
         },
         {
           "name": "--reddb-spatial-control-height-sm",
           "sources": [
+            "kits/base/src/button.spec-recipe.ts",
             "kits/data/react/src/TimeSeries.tsx",
             "kits/data/src/TimeSeries.svelte"
           ]
@@ -219,23 +549,43 @@
           "name": "--reddb-spatial-gap-md",
           "sources": [
             "kits/data/react/src/TimeSeries.tsx",
-            "kits/data/src/TimeSeries.svelte"
+            "kits/data/src/TimeSeries.svelte",
+            "kits/data/src/chart-tooltip.variants.ts",
+            "kits/data/src/monitor.variants.ts"
           ]
         },
         {
           "name": "--reddb-spatial-gap-sm",
           "sources": [
             "kits/data/react/src/TimeSeries.tsx",
-            "kits/data/src/TimeSeries.svelte"
+            "kits/data/src/TimeSeries.svelte",
+            "kits/data/src/chart-tooltip.variants.ts",
+            "kits/data/src/monitor.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-inset-lg",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-inset-md",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/data/src/monitor.variants.ts"
           ]
         },
         {
           "name": "--reddb-spatial-inset-sm",
           "sources": [
+            "kits/base/src/button.spec-recipe.ts",
             "kits/data/react/src/TimeSeries.tsx",
             "kits/data/src/TimeSeries.svelte",
             "kits/data/src/chart-layout.variants.ts",
-            "kits/data/src/chart.variants.ts"
+            "kits/data/src/chart-tooltip.variants.ts",
+            "kits/data/src/chart.variants.ts",
+            "kits/data/src/monitor.variants.ts"
           ]
         },
         {
@@ -248,6 +598,7 @@
         {
           "name": "--reddb-spatial-target-min",
           "sources": [
+            "kits/base/src/button.variants.ts",
             "kits/data/react/src/TimeSeries.tsx",
             "kits/data/src/TimeSeries.svelte"
           ]
@@ -255,37 +606,61 @@
         {
           "name": "--reddb-type-caption-font-size",
           "sources": [
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/type-roles.ts",
             "kits/data/react/src/TimeSeries.tsx",
             "kits/data/src/TimeSeries.svelte",
-            "kits/data/src/chart.variants.ts"
+            "kits/data/src/chart-tooltip.variants.ts",
+            "kits/data/src/chart.variants.ts",
+            "kits/data/src/monitor.variants.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-font-weight",
           "sources": [
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/type-roles.ts",
             "kits/data/react/src/TimeSeries.tsx",
             "kits/data/src/TimeSeries.svelte",
-            "kits/data/src/chart.variants.ts"
+            "kits/data/src/chart-tooltip.variants.ts",
+            "kits/data/src/chart.variants.ts",
+            "kits/data/src/monitor.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-caption-glyph-gap",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-caption-glyph-size",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-letter-spacing",
           "sources": [
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/type-roles.ts",
             "kits/data/react/src/TimeSeries.tsx",
             "kits/data/src/TimeSeries.svelte",
-            "kits/data/src/chart.variants.ts"
+            "kits/data/src/chart-tooltip.variants.ts",
+            "kits/data/src/chart.variants.ts",
+            "kits/data/src/monitor.variants.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-line-height",
           "sources": [
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/type-roles.ts",
             "kits/data/react/src/TimeSeries.tsx",
             "kits/data/src/TimeSeries.svelte",
-            "kits/data/src/chart.variants.ts"
+            "kits/data/src/chart-tooltip.variants.ts",
+            "kits/data/src/chart.variants.ts",
+            "kits/data/src/monitor.variants.ts"
           ]
         },
         {
@@ -335,6 +710,46 @@
           "sources": [
             "kits/base/src/type-roles.ts"
           ]
+        },
+        {
+          "name": "--reddb-type-label-font-size",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/data/src/monitor.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-label-font-weight",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/data/src/monitor.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-label-glyph-gap",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-label-glyph-size",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-label-letter-spacing",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/data/src/monitor.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-label-line-height",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/data/src/monitor.variants.ts"
+          ]
         }
       ],
       "types": [
@@ -374,7 +789,7 @@
           "source": "kits/data/src/chart.ts"
         },
         {
-          "declaration": "/** Pure helpers shared by the Data Kit's LayerChart-powered charts (ADR 0013). */\n\n/** A Series Role position: the categorical hue a chart's marks are drawn in. */\nexport type ChartSeries = 1 | 2 | 3 | 4 | 5 | 6;",
+          "declaration": "/** Pure helpers shared by the Data Kit's LayerChart-powered charts. */\n\n/** A Series Role position: the categorical hue a chart's marks are drawn in. */\nexport type ChartSeries = 1 | 2 | 3 | 4 | 5 | 6;",
           "name": "ChartSeries",
           "source": "kits/data/src/chart.ts"
         },
@@ -399,7 +814,22 @@
           "source": "kits/base/src/core/color-token.ts"
         },
         {
-          "declaration": "/** One named measurement on a shared time and value scale. */\nexport interface TimeSeriesDataset {\n  /** Stable identity: visibility follows this id when data is refreshed or reordered. */\n  id: string;\n  /** Visible legend name. */\n  label: string;\n  /** Points in this measurement; missing timestamps are not interpolated in the readout. */\n  data: readonly TimeSeriesPoint[];\n  /** DS Series Role. Explicit role; omitted roles use the automatic 10/40 palette. */\n  series?: ChartSeries;\n  /** Explicit color custom-property name, overriding a palette entry. */\n  color?: ColorToken;\n}",
+          "declaration": "export type IconGlyph = Component<IconGlyphProps>;",
+          "name": "IconGlyph",
+          "source": "kits/base/src/Icon.svelte"
+        },
+        {
+          "declaration": "export type IconGlyphProps = LucideProps;",
+          "name": "IconGlyphProps",
+          "source": "kits/base/src/Icon.svelte"
+        },
+        {
+          "declaration": "export interface MonitorOptions {\n  /** Choose a compact card, a numeric inspector or a full activity plot. */\n  view: \"sparkline\" | \"inspector\" | \"activity\";\n  /** Keep the title pinned and scroll the readings, or truncate them in place. Default scroll. */\n  legendOverflow?: \"scroll\" | \"truncate\";\n  /** Optional leading glyph. The chart title remains visible. */\n  titleIcon?: IconGlyph;\n  /** Replace visible series names by glyphs keyed by dataset id. Keep full labels for inspection. */\n  icons?: Readonly<Record<string, IconGlyph>>;\n  /** Replace the visible count label with this glyph. */\n  countIcon?: IconGlyph;\n  /** Shared unit printed once above the numeric axis or next to each card reading. */\n  unit?: string;\n  /** Count of units per timestamp. Gaps are not filled with adjacent observations. */\n  counts?: readonly TimeSeriesPoint[];\n  /** Name of a count, e.g. Devices. */\n  countLabel?: string;\n  /** Optional count layer. Separate reserves its own lane. */\n  placement?: \"overlay\" | \"separate\" | \"only\" | \"off\";\n  /** Latest number of unique timestamps to render, default 31 for cards. */\n  window?: number;\n  /** Show a local pause control. Supply fresh immutable data to resume. */\n  showPause?: boolean;\n  /** Print the inspected timestamp in the footer. */\n  showTime?: boolean;\n  /** Show elapsed seconds since the selected sample. Timestamps must be epoch milliseconds. */\n  showAge?: boolean;\n  /** Override the wall clock, e.g. for a replay. */\n  now?: number;\n  /** Optional translated pair for the pause and resume controls. */\n  pauseLabels?: readonly [string, string];\n}",
+          "name": "MonitorOptions",
+          "source": "kits/data/src/core/monitor.ts"
+        },
+        {
+          "declaration": "/** One named measurement on a shared time and value scale. */\nexport interface TimeSeriesDataset {\n  /** Stable identity: visibility follows this id when data is refreshed or reordered. */\n  id: string;\n  /** Visible legend name. */\n  label: string;\n  /** Points in this measurement; missing timestamps are not interpolated in the readout. */\n  data: readonly TimeSeriesPoint[];\n  /** Optional line interpolation, independent of the other datasets. */\n  shape?: \"step\" | \"linear\" | \"smooth\";\n  /** Render this line with short dashes. */\n  dashed?: boolean;\n  /** DS Series Role. Explicit role; omitted roles use the automatic 10/40 palette. */\n  series?: ChartSeries;\n  /** Explicit color custom-property name, overriding a palette entry. */\n  color?: ColorToken;\n}",
           "name": "TimeSeriesDataset",
           "source": "kits/data/src/time-series.ts"
         },
@@ -412,6 +842,26 @@
           "declaration": "/** Shared temporal mark vocabulary. */\nexport type TimeSeriesVariant = \"line\" | \"area\" | \"stacked-area\" | \"bar\";",
           "name": "TimeSeriesVariant",
           "source": "kits/data/src/time-series.ts"
+        },
+        {
+          "declaration": "export type VizAnnotationTone = \"neutral\" | \"info\" | \"success\" | \"warning\" | \"danger\";",
+          "name": "VizAnnotationTone",
+          "source": "kits/data/src/viz-core.ts"
+        },
+        {
+          "declaration": "export interface VizEventAnnotation {\n  readonly id: string;\n  readonly x: number;\n  readonly label: string;\n  readonly tone?: VizAnnotationTone;\n}",
+          "name": "VizEventAnnotation",
+          "source": "kits/data/src/viz-core.ts"
+        },
+        {
+          "declaration": "export interface VizReferenceLine {\n  readonly id: string;\n  readonly value: number;\n  readonly label: string;\n  readonly tone?: VizAnnotationTone;\n  readonly dashed?: boolean;\n}",
+          "name": "VizReferenceLine",
+          "source": "kits/data/src/viz-core.ts"
+        },
+        {
+          "declaration": "export interface VizThresholdBand {\n  readonly id: string;\n  readonly from: number;\n  readonly to: number;\n  readonly label?: string;\n  readonly tone?: VizAnnotationTone;\n}",
+          "name": "VizThresholdBand",
+          "source": "kits/data/src/viz-core.ts"
         }
       ]
     },
@@ -433,6 +883,12 @@
         "dialect": "item-activation",
         "name": "onselect",
         "type": "(value: number) => void"
+      },
+      {
+        "description": "Called when a user drags a brush-to-zoom range, or clears it with null.",
+        "dialect": "state",
+        "name": "onbrushchange",
+        "type": "(range: readonly [number, number] | null) => void"
       }
     ],
     "implementations": {
@@ -445,14 +901,19 @@
           "nativeAttributes": [],
           "props": [
             {
+              "description": "Bounded monitor for uniformly sampled lines with optional per-sample unit counts. Uses the supplied height, formatters and domain.",
+              "name": "monitor",
+              "required": false,
+              "type": "MonitorOptions"
+            },
+            {
               "description": "Exact continuous sample-axis viewport, shared between panels. Omitted, fits the supplied observations. Value scales still describe the supplied data.",
               "name": "timeRange",
               "required": false,
               "type": "ChartTimeRange"
             },
             {
-              "default": "null",
-              "description": "Linked inspection timestamp. Null clears the drawn cursor and reads the latest observation; omitted, inspection is local. The nearest retained observation supplies the exact reading. Bindable.",
+              "description": "Linked inspection timestamp. Null clears the drawn cursor and reads the latest observation; omit to follow the nearest VizSyncGroup or local inspection. The nearest retained observation supplies the exact reading. Bindable.",
               "name": "activeX",
               "required": false,
               "type": "ChartTimestamp | null"
@@ -635,6 +1096,61 @@
               ]
             },
             {
+              "description": "Horizontal reference lines (e.g. SLO targets, averages, budget caps).",
+              "name": "referenceLines",
+              "required": false,
+              "type": "readonly VizReferenceLine[]"
+            },
+            {
+              "description": "Shaded horizontal threshold zones (e.g. warning / critical latency bands).",
+              "name": "thresholdBands",
+              "required": false,
+              "type": "readonly VizThresholdBand[]"
+            },
+            {
+              "description": "Vertical event markers (e.g. deploys, failovers, incidents) anchored to timestamps.",
+              "name": "annotations",
+              "required": false,
+              "type": "readonly VizEventAnnotation[]"
+            },
+            {
+              "description": "Optional previous-period baseline series drawn as a subtle dashed ghost line with tooltip delta.",
+              "name": "comparisonData",
+              "required": false,
+              "type": "readonly TimeSeriesPoint[]"
+            },
+            {
+              "default": "false",
+              "description": "Renders collision-free series value labels directly at the right edge of each line.",
+              "name": "directLabels",
+              "required": false,
+              "type": "boolean",
+              "vocabulary": [
+                "true",
+                "false"
+              ]
+            },
+            {
+              "description": "Enables click-and-drag brush-to-zoom across the X domain (syncs with VizSyncGroup when present).",
+              "name": "brushable",
+              "required": false,
+              "type": "boolean",
+              "vocabulary": [
+                "true",
+                "false"
+              ]
+            },
+            {
+              "description": "Enables clicking any point to pin anchor `A` and inspect `B - A` deltas on hover.",
+              "name": "pinnable",
+              "required": false,
+              "type": "boolean",
+              "vocabulary": [
+                "true",
+                "false"
+              ]
+            },
+            {
               "description": "Called after a legend action changes hidden dataset ids.",
               "name": "onHiddenSeriesChange",
               "required": false,
@@ -651,6 +1167,12 @@
               "name": "onSelect",
               "required": false,
               "type": "(value: number) => void"
+            },
+            {
+              "description": "Called when a user drags a brush-to-zoom range, or clears it with null.",
+              "name": "onBrushChange",
+              "required": false,
+              "type": "(range: readonly [number, number] | null) => void"
             },
             {
               "default": "\"\"",
@@ -689,6 +1211,13 @@
     "props": [
       {
         "bindable": false,
+        "description": "Bounded monitor for uniformly sampled lines with optional per-sample unit counts. Uses the supplied height, formatters and domain.",
+        "name": "monitor",
+        "required": false,
+        "type": "MonitorOptions"
+      },
+      {
+        "bindable": false,
         "description": "Exact continuous sample-axis viewport, shared between panels. Omitted, fits the supplied observations. Value scales still describe the supplied data.",
         "name": "timeRange",
         "required": false,
@@ -696,8 +1225,7 @@
       },
       {
         "bindable": true,
-        "default": "null",
-        "description": "Linked inspection timestamp. Null clears the drawn cursor and reads the latest observation; omitted, inspection is local. The nearest retained observation supplies the exact reading. Bindable.",
+        "description": "Linked inspection timestamp. Null clears the drawn cursor and reads the latest observation; omit to follow the nearest VizSyncGroup or local inspection. The nearest retained observation supplies the exact reading. Bindable.",
         "name": "activeX",
         "required": false,
         "type": "ChartTimestamp | null"
@@ -901,6 +1429,68 @@
       },
       {
         "bindable": false,
+        "description": "Horizontal reference lines (e.g. SLO targets, averages, budget caps).",
+        "name": "referenceLines",
+        "required": false,
+        "type": "readonly VizReferenceLine[]"
+      },
+      {
+        "bindable": false,
+        "description": "Shaded horizontal threshold zones (e.g. warning / critical latency bands).",
+        "name": "thresholdBands",
+        "required": false,
+        "type": "readonly VizThresholdBand[]"
+      },
+      {
+        "bindable": false,
+        "description": "Vertical event markers (e.g. deploys, failovers, incidents) anchored to timestamps.",
+        "name": "annotations",
+        "required": false,
+        "type": "readonly VizEventAnnotation[]"
+      },
+      {
+        "bindable": false,
+        "description": "Optional previous-period baseline series drawn as a subtle dashed ghost line with tooltip delta.",
+        "name": "comparisonData",
+        "required": false,
+        "type": "readonly TimeSeriesPoint[]"
+      },
+      {
+        "bindable": false,
+        "default": "false",
+        "description": "Renders collision-free series value labels directly at the right edge of each line.",
+        "name": "directLabels",
+        "required": false,
+        "type": "boolean",
+        "vocabulary": [
+          "true",
+          "false"
+        ]
+      },
+      {
+        "bindable": false,
+        "description": "Enables click-and-drag brush-to-zoom across the X domain (syncs with VizSyncGroup when present).",
+        "name": "brushable",
+        "required": false,
+        "type": "boolean",
+        "vocabulary": [
+          "true",
+          "false"
+        ]
+      },
+      {
+        "bindable": false,
+        "description": "Enables clicking any point to pin anchor `A` and inspect `B - A` deltas on hover.",
+        "name": "pinnable",
+        "required": false,
+        "type": "boolean",
+        "vocabulary": [
+          "true",
+          "false"
+        ]
+      },
+      {
+        "bindable": false,
         "description": "Called after a legend action changes hidden dataset ids.",
         "name": "onhiddenserieschange",
         "required": false,
@@ -922,6 +1512,13 @@
       },
       {
         "bindable": false,
+        "description": "Called when a user drags a brush-to-zoom range, or clears it with null.",
+        "name": "onbrushchange",
+        "required": false,
+        "type": "(range: readonly [number, number] | null) => void"
+      },
+      {
+        "bindable": false,
         "default": "\"\"",
         "description": "Extra classes, merged onto the chart's root `figure`.",
         "name": "class",
@@ -929,7 +1526,7 @@
         "type": "string"
       }
     ],
-    "purpose": "A token-painted LayerChart time series that supports line and area readings without an inline palette.",
+    "purpose": "Time-based measurements with linked inspection, line and area readings, compact monitors and optional unit counts.",
     "readiness": {
       "adoptionReadiness": "ready",
       "baselineDisposition": "outside-baseline",
@@ -940,14 +1537,18 @@
         "kits/data/src/core/contracts/timeseries.ts",
         "kits/data/src/chart-layout.variants.ts",
         "kits/data/src/core/chart-time.ts",
-        "kits/data/src/chart-stream.ts"
+        "kits/data/src/chart-stream.ts",
+        "kits/data/src/core/monitor.ts",
+        "kits/data/src/monitor.variants.ts"
       ],
       "tests": [
         "kits/data/test/framework-data.test.ts",
         "apps/showcase/test/component-flavors-graphical.browser.test.ts",
         "apps/showcase/test/chart-density.browser.test.ts",
         "kits/data/test/chart-stream.test.ts",
-        "apps/showcase/test/realtime-charts.browser.test.ts"
+        "apps/showcase/test/realtime-charts.browser.test.ts",
+        "kits/data/test/monitor-listing.test.ts",
+        "apps/showcase/test/network-activity.browser.test.ts"
       ]
     },
     "snippets": [],

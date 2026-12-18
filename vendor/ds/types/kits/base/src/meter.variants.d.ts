@@ -1,7 +1,7 @@
-import { type VariantProps } from "tailwind-variants";
+import { type VariantProps } from "./tv";
 import { type Tone } from "./tone";
 /**
- * What a measurement means (ADR 0026): ink by default — a measurement is not
+ * What a measurement means: ink by default — a measurement is not
  * an action, so it does not spend the Brand red (DESIGN.md) — or the Feedback
  * Role a threshold reading carries. Shared with Progress and RadialProgress.
  */
@@ -132,5 +132,5 @@ export declare const meter: import("tailwind-variants").TVReturnType<{
 }>>;
 export type MeterVariants = VariantProps<typeof meter>;
 export type MeterTone = Tone;
-/** The tones a Meter accepts: the shared vocabulary (ADR 0026). */
+/** The tones a Meter accepts: the shared vocabulary. */
 export declare const METER_TONES: readonly ["neutral", "info", "success", "warning", "danger"];

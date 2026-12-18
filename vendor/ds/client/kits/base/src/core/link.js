@@ -1,0 +1,1 @@
+function s(i,o){const e=(o??"").trim().split(/\s+/).filter(Boolean);if(i!=="_blank")return e.length>0?e.join(" "):void 0;const r=new Set(e.map(n=>n.toLowerCase())),t=[...e];for(const n of["noopener","noreferrer"])r.has(n)||(r.add(n),t.push(n));return t.join(" ")}export{s as safeRel};

@@ -137,7 +137,7 @@ impl TableExplorer {
             .w_full()
             .flex()
             .items_center()
-            .gap(a.spacing().gap())
+            .gap(a.spatial().gap_md())
             .child(div().flex_1().min_w_0().child(a.field(
                 Self::search_id(self.id.clone()),
                 &self.search,

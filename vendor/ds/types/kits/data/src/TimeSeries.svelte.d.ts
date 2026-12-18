@@ -10,6 +10,8 @@ interface Props extends TimeSeriesContract {
     onactivexchange?: (value: number | null) => void;
     /** Commits a sample with a pointer press or Enter/Space, independently of hover inspection. */
     onselect?: (value: number) => void;
+    /** Called when a user drags a brush-to-zoom range, or clears it with null. */
+    onbrushchange?: (range: readonly [number, number] | null) => void;
     /** Extra classes, merged onto the chart's root `figure`. */
     class?: string;
 }

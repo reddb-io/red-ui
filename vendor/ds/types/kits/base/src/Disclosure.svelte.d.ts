@@ -1,7 +1,7 @@
 import type { DisclosureContract } from "./core/contracts/disclosure";
 import type { Snippet } from "svelte";
 interface Props extends DisclosureContract {
-    /** Called with the next open state (ADR 0026's open dialect). */
+    /** Called with the next open state. */
     onopenchange?: (open: boolean) => void;
     /** Content of the expandable region, rendered only while it is open. */
     children?: Snippet;

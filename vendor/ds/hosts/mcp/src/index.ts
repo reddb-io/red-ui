@@ -155,6 +155,7 @@ function renderRedUiAppHtml(config: ServerConfig): string {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="text-scale" content="scale" />
     <title>red-ui</title>
     <style>
       :root {

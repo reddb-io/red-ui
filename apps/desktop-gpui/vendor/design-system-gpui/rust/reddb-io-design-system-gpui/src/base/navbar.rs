@@ -1,9 +1,9 @@
-use super::Link;
-use crate::{Appearance, TextRole};
+use super::{Link, WindowControls};
+use crate::{Appearance, TextRole, TypeRole as _};
 use gpui_kit::{
     AnyElement, App, ClickEvent, ElementId, InteractiveElement as _, IntoElement,
     ParentElement as _, RenderOnce, Role, SharedString, StatefulInteractiveElement as _,
-    Styled as _, TestSupportExt as _, Window, div, px,
+    Styled as _, TestSupportExt as _, Window, WindowControlArea, div, px,
 };
 
 // Match the application masthead's horizontal Mark and mandatory clearspace.
@@ -21,6 +21,7 @@ pub struct Navbar {
     leading: Option<AnyElement>,
     links: Vec<Link>,
     actions: Option<AnyElement>,
+    window_controls: Option<WindowControls>,
 }
 
 impl Navbar {
@@ -39,6 +40,7 @@ impl Navbar {
             leading: None,
             links: Vec::new(),
             actions: None,
+            window_controls: None,
         }
     }
 
@@ -84,6 +86,13 @@ impl Navbar {
         self.actions = Some(content.into_any_element());
         self
     }
+
+    /// Makes the bar a desktop title bar: it drags the window, a double click
+    /// maximizes or restores it, and the window buttons sit flush with its trailing edge.
+    pub fn window_controls(mut self, controls: WindowControls) -> Self {
+        self.window_controls = Some(controls);
+        self
+    }
 }
 
 impl RenderOnce for Navbar {
@@ -106,14 +115,14 @@ impl RenderOnce for Navbar {
                     .into_any_element()
             }
         });
-        let gap = appearance.spacing().gap();
+        let gap = appearance.spatial().gap_md();
         let row = div()
             .w_full()
             .min_h(height.max(px(SYMBOL + 2. * CLEARSPACE)))
             .flex()
             .items_center()
             .gap(gap)
-            .px(appearance.spacing().cell_inset())
+            .px(appearance.spatial().inset_md())
             .children(logo)
             .children(self.leading)
             .children(self.links)
@@ -125,6 +134,29 @@ impl RenderOnce for Navbar {
                     .flex_shrink_0()
                     .child(actions)
             }));
+        let bar = match self.window_controls {
+            Some(controls) => div()
+                .flex()
+                .items_stretch()
+                .w_full()
+                .child(
+                    div()
+                        .id((self.id.clone(), "title-bar"))
+                        .flex_1()
+                        .min_w_0()
+                        .flex()
+                        .window_control_area(WindowControlArea::Drag)
+                        .on_click(|event, window, _| {
+                            if event.click_count() == 2 {
+                                zoom_from_title_bar(window);
+                            }
+                        })
+                        .child(row),
+                )
+                .child(controls)
+                .into_any_element(),
+            None => row.into_any_element(),
+        };
         div()
             .id(self.id)
             .test_support()
@@ -134,9 +166,22 @@ impl RenderOnce for Navbar {
             .bg(appearance.palette().navigation.gpui())
             .text_color(appearance.palette().ink.gpui())
             .font_family(appearance.sans_family())
-            .text_size(appearance.text_size(TextRole::Body))
+            .type_role(appearance, TextRole::Body)
             .border_b_1()
             .border_color(rule.gpui())
-            .child(row)
+            .child(bar)
     }
+}
+
+// Windows maximizes a caption on double click by itself; macOS follows the user's
+// Dock preference; elsewhere the bar zooms the window.
+#[cfg(target_os = "windows")]
+fn zoom_from_title_bar(_: &mut Window) {}
+#[cfg(target_os = "macos")]
+fn zoom_from_title_bar(window: &mut Window) {
+    window.titlebar_double_click();
+}
+#[cfg(not(any(target_os = "windows", target_os = "macos")))]
+fn zoom_from_title_bar(window: &mut Window) {
+    window.zoom_window();
 }

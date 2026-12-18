@@ -1,101 +1,165 @@
-import { type VariantProps } from "tailwind-variants";
-export declare const stack: import("tailwind-variants").TVReturnType<{
+import { type VariantProps } from "./tv";
+export declare const stack: import("tailwind-variants").TVReturnType<{} | {
     direction: {
-        readonly column: "flex-col";
-        readonly row: "flex-row";
+        column: import("tailwind-variants").ClassValue | {};
+        row: import("tailwind-variants").ClassValue | {};
     };
     gap: {
-        readonly none: "gap-0";
-        readonly sm: "gap-[var(--reddb-spatial-gap-sm)]";
-        readonly md: "gap-[var(--reddb-spatial-gap-md)]";
-        readonly lg: "gap-[var(--reddb-spatial-gap-lg)]";
-        readonly "layout-sm": "gap-[var(--reddb-spatial-layout-gap-sm)]";
-        readonly "layout-md": "gap-[var(--reddb-spatial-layout-gap-md)]";
-        readonly "layout-lg": "gap-[var(--reddb-spatial-layout-gap-lg)]";
-        readonly section: "gap-[var(--reddb-spatial-section-gap)]";
+        none: import("tailwind-variants").ClassValue | {};
+        sm: import("tailwind-variants").ClassValue | {};
+        md: import("tailwind-variants").ClassValue | {};
+        lg: import("tailwind-variants").ClassValue | {};
+        "layout-sm": import("tailwind-variants").ClassValue | {};
+        "layout-md": import("tailwind-variants").ClassValue | {};
+        "layout-lg": import("tailwind-variants").ClassValue | {};
+        section: import("tailwind-variants").ClassValue | {};
     };
     align: {
-        readonly stretch: "";
-        readonly start: "items-start";
-        readonly center: "items-center";
-        readonly end: "items-end";
-        readonly baseline: "items-baseline";
+        stretch: import("tailwind-variants").ClassValue | {};
+        start: import("tailwind-variants").ClassValue | {};
+        center: import("tailwind-variants").ClassValue | {};
+        end: import("tailwind-variants").ClassValue | {};
+        baseline: import("tailwind-variants").ClassValue | {};
     };
     justify: {
-        readonly start: "";
-        readonly center: "justify-center";
-        readonly end: "justify-end";
-        readonly between: "justify-between";
+        start: import("tailwind-variants").ClassValue | {};
+        center: import("tailwind-variants").ClassValue | {};
+        end: import("tailwind-variants").ClassValue | {};
+        between: import("tailwind-variants").ClassValue | {};
     };
     wrap: {
-        readonly true: "flex-wrap";
-        readonly false: "";
+        false: import("tailwind-variants").ClassValue | {};
+        true: import("tailwind-variants").ClassValue | {};
     };
-}, undefined, "flex", {
+}, undefined, undefined, {
     direction: {
-        readonly column: "flex-col";
-        readonly row: "flex-row";
+        column: "flex-col";
+        row: "flex-row";
     };
     gap: {
-        readonly none: "gap-0";
-        readonly sm: "gap-[var(--reddb-spatial-gap-sm)]";
-        readonly md: "gap-[var(--reddb-spatial-gap-md)]";
-        readonly lg: "gap-[var(--reddb-spatial-gap-lg)]";
-        readonly "layout-sm": "gap-[var(--reddb-spatial-layout-gap-sm)]";
-        readonly "layout-md": "gap-[var(--reddb-spatial-layout-gap-md)]";
-        readonly "layout-lg": "gap-[var(--reddb-spatial-layout-gap-lg)]";
-        readonly section: "gap-[var(--reddb-spatial-section-gap)]";
+        none: "gap-0";
+        sm: "gap-[var(--reddb-spatial-gap-sm)]";
+        md: "gap-[var(--reddb-spatial-gap-md)]";
+        lg: "gap-[var(--reddb-spatial-gap-lg)]";
+        "layout-sm": "gap-[var(--reddb-spatial-layout-gap-sm)]";
+        "layout-md": "gap-[var(--reddb-spatial-layout-gap-md)]";
+        "layout-lg": "gap-[var(--reddb-spatial-layout-gap-lg)]";
+        section: "gap-[var(--reddb-spatial-section-gap)]";
     };
     align: {
-        readonly stretch: "";
-        readonly start: "items-start";
-        readonly center: "items-center";
-        readonly end: "items-end";
-        readonly baseline: "items-baseline";
+        stretch: "";
+        start: "items-start";
+        center: "items-center";
+        end: "items-end";
+        baseline: "items-baseline";
     };
     justify: {
-        readonly start: "";
-        readonly center: "justify-center";
-        readonly end: "justify-end";
-        readonly between: "justify-between";
+        start: "";
+        center: "justify-center";
+        end: "justify-end";
+        between: "justify-between";
     };
     wrap: {
-        readonly true: "flex-wrap";
-        readonly false: "";
+        false: "";
+        true: "flex-wrap";
+    };
+}, undefined, import("tailwind-variants").TVReturnType<{
+    direction: {
+        column: "flex-col";
+        row: "flex-row";
+    };
+    gap: {
+        none: "gap-0";
+        sm: "gap-[var(--reddb-spatial-gap-sm)]";
+        md: "gap-[var(--reddb-spatial-gap-md)]";
+        lg: "gap-[var(--reddb-spatial-gap-lg)]";
+        "layout-sm": "gap-[var(--reddb-spatial-layout-gap-sm)]";
+        "layout-md": "gap-[var(--reddb-spatial-layout-gap-md)]";
+        "layout-lg": "gap-[var(--reddb-spatial-layout-gap-lg)]";
+        section: "gap-[var(--reddb-spatial-section-gap)]";
+    };
+    align: {
+        stretch: "";
+        start: "items-start";
+        center: "items-center";
+        end: "items-end";
+        baseline: "items-baseline";
+    };
+    justify: {
+        start: "";
+        center: "justify-center";
+        end: "justify-end";
+        between: "justify-between";
+    };
+    wrap: {
+        false: "";
+        true: "flex-wrap";
+    };
+}, undefined, "flex min-w-0", {
+    direction: {
+        column: "flex-col";
+        row: "flex-row";
+    };
+    gap: {
+        none: "gap-0";
+        sm: "gap-[var(--reddb-spatial-gap-sm)]";
+        md: "gap-[var(--reddb-spatial-gap-md)]";
+        lg: "gap-[var(--reddb-spatial-gap-lg)]";
+        "layout-sm": "gap-[var(--reddb-spatial-layout-gap-sm)]";
+        "layout-md": "gap-[var(--reddb-spatial-layout-gap-md)]";
+        "layout-lg": "gap-[var(--reddb-spatial-layout-gap-lg)]";
+        section: "gap-[var(--reddb-spatial-section-gap)]";
+    };
+    align: {
+        stretch: "";
+        start: "items-start";
+        center: "items-center";
+        end: "items-end";
+        baseline: "items-baseline";
+    };
+    justify: {
+        start: "";
+        center: "justify-center";
+        end: "justify-end";
+        between: "justify-between";
+    };
+    wrap: {
+        false: "";
+        true: "flex-wrap";
     };
 }, undefined, import("tailwind-variants").TVReturnTypeLike<{
     direction: {
-        readonly column: "flex-col";
-        readonly row: "flex-row";
+        column: "flex-col";
+        row: "flex-row";
     };
     gap: {
-        readonly none: "gap-0";
-        readonly sm: "gap-[var(--reddb-spatial-gap-sm)]";
-        readonly md: "gap-[var(--reddb-spatial-gap-md)]";
-        readonly lg: "gap-[var(--reddb-spatial-gap-lg)]";
-        readonly "layout-sm": "gap-[var(--reddb-spatial-layout-gap-sm)]";
-        readonly "layout-md": "gap-[var(--reddb-spatial-layout-gap-md)]";
-        readonly "layout-lg": "gap-[var(--reddb-spatial-layout-gap-lg)]";
-        readonly section: "gap-[var(--reddb-spatial-section-gap)]";
+        none: "gap-0";
+        sm: "gap-[var(--reddb-spatial-gap-sm)]";
+        md: "gap-[var(--reddb-spatial-gap-md)]";
+        lg: "gap-[var(--reddb-spatial-gap-lg)]";
+        "layout-sm": "gap-[var(--reddb-spatial-layout-gap-sm)]";
+        "layout-md": "gap-[var(--reddb-spatial-layout-gap-md)]";
+        "layout-lg": "gap-[var(--reddb-spatial-layout-gap-lg)]";
+        section: "gap-[var(--reddb-spatial-section-gap)]";
     };
     align: {
-        readonly stretch: "";
-        readonly start: "items-start";
-        readonly center: "items-center";
-        readonly end: "items-end";
-        readonly baseline: "items-baseline";
+        stretch: "";
+        start: "items-start";
+        center: "items-center";
+        end: "items-end";
+        baseline: "items-baseline";
     };
     justify: {
-        readonly start: "";
-        readonly center: "justify-center";
-        readonly end: "justify-end";
-        readonly between: "justify-between";
+        start: "";
+        center: "justify-center";
+        end: "justify-end";
+        between: "justify-between";
     };
     wrap: {
-        readonly true: "flex-wrap";
-        readonly false: "";
+        false: "";
+        true: "flex-wrap";
     };
-}, undefined>>;
+}, undefined>>>;
 export type StackVariants = VariantProps<typeof stack>;
 export type StackGap = NonNullable<StackVariants["gap"]>;
 export type StackDirection = NonNullable<StackVariants["direction"]>;

@@ -1,17 +1,17 @@
-import { type VariantProps } from "tailwind-variants";
+import { type VariantProps } from "./tv";
 export declare const loadingIndicator: import("tailwind-variants").TVReturnType<{
     size: {
         readonly sm: {
-            readonly root: string;
-            readonly label: "text-caption";
+            readonly root: "[--reddb-glyph-size:var(--reddb-type-caption-glyph-size)] [--reddb-glyph-gap:var(--reddb-type-caption-glyph-gap)]";
+            readonly label: "text-caption leading-tight";
         };
         readonly md: {
-            readonly root: string;
-            readonly label: "text-body";
+            readonly root: "[--reddb-glyph-size:var(--reddb-type-label-glyph-size)] [--reddb-glyph-gap:var(--reddb-type-label-glyph-gap)]";
+            readonly label: "text-label font-regular leading-tight";
         };
         readonly lg: {
-            readonly root: string;
-            readonly label: "text-base";
+            readonly root: "[--reddb-glyph-size:var(--reddb-type-body-glyph-size)] [--reddb-glyph-gap:var(--reddb-type-body-glyph-gap)]";
+            readonly label: "text-body leading-tight";
         };
     };
     labelHidden: {
@@ -32,16 +32,16 @@ export declare const loadingIndicator: import("tailwind-variants").TVReturnType<
 }, undefined, {
     size: {
         readonly sm: {
-            readonly root: string;
-            readonly label: "text-caption";
+            readonly root: "[--reddb-glyph-size:var(--reddb-type-caption-glyph-size)] [--reddb-glyph-gap:var(--reddb-type-caption-glyph-gap)]";
+            readonly label: "text-caption leading-tight";
         };
         readonly md: {
-            readonly root: string;
-            readonly label: "text-body";
+            readonly root: "[--reddb-glyph-size:var(--reddb-type-label-glyph-size)] [--reddb-glyph-gap:var(--reddb-type-label-glyph-gap)]";
+            readonly label: "text-label font-regular leading-tight";
         };
         readonly lg: {
-            readonly root: string;
-            readonly label: "text-base";
+            readonly root: "[--reddb-glyph-size:var(--reddb-type-body-glyph-size)] [--reddb-glyph-gap:var(--reddb-type-body-glyph-gap)]";
+            readonly label: "text-body leading-tight";
         };
     };
     labelHidden: {
@@ -62,16 +62,16 @@ export declare const loadingIndicator: import("tailwind-variants").TVReturnType<
 }, import("tailwind-variants").TVReturnTypeLike<{
     size: {
         readonly sm: {
-            readonly root: string;
-            readonly label: "text-caption";
+            readonly root: "[--reddb-glyph-size:var(--reddb-type-caption-glyph-size)] [--reddb-glyph-gap:var(--reddb-type-caption-glyph-gap)]";
+            readonly label: "text-caption leading-tight";
         };
         readonly md: {
-            readonly root: string;
-            readonly label: "text-body";
+            readonly root: "[--reddb-glyph-size:var(--reddb-type-label-glyph-size)] [--reddb-glyph-gap:var(--reddb-type-label-glyph-gap)]";
+            readonly label: "text-label font-regular leading-tight";
         };
         readonly lg: {
-            readonly root: string;
-            readonly label: "text-base";
+            readonly root: "[--reddb-glyph-size:var(--reddb-type-body-glyph-size)] [--reddb-glyph-gap:var(--reddb-type-body-glyph-gap)]";
+            readonly label: "text-body leading-tight";
         };
     };
     labelHidden: {

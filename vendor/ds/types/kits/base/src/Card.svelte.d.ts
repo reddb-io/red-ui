@@ -1,4 +1,4 @@
-import type { Snippet } from "svelte";
+import { type Snippet } from "svelte";
 import type { HTMLAttributes } from "svelte/elements";
 import { type IconGlyph } from "./Icon.svelte";
 import { type ImageAsset } from "./Image.svelte";
@@ -15,14 +15,14 @@ interface Props extends Omit<HTMLAttributes<HTMLDivElement>, "class" | "title"> 
     /** Hides the busy text visually while keeping it announced to assistive technology. */
     busyLabelHidden?: boolean;
     /**
-     * What the Card means: the shared tone vocabulary (ADR 0026), each on its
+     * What the Card means: the shared tone vocabulary, each on its
      * Feedback Role's surface and paired readable foreground. Defaults to
      * `neutral`.
      */
     tone?: CardTone;
     /** Density-owned inset applied to every section. Defaults to `md`. */
     padding?: CardPadding;
-    /** Main-axis alignment for footer actions. Defaults to `start`. */
+    /** Main-axis alignment for footer actions. Defaults to `end`. */
     actionsAlign?: CardActionsAlign;
     /** Media/content arrangement. Defaults to `vertical`. */
     orientation?: CardOrientation;
@@ -40,8 +40,10 @@ interface Props extends Omit<HTMLAttributes<HTMLDivElement>, "class" | "title"> 
     icon?: IconGlyph;
     /** Supporting line under the title. */
     description?: string;
-    /** Full control over the header. Replaces `icon`, `title`, and `description`. */
+    /** Full control over the header. Replaces `icon`, `title`, `description`, and `headerActions`. */
     header?: Snippet;
+    /** Optional action controls rendered at the trailing edge of the standard Card header. */
+    headerActions?: Snippet;
     /** Caller-owned media rendered as a vertical band, horizontal lead, or background. */
     media?: Snippet;
     /**

@@ -41,7 +41,7 @@
         {
           "name": "--reddb-color-control-edge",
           "sources": [
-            "kits/base/src/button.variants.ts",
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/input.variants.ts"
           ]
         },
@@ -220,6 +220,7 @@
         {
           "name": "--reddb-color-foreground",
           "sources": [
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/button.variants.ts",
             "kits/base/src/field.variants.ts",
             "kits/base/src/input.variants.ts",
@@ -232,7 +233,7 @@
         {
           "name": "--reddb-color-ink-muted",
           "sources": [
-            "kits/base/src/button.variants.ts",
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/field.variants.ts",
             "kits/base/src/input.variants.ts",
             "kits/base/src/quiet-control.variants.ts",
@@ -248,13 +249,13 @@
         {
           "name": "--reddb-color-on-primary",
           "sources": [
-            "kits/base/src/button.variants.ts"
+            "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-color-primary",
           "sources": [
-            "kits/base/src/button.variants.ts"
+            "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
@@ -266,6 +267,7 @@
         {
           "name": "--reddb-color-state-hover",
           "sources": [
+            "kits/base/src/button.variants.ts",
             "kits/base/src/quiet-control.variants.ts"
           ]
         },
@@ -284,6 +286,14 @@
         {
           "name": "--reddb-color-state-selected",
           "sources": [
+            "kits/base/src/quiet-control.variants.ts",
+            "kits/base/src/search-select.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-easing-spring",
+          "sources": [
+            "kits/base/src/button.variants.ts",
             "kits/base/src/quiet-control.variants.ts",
             "kits/base/src/search-select.variants.ts"
           ]
@@ -313,14 +323,9 @@
           ]
         },
         {
-          "name": "--reddb-font-size-base",
-          "sources": [
-            "kits/base/src/button.variants.ts"
-          ]
-        },
-        {
           "name": "--reddb-font-weight-medium",
           "sources": [
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/button.variants.ts",
             "kits/base/src/quiet-control.variants.ts",
             "kits/base/src/search-select.variants.ts"
@@ -336,12 +341,14 @@
         {
           "name": "--reddb-glyph-gap",
           "sources": [
-            "kits/base/src/button.variants.ts"
+            "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-glyph-size",
           "sources": [
+            "kits/base/react/src/Button.tsx",
+            "kits/base/src/Button.svelte",
             "kits/base/src/button.variants.ts",
             "kits/base/src/core/icon.ts"
           ]
@@ -367,7 +374,6 @@
         {
           "name": "--reddb-line-height-normal",
           "sources": [
-            "kits/base/src/button.variants.ts",
             "kits/base/src/input.variants.ts"
           ]
         },
@@ -375,6 +381,28 @@
           "name": "--reddb-line-height-tight",
           "sources": [
             "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-motion-hover-lift",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-motion-press-duration",
+          "sources": [
+            "kits/base/src/button.variants.ts",
+            "kits/base/src/quiet-control.variants.ts",
+            "kits/base/src/search-select.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-motion-press-scale",
+          "sources": [
+            "kits/base/src/button.variants.ts",
+            "kits/base/src/quiet-control.variants.ts",
+            "kits/base/src/search-select.variants.ts"
           ]
         },
         {
@@ -386,7 +414,7 @@
         {
           "name": "--reddb-radius-md",
           "sources": [
-            "kits/base/src/button.variants.ts",
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/input.variants.ts",
             "kits/base/src/search-select.variants.ts"
           ]
@@ -406,14 +434,14 @@
         {
           "name": "--reddb-spatial-control-height-lg",
           "sources": [
-            "kits/base/src/button.variants.ts",
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/input.variants.ts"
           ]
         },
         {
           "name": "--reddb-spatial-control-height-md",
           "sources": [
-            "kits/base/src/button.variants.ts",
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/input.variants.ts",
             "kits/base/src/search-select.variants.ts"
           ]
@@ -421,7 +449,7 @@
         {
           "name": "--reddb-spatial-control-height-sm",
           "sources": [
-            "kits/base/src/button.variants.ts",
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/input.variants.ts"
           ]
         },
@@ -444,14 +472,14 @@
         {
           "name": "--reddb-spatial-inset-lg",
           "sources": [
-            "kits/base/src/button.variants.ts",
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/input.variants.ts"
           ]
         },
         {
           "name": "--reddb-spatial-inset-md",
           "sources": [
-            "kits/base/src/button.variants.ts",
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/input.variants.ts",
             "kits/base/src/popover.variants.ts",
             "kits/base/src/search-select.variants.ts"
@@ -460,7 +488,7 @@
         {
           "name": "--reddb-spatial-inset-sm",
           "sources": [
-            "kits/base/src/button.variants.ts",
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/input.variants.ts",
             "kits/base/src/search-select.variants.ts"
           ]
@@ -499,6 +527,7 @@
         {
           "name": "--reddb-type-caption-font-size",
           "sources": [
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/search-select.variants.ts",
             "kits/base/src/type-roles.ts"
           ]
@@ -506,13 +535,27 @@
         {
           "name": "--reddb-type-caption-font-weight",
           "sources": [
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/search-select.variants.ts",
             "kits/base/src/type-roles.ts"
           ]
         },
         {
+          "name": "--reddb-type-caption-glyph-gap",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-caption-glyph-size",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
           "name": "--reddb-type-caption-letter-spacing",
           "sources": [
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/search-select.variants.ts",
             "kits/base/src/type-roles.ts"
           ]
@@ -520,6 +563,7 @@
         {
           "name": "--reddb-type-caption-line-height",
           "sources": [
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/search-select.variants.ts",
             "kits/base/src/type-roles.ts"
           ]
@@ -575,7 +619,7 @@
         {
           "name": "--reddb-type-label-font-size",
           "sources": [
-            "kits/base/src/button.variants.ts",
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/field.variants.ts",
             "kits/base/src/label.variants.ts",
             "kits/base/src/search-select.variants.ts"
@@ -584,7 +628,7 @@
         {
           "name": "--reddb-type-label-font-weight",
           "sources": [
-            "kits/base/src/button.variants.ts",
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/field.variants.ts",
             "kits/base/src/label.variants.ts",
             "kits/base/src/search-select.variants.ts"
@@ -593,19 +637,19 @@
         {
           "name": "--reddb-type-label-glyph-gap",
           "sources": [
-            "kits/base/src/button.variants.ts"
+            "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-glyph-size",
           "sources": [
-            "kits/base/src/button.variants.ts"
+            "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-letter-spacing",
           "sources": [
-            "kits/base/src/button.variants.ts",
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/field.variants.ts",
             "kits/base/src/label.variants.ts",
             "kits/base/src/search-select.variants.ts"
@@ -614,7 +658,7 @@
         {
           "name": "--reddb-type-label-line-height",
           "sources": [
-            "kits/base/src/button.variants.ts",
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/field.variants.ts",
             "kits/base/src/label.variants.ts",
             "kits/base/src/search-select.variants.ts"
@@ -815,7 +859,6 @@
               ]
             },
             {
-              "default": "\"md\"",
               "description": "Control height shared with Input and Button; defaults to md.",
               "name": "size",
               "required": false,
@@ -1040,7 +1083,6 @@
       },
       {
         "bindable": false,
-        "default": "\"md\"",
         "description": "Control height shared with Input and Button; defaults to md.",
         "name": "size",
         "required": false,

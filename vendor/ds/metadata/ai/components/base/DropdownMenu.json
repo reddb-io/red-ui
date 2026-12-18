@@ -7,8 +7,8 @@
     "base/AppearanceSwitch",
     "base/Button",
     "base/Dialog",
-    "base/Popover",
-    "base/Swap"
+    "base/ExpandableToolbar",
+    "base/Popover"
   ],
   "contract": {
     "category": "Actions",
@@ -31,7 +31,7 @@
         {
           "name": "--reddb-color-control-edge",
           "sources": [
-            "kits/base/src/button.variants.ts"
+            "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
@@ -206,6 +206,7 @@
         {
           "name": "--reddb-color-foreground",
           "sources": [
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/button.variants.ts",
             "kits/base/src/dropdown-menu.variants.ts",
             "kits/base/src/kbd.variants.ts",
@@ -216,7 +217,7 @@
         {
           "name": "--reddb-color-ink-muted",
           "sources": [
-            "kits/base/src/button.variants.ts",
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/dropdown-menu.variants.ts",
             "kits/base/src/kbd.variants.ts",
             "kits/base/src/quiet-control.variants.ts"
@@ -232,13 +233,13 @@
         {
           "name": "--reddb-color-on-primary",
           "sources": [
-            "kits/base/src/button.variants.ts"
+            "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-color-primary",
           "sources": [
-            "kits/base/src/button.variants.ts"
+            "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
@@ -250,6 +251,7 @@
         {
           "name": "--reddb-color-state-hover",
           "sources": [
+            "kits/base/src/button.variants.ts",
             "kits/base/src/quiet-control.variants.ts"
           ]
         },
@@ -273,27 +275,17 @@
           ]
         },
         {
-          "name": "--reddb-font-family-mono",
-          "sources": [
-            "kits/base/src/kbd.variants.ts"
-          ]
-        },
-        {
-          "name": "--reddb-font-size-base",
+          "name": "--reddb-easing-spring",
           "sources": [
             "kits/base/src/button.variants.ts",
-            "kits/base/src/dropdown-menu.variants.ts"
-          ]
-        },
-        {
-          "name": "--reddb-font-size-xs",
-          "sources": [
-            "kits/base/src/kbd.variants.ts"
+            "kits/base/src/dropdown-menu.variants.ts",
+            "kits/base/src/quiet-control.variants.ts"
           ]
         },
         {
           "name": "--reddb-font-weight-medium",
           "sources": [
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/button.variants.ts",
             "kits/base/src/dropdown-menu.variants.ts",
             "kits/base/src/quiet-control.variants.ts"
@@ -308,13 +300,15 @@
         {
           "name": "--reddb-glyph-gap",
           "sources": [
-            "kits/base/src/button.variants.ts",
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/dropdown-menu.variants.ts"
           ]
         },
         {
           "name": "--reddb-glyph-size",
           "sources": [
+            "kits/base/react/src/Button.tsx",
+            "kits/base/src/Button.svelte",
             "kits/base/src/button.variants.ts",
             "kits/base/src/core/icon.ts",
             "kits/base/src/dropdown-menu.variants.ts"
@@ -333,7 +327,7 @@
           ]
         },
         {
-          "name": "--reddb-line-height-normal",
+          "name": "--reddb-line-height-tight",
           "sources": [
             "kits/base/src/button.variants.ts",
             "kits/base/src/dropdown-menu.variants.ts",
@@ -341,10 +335,25 @@
           ]
         },
         {
-          "name": "--reddb-line-height-tight",
+          "name": "--reddb-motion-hover-lift",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-motion-press-duration",
           "sources": [
             "kits/base/src/button.variants.ts",
-            "kits/base/src/kbd.variants.ts"
+            "kits/base/src/dropdown-menu.variants.ts",
+            "kits/base/src/quiet-control.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-motion-press-scale",
+          "sources": [
+            "kits/base/src/button.variants.ts",
+            "kits/base/src/dropdown-menu.variants.ts",
+            "kits/base/src/quiet-control.variants.ts"
           ]
         },
         {
@@ -356,7 +365,7 @@
         {
           "name": "--reddb-radius-md",
           "sources": [
-            "kits/base/src/button.variants.ts",
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/dropdown-menu.variants.ts"
           ]
         },
@@ -375,21 +384,21 @@
         {
           "name": "--reddb-spatial-control-height-lg",
           "sources": [
-            "kits/base/src/button.variants.ts",
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/dropdown-menu.variants.ts"
           ]
         },
         {
           "name": "--reddb-spatial-control-height-md",
           "sources": [
-            "kits/base/src/button.variants.ts",
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/dropdown-menu.variants.ts"
           ]
         },
         {
           "name": "--reddb-spatial-control-height-sm",
           "sources": [
-            "kits/base/src/button.variants.ts",
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/dropdown-menu.variants.ts"
           ]
         },
@@ -402,14 +411,14 @@
         {
           "name": "--reddb-spatial-inset-lg",
           "sources": [
-            "kits/base/src/button.variants.ts",
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/dropdown-menu.variants.ts"
           ]
         },
         {
           "name": "--reddb-spatial-inset-md",
           "sources": [
-            "kits/base/src/button.variants.ts",
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/dropdown-menu.variants.ts",
             "kits/base/src/popover.variants.ts"
           ]
@@ -417,7 +426,7 @@
         {
           "name": "--reddb-spatial-inset-sm",
           "sources": [
-            "kits/base/src/button.variants.ts",
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/dropdown-menu.variants.ts"
           ]
         },
@@ -428,42 +437,50 @@
           ]
         },
         {
-          "name": "--reddb-type-body-glyph-gap",
-          "sources": [
-            "kits/base/src/dropdown-menu.variants.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-body-glyph-size",
-          "sources": [
-            "kits/base/src/dropdown-menu.variants.ts"
-          ]
-        },
-        {
           "name": "--reddb-type-caption-font-size",
           "sources": [
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/dropdown-menu.variants.ts",
+            "kits/base/src/kbd.variants.ts",
             "kits/base/src/type-roles.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-font-weight",
           "sources": [
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/dropdown-menu.variants.ts",
+            "kits/base/src/kbd.variants.ts",
             "kits/base/src/type-roles.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-caption-glyph-gap",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-caption-glyph-size",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-letter-spacing",
           "sources": [
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/dropdown-menu.variants.ts",
+            "kits/base/src/kbd.variants.ts",
             "kits/base/src/type-roles.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-line-height",
           "sources": [
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/dropdown-menu.variants.ts",
+            "kits/base/src/kbd.variants.ts",
             "kits/base/src/type-roles.ts"
           ]
         },
@@ -518,42 +535,42 @@
         {
           "name": "--reddb-type-label-font-size",
           "sources": [
-            "kits/base/src/button.variants.ts",
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/dropdown-menu.variants.ts"
           ]
         },
         {
           "name": "--reddb-type-label-font-weight",
           "sources": [
-            "kits/base/src/button.variants.ts",
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/dropdown-menu.variants.ts"
           ]
         },
         {
           "name": "--reddb-type-label-glyph-gap",
           "sources": [
-            "kits/base/src/button.variants.ts",
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/dropdown-menu.variants.ts"
           ]
         },
         {
           "name": "--reddb-type-label-glyph-size",
           "sources": [
-            "kits/base/src/button.variants.ts",
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/dropdown-menu.variants.ts"
           ]
         },
         {
           "name": "--reddb-type-label-letter-spacing",
           "sources": [
-            "kits/base/src/button.variants.ts",
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/dropdown-menu.variants.ts"
           ]
         },
         {
           "name": "--reddb-type-label-line-height",
           "sources": [
-            "kits/base/src/button.variants.ts",
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/dropdown-menu.variants.ts"
           ]
         }
@@ -570,6 +587,11 @@
           "source": "kits/base/src/DropdownMenu.svelte"
         },
         {
+          "declaration": "export type BuiltinIconName = (typeof BUILTIN_ICON_NAMES)[number];",
+          "name": "BuiltinIconName",
+          "source": "kits/base/src/core/icon.ts"
+        },
+        {
           "declaration": "export type ButtonVariant = NonNullable<ButtonVariants[\"variant\"]>;",
           "name": "ButtonVariant",
           "source": "kits/base/src/button.variants.ts"
@@ -580,7 +602,7 @@
           "source": "kits/base/src/button.variants.ts"
         },
         {
-          "declaration": "export type DropdownMenuEntry = PortableEntry<IconGlyph>;",
+          "declaration": "export type DropdownMenuEntry = PortableEntry<IconGlyph | BuiltinIconName>;",
           "name": "DropdownMenuEntry",
           "source": "kits/base/react/src/DropdownMenu.tsx"
         },
@@ -590,7 +612,7 @@
           "source": "kits/base/src/core/dropdown-menu.ts"
         },
         {
-          "declaration": "export type DropdownMenuEntry = Portable.DropdownMenuEntry<IconGlyph>;",
+          "declaration": "export type DropdownMenuEntry = Portable.DropdownMenuEntry<IconGlyph | BuiltinIconName>;",
           "name": "DropdownMenuEntry",
           "source": "kits/base/src/dropdown-menu.behavior.ts"
         },
@@ -648,7 +670,7 @@
     },
     "events": [
       {
-        "description": "Called with the next open state (ADR 0026's open dialect).",
+        "description": "Called with the next open state.",
         "dialect": "open",
         "name": "onopenchange",
         "type": "(open: boolean) => void"
@@ -712,7 +734,6 @@
               ]
             },
             {
-              "default": "\"md\"",
               "description": "Trigger and menu-row size on the Density scale.",
               "name": "size",
               "required": false,
@@ -849,7 +870,7 @@
       },
       {
         "bindable": false,
-        "description": "Called with the next open state (ADR 0026's open dialect).",
+        "description": "Called with the next open state.",
         "name": "onopenchange",
         "required": false,
         "type": "(open: boolean) => void"
@@ -869,7 +890,6 @@
       },
       {
         "bindable": false,
-        "default": "\"md\"",
         "description": "Size step for the trigger Button and the menu rows: `sm`, `md` (the default) or `lg`.",
         "name": "size",
         "required": false,

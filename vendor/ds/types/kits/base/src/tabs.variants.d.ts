@@ -1,4 +1,4 @@
-import { type VariantProps } from "tailwind-variants";
+import { type VariantProps } from "./tv";
 export interface TabItem {
     value: string;
     label: string;
@@ -25,6 +25,7 @@ export declare const tabs: import("tailwind-variants").TVReturnType<{
     };
 }, {
     root: string;
+    inner: string;
     bar: string;
     list: string;
     trigger: string;
@@ -50,6 +51,7 @@ export declare const tabs: import("tailwind-variants").TVReturnType<{
     };
 }, {
     root: string;
+    inner: string;
     bar: string;
     list: string;
     trigger: string;
@@ -75,6 +77,7 @@ export declare const tabs: import("tailwind-variants").TVReturnType<{
     };
 }, {
     root: string;
+    inner: string;
     bar: string;
     list: string;
     trigger: string;

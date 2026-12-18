@@ -1,11 +1,37 @@
 use super::{SplitView, WorkspaceTab, WorkspaceTabEvent, WorkspaceTabs};
 use crate::Appearance;
 use gpui_kit::{
-    AnyElement, App, Axis, ElementId, FocusHandle, InteractiveElement, IntoElement, ParentElement,
-    Pixels, Role, SharedString, StatefulInteractiveElement, Styled, TestSupportExt, Window, div,
-    px,
+    AnyElement, App, Axis, ElementId, Entity, FocusHandle, InteractiveElement, IntoElement,
+    ParentElement, Pixels, Render, Role, SharedString, StatefulInteractiveElement, StyleRefinement,
+    Styled, TestSupportExt, Window, div, px,
 };
 use std::{ops::RangeInclusive, sync::Arc};
+
+/// Embeds a persistent `Entity<V>` view with GPUI Fast's retained sub-view cache
+/// (`AnyView::cached`) when `feature = "gpui-fast"` is enabled, providing Blink-style
+/// layout/paint containment so unchanged panels skip `render()` during sibling updates.
+/// Falls back transparently to a regular view element under default `gpui-pre`.
+pub fn cached_view<V: Render + 'static>(view: Entity<V>) -> AnyElement {
+    cached_view_with(view, StyleRefinement::default().size_full())
+}
+
+/// Same as [`cached_view`], with an explicit [`StyleRefinement`] for the cached container.
+pub fn cached_view_with<V: Render + 'static>(
+    view: Entity<V>,
+    style: StyleRefinement,
+) -> AnyElement {
+    #[cfg(feature = "gpui-fast")]
+    {
+        gpui_kit::AnyView::from(view)
+            .cached(style)
+            .into_any_element()
+    }
+    #[cfg(not(feature = "gpui-fast"))]
+    {
+        let _ = style;
+        view.into_any_element()
+    }
+}
 
 /// A workspace shell with optional resource navigation and controlled document tabs.
 ///
@@ -131,6 +157,14 @@ impl WorkspaceFrame<'_> {
         self
     }
 
+    /// Mounts a persistent `Entity` rail wrapped in [`cached_view`] containment.
+    pub fn rail_view<V: Render + 'static>(self, view: Entity<V>) -> Self {
+        self.rail(cached_view_with(
+            view,
+            StyleRefinement::default().h_full().flex_none(),
+        ))
+    }
+
     pub fn navigation(
         mut self,
         label: impl Into<SharedString>,
@@ -144,6 +178,16 @@ impl WorkspaceFrame<'_> {
             resize: None,
         });
         self
+    }
+
+    /// Mounts a persistent `Entity` navigation pane wrapped in [`cached_view`] containment.
+    pub fn navigation_view<V: Render + 'static>(
+        self,
+        label: impl Into<SharedString>,
+        width: Pixels,
+        view: Entity<V>,
+    ) -> Self {
+        self.navigation(label, width, cached_view(view))
     }
 
     /// Installs the navigation region with a SplitView divider. The host
@@ -170,6 +214,26 @@ impl WorkspaceFrame<'_> {
         self
     }
 
+    /// Mounts a resizable persistent `Entity` navigation pane wrapped in [`cached_view`] containment.
+    pub fn resizable_navigation_view<V: Render + 'static>(
+        self,
+        label: impl Into<SharedString>,
+        divider_label: impl Into<SharedString>,
+        width: Pixels,
+        limits: RangeInclusive<Pixels>,
+        view: Entity<V>,
+        on_resize: impl Fn(Pixels, &mut Window, &mut App) + 'static,
+    ) -> Self {
+        self.resizable_navigation(
+            label,
+            divider_label,
+            width,
+            limits,
+            cached_view(view),
+            on_resize,
+        )
+    }
+
     pub fn toolbar(mut self, toolbar: impl IntoElement) -> Self {
         self.toolbar = Some(toolbar.into_any_element());
         self
@@ -188,7 +252,7 @@ impl WorkspaceFrame<'_> {
             .find(|item| Some(item.id) == docs.selected && !item.disabled);
         let height = docs
             .tab_height
-            .unwrap_or_else(|| tab_appearance.spacing().row() + px(1.))
+            .unwrap_or_else(|| tab_appearance.spatial().control_height_md() + px(1.))
             .max(px(1.));
         let strip = self.workspace.tabs.render(
             tab_appearance,
@@ -229,6 +293,11 @@ impl WorkspaceFrame<'_> {
     /// Renders caller-owned content without a tab strip.
     pub fn content(self, content: impl IntoElement) -> AnyElement {
         self.finish(None, content.into_any_element())
+    }
+
+    /// Renders a persistent `Entity` main content view wrapped in [`cached_view`] containment.
+    pub fn content_view<V: Render + 'static>(self, view: Entity<V>) -> AnyElement {
+        self.finish(None, cached_view(view))
     }
 
     fn finish(self, tabs: Option<AnyElement>, content: AnyElement) -> AnyElement {

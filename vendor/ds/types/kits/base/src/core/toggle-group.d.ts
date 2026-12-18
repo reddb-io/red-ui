@@ -18,16 +18,18 @@ export interface ToggleGroupContract {
     error?: string;
     /**
      * The height step, matching Button's and the fields' `size` (default `md`), so the group sits
-     * level with peers of the same size (ADR 0054).
+     * level with peers of the same size.
      */
     size?: ToggleGroupSize;
-    /** What the group does when it is wider than its container: `scroll` (one line, the default) or `wrap` (ADR 0053). */
+    /** What the group does when it is wider than its container: `scroll` (one line, the default) or `wrap`. */
     overflow?: "scroll" | "wrap";
     /** Extra classes merged onto the segmented row. */
     listClass?: string;
     /** Extra classes merged onto each option's ToggleButton. */
     optionClass?: string;
 }
-export declare function toggleGroupValue(options: readonly ToggleGroupOption[], value?: string): string;
+export { enabledChoiceValue as toggleGroupValue } from "./choices";
+/** Keep the entire focused segment visible without scrolling its ancestors. */
+export declare function revealToggle(list: HTMLElement, index: number): void;
 /** Roving selection skips disabled options, wraps, and respects inline direction. */
 export declare function toggleGroupTarget(options: readonly ToggleGroupOption[], current: number, key: string, rtl?: boolean): number | undefined;

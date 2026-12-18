@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 1,
+  "id": "base/ControlGroup",
+  "topics": [],
+  "related": [
+    "base/AspectRatio",
+    "base/BulletsSlide",
+    "base/Container",
+    "base/ContentMask",
+    "base/Deck",
+    "base/Divider"
+  ],
+  "contract": {
+    "category": "Layout",
+    "documentation": {
+      "cssVariablePatterns": [],
+      "cssVariables": [
+        {
+          "name": "--reddb-spatial-gap-sm",
+          "sources": [
+            "kits/base/src/control-group.spec-recipe.ts"
+          ]
+        }
+      ],
+      "types": [
+        {
+          "declaration": "export type ControlGroupOrientation = (typeof CONTROL_GROUP_ORIENTATIONS)[number];",
+          "name": "ControlGroupOrientation",
+          "source": "kits/base/src/control-group.variants.ts"
+        },
+        {
+          "declaration": "export type ControlSize = (typeof CONTROL_SIZES)[number];",
+          "name": "ControlSize",
+          "source": "kits/base/src/core/control-size.ts"
+        }
+      ]
+    },
+    "events": [],
+    "forwardsAttributesTo": [
+      "<div>"
+    ],
+    "implementations": {
+      "react": {
+        "api": {
+          "forwardsNativeProps": true,
+          "kind": "Primitive",
+          "kit": "base",
+          "name": "ControlGroup",
+          "nativeAttributes": [
+            "div"
+          ],
+          "props": [
+            {
+              "description": "Accessible name for the related controls.",
+              "name": "label",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "default": "\"horizontal\"",
+              "description": "Visual flow without changing keyboard order.",
+              "name": "orientation",
+              "required": false,
+              "type": "ControlGroupOrientation",
+              "vocabulary": [
+                "horizontal",
+                "vertical"
+              ]
+            },
+            {
+              "description": "Shared control height propagated to nested DS controls.",
+              "name": "size",
+              "required": false,
+              "type": "ControlSize",
+              "vocabulary": [
+                "sm",
+                "md",
+                "lg"
+              ]
+            }
+          ],
+          "source": "kits/base/react/src/ControlGroup.tsx",
+          "specifier": "@reddb-io/design-system/base/ControlGroup"
+        },
+        "readiness": {
+          "adoptionReadiness": "ready",
+          "baselineDisposition": "implemented",
+          "capability": "control-group"
+        },
+        "source": "kits/base/react/src/ControlGroup.tsx",
+        "specifier": "@reddb-io/design-system/base/ControlGroup",
+        "status": "available"
+      },
+      "svelte": {
+        "readiness": {
+          "adoptionReadiness": "ready",
+          "baselineDisposition": "implemented",
+          "capability": "control-group"
+        },
+        "source": "kits/base/src/ControlGroup.svelte",
+        "specifier": "@reddb-io/design-system/base",
+        "status": "available"
+      }
+    },
+    "kind": "Primitive",
+    "kit": "base",
+    "name": "ControlGroup",
+    "props": [
+      {
+        "bindable": false,
+        "description": "The accessible name for the related controls.",
+        "name": "label",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "bindable": false,
+        "default": "\"horizontal\"",
+        "description": "Visual flow without changing keyboard order.",
+        "name": "orientation",
+        "required": false,
+        "type": "ControlGroupOrientation",
+        "vocabulary": [
+          "horizontal",
+          "vertical"
+        ]
+      },
+      {
+        "bindable": false,
+        "description": "Shared control height propagated to nested DS controls.",
+        "name": "size",
+        "required": false,
+        "type": "ControlSize",
+        "vocabulary": [
+          "sm",
+          "md",
+          "lg"
+        ]
+      },
+      {
+        "bindable": true,
+        "description": "The group element for rare imperative access.",
+        "name": "ref",
+        "required": false,
+        "type": "HTMLDivElement"
+      },
+      {
+        "bindable": false,
+        "description": "Extra classes merged onto the group.",
+        "name": "class",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "bindable": false,
+        "description": "The related controls to arrange together; `label` names them as one group.",
+        "name": "children",
+        "required": false,
+        "type": "Snippet"
+      }
+    ],
+    "purpose": "A named horizontal or vertical arrangement that keeps caller-owned controls and their native focus order intact.",
+    "readiness": {
+      "adoptionReadiness": "ready",
+      "baselineDisposition": "implemented",
+      "capability": "control-group"
+    },
+    "sharedContract": {
+      "core": [
+        "kits/base/src/control-group.variants.ts"
+      ],
+      "tests": [
+        "kits/base/test/framework-base.test.ts"
+      ]
+    },
+    "snippets": [
+      {
+        "description": "The related controls to arrange together; `label` names them as one group.",
+        "name": "children",
+        "required": false,
+        "type": "Snippet"
+      }
+    ],
+    "source": "kits/base/src/ControlGroup.svelte",
+    "specifier": "@reddb-io/design-system/base"
+  }
+}

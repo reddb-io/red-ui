@@ -1,5 +1,5 @@
 import type { Mark } from "./logo.marks";
-/** Clearspace is 25% of the symbol's height (ADR 0004). */
+/** Clearspace is 25% of the symbol's height. */
 export declare const CLEARSPACE_RATIO = 0.25;
 /**
  * The floor under the symbol, in CSS pixels. Below it the wordmark's counters
@@ -25,7 +25,7 @@ export interface LogoBox {
 /**
  * The refusal for a Logo asked to render below the minimum.
  *
- * ADR 0004 calls it a dev error, and an error is what it is: a Logo that
+ * It is a dev error, and an error is what it throws: a Logo that
  * renders illegibly is worse than a page with a hole in it, because nobody
  * files the second one as a bug against the DS.
  */

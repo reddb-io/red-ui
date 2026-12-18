@@ -1,1 +1,1 @@
-import{tv as t}from"tailwind-variants";const r=["horizontal","vertical"],a=t({base:"flex gap-[var(--reddb-spatial-gap-sm)]",variants:{orientation:{horizontal:"flex-row flex-wrap items-center",vertical:"flex-col items-stretch"}},defaultVariants:{orientation:"horizontal"}});export{r as CONTROL_GROUP_ORIENTATIONS,a as controlGroup};
+import{CONTROL_GROUP_SPEC_ORIENTATION_OPTIONS as o,controlGroupSpec as t}from"./control-group.spec-recipe.js";import{tv as r}from"./tv.js";const n=r({extend:t}),e=[...o];export{e as CONTROL_GROUP_ORIENTATIONS,n as controlGroup};

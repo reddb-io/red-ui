@@ -7,8 +7,8 @@
     "base/AudioMeter",
     "base/Avatar",
     "base/Badge",
-    "base/Card",
-    "base/Carousel"
+    "base/Blockquote",
+    "base/Callout"
   ],
   "contract": {
     "category": "Data display",
@@ -318,7 +318,7 @@
       },
       {
         "bindable": false,
-        "description": "What the status means: the shared tone vocabulary (ADR 0026). Defaults to `neutral`.",
+        "description": "What the status means: the shared tone vocabulary. Defaults to `neutral`.",
         "name": "tone",
         "required": false,
         "type": "Tone",

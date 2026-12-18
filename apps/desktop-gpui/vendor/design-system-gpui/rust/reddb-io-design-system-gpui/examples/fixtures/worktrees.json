@@ -1,0 +1,10 @@
+{
+  "weekStart": "2026-11-25",
+  "asOf": "2026-12-01",
+  "records": [
+    { "id":"ui", "project":"Red UI", "branch":"feat/native-dashboard", "revision":"21e7d1397ca445b12aef85ba000ac2670f727039", "date":"2026-11-24", "storage":1234567 },
+    { "id":"ds", "project":"Design System", "branch":"fix/filter-layout", "revision":"6e46fb981b405393214dc11566211c2fe521b803", "date":"2026-11-25", "storage":51200 },
+    { "id":"dev", "project":"Red Dev", "branch":"main", "revision":"90343e6897f9f762da37ae89d59eee5345196bfa", "date":"2026-12-01", "storage":null },
+    { "id":"clean", "project":"Design System", "branch":"clean", "revision":"ace2bcd41f1462eaabbb3640b019c20c53271105", "date":"2026-12-01", "storage":0 }
+  ]
+}

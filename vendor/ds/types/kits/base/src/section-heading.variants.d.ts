@@ -1,8 +1,9 @@
-import { type VariantProps } from "tailwind-variants";
+import { type VariantProps } from "./tv";
 export declare const sectionHeading: import("tailwind-variants").TVReturnType<{
     size: {
         readonly sm: {
-            readonly title: "text-base font-medium leading-tight";
+            readonly title: "text-heading leading-tight";
+            readonly description: "text-caption";
         };
         readonly md: {
             readonly title: "text-heading leading-tight";
@@ -34,7 +35,8 @@ export declare const sectionHeading: import("tailwind-variants").TVReturnType<{
 }, undefined, {
     size: {
         readonly sm: {
-            readonly title: "text-base font-medium leading-tight";
+            readonly title: "text-heading leading-tight";
+            readonly description: "text-caption";
         };
         readonly md: {
             readonly title: "text-heading leading-tight";
@@ -66,7 +68,8 @@ export declare const sectionHeading: import("tailwind-variants").TVReturnType<{
 }, import("tailwind-variants").TVReturnTypeLike<{
     size: {
         readonly sm: {
-            readonly title: "text-base font-medium leading-tight";
+            readonly title: "text-heading leading-tight";
+            readonly description: "text-caption";
         };
         readonly md: {
             readonly title: "text-heading leading-tight";

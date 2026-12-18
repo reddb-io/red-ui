@@ -1,4 +1,4 @@
-import { type VariantProps } from "tailwind-variants";
+import { type VariantProps } from "./tv";
 export declare const pagination: import("tailwind-variants").TVReturnType<{
     stepped: {
         true: {

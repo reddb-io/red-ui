@@ -1,0 +1,1 @@
+import{getContext as r,setContext as S}from"svelte";import{createVizSyncStore as n}from"./core/viz-sync.js";const e=Symbol("reddb-viz-sync");function y(o){const t=o??n();return S(e,t),t}function p(){try{return r(e)??null}catch{return null}}export{n as createVizSyncStore,y as provideVizSync,p as useVizSync};

@@ -1,4 +1,4 @@
-import { type VariantProps } from "tailwind-variants";
+import { type VariantProps } from "./tv";
 /**
  * The drawn box every native choice shares: Checkbox squares it and adds the
  * mixed fill, RadioGroup rounds it. The mixed fill stays Checkbox's alone — a

@@ -1,14 +1,17 @@
 {
   "schemaVersion": 1,
   "id": "base/Stack",
-  "topics": [],
+  "topics": [
+    "espacamento layout pilha cards vertical layout-md layout-lg",
+    "stack vertical layout gap spacing between cards layout-md layout-lg"
+  ],
   "related": [
-    "base/AspectRatio",
-    "base/BulletsSlide",
+    "base/Card",
     "base/Container",
-    "base/ContentMask",
-    "base/ControlGroup",
-    "base/Deck"
+    "app/PageHeading",
+    "base/Form",
+    "base/AspectRatio",
+    "base/BulletsSlide"
   ],
   "contract": {
     "category": "Layout",
@@ -18,43 +21,43 @@
         {
           "name": "--reddb-spatial-gap-lg",
           "sources": [
-            "kits/base/src/stack.variants.ts"
+            "kits/base/src/stack.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-gap-md",
           "sources": [
-            "kits/base/src/stack.variants.ts"
+            "kits/base/src/stack.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-gap-sm",
           "sources": [
-            "kits/base/src/stack.variants.ts"
+            "kits/base/src/stack.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-layout-gap-lg",
           "sources": [
-            "kits/base/src/stack.variants.ts"
+            "kits/base/src/stack.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-layout-gap-md",
           "sources": [
-            "kits/base/src/stack.variants.ts"
+            "kits/base/src/stack.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-layout-gap-sm",
           "sources": [
-            "kits/base/src/stack.variants.ts"
+            "kits/base/src/stack.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-section-gap",
           "sources": [
-            "kits/base/src/stack.variants.ts"
+            "kits/base/src/stack.spec-recipe.ts"
           ]
         }
       ],
@@ -281,7 +284,7 @@
         "type": "Snippet"
       }
     ],
-    "purpose": "Vertical flow whose small, medium, and large gaps remain live Density roles in nested scopes.",
+    "purpose": "Directional flex flow across Density tiers: component (`sm`/`md`/`lg`), layout (`layout-sm`/`layout-md`/`layout-lg` between sibling Cards or groups), and `section`.",
     "readiness": {
       "adoptionReadiness": "ready",
       "baselineDisposition": "implemented",

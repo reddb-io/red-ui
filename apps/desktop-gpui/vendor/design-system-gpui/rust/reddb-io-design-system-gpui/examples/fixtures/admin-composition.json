@@ -1,0 +1,16 @@
+[
+  {"name": "all", "park": "", "period": null, "day": null, "created": 48, "current": 5, "bars": [27, 21], "days": 6, "peak": "2026-11-26", "largest": "red-na-east-oci-01", "retired": 9},
+  {"name": "recent", "park": "", "period": "last_3d", "day": null, "created": 23, "current": 5, "bars": [12, 11], "days": 3, "peak": "2026-11-30", "largest": "red-na-east-oci-01", "retired": 3},
+  {"name": "first day", "park": "", "period": "last_3d", "day": "2026-11-28", "created": 6, "current": 5, "bars": [2, 4], "days": 1, "peak": null, "largest": "red-na-east-oci-01", "retired": 1},
+  {"name": "eastern park in one day", "park": "red-na-east-oci-01", "period": "last_3d", "day": "2026-11-28", "created": 2, "current": 3, "bars": [2], "days": 1, "peak": null, "largest": null, "retired": 1},
+  {"name": "restored period", "park": "red-na-east-oci-01", "period": "last_3d", "day": null, "created": 12, "current": 3, "bars": [12], "days": 3, "peak": "2026-11-29", "largest": null, "retired": 2},
+  {"name": "eastern peak", "park": "red-na-east-oci-01", "period": "last_3d", "day": "2026-11-29", "created": 7, "current": 3, "bars": [7], "days": 1, "peak": null, "largest": null, "retired": 0},
+  {"name": "peak across parks", "park": "", "period": "last_3d", "day": "2026-11-29", "created": 8, "current": 5, "bars": [7, 1], "days": 1, "peak": null, "largest": "red-na-east-oci-01", "retired": 1},
+  {"name": "other park on peak day", "park": "red-sa-east-oci-01", "period": "last_3d", "day": "2026-11-29", "created": 1, "current": 2, "bars": [1], "days": 1, "peak": null, "largest": null, "retired": 1},
+  {"name": "western park", "park": "red-sa-east-oci-01", "period": "last_3d", "day": null, "created": 11, "current": 2, "bars": [11], "days": 3, "peak": "2026-11-30", "largest": null, "retired": 1},
+  {"name": "latest western day", "park": "red-sa-east-oci-01", "period": "last_3d", "day": "2026-11-30", "created": 6, "current": 2, "bars": [6], "days": 1, "peak": null, "largest": null, "retired": 0},
+  {"name": "western history", "park": "red-sa-east-oci-01", "period": null, "day": null, "created": 21, "current": 2, "bars": [21], "days": 6, "peak": "2026-11-30", "largest": null, "retired": 4},
+  {"name": "eastern history", "park": "red-na-east-oci-01", "period": null, "day": null, "created": 27, "current": 3, "bars": [27], "days": 6, "peak": "2026-11-29", "largest": null, "retired": 5},
+  {"name": "only inventory", "park": "red-na-east-oci-01", "period": {"start": "2026-12-01", "end": "2026-12-04"}, "day": null, "created": null, "current": 3, "bars": [], "days": 0, "peak": null, "largest": null, "retired": null},
+  {"name": "earliest day", "park": "red-sa-east-oci-01", "period": {"start": "2026-11-25", "end": "2026-11-25"}, "day": null, "created": 2, "current": 2, "bars": [2], "days": 1, "peak": null, "largest": null, "retired": 0}
+]

@@ -71,12 +71,12 @@ impl Render for Counter {
             .size_full()
             .flex()
             .flex_col()
-            .gap(appearance.spacing().gap())
-            .p(appearance.spacing().section_inset())
+            .gap(appearance.spatial().gap_md())
+            .p(appearance.spatial().layout_gap_md())
             .child(
                 div()
                     .flex()
-                    .gap(appearance.spacing().gap())
+                    .gap(appearance.spatial().gap_md())
                     .child(toggle)
                     .children(copy),
             )
@@ -87,7 +87,7 @@ impl Render for Counter {
                     .test_support()
                     .flex()
                     .flex_col()
-                    .gap(appearance.spacing().gap())
+                    .gap(appearance.spatial().gap_md())
                     .child(
                         appearance
                             .text(TextRole::Body)

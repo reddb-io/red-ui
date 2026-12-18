@@ -10,6 +10,10 @@ interface SearchableItem {
 }
 /** Match every term, putting substring matches ahead of single-edit word matches. */
 export declare function searchChoices<Item extends SearchableItem>(items: readonly Item[], query: string): readonly Item[];
+/** A query is not a selection. Never serialize a stale ID behind edited text. */
+export declare function comboboxValue(options: readonly SelectOption[], value: string, text: string): string;
+/** Keep constraint validation on the visible text field. Empty input uses native required. */
+export declare function validateCombobox(input: HTMLInputElement, value: string): void;
 /** Combine available choices by value. Later sources supply fresher labels and states. */
 export declare function mergeChoices(...sources: (readonly SelectOption[])[]): SelectOption[];
 export type SearchResult<Item = SelectOption> = {

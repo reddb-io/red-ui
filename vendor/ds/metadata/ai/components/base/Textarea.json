@@ -165,7 +165,7 @@
     },
     "events": [
       {
-        "description": "Called with the new value on every input (ADR 0026's value dialect); the native `oninput` still receives the Event.",
+        "description": "Called with the new value on every input; the native `oninput` still receives the Event.",
         "dialect": "value",
         "name": "onvaluechange",
         "type": "(value: string) => void"
@@ -228,7 +228,7 @@
       },
       {
         "bindable": false,
-        "description": "Called with the new value on every input (ADR 0026's value dialect); the native `oninput` still receives the Event.",
+        "description": "Called with the new value on every input; the native `oninput` still receives the Event.",
         "name": "onvaluechange",
         "required": false,
         "type": "(value: string) => void"

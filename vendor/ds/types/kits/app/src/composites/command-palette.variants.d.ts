@@ -1,11 +1,11 @@
-import { type VariantProps } from "tailwind-variants";
+import { type VariantProps } from "@reddb-io/design-system/base/recipes";
 /** Token-only layout around the canonical Popover and Combobox appearances. */
 export declare const commandPalette: import("tailwind-variants").TVReturnType<{
     [key: string]: {
         [key: string]: import("tailwind-variants").ClassValue | {
+            heading?: import("tailwind-variants").ClassValue;
             root?: import("tailwind-variants").ClassValue;
             content?: import("tailwind-variants").ClassValue;
-            heading?: import("tailwind-variants").ClassValue;
             search?: import("tailwind-variants").ClassValue;
             list?: import("tailwind-variants").ClassValue;
             description?: import("tailwind-variants").ClassValue;
@@ -17,9 +17,9 @@ export declare const commandPalette: import("tailwind-variants").TVReturnType<{
 } | {
     [x: string]: {
         [x: string]: import("tailwind-variants").ClassValue | {
+            heading?: import("tailwind-variants").ClassValue;
             root?: import("tailwind-variants").ClassValue;
             content?: import("tailwind-variants").ClassValue;
-            heading?: import("tailwind-variants").ClassValue;
             search?: import("tailwind-variants").ClassValue;
             list?: import("tailwind-variants").ClassValue;
             description?: import("tailwind-variants").ClassValue;
@@ -41,9 +41,9 @@ export declare const commandPalette: import("tailwind-variants").TVReturnType<{
 }, undefined, {
     [key: string]: {
         [key: string]: import("tailwind-variants").ClassValue | {
+            heading?: import("tailwind-variants").ClassValue;
             root?: import("tailwind-variants").ClassValue;
             content?: import("tailwind-variants").ClassValue;
-            heading?: import("tailwind-variants").ClassValue;
             search?: import("tailwind-variants").ClassValue;
             list?: import("tailwind-variants").ClassValue;
             description?: import("tailwind-variants").ClassValue;
