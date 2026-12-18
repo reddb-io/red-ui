@@ -43,6 +43,7 @@ export * from "./image.variants";
 export * from "./indicator.variants";
 export * from "./inline-edit.variants";
 export * from "./input.variants";
+export * from "./input-group.variants";
 export * from "./kbd.variants";
 export * from "./label.variants";
 export * from "./link-preview.variants";

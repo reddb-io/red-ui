@@ -195,6 +195,7 @@
             "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/button.variants.ts",
             "kits/base/src/quiet-control.variants.ts",
+            "kits/base/src/tabs.spec-recipe.ts",
             "kits/base/src/tabs.variants.ts",
             "kits/base/src/type-roles.ts"
           ]
@@ -283,7 +284,8 @@
         {
           "name": "--reddb-glyph-gap",
           "sources": [
-            "kits/base/src/button.spec-recipe.ts"
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/tabs.spec-recipe.ts"
           ]
         },
         {
@@ -339,6 +341,7 @@
           "name": "--reddb-spatial-control-height-lg",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/tabs.spec-recipe.ts",
             "kits/base/src/tabs.variants.ts"
           ]
         },
@@ -346,6 +349,7 @@
           "name": "--reddb-spatial-control-height-md",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/tabs.spec-recipe.ts",
             "kits/base/src/tabs.variants.ts"
           ]
         },
@@ -353,32 +357,48 @@
           "name": "--reddb-spatial-control-height-sm",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/tabs.spec-recipe.ts",
             "kits/base/src/tabs.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-xs",
+          "sources": [
+            "kits/base/src/tabs.spec-recipe.ts",
+            "kits/base/src/tabs.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-gap-md",
+          "sources": [
+            "kits/base/src/tabs.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-gap-sm",
           "sources": [
-            "kits/base/src/tabs.variants.ts"
+            "kits/base/src/tabs.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-inset-lg",
           "sources": [
-            "kits/base/src/button.spec-recipe.ts"
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/tabs.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-inset-md",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/tabs.variants.ts"
+            "kits/base/src/tabs.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-inset-sm",
           "sources": [
-            "kits/base/src/button.spec-recipe.ts"
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/tabs.spec-recipe.ts"
           ]
         },
         {
@@ -391,6 +411,7 @@
           "name": "--reddb-type-caption-font-size",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/tabs.spec-recipe.ts",
             "kits/base/src/type-roles.ts"
           ]
         },
@@ -398,25 +419,29 @@
           "name": "--reddb-type-caption-font-weight",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/tabs.spec-recipe.ts",
             "kits/base/src/type-roles.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-glyph-gap",
           "sources": [
-            "kits/base/src/button.spec-recipe.ts"
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/tabs.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-glyph-size",
           "sources": [
-            "kits/base/src/button.spec-recipe.ts"
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/tabs.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-letter-spacing",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/tabs.spec-recipe.ts",
             "kits/base/src/type-roles.ts"
           ]
         },
@@ -424,6 +449,7 @@
           "name": "--reddb-type-caption-line-height",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/tabs.spec-recipe.ts",
             "kits/base/src/type-roles.ts"
           ]
         },
@@ -478,37 +504,43 @@
         {
           "name": "--reddb-type-label-font-size",
           "sources": [
-            "kits/base/src/button.spec-recipe.ts"
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/tabs.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-font-weight",
           "sources": [
-            "kits/base/src/button.spec-recipe.ts"
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/tabs.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-glyph-gap",
           "sources": [
-            "kits/base/src/button.spec-recipe.ts"
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/tabs.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-glyph-size",
           "sources": [
-            "kits/base/src/button.spec-recipe.ts"
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/tabs.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-letter-spacing",
           "sources": [
-            "kits/base/src/button.spec-recipe.ts"
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/tabs.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-line-height",
           "sources": [
-            "kits/base/src/button.spec-recipe.ts"
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/tabs.spec-recipe.ts"
           ]
         }
       ],
@@ -519,7 +551,7 @@
           "source": "kits/base/src/tabs.variants.ts"
         },
         {
-          "declaration": "/** A Tabs' height step: Button's and the fields' `sm | md | lg`. */\nexport type TabsSize = NonNullable<TabsVariants[\"size\"]>;",
+          "declaration": "/** A Tabs' size, relative to Density: `xs` for a dense tool strip, then Button's and the fields' `sm | md | lg`. */\nexport type TabsSize = NonNullable<TabsVariants[\"size\"]>;",
           "name": "TabsSize",
           "source": "kits/base/src/tabs.variants.ts"
         },
@@ -600,14 +632,37 @@
             },
             {
               "default": "\"sm\"",
-              "description": "The trigger height step, matching Button's and the fields' `size` (default `sm`, the compact tablist Tabs always drew; pass `md` beside default-size controls), so the tablist sits level with peers of the same size.",
+              "description": "The trigger size, relative to Density: `xs` for a dense tool strip, then Button's and the fields' `sm` (default, the compact tablist Tabs always drew), `md` and `lg`, so the tablist sits level with peers of the same size.",
               "name": "size",
               "required": false,
               "type": "TabsSize",
               "vocabulary": [
+                "xs",
                 "sm",
                 "md",
                 "lg"
+              ]
+            },
+            {
+              "default": "false",
+              "description": "Draws only the tablist. The caller renders the selected section in its own region, for a tab strip that drives a split view or a panel elsewhere. Defaults to `false`.",
+              "name": "listOnly",
+              "required": false,
+              "type": "boolean",
+              "vocabulary": [
+                "true",
+                "false"
+              ]
+            },
+            {
+              "default": "false",
+              "description": "Fills the container's height: the panel takes the height left under the tablist and scrolls inside it. Defaults to `false`.",
+              "name": "fill",
+              "required": false,
+              "type": "boolean",
+              "vocabulary": [
+                "true",
+                "false"
               ]
             },
             {
@@ -769,14 +824,39 @@
       {
         "bindable": false,
         "default": "\"sm\"",
-        "description": "The trigger height step, matching Button's and the fields' `size` (default `sm`, the compact tablist Tabs always drew; pass `md` beside default-size controls), so the tablist sits level with peers of the same size.",
+        "description": "The trigger size, relative to Density: `xs` for a dense tool strip, then Button's and the fields' `sm` (default, the compact tablist Tabs always drew), `md` and `lg`, so the tablist sits level with peers of the same size.",
         "name": "size",
         "required": false,
         "type": "TabsSize",
         "vocabulary": [
+          "xs",
           "sm",
           "md",
           "lg"
+        ]
+      },
+      {
+        "bindable": false,
+        "default": "false",
+        "description": "Draws only the tablist. The caller renders the selected section in its own region, for a tab strip that drives a split view or a panel elsewhere. Defaults to `false`.",
+        "name": "listOnly",
+        "required": false,
+        "type": "boolean",
+        "vocabulary": [
+          "true",
+          "false"
+        ]
+      },
+      {
+        "bindable": false,
+        "default": "false",
+        "description": "Fills the container's height: the panel takes the height left under the tablist and scrolls inside it. Defaults to `false`.",
+        "name": "fill",
+        "required": false,
+        "type": "boolean",
+        "vocabulary": [
+          "true",
+          "false"
         ]
       },
       {

@@ -8,7 +8,7 @@
   // columns: the conversation (squeezed left) and the visualization of what
   // the answer was grounded on (right). Citation chips in the answer link a
   // claim to the exact source that supports it — "the logic it took".
-  import { Badge } from '@reddb-io/design-system/base'
+  import { Badge, Disclosure } from '@reddb-io/design-system/base'
   import EmptyState from './EmptyState.svelte'
   import DisconnectedState from './DisconnectedState.svelte'
   import { accessLocked } from '@reddb-io/design-system/base/illustrations'
@@ -184,8 +184,7 @@
                   {/each}
                 </div>
                 {#if m.response.reasoning?.steps?.length}
-                  <details open={i === messages.length - 1}>
-                    <summary class="cursor-pointer text-caption">Executed steps ({m.response.reasoning.steps.length})</summary>
+                  <Disclosure open={i === messages.length - 1} label={`Executed steps (${m.response.reasoning.steps.length})`}>
                     <ol class="list-decimal space-y-2 pl-5">
                       {#each m.response.reasoning.steps as step (step.sequence)}
                         {@const args = step.arguments}
@@ -204,7 +203,7 @@
                         </li>
                       {/each}
                     </ol>
-                  </details>
+                  </Disclosure>
                 {/if}
                 <div class="flex flex-wrap items-center gap-1.5 text-caption text-ink-muted">
                   {#if m.response.validation && !m.response.validation.ok}

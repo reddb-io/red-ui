@@ -288,7 +288,8 @@
         {
           "name": "--reddb-glyph-size",
           "sources": [
-            "kits/base/src/core/icon.ts"
+            "kits/base/src/core/icon.ts",
+            "kits/base/src/icon.spec-recipe.ts"
           ]
         },
         {
@@ -384,9 +385,22 @@
           ]
         },
         {
+          "name": "--reddb-spatial-icon-size-lg",
+          "sources": [
+            "kits/base/src/icon.spec-recipe.ts"
+          ]
+        },
+        {
           "name": "--reddb-spatial-icon-size-md",
           "sources": [
-            "kits/app/src/composites/bottom-navigation.variants.ts"
+            "kits/app/src/composites/bottom-navigation.variants.ts",
+            "kits/base/src/icon.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-icon-size-sm",
+          "sources": [
+            "kits/base/src/icon.spec-recipe.ts"
           ]
         },
         {

@@ -1,19 +1,19 @@
 import { type VariantProps } from "./tv";
-/** Key-cap size follows its surrounding typography, not page Density. */
+/** Key-cap size pairs with caption type; `md` steps with Density through the xs control height. */
 export declare const kbd: import("tailwind-variants").TVReturnType<{
     size: {
         readonly sm: "h-4 min-w-4 px-1 text-caption leading-tight";
-        readonly md: "h-5 min-w-5 px-1.5 text-caption leading-tight";
+        readonly md: "h-[var(--reddb-spatial-control-height-xs)] min-w-5 px-1.5 text-caption leading-tight";
     };
 }, undefined, "inline-flex items-center justify-center rounded-sm border border-muted bg-transparent font-code text-foreground whitespace-nowrap", {
     size: {
         readonly sm: "h-4 min-w-4 px-1 text-caption leading-tight";
-        readonly md: "h-5 min-w-5 px-1.5 text-caption leading-tight";
+        readonly md: "h-[var(--reddb-spatial-control-height-xs)] min-w-5 px-1.5 text-caption leading-tight";
     };
 }, undefined, import("tailwind-variants").TVReturnTypeLike<{
     size: {
         readonly sm: "h-4 min-w-4 px-1 text-caption leading-tight";
-        readonly md: "h-5 min-w-5 px-1.5 text-caption leading-tight";
+        readonly md: "h-[var(--reddb-spatial-control-height-xs)] min-w-5 px-1.5 text-caption leading-tight";
     };
 }, undefined>>;
 /** A multi-key chord; only the inter-cap gap routes through Density. */

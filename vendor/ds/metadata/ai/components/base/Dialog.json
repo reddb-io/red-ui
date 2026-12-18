@@ -299,7 +299,8 @@
           "name": "--reddb-glyph-size",
           "sources": [
             "kits/base/src/button.variants.ts",
-            "kits/base/src/core/icon.ts"
+            "kits/base/src/core/icon.ts",
+            "kits/base/src/icon.spec-recipe.ts"
           ]
         },
         {
@@ -379,6 +380,24 @@
           "sources": [
             "kits/base/react/src/Dialog.tsx",
             "kits/base/src/Dialog.svelte"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-icon-size-lg",
+          "sources": [
+            "kits/base/src/icon.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-icon-size-md",
+          "sources": [
+            "kits/base/src/icon.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-icon-size-sm",
+          "sources": [
+            "kits/base/src/icon.spec-recipe.ts"
           ]
         },
         {

@@ -147,6 +147,8 @@
 --reddb-spatial-section-inset
 --reddb-spatial-switch-thumb-size
 --reddb-spatial-switch-track-height
+--reddb-spatial-table-inset
+--reddb-spatial-table-row
 --reddb-spatial-target-min
 --reddb-type-body-font-size
 --reddb-type-body-glyph-gap
@@ -599,6 +601,7 @@ actionsAlign
 actionsLabel
 actionsReveal
 activated
+activates
 activation
 activationMode
 active
@@ -613,6 +616,8 @@ active:bg-feedback-warning-surface
 active:bg-icon-action-active
 active:bg-primary-active
 active:bg-state-pressed
+active:bg-transparent
+active:scale-100
 active:scale-[var(--reddb-motion-press-scale)]
 active:translate-y-0
 activeChanges
@@ -651,6 +656,7 @@ add
 addPair
 added
 adding
+addon
 address
 adds
 adjacency
@@ -799,6 +805,7 @@ applyingLabel
 approximation
 arbitrate
 arc
+archive
 are
 area
 areas
@@ -837,6 +844,7 @@ aria-expanded:bg-feedback-warning-fill-active
 aria-expanded:bg-primary-active
 aria-expanded:bg-state-open
 aria-expanded:border-foreground
+aria-expanded:z-[var(--reddb-layer-raised)]
 aria-haspopup
 aria-hidden
 aria-invalid
@@ -1234,6 +1242,7 @@ bounds
 bow
 box
 box-border
+box-content
 box-decoration-clone
 boxElements
 boxes
@@ -1425,6 +1434,7 @@ charts
 chatbot
 check
 checkButtonName
+checkable
 checkbox
 checkboxes
 checked
@@ -1435,6 +1445,9 @@ checker
 checks
 chevron
 chevron-down
+chevron-left
+chevron-right
+chevron-up
 child
 childList
 childNodes
@@ -2016,6 +2029,7 @@ data-event-series-explorer
 data-field-invalid
 data-field-layout
 data-fieldset-invalid
+data-fill
 data-focus-pulse
 data-focused
 data-graph-density-probe
@@ -2059,6 +2073,7 @@ data-kpi-tick
 data-kpi-value
 data-layout
 data-link
+data-list-row-target
 data-loading-indicator
 data-logo-layout
 data-logo-mark
@@ -2066,6 +2081,7 @@ data-logo-on
 data-mark-equivalent
 data-mark-id
 data-maximized
+data-menu-item-check
 data-menu-item-icon
 data-monitor
 data-monitor-legend
@@ -2306,7 +2322,6 @@ deep
 deeper
 deepest
 default
-default-size
 defaultChecked
 defaultEdgeColor
 defaultNodeColor
@@ -2555,6 +2570,7 @@ dropdown
 dropdownMenu
 dropdownMenuGroups
 dropdownMenuItems
+dropdownMenuSpec
 dropped
 drops
 ds
@@ -2911,6 +2927,7 @@ fixes
 flag
 flags
 flat
+flatten
 flattenTree
 flattened
 flex
@@ -2952,6 +2969,7 @@ focus-visible:outline-hidden
 focus-visible:outline-offset-2
 focus-visible:rounded-sm
 focus-visible:text-foreground
+focus-visible:z-[var(--reddb-layer-raised)]
 focus-within:outline-2
 focus-within:outline-focus
 focus/search
@@ -3036,7 +3054,6 @@ formatted
 formatters
 formatting
 former
-formerly
 forms
 forty
 forward
@@ -3090,6 +3107,7 @@ gap
 gap-0
 gap-0.5
 gap-1.5
+gap-[inherit]
 gap-[var(--reddb-glyph-gap)]
 gap-[var(--reddb-spatial-gap-lg)]
 gap-[var(--reddb-spatial-gap-md)]
@@ -3243,12 +3261,12 @@ h-0.5
 h-1
 h-2
 h-4
-h-5
 h-[max(var(--reddb-spatial-control-height-md),var(--reddb-spatial-target-min))]
 h-[min(50vh,35rem)]
 h-[var(--reddb-spatial-control-height-lg)]
 h-[var(--reddb-spatial-control-height-md)]
 h-[var(--reddb-spatial-control-height-sm)]
+h-[var(--reddb-spatial-control-height-xs)]
 h-[var(--reddb-spatial-gap-md)]
 h-[var(--reddb-spatial-icon-size-md)]
 h-[var(--reddb-spatial-icon-size-sm)]
@@ -3406,6 +3424,7 @@ hover:bg-icon-action-active
 hover:bg-primary-active
 hover:bg-state-hover
 hover:bg-state-selected
+hover:bg-transparent
 hover:border-feedback-danger-foreground
 hover:border-feedback-info-foreground
 hover:border-feedback-success-foreground
@@ -3425,6 +3444,7 @@ hover:text-foreground
 hover:translate-y-0
 hover:translate-y-[var(--reddb-motion-hover-lift)]
 hover:underline
+hover:z-[var(--reddb-layer-raised)]
 hoverPos
 hoverSource
 hoverTooltip
@@ -3472,7 +3492,9 @@ iconActionClear
 iconActions
 iconColor
 iconOnly
+iconRecipe
 iconSize
+iconSpec
 icons
 id
 idea
@@ -3492,6 +3514,7 @@ idx
 if
 ignore
 ignored
+ignores
 illegibly
 illustration
 illustrative
@@ -3529,6 +3552,7 @@ incoming
 incompatible
 increase
 increasing
+indent
 indents
 independent
 independently
@@ -3584,8 +3608,12 @@ innerHeight
 innerWidth
 innermost
 input
+input-group
 inputClass
+inputGroup
+inputGroupSpec
 inputIcon
+inputSpec
 inputSuffix
 inputValue
 insert
@@ -3704,6 +3732,8 @@ iters
 its
 itself
 j
+join
+joined
 joins
 js
 json
@@ -3902,7 +3932,9 @@ list-disc
 list-none
 listClass
 listId
+listOnly
 listRow
+listRowSpec
 listRows
 listToolbar
 listbox
@@ -3917,6 +3949,7 @@ lives
 load
 loadGraphEngine
 loaded
+loader
 loading
 loadingIndicator
 loadingRows
@@ -3983,11 +4016,15 @@ m15
 m151
 m155
 m159
+m16
+m16.2
 m16.5
 m172
+m18
 m194
 m21
 m21.5
+m21.854
 m213
 m220
 m225
@@ -4004,7 +4041,9 @@ m304
 m317
 m320
 m334
+m4.9
 m6
+m8
 m9
 machine-readable
 made
@@ -4054,7 +4093,6 @@ math
 mathExpression
 mathematical
 matrix
-matters
 max
 max-h-72
 max-h-[100dvh]
@@ -4197,6 +4235,7 @@ min-h-[var(--reddb-spatial-control-height-sm)]
 min-h-[var(--reddb-spatial-control-height-xs)]
 min-h-[var(--reddb-spatial-icon-size-lg)]
 min-h-[var(--reddb-spatial-icon-size-md)]
+min-h-[var(--reddb-spatial-table-row)]
 min-h-[var(--reddb-spatial-target-min)]
 min-h-full
 min-w-0
@@ -4399,6 +4438,7 @@ neighbours
 neither
 nested
 nested-interactive
+nests
 network
 neutral
 never
@@ -4475,6 +4515,9 @@ normalized
 normalizedBrush
 normally
 not
+not-first:-ml-px
+not-first:rounded-l-none
+not-last:rounded-r-none
 notation
 notch
 note
@@ -4570,6 +4613,7 @@ one
 one-based
 one-cell
 one-digit
+one-line
 one-release
 oneTimeCodeInput
 onerror
@@ -4798,6 +4842,7 @@ parentId
 parsed
 parses
 part
+partClass
 partial
 particular
 partition
@@ -4870,7 +4915,6 @@ pendingLabel
 pentagon
 per
 per-column
-per-component
 per-instance
 per-item
 per-layout
@@ -4940,6 +4984,7 @@ plain
 plan
 platform
 platform-specific
+play
 playful
 plot
 plotBox
@@ -5036,6 +5081,7 @@ press
 pressable
 pressed
 pressed-state
+pressing
 pretend
 prev
 prevSection
@@ -5101,6 +5147,7 @@ provided
 provider
 provides
 ps-0
+ps-[var(--reddb-glyph-gap)]
 ps-[var(--reddb-spatial-control-height-md)]
 ps-[var(--reddb-spatial-gap-sm)]
 ps-[var(--reddb-spatial-inset-md)]
@@ -5154,6 +5201,7 @@ py-[var(--reddb-spatial-gap-sm)]
 py-[var(--reddb-spatial-inset-lg)]
 py-[var(--reddb-spatial-inset-md)]
 py-[var(--reddb-spatial-inset-sm)]
+py-[var(--reddb-spatial-table-inset)]
 q
 quadratic
 quadtree
@@ -5435,6 +5483,7 @@ resizes
 resolution
 resolvable
 resolve
+resolveControlSize
 resolved
 resolvedColor
 resolvedHref
@@ -5478,7 +5527,6 @@ returnFocus
 returned
 returns
 reuse
-reusing
 reveal
 revealed
 reveals
@@ -5515,6 +5563,7 @@ roles
 room
 roomy
 root
+rootClass
 rootEl
 roots
 rotate
@@ -5539,6 +5588,7 @@ rounded-md
 rounded-none
 rounded-r-full
 rounded-r-lg
+rounded-r-none
 rounded-s-none
 rounded-sm
 rounded-t-[var(--reddb-radius-sm)]
@@ -5640,7 +5690,6 @@ scaleAt
 scaleMode
 scaled
 scales
-scan
 scanner
 scans
 scatter
@@ -5717,6 +5766,7 @@ select
 select-none
 select-text
 selectClass
+selectSpec
 selectable
 selected
 selectedCategory
@@ -5744,6 +5794,7 @@ self-end
 self-stretch
 semantic
 semantics
+send
 sense
 sensitivity
 sent
@@ -5896,6 +5947,7 @@ size-[max(var(--reddb-spatial-control-height-md)*2,var(--reddb-type-label-font-s
 size-[max(var(--reddb-spatial-control-height-md),var(--reddb-spatial-target-min))]
 size-[max(var(--reddb-spatial-control-height-sm)*2,var(--reddb-type-caption-font-size)*4)]
 size-[var(--reddb-glyph-size)]
+size-[var(--reddb-glyph-size,1em)]
 size-[var(--reddb-spatial-control-height-lg)]
 size-[var(--reddb-spatial-control-height-md)]
 size-[var(--reddb-spatial-control-height-sm)]
@@ -5923,6 +5975,7 @@ slide
 slideFrame
 slideLayout
 slider
+sliders-horizontal
 slides
 slot
 slotFn
@@ -6174,6 +6227,7 @@ style:transform
 style:width
 styled
 styles
+stylesheet
 stylesheets
 styling
 subdivided
@@ -6289,9 +6343,11 @@ tableRows
 tableTabRow
 tablist
 tabs
+tabsButtonSize
 tabsHeader
 tabsInner
 tabsOwner
+tabsSpec
 tabular
 tactile
 tag

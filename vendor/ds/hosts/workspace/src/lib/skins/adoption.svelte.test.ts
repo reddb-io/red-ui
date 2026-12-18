@@ -21,7 +21,7 @@ describe("DS appearance adoption", () => {
     const host = document.createElement("div");
     host.style.setProperty("--host-custom", "retained");
     applyAppearance(host, "dark");
-    expect(host.dataset.density).toBe("compact");
+    expect(host.dataset.density).toBe("tiny");
     host.style.setProperty('--reddb-color-background', '#0a0b14');
     host.style.setProperty('--color-bg-0', '#0a0b14');
     applySkin(skinByName('nocturne'), host);

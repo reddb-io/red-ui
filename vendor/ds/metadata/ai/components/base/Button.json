@@ -584,7 +584,20 @@
                 "funnel-x",
                 "window-minimize",
                 "window-maximize",
-                "window-restore"
+                "window-restore",
+                "send",
+                "home",
+                "folder",
+                "settings",
+                "chevron-left",
+                "chevron-right",
+                "chevron-up",
+                "code",
+                "database",
+                "play",
+                "plug",
+                "loader",
+                "sliders-horizontal"
               ]
             },
             {
@@ -721,7 +734,20 @@
           "funnel-x",
           "window-minimize",
           "window-maximize",
-          "window-restore"
+          "window-restore",
+          "send",
+          "home",
+          "folder",
+          "settings",
+          "chevron-left",
+          "chevron-right",
+          "chevron-up",
+          "code",
+          "database",
+          "play",
+          "plug",
+          "loader",
+          "sliders-horizontal"
         ]
       },
       {

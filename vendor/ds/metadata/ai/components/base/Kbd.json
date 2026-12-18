@@ -47,6 +47,12 @@
           ]
         },
         {
+          "name": "--reddb-spatial-control-height-xs",
+          "sources": [
+            "kits/base/src/kbd.variants.ts"
+          ]
+        },
+        {
           "name": "--reddb-spatial-gap-sm",
           "sources": [
             "kits/base/src/kbd.variants.ts"

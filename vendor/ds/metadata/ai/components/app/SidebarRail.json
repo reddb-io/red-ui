@@ -446,7 +446,8 @@
           "sources": [
             "kits/base/src/Button.svelte",
             "kits/base/src/button.variants.ts",
-            "kits/base/src/core/icon.ts"
+            "kits/base/src/core/icon.ts",
+            "kits/base/src/icon.spec-recipe.ts"
           ]
         },
         {
@@ -580,13 +581,21 @@
         {
           "name": "--reddb-spatial-icon-size-lg",
           "sources": [
-            "kits/app/src/composites/sidebar-rail.variants.ts"
+            "kits/app/src/composites/sidebar-rail.variants.ts",
+            "kits/base/src/icon.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-icon-size-md",
           "sources": [
-            "kits/app/src/composites/sidebar-rail.variants.ts"
+            "kits/app/src/composites/sidebar-rail.variants.ts",
+            "kits/base/src/icon.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-icon-size-sm",
+          "sources": [
+            "kits/base/src/icon.spec-recipe.ts"
           ]
         },
         {

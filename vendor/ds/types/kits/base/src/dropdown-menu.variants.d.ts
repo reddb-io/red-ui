@@ -1,6 +1,9 @@
 import { type VariantProps } from "./tv";
 export declare const dropdownMenu: import("tailwind-variants").TVReturnType<{
     size: {
+        xs: {
+            item: string;
+        };
         sm: {
             item: string;
         };
@@ -20,8 +23,12 @@ export declare const dropdownMenu: import("tailwind-variants").TVReturnType<{
     icon: string;
     label: string;
     shortcut: string;
+    check: string;
 }, undefined, {
     size: {
+        xs: {
+            item: string;
+        };
         sm: {
             item: string;
         };
@@ -34,15 +41,48 @@ export declare const dropdownMenu: import("tailwind-variants").TVReturnType<{
     };
 }, {
     content: string;
-    group: string;
-    heading: string;
-    separator: string;
     item: string;
-    icon: string;
-    label: string;
-    shortcut: string;
+}, import("tailwind-variants").TVReturnType<{
+    size: {
+        xs: {
+            item: string;
+        };
+        sm: {
+            item: string;
+        };
+        md: {
+            item: string;
+        };
+        lg: {
+            item: string;
+        };
+    };
+}, {
+    content: string;
+    item: string;
+}, undefined, {
+    size: {
+        xs: {
+            item: string;
+        };
+        sm: {
+            item: string;
+        };
+        md: {
+            item: string;
+        };
+        lg: {
+            item: string;
+        };
+    };
+}, {
+    content: string;
+    item: string;
 }, import("tailwind-variants").TVReturnTypeLike<{
     size: {
+        xs: {
+            item: string;
+        };
         sm: {
             item: string;
         };
@@ -55,14 +95,8 @@ export declare const dropdownMenu: import("tailwind-variants").TVReturnType<{
     };
 }, {
     content: string;
-    group: string;
-    heading: string;
-    separator: string;
     item: string;
-    icon: string;
-    label: string;
-    shortcut: string;
-}>>;
+}>>>;
 export type DropdownMenuVariants = VariantProps<typeof dropdownMenu>;
 export type DropdownMenuSize = NonNullable<DropdownMenuVariants["size"]>;
-export declare const DROPDOWN_MENU_SIZES: readonly ["sm", "md", "lg"];
+export declare const DROPDOWN_MENU_SIZES: readonly ["xs", "sm", "md", "lg"];

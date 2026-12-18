@@ -1,15 +1,5 @@
 import { type VariantProps } from "@reddb-io/design-system/base/recipes";
 export declare const listRow: import("tailwind-variants").TVReturnType<{
-    size: {
-        /** The default: a row you can hit with a thumb. */
-        readonly md: {
-            readonly root: "gap-[var(--reddb-spatial-gap-lg)] px-[var(--reddb-spatial-inset-md)] py-[var(--reddb-spatial-inset-sm)]";
-        };
-        /** For long lists where the scan matters more than the target. */
-        readonly sm: {
-            readonly root: "min-h-[var(--reddb-spatial-control-height-md)] gap-[var(--reddb-spatial-gap-md)] px-[var(--reddb-spatial-inset-sm)] py-[var(--reddb-spatial-gap-md)]";
-        };
-    };
     interactive: {
         readonly true: {
             readonly root: "cursor-pointer transition-none";
@@ -28,40 +18,38 @@ export declare const listRow: import("tailwind-variants").TVReturnType<{
             readonly root: "";
         };
     };
+    /** A row that holds an action rail: the root positions the stretched target. */
+    split: {
+        true: {
+            root: string;
+        };
+        false: {
+            root: string;
+        };
+    };
 }, {
     root: string;
     leading: string;
+    indent: string;
     text: string;
     title: string;
     description: string;
     trailing: string;
+    main: string;
+    action: string;
 }, undefined, {
     size: {
-        /** The default: a row you can hit with a thumb. */
-        readonly md: {
-            readonly root: "gap-[var(--reddb-spatial-gap-lg)] px-[var(--reddb-spatial-inset-md)] py-[var(--reddb-spatial-inset-sm)]";
+        xs: {
+            root: string;
         };
-        /** For long lists where the scan matters more than the target. */
-        readonly sm: {
-            readonly root: "min-h-[var(--reddb-spatial-control-height-md)] gap-[var(--reddb-spatial-gap-md)] px-[var(--reddb-spatial-inset-sm)] py-[var(--reddb-spatial-gap-md)]";
+        sm: {
+            root: string;
         };
-    };
-    interactive: {
-        readonly true: {
-            readonly root: "cursor-pointer transition-none";
+        md: {
+            root: string;
         };
-        readonly false: {
-            readonly root: "";
-        };
-    };
-    selected: {
-        /** The row this list is currently about. */
-        readonly true: {
-            readonly root: "bg-state-selected";
-            readonly title: "font-medium text-foreground";
-        };
-        readonly false: {
-            readonly root: "";
+        lg: {
+            root: string;
         };
     };
 }, {
@@ -71,33 +59,66 @@ export declare const listRow: import("tailwind-variants").TVReturnType<{
     title: string;
     description: string;
     trailing: string;
+    action: string;
+}, import("tailwind-variants").TVReturnType<{
+    size: {
+        xs: {
+            root: string;
+        };
+        sm: {
+            root: string;
+        };
+        md: {
+            root: string;
+        };
+        lg: {
+            root: string;
+        };
+    };
+}, {
+    root: string;
+    leading: string;
+    text: string;
+    title: string;
+    description: string;
+    trailing: string;
+    action: string;
+}, undefined, {
+    size: {
+        xs: {
+            root: string;
+        };
+        sm: {
+            root: string;
+        };
+        md: {
+            root: string;
+        };
+        lg: {
+            root: string;
+        };
+    };
+}, {
+    root: string;
+    leading: string;
+    text: string;
+    title: string;
+    description: string;
+    trailing: string;
+    action: string;
 }, import("tailwind-variants").TVReturnTypeLike<{
     size: {
-        /** The default: a row you can hit with a thumb. */
-        readonly md: {
-            readonly root: "gap-[var(--reddb-spatial-gap-lg)] px-[var(--reddb-spatial-inset-md)] py-[var(--reddb-spatial-inset-sm)]";
+        xs: {
+            root: string;
         };
-        /** For long lists where the scan matters more than the target. */
-        readonly sm: {
-            readonly root: "min-h-[var(--reddb-spatial-control-height-md)] gap-[var(--reddb-spatial-gap-md)] px-[var(--reddb-spatial-inset-sm)] py-[var(--reddb-spatial-gap-md)]";
+        sm: {
+            root: string;
         };
-    };
-    interactive: {
-        readonly true: {
-            readonly root: "cursor-pointer transition-none";
+        md: {
+            root: string;
         };
-        readonly false: {
-            readonly root: "";
-        };
-    };
-    selected: {
-        /** The row this list is currently about. */
-        readonly true: {
-            readonly root: "bg-state-selected";
-            readonly title: "font-medium text-foreground";
-        };
-        readonly false: {
-            readonly root: "";
+        lg: {
+            root: string;
         };
     };
 }, {
@@ -107,7 +128,8 @@ export declare const listRow: import("tailwind-variants").TVReturnType<{
     title: string;
     description: string;
     trailing: string;
-}>>;
+    action: string;
+}>>>;
 export type ListRowVariants = VariantProps<typeof listRow>;
 export type ListRowSize = NonNullable<ListRowVariants["size"]>;
-export declare const LIST_ROW_SIZES: readonly ListRowSize[];
+export declare const LIST_ROW_SIZES: readonly ["xs", "sm", "md", "lg"];

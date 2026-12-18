@@ -42,7 +42,7 @@
           "name": "--reddb-color-control-edge",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/input.variants.ts"
+            "kits/base/src/input.spec-recipe.ts"
           ]
         },
         {
@@ -350,7 +350,8 @@
             "kits/base/react/src/Button.tsx",
             "kits/base/src/Button.svelte",
             "kits/base/src/button.variants.ts",
-            "kits/base/src/core/icon.ts"
+            "kits/base/src/core/icon.ts",
+            "kits/base/src/icon.spec-recipe.ts"
           ]
         },
         {
@@ -415,7 +416,7 @@
           "name": "--reddb-radius-md",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/input.variants.ts",
+            "kits/base/src/input.spec-recipe.ts",
             "kits/base/src/search-select.variants.ts"
           ]
         },
@@ -435,6 +436,7 @@
           "name": "--reddb-spatial-control-height-lg",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/input.spec-recipe.ts",
             "kits/base/src/input.variants.ts"
           ]
         },
@@ -442,6 +444,7 @@
           "name": "--reddb-spatial-control-height-md",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/input.spec-recipe.ts",
             "kits/base/src/input.variants.ts",
             "kits/base/src/search-select.variants.ts"
           ]
@@ -450,6 +453,14 @@
           "name": "--reddb-spatial-control-height-sm",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/input.spec-recipe.ts",
+            "kits/base/src/input.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-xs",
+          "sources": [
+            "kits/base/src/input.spec-recipe.ts",
             "kits/base/src/input.variants.ts"
           ]
         },
@@ -457,6 +468,7 @@
           "name": "--reddb-spatial-gap-md",
           "sources": [
             "kits/base/src/field.variants.ts",
+            "kits/base/src/input.spec-recipe.ts",
             "kits/base/src/search-select.variants.ts"
           ]
         },
@@ -470,17 +482,35 @@
           ]
         },
         {
+          "name": "--reddb-spatial-icon-size-lg",
+          "sources": [
+            "kits/base/src/icon.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-icon-size-md",
+          "sources": [
+            "kits/base/src/icon.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-icon-size-sm",
+          "sources": [
+            "kits/base/src/icon.spec-recipe.ts"
+          ]
+        },
+        {
           "name": "--reddb-spatial-inset-lg",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/input.variants.ts"
+            "kits/base/src/input.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-inset-md",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/input.variants.ts",
+            "kits/base/src/input.spec-recipe.ts",
             "kits/base/src/popover.variants.ts",
             "kits/base/src/search-select.variants.ts"
           ]
@@ -489,7 +519,7 @@
           "name": "--reddb-spatial-inset-sm",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/input.variants.ts",
+            "kits/base/src/input.spec-recipe.ts",
             "kits/base/src/search-select.variants.ts"
           ]
         },
@@ -864,6 +894,7 @@
               "required": false,
               "type": "InputSize",
               "vocabulary": [
+                "xs",
                 "sm",
                 "md",
                 "lg"
@@ -1088,6 +1119,7 @@
         "required": false,
         "type": "InputSize",
         "vocabulary": [
+          "xs",
           "sm",
           "md",
           "lg"

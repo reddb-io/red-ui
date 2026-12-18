@@ -1,0 +1,1 @@
+import{tv as e}from"./tv.js";const i=e({base:"",variants:{size:{sm:"size-[var(--reddb-spatial-icon-size-sm)]",md:"size-[var(--reddb-spatial-icon-size-md)]",lg:"size-[var(--reddb-spatial-icon-size-lg)]",text:"size-[var(--reddb-glyph-size,1em)]"}},defaultVariants:{size:"md"}}),t=["sm","md","lg","text"];export{t as ICON_SPEC_SIZE_OPTIONS,i as iconSpec};

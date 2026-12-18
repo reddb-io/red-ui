@@ -216,7 +216,7 @@
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/button.variants.ts",
-            "kits/base/src/dropdown-menu.variants.ts",
+            "kits/base/src/dropdown-menu.spec-recipe.ts",
             "kits/base/src/kbd.variants.ts",
             "kits/base/src/link.variants.ts",
             "kits/base/src/quiet-control.variants.ts",
@@ -321,7 +321,7 @@
         {
           "name": "--reddb-font-weight-regular",
           "sources": [
-            "kits/base/src/dropdown-menu.variants.ts"
+            "kits/base/src/dropdown-menu.spec-recipe.ts"
           ]
         },
         {
@@ -337,7 +337,8 @@
             "kits/base/src/Button.svelte",
             "kits/base/src/button.variants.ts",
             "kits/base/src/core/icon.ts",
-            "kits/base/src/dropdown-menu.variants.ts"
+            "kits/base/src/dropdown-menu.variants.ts",
+            "kits/base/src/icon.spec-recipe.ts"
           ]
         },
         {
@@ -397,7 +398,7 @@
             "kits/app/src/composites/Toolbar.svelte",
             "kits/app/src/composites/toolbar.variants.ts",
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/dropdown-menu.variants.ts",
+            "kits/base/src/dropdown-menu.spec-recipe.ts",
             "kits/base/src/tooltip.variants.ts"
           ]
         },
@@ -420,6 +421,7 @@
           "sources": [
             "kits/app/src/composites/toolbar.variants.ts",
             "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/dropdown-menu.spec-recipe.ts",
             "kits/base/src/dropdown-menu.variants.ts"
           ]
         },
@@ -428,6 +430,7 @@
           "sources": [
             "kits/app/src/composites/toolbar.variants.ts",
             "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/dropdown-menu.spec-recipe.ts",
             "kits/base/src/dropdown-menu.variants.ts"
           ]
         },
@@ -436,8 +439,23 @@
           "sources": [
             "kits/app/src/composites/toolbar.variants.ts",
             "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/dropdown-menu.spec-recipe.ts",
             "kits/base/src/dropdown-menu.variants.ts",
             "kits/base/src/tooltip.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-xs",
+          "sources": [
+            "kits/base/src/dropdown-menu.spec-recipe.ts",
+            "kits/base/src/dropdown-menu.variants.ts",
+            "kits/base/src/kbd.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-gap-md",
+          "sources": [
+            "kits/base/src/dropdown-menu.spec-recipe.ts"
           ]
         },
         {
@@ -450,9 +468,22 @@
           ]
         },
         {
+          "name": "--reddb-spatial-icon-size-lg",
+          "sources": [
+            "kits/base/src/icon.spec-recipe.ts"
+          ]
+        },
+        {
           "name": "--reddb-spatial-icon-size-md",
           "sources": [
-            "kits/app/src/composites/toolbar.variants.ts"
+            "kits/app/src/composites/toolbar.variants.ts",
+            "kits/base/src/icon.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-icon-size-sm",
+          "sources": [
+            "kits/base/src/icon.spec-recipe.ts"
           ]
         },
         {
@@ -460,7 +491,7 @@
           "sources": [
             "kits/app/src/composites/toolbar.variants.ts",
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/dropdown-menu.variants.ts"
+            "kits/base/src/dropdown-menu.spec-recipe.ts"
           ]
         },
         {
@@ -468,6 +499,7 @@
           "sources": [
             "kits/app/src/composites/toolbar.variants.ts",
             "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/dropdown-menu.spec-recipe.ts",
             "kits/base/src/dropdown-menu.variants.ts",
             "kits/base/src/popover.variants.ts"
           ]
@@ -477,6 +509,7 @@
           "sources": [
             "kits/app/src/composites/toolbar.variants.ts",
             "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/dropdown-menu.spec-recipe.ts",
             "kits/base/src/dropdown-menu.variants.ts",
             "kits/base/src/tooltip.variants.ts"
           ]
@@ -493,6 +526,7 @@
           "sources": [
             "kits/app/src/composites/toolbar.variants.ts",
             "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/dropdown-menu.spec-recipe.ts",
             "kits/base/src/dropdown-menu.variants.ts",
             "kits/base/src/kbd.variants.ts",
             "kits/base/src/tooltip.variants.ts",
@@ -504,6 +538,7 @@
           "sources": [
             "kits/app/src/composites/toolbar.variants.ts",
             "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/dropdown-menu.spec-recipe.ts",
             "kits/base/src/dropdown-menu.variants.ts",
             "kits/base/src/kbd.variants.ts",
             "kits/base/src/tooltip.variants.ts",
@@ -513,13 +548,15 @@
         {
           "name": "--reddb-type-caption-glyph-gap",
           "sources": [
-            "kits/base/src/button.spec-recipe.ts"
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/dropdown-menu.variants.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-glyph-size",
           "sources": [
-            "kits/base/src/button.spec-recipe.ts"
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/dropdown-menu.variants.ts"
           ]
         },
         {
@@ -527,6 +564,7 @@
           "sources": [
             "kits/app/src/composites/toolbar.variants.ts",
             "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/dropdown-menu.spec-recipe.ts",
             "kits/base/src/dropdown-menu.variants.ts",
             "kits/base/src/kbd.variants.ts",
             "kits/base/src/tooltip.variants.ts",
@@ -538,6 +576,7 @@
           "sources": [
             "kits/app/src/composites/toolbar.variants.ts",
             "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/dropdown-menu.spec-recipe.ts",
             "kits/base/src/dropdown-menu.variants.ts",
             "kits/base/src/kbd.variants.ts",
             "kits/base/src/tooltip.variants.ts",
@@ -597,7 +636,7 @@
           "sources": [
             "kits/app/src/composites/toolbar.variants.ts",
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/dropdown-menu.variants.ts"
+            "kits/base/src/dropdown-menu.spec-recipe.ts"
           ]
         },
         {
@@ -605,7 +644,7 @@
           "sources": [
             "kits/app/src/composites/toolbar.variants.ts",
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/dropdown-menu.variants.ts"
+            "kits/base/src/dropdown-menu.spec-recipe.ts"
           ]
         },
         {
@@ -627,7 +666,7 @@
           "sources": [
             "kits/app/src/composites/toolbar.variants.ts",
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/dropdown-menu.variants.ts"
+            "kits/base/src/dropdown-menu.spec-recipe.ts"
           ]
         },
         {
@@ -635,7 +674,7 @@
           "sources": [
             "kits/app/src/composites/toolbar.variants.ts",
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/dropdown-menu.variants.ts"
+            "kits/base/src/dropdown-menu.spec-recipe.ts"
           ]
         }
       ],
