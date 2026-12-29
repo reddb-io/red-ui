@@ -20,15 +20,14 @@
         {
           "name": "--reddb-color-foreground",
           "sources": [
-            "kits/app/src/outcome-screen.variants.ts",
-            "kits/base/src/heading.spec-recipe.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/app/src/composites/outcome-screen.spec-recipe.ts",
+            "kits/base/src/heading.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-color-ink-muted",
           "sources": [
-            "kits/app/src/outcome-screen.variants.ts"
+            "kits/app/src/composites/outcome-screen.spec-recipe.ts"
           ]
         },
         {
@@ -52,151 +51,196 @@
         {
           "name": "--reddb-spatial-gap-lg",
           "sources": [
-            "kits/app/src/outcome-screen.variants.ts"
+            "kits/app/src/composites/outcome-screen.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-gap-md",
           "sources": [
-            "kits/app/src/outcome-screen.variants.ts"
+            "kits/app/src/composites/outcome-screen.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-gap-sm",
+          "sources": [
+            "kits/app/src/composites/outcome-screen.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-inset-lg",
+          "sources": [
+            "kits/app/src/composites/outcome-screen.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-inset-md",
+          "sources": [
+            "kits/app/src/composites/outcome-screen.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-layout-gap-lg",
+          "sources": [
+            "kits/app/src/composites/outcome-screen.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-layout-gap-md",
+          "sources": [
+            "kits/app/src/composites/outcome-screen.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-section-gap",
+          "sources": [
+            "kits/app/src/composites/outcome-screen.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-section-inset",
           "sources": [
-            "kits/app/src/outcome-screen.variants.ts"
+            "kits/app/src/composites/outcome-screen.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-body-font-size",
+          "sources": [
+            "kits/app/src/composites/outcome-screen.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-body-font-weight",
+          "sources": [
+            "kits/app/src/composites/outcome-screen.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-body-letter-spacing",
+          "sources": [
+            "kits/app/src/composites/outcome-screen.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-body-line-height",
+          "sources": [
+            "kits/app/src/composites/outcome-screen.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-font-size",
           "sources": [
-            "kits/app/src/outcome-screen.variants.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/app/src/composites/outcome-screen.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-font-weight",
           "sources": [
-            "kits/app/src/outcome-screen.variants.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/app/src/composites/outcome-screen.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-letter-spacing",
           "sources": [
-            "kits/app/src/outcome-screen.variants.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/app/src/composites/outcome-screen.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-line-height",
           "sources": [
-            "kits/app/src/outcome-screen.variants.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/app/src/composites/outcome-screen.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-display-font-size",
           "sources": [
-            "kits/base/src/heading.spec-recipe.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/app/src/composites/outcome-screen.spec-recipe.ts",
+            "kits/base/src/heading.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-display-font-weight",
           "sources": [
-            "kits/base/src/heading.spec-recipe.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/app/src/composites/outcome-screen.spec-recipe.ts",
+            "kits/base/src/heading.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-display-letter-spacing",
           "sources": [
-            "kits/base/src/heading.spec-recipe.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/app/src/composites/outcome-screen.spec-recipe.ts",
+            "kits/base/src/heading.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-display-line-height",
           "sources": [
-            "kits/base/src/heading.spec-recipe.ts",
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-font-size",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-font-weight",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-letter-spacing",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-line-height",
-          "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/app/src/composites/outcome-screen.spec-recipe.ts",
+            "kits/base/src/heading.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-heading-font-size",
           "sources": [
+            "kits/app/src/composites/outcome-screen.spec-recipe.ts",
             "kits/base/src/heading.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-heading-font-weight",
           "sources": [
+            "kits/app/src/composites/outcome-screen.spec-recipe.ts",
             "kits/base/src/heading.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-heading-letter-spacing",
           "sources": [
+            "kits/app/src/composites/outcome-screen.spec-recipe.ts",
             "kits/base/src/heading.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-heading-line-height",
           "sources": [
+            "kits/app/src/composites/outcome-screen.spec-recipe.ts",
             "kits/base/src/heading.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-title-font-size",
           "sources": [
+            "kits/app/src/composites/outcome-screen.spec-recipe.ts",
             "kits/base/src/heading.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-title-font-weight",
           "sources": [
+            "kits/app/src/composites/outcome-screen.spec-recipe.ts",
             "kits/base/src/heading.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-title-letter-spacing",
           "sources": [
+            "kits/app/src/composites/outcome-screen.spec-recipe.ts",
             "kits/base/src/heading.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-title-line-height",
           "sources": [
+            "kits/app/src/composites/outcome-screen.spec-recipe.ts",
             "kits/base/src/heading.spec-recipe.ts"
           ]
         }
       ],
       "types": [
+        {
+          "declaration": "export type FieldSize = (typeof FIELD_SIZES)[number];",
+          "name": "FieldSize",
+          "source": "kits/base/src/core/control-size.ts"
+        },
         {
           "declaration": "/** A small tree of static geometry; it never contains text, scripts, HTML or remote resources. */\nexport interface IllustrationNode {\n  /** Passive SVG element. */\n  readonly tag: IllustrationTag;\n  /** Geometry and token-backed paint attributes. */\n  readonly attrs: Readonly<Record<string, string>>;\n  /** Nested geometry, used for transforms. */\n  readonly children?: readonly IllustrationNode[];\n}",
           "name": "IllustrationNode",
@@ -298,6 +342,20 @@
                 "4",
                 "5",
                 "6"
+              ]
+            },
+            {
+              "default": "\"md\"",
+              "description": "The size of the artwork, the text, the space and the screen's own controls, relative to Density. Defaults to `md`.",
+              "name": "size",
+              "required": false,
+              "type": "FieldSize",
+              "vocabulary": [
+                "xs",
+                "sm",
+                "md",
+                "lg",
+                "xl"
               ]
             },
             {
@@ -410,6 +468,21 @@
           "4",
           "5",
           "6"
+        ]
+      },
+      {
+        "bindable": false,
+        "default": "\"md\"",
+        "description": "The size of the artwork, the text, the space and the screen's own controls, relative to Density. Defaults to `md`.",
+        "name": "size",
+        "required": false,
+        "type": "FieldSize",
+        "vocabulary": [
+          "xs",
+          "sm",
+          "md",
+          "lg",
+          "xl"
         ]
       },
       {

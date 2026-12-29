@@ -1,4 +1,4 @@
-import type { CollectionStateContract, TimelineItem } from "@reddb-io/design-system/base";
+import type { CollectionStateContract, FieldSize, TimelineItem } from "@reddb-io/design-system/base";
 type ActivityFeedItem = TimelineItem;
 /** Portable ActivityFeed properties shared by native adapters; its state follows the shared collection contract. */
 export interface ActivityFeedContract extends CollectionStateContract {
@@ -8,5 +8,7 @@ export interface ActivityFeedContract extends CollectionStateContract {
     items: readonly ActivityFeedItem[];
     /** Accessible name for this activity stream. */
     label?: string;
+    /** The size of the Timeline and of what the feed says of its request, relative to Density. Defaults to `md`. */
+    size?: FieldSize;
 }
 export {};

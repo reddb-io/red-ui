@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { CodeBlock } from "@reddb-io/design-system/base"
-  import { Button as DSButton, Textarea as DSTextarea } from '@reddb-io/design-system/base'
+  import { CodeBlock, codeGrammar } from "@reddb-io/design-system/base"
+  import { Button as DSButton, Textarea as DSTextarea, Input, Select } from '@reddb-io/design-system/base'
   import { Icon as DSIcon } from '@reddb-io/design-system/base'
   import { useWorkspace } from './workspace-context'
   // Eixo 4 — the ASK chat. Starts as a centred full-screen conversation;
@@ -13,7 +13,7 @@
   import DisconnectedState from './DisconnectedState.svelte'
   import { accessLocked } from '@reddb-io/design-system/base/illustrations'
 
-  import { parseAnswerSegments, parseUrn, type AskResponse } from './reddb/index'
+  import { parseAnswerSegments, parseUrn, validAskBudget, type AskEffort, type AskResponse } from './reddb/index'
   import Sparkles from '@lucide/svelte/icons/sparkles'
   import CornerDownLeft from '@lucide/svelte/icons/corner-down-left'
   import AlertTriangle from '@lucide/svelte/icons/alert-triangle'
@@ -32,7 +32,29 @@
 
   let messages = $state<ChatMessage[]>([])
   let input = $state('')
-  let sending = $state(false)
+  let running = $state<AbortController | undefined>()
+  const sending = $derived(!!running)
+  let effort = $state<AskEffort | ''>('')
+  let budget = $state('')
+  const budgetValid = $derived(!budget.trim() || validAskBudget(budget.trim()))
+  let progress = $state('')
+  let tools = $state<string[]>([])
+  const stages: Record<string, string> = {
+    preparing: 'Preparing the question',
+    planning: 'Planning the next step',
+    retrieving: 'Finding sources',
+    synthesizing: 'Writing the answer',
+  }
+  $effect(() => {
+    const client = connection.client
+    const locked = secureStore.requiresUnlock
+    if (!client || locked) return
+    return () => {
+      running?.abort()
+      running = undefined
+      newConversation()
+    }
+  })
   let activeArtifact = $state<number | null>(null)
   let highlightMarker = $state<number | null>(null)
   let nextId = 0
@@ -48,7 +70,7 @@
 
   const connected = $derived(connection.connected)
   const locked = $derived(secureStore.requiresUnlock)
-  const canSend = $derived(connected && !locked && !sending && input.trim().length > 0)
+  const canSend = $derived(connected && !locked && !sending && budgetValid && input.trim().length > 0)
 
   // Split as soon as any answer carries grounding sources.
   const splitOpen = $derived(
@@ -66,20 +88,65 @@
     'Summarize the most recent errors.',
   ]
 
+  async function waitForTurn(signal: AbortSignal, result: Promise<AskResponse>) {
+    signal.throwIfAborted()
+    let cancel!: () => void
+    const stopped = new Promise<never>((_, reject) => {
+      cancel = () => reject(signal.reason)
+      signal.addEventListener('abort', cancel, { once: true })
+    })
+    try {
+      return await Promise.race([result, stopped])
+    } finally {
+      signal.removeEventListener('abort', cancel)
+    }
+  }
+
+  function stop() {
+    const controller = running
+    if (!controller) return
+    running = undefined
+    const index = messages.findIndex((m) => m.pending)
+    if (index !== -1) {
+      messages[index] = { ...messages[index], pending: false, error: 'Stopped waiting for this answer.' }
+    }
+    controller.abort()
+  }
+
   async function send() {
     const question = input.trim()
     const client = connection.client
-    if (!question || !client || sending) return
+    if (!question || !client || !canSend) return
     input = ''
     const userMsg: ChatMessage = { id: nextId++, role: 'user', text: question }
     const assistantMsg: ChatMessage = { id: nextId++, role: 'assistant', text: '', pending: true }
     messages = [...messages, userMsg, assistantMsg]
-    sending = true
+    const controller = new AbortController()
+    running = controller
+    progress = 'Waiting for the server'
+    tools = []
     try {
       if (!continuation) throw new Error('This server cannot continue the conversation. Start a new conversation.')
+      if ((effort || budget.trim()) && client.supportsAskControls !== true) {
+        throw new Error('This client cannot enforce ASK effort or budget. Update the client to use these controls.')
+      }
       const thread = continuation
-      const response = await activity.track('ask', () => client.ask(question, { thread }))
-      if (client !== connection.client || secureStore.requiresUnlock) return
+      const response = await activity.track('ask', () => waitForTurn(controller.signal, client.ask(question, {
+        thread,
+        ...(effort ? { effort } : {}),
+        ...(budget.trim() ? { budget_usd: budget.trim() } : {}),
+        signal: controller.signal,
+        onProgress: ({ event, name }) => {
+          if (running !== controller || controller.signal.aborted) return
+          if (event === 'tool') {
+            tools = [...tools, name]
+            progress = 'Using ' + name
+          } else {
+            progress = stages[name] ?? 'Working'
+          }
+        },
+      })))
+      if (running !== controller || client !== connection.client || secureStore.requiresUnlock) return
       continuation = response.continuation
       const idx = messages.findIndex((m) => m.id === assistantMsg.id)
       if (idx !== -1) {
@@ -87,12 +154,16 @@
         if ((response.sources_flat?.length ?? 0) > 0) activeArtifact = idx
       }
     } catch (e) {
+      if (running !== controller) return
       const idx = messages.findIndex((m) => m.id === assistantMsg.id)
       if (idx !== -1) {
-        messages[idx] = { ...assistantMsg, pending: false, error: (e as Error).message }
+        const error = e instanceof Error && 'status' in e && e.status === 404
+          ? 'This server does not provide the ASK endpoint. Check the RedDB version.'
+          : e instanceof Error ? e.message : String(e)
+        messages[idx] = { ...assistantMsg, pending: false, error }
       }
     } finally {
-      sending = false
+      if (running === controller) running = undefined
     }
   }
 
@@ -150,7 +221,7 @@
                 <DSButton variant="secondary" size="sm"
                   type="button"
                   onclick={() => { input = s; if (canSend) void send() }}
-                  disabled={!connected || locked}
+                  disabled={!connected || locked || !budgetValid || sending}
 
                 >{s}</DSButton>
               {/each}
@@ -166,11 +237,21 @@
           {:else}
             <div class="flex flex-col gap-1.5">
               {#if m.pending}
-                <div class="flex items-center gap-2 text-caption text-ink-muted"><DSIcon icon={Sparkles} color="current" class=" animate-pulse text-primary-text" /> thinking…</div>
+                <div role="status" class="flex flex-wrap items-center gap-2 text-caption text-ink-muted">
+                  <DSIcon icon={Sparkles} color="current" class="text-primary-text" />
+                  {progress}
+                </div>
+                {#if tools.length}
+                  <div class="flex flex-wrap gap-1">
+                    {#each tools as tool, step (step)}
+                      <Badge tone="neutral">{step + 1}. {tool}</Badge>
+                    {/each}
+                  </div>
+                {/if}
               {:else if m.error}
                 <div class="flex items-start gap-2 rounded-lg border border-primary/30 bg-primary/5 px-3 py-2 text-caption text-foreground">
                   <DSIcon icon={AlertTriangle} color="current" class="mt-0.5  shrink-0 text-primary-text" />
-                  <span>{m.error.includes('404') || m.error.includes('route not found') ? 'This reddb has no AI endpoint (/ai/ask). Configure a provider to enable Ask.' : m.error}</span>
+                  <span>{m.error}</span>
                 </div>
               {:else if m.response}
                 <div class="text-body text-foreground">
@@ -196,9 +277,9 @@
                           {#if sql}
                             <CodeBlock code={sql} language="SQL" />
                           {:else if args && Object.keys(args).length}
-                            <CodeBlock code={JSON.stringify(args, null, 2)} language="Arguments" />
+                            <CodeBlock code={JSON.stringify(args, null, 2)} language="Arguments" grammar={codeGrammar("json")} />
                           {/if}
-                          {#if params.length}<CodeBlock code={JSON.stringify(params)} language="Parameters" />{/if}
+                          {#if params.length}<CodeBlock code={JSON.stringify(params)} language="Parameters" grammar={codeGrammar("json")} />{/if}
                           {#if step.observation}<div>{step.observation.rows} rows{step.observation.truncated ? ' (truncated)' : ''}</div>{/if}
                         </li>
                       {/each}
@@ -216,7 +297,9 @@
                   {/if}
                   {#if m.response.provider}<span class="font-mono">{m.response.provider}{m.response.model ? `·${m.response.model}` : ''}</span>{/if}
                   {#if m.response.cache_hit}<span>cached</span>{/if}
-                  {#if m.response.cost_usd !== undefined}<span class="font-mono">{fmtCost(m.response.cost_usd)}</span>{/if}
+                  {#if m.response.budget_used_usd !== undefined && m.response.budget_usd !== undefined}
+                    <span class="font-mono">Estimated USD {m.response.budget_used_usd.toFixed(6)} of {m.response.budget_usd.toFixed(6)}</span>
+                  {:else if m.response.cost_usd !== undefined}<span class="font-mono">{fmtCost(m.response.cost_usd)}</span>{/if}
                 </div>
               {/if}
             </div>
@@ -227,9 +310,30 @@
 
     <!-- Composer -->
     <div class="border-t border-muted bg-background/80 p-3 backdrop-blur">
-      {#if messages.length}
-        <DSButton variant="ghost" size="sm" type="button" disabled={sending} onclick={newConversation}>New conversation</DSButton>
-      {/if}
+      <div class={['mx-auto mb-2 flex flex-wrap items-center gap-2 text-caption text-ink-muted', squeezed ? 'max-w-none' : 'max-w-2xl'].join(' ')}>
+        <label class="flex items-center gap-1">
+          Effort
+          <Select size="sm" aria-label="Effort" bind:value={effort} disabled={sending}>
+            <option value="">Server default</option>
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+            <option value="xhigh">Extra high</option>
+            <option value="xxhigh">Maximum</option>
+          </Select>
+        </label>
+        <label class="flex items-center gap-1">
+          Budget (USD/turn)
+          <Input size="sm" inputmode="decimal" aria-label="Budget in USD per turn"
+            class="w-[12ch]" placeholder="Default" disabled={sending} aria-invalid={!budgetValid} bind:value={budget} />
+        </label>
+        {#if messages.length}
+          <DSButton class="ml-auto" variant="ghost" size="sm" type="button" disabled={sending} onclick={newConversation}>New conversation</DSButton>
+        {/if}
+        {#if !budgetValid}
+          <span role="alert" class="basis-full text-foreground">Enter a non-negative USD amount with up to six decimals, for example 0.05.</span>
+        {/if}
+      </div>
       <div class={['mx-auto flex items-end gap-2', squeezed ? 'max-w-none' : 'max-w-2xl'].join(' ')}>
         <DSTextarea
           bind:value={input}
@@ -240,6 +344,9 @@
           disabled={!connected || locked}
           class="max-h-32 min-h-9 flex-1 resize-none"
         ></DSTextarea>
+        {#if sending}
+          <DSButton variant="secondary" size="sm" type="button" onclick={stop}>Stop</DSButton>
+        {:else}
         <DSButton variant="primary" size="sm"
           type="button"
           onclick={send}
@@ -249,6 +356,7 @@
           <DSIcon icon={CornerDownLeft} color="current" class="" />
           Ask
         </DSButton>
+        {/if}
       </div>
     </div>
   </div>

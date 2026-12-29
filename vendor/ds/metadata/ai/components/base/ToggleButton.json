@@ -31,6 +31,13 @@
         {
           "name": "--reddb-color-control-edge",
           "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-control-edge-subtle",
+          "sources": [
             "kits/base/src/button.spec-recipe.ts"
           ]
         },
@@ -191,8 +198,7 @@
             "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/button.variants.ts",
             "kits/base/src/quiet-control.variants.ts",
-            "kits/base/src/toggle-button.variants.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/toggle-button.variants.ts"
           ]
         },
         {
@@ -247,6 +253,18 @@
           ]
         },
         {
+          "name": "--reddb-color-state-subtle",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-easing-emphasized",
+          "sources": [
+            "kits/base/src/core/flourish.ts"
+          ]
+        },
+        {
           "name": "--reddb-easing-spring",
           "sources": [
             "kits/base/src/button.variants.ts",
@@ -291,6 +309,18 @@
           ]
         },
         {
+          "name": "--reddb-motion-pop",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-motion-pop-duration",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
           "name": "--reddb-motion-press-duration",
           "sources": [
             "kits/base/src/button.variants.ts",
@@ -307,7 +337,31 @@
           ]
         },
         {
+          "name": "--reddb-motion-tempo",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
           "name": "--reddb-radius-md",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-2xl",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-2xs",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-3xs",
           "sources": [
             "kits/base/src/button.spec-recipe.ts"
           ]
@@ -326,6 +380,30 @@
         },
         {
           "name": "--reddb-spatial-control-height-sm",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-xl",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-xs",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-gap-md",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-gap-sm",
           "sources": [
             "kits/base/src/button.spec-recipe.ts"
           ]
@@ -357,15 +435,13 @@
         {
           "name": "--reddb-type-caption-font-size",
           "sources": [
-            "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-font-weight",
           "sources": [
-            "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
@@ -377,69 +453,20 @@
         {
           "name": "--reddb-type-caption-glyph-size",
           "sources": [
-            "kits/base/src/button.spec-recipe.ts"
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/core/icon.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-letter-spacing",
           "sources": [
-            "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-line-height",
           "sources": [
-            "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-font-size",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-font-weight",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-letter-spacing",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-line-height",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-font-size",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-font-weight",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-letter-spacing",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-line-height",
-          "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
@@ -479,7 +506,13 @@
           ]
         }
       ],
-      "types": []
+      "types": [
+        {
+          "declaration": "export type ControlSize = (typeof CONTROL_SIZES)[number];",
+          "name": "ControlSize",
+          "source": "kits/base/src/core/control-size.ts"
+        }
+      ]
     },
     "events": [
       {
@@ -539,6 +572,22 @@
               "vocabulary": [
                 "true",
                 "false"
+              ]
+            },
+            {
+              "description": "Control height and text, relative to Density: `3xs` to `2xl`. Unset, its group's size, else `md`.",
+              "name": "size",
+              "required": false,
+              "type": "ControlSize",
+              "vocabulary": [
+                "3xs",
+                "2xs",
+                "xs",
+                "sm",
+                "md",
+                "lg",
+                "xl",
+                "2xl"
               ]
             },
             {
@@ -638,6 +687,23 @@
         "vocabulary": [
           "true",
           "false"
+        ]
+      },
+      {
+        "bindable": false,
+        "description": "Control height and text, relative to Density: `3xs` to `2xl`. Unset, its group's size, else `md`.",
+        "name": "size",
+        "required": false,
+        "type": "ControlSize",
+        "vocabulary": [
+          "3xs",
+          "2xs",
+          "xs",
+          "sm",
+          "md",
+          "lg",
+          "xl",
+          "2xl"
         ]
       },
       {

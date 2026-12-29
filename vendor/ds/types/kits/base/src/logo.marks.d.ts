@@ -1,15 +1,6 @@
-/**
- * The pinned Brand Assets release these Marks came from
- * (`vendor/brand/brand.lock.json`).
- *
- * Written here as a literal because a Kit is vendorable source with no build
- * step and no lock to read at runtime — and kept honest rather than
- * remembered: `test/marks.test.ts` fails when it drifts from the lock, which
- * is the same edit re-vendoring makes anyway.
- */
-export declare const BRAND_RELEASE = "2026.10.3";
-/** How the Mark is laid out. */
-export declare const LOGO_LAYOUTS: readonly ["horizontal", "stacked", "icon", "symbol", "wordmark"];
+import { BRAND_RELEASE } from "./logo.release";
+export { BRAND_RELEASE };
+export declare const LOGO_LAYOUTS: readonly ["horizontal", "stacked", "icon", "symbol", "wordmark", "horizontal-mono", "horizontal-io", "horizontal-io-mono"];
 export type LogoLayout = (typeof LOGO_LAYOUTS)[number];
 /**
  * The surface the Mark sits on — the local background, not the global Theme.
@@ -41,14 +32,7 @@ export interface Mark {
      */
     symbolHeight: number;
 }
-/**
- * Every Mark the pinned release ships, by layout and surface.
- *
- * The hole is the point: `icon` has no `dark` entry because the release
- * publishes no `reddb-icon-inverse.svg`. It is left absent rather than filled
- * with the color Mark, so the gap is a fact the type system and the refusal
- * both read off one place.
- */
+export declare function logoName(layout: LogoLayout): string;
 export declare const MARKS: Readonly<Record<LogoLayout, Partial<Record<LogoSurface, Mark>>>>;
 /**
  * Every SVG drawing the pinned release publishes.

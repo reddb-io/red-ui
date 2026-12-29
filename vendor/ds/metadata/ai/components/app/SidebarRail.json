@@ -41,19 +41,33 @@
           "name": "--reddb-color-control-edge",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/button.variants.ts",
             "kits/base/src/status-indicator.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-control-edge-subtle",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-color-elevation-overlay-border",
           "sources": [
-            "kits/base/src/tooltip.variants.ts"
+            "kits/base/src/tooltip.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-color-elevation-overlay-surface",
           "sources": [
-            "kits/base/src/tooltip.variants.ts"
+            "kits/base/src/tooltip.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-elevation-raised-surface",
+          "sources": [
+            "kits/app/src/composites/sidebar-rail.spec-recipe.ts",
+            "kits/app/src/composites/sidebar-rail.variants.ts"
           ]
         },
         {
@@ -65,7 +79,7 @@
         {
           "name": "--reddb-color-elevation-sunken-surface",
           "sources": [
-            "kits/app/src/composites/sidebar-rail.variants.ts"
+            "kits/app/src/composites/sidebar-rail.spec-recipe.ts"
           ]
         },
         {
@@ -243,21 +257,24 @@
         {
           "name": "--reddb-color-foreground",
           "sources": [
+            "kits/app/src/composites/rail-tile.appearance.ts",
+            "kits/app/src/composites/sidebar-rail.spec-recipe.ts",
             "kits/app/src/composites/sidebar-rail.variants.ts",
             "kits/base/src/badge.variants.ts",
             "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/button.variants.ts",
             "kits/base/src/quiet-control.variants.ts",
-            "kits/base/src/status-indicator.variants.ts",
-            "kits/base/src/tooltip.variants.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/status-indicator.spec-recipe.ts",
+            "kits/base/src/tooltip.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-color-ink-muted",
           "sources": [
-            "kits/app/src/composites/sidebar-rail.variants.ts",
+            "kits/app/src/composites/rail-tile.appearance.ts",
+            "kits/app/src/composites/sidebar-rail.spec-recipe.ts",
             "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/divider.spec-recipe.ts",
             "kits/base/src/quiet-control.variants.ts",
             "kits/base/src/status-indicator.variants.ts"
           ]
@@ -266,7 +283,7 @@
           "name": "--reddb-color-muted",
           "sources": [
             "kits/base/src/badge.variants.ts",
-            "kits/base/src/divider.variants.ts"
+            "kits/base/src/divider.spec-recipe.ts"
           ]
         },
         {
@@ -284,6 +301,7 @@
         {
           "name": "--reddb-color-primary",
           "sources": [
+            "kits/app/src/composites/sidebar-rail.spec-recipe.ts",
             "kits/base/src/button.spec-recipe.ts"
           ]
         },
@@ -300,7 +318,19 @@
           ]
         },
         {
+          "name": "--reddb-color-series-1-text",
+          "sources": [
+            "kits/base/src/badge.variants.ts"
+          ]
+        },
+        {
           "name": "--reddb-color-series-2",
+          "sources": [
+            "kits/base/src/badge.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-series-2-text",
           "sources": [
             "kits/base/src/badge.variants.ts"
           ]
@@ -312,7 +342,19 @@
           ]
         },
         {
+          "name": "--reddb-color-series-3-text",
+          "sources": [
+            "kits/base/src/badge.variants.ts"
+          ]
+        },
+        {
           "name": "--reddb-color-series-4",
+          "sources": [
+            "kits/base/src/badge.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-series-4-text",
           "sources": [
             "kits/base/src/badge.variants.ts"
           ]
@@ -324,7 +366,31 @@
           ]
         },
         {
+          "name": "--reddb-color-series-5-text",
+          "sources": [
+            "kits/base/src/badge.variants.ts"
+          ]
+        },
+        {
           "name": "--reddb-color-series-6",
+          "sources": [
+            "kits/base/src/badge.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-series-6-text",
+          "sources": [
+            "kits/base/src/badge.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-series-highlight",
+          "sources": [
+            "kits/base/src/badge.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-series-highlight-text",
           "sources": [
             "kits/base/src/badge.variants.ts"
           ]
@@ -352,8 +418,15 @@
         {
           "name": "--reddb-color-state-selected",
           "sources": [
+            "kits/app/src/composites/sidebar-rail.spec-recipe.ts",
             "kits/app/src/composites/sidebar-rail.variants.ts",
             "kits/base/src/quiet-control.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-state-subtle",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
@@ -387,15 +460,82 @@
           ]
         },
         {
+          "name": "--reddb-composition-rail-tile-basis",
+          "sources": [
+            "kits/app/src/composites/rail-tile.appearance.ts"
+          ]
+        },
+        {
+          "name": "--reddb-composition-rail-tile-flow",
+          "sources": [
+            "kits/app/src/composites/rail-tile.appearance.ts"
+          ]
+        },
+        {
+          "name": "--reddb-composition-rail-tile-gap",
+          "sources": [
+            "kits/app/src/composites/rail-tile.appearance.ts"
+          ]
+        },
+        {
+          "name": "--reddb-composition-rail-tile-grow",
+          "sources": [
+            "kits/app/src/composites/rail-tile.appearance.ts"
+          ]
+        },
+        {
           "name": "--reddb-composition-rail-tile-height",
           "sources": [
+            "kits/app/src/composites/rail-tile.appearance.ts",
             "kits/app/src/composites/sidebar-rail.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-composition-rail-tile-icon",
+          "sources": [
+            "kits/app/src/composites/rail-tile.appearance.ts"
+          ]
+        },
+        {
+          "name": "--reddb-composition-rail-tile-width",
+          "sources": [
+            "kits/app/src/composites/rail-tile.appearance.ts"
           ]
         },
         {
           "name": "--reddb-composition-rail-unit",
           "sources": [
-            "kits/app/src/composites/sidebar-rail.variants.ts"
+            "kits/app/src/composites/rail-tile.appearance.ts"
+          ]
+        },
+        {
+          "name": "--reddb-composition-rail-unit-lg",
+          "sources": [
+            "kits/app/src/composites/sidebar-rail.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-composition-rail-unit-md",
+          "sources": [
+            "kits/app/src/composites/sidebar-rail.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-composition-rail-unit-sm",
+          "sources": [
+            "kits/app/src/composites/sidebar-rail.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-composition-rail-unit-xl",
+          "sources": [
+            "kits/app/src/composites/sidebar-rail.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-composition-rail-unit-xs",
+          "sources": [
+            "kits/app/src/composites/sidebar-rail.spec-recipe.ts"
           ]
         },
         {
@@ -411,9 +551,15 @@
           ]
         },
         {
+          "name": "--reddb-easing-emphasized",
+          "sources": [
+            "kits/base/src/core/flourish.ts"
+          ]
+        },
+        {
           "name": "--reddb-easing-spring",
           "sources": [
-            "kits/app/src/composites/sidebar-rail.variants.ts",
+            "kits/app/src/composites/sidebar-rail.spec-recipe.ts",
             "kits/base/src/button.variants.ts",
             "kits/base/src/quiet-control.variants.ts"
           ]
@@ -421,6 +567,7 @@
         {
           "name": "--reddb-font-weight-medium",
           "sources": [
+            "kits/app/src/composites/sidebar-badge.ts",
             "kits/base/src/badge.spec-recipe.ts",
             "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/button.variants.ts",
@@ -430,7 +577,8 @@
         {
           "name": "--reddb-font-weight-regular",
           "sources": [
-            "kits/base/src/status-indicator.variants.ts"
+            "kits/base/src/divider.spec-recipe.ts",
+            "kits/base/src/status-indicator.spec-recipe.ts"
           ]
         },
         {
@@ -438,7 +586,7 @@
           "sources": [
             "kits/base/src/badge.spec-recipe.ts",
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/status-indicator.variants.ts"
+            "kits/base/src/status-indicator.spec-recipe.ts"
           ]
         },
         {
@@ -465,6 +613,8 @@
         {
           "name": "--reddb-line-height-tight",
           "sources": [
+            "kits/app/src/composites/rail-tile.appearance.ts",
+            "kits/app/src/composites/sidebar-badge.ts",
             "kits/app/src/composites/sidebar-rail.variants.ts",
             "kits/base/src/badge.variants.ts",
             "kits/base/src/button.variants.ts"
@@ -477,9 +627,21 @@
           ]
         },
         {
+          "name": "--reddb-motion-pop",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-motion-pop-duration",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
           "name": "--reddb-motion-press-duration",
           "sources": [
-            "kits/app/src/composites/sidebar-rail.variants.ts",
+            "kits/app/src/composites/sidebar-rail.spec-recipe.ts",
             "kits/base/src/button.variants.ts",
             "kits/base/src/quiet-control.variants.ts"
           ]
@@ -487,25 +649,33 @@
         {
           "name": "--reddb-motion-press-scale",
           "sources": [
-            "kits/app/src/composites/sidebar-rail.variants.ts",
+            "kits/app/src/composites/sidebar-rail.spec-recipe.ts",
             "kits/base/src/button.variants.ts",
             "kits/base/src/quiet-control.variants.ts"
           ]
         },
         {
+          "name": "--reddb-motion-tempo",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
           "name": "--reddb-radius-full",
           "sources": [
+            "kits/app/src/composites/sidebar-badge.ts",
             "kits/app/src/composites/sidebar-rail.variants.ts",
-            "kits/base/src/status-indicator.variants.ts"
+            "kits/base/src/badge.variants.ts",
+            "kits/base/src/status-indicator.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-radius-md",
           "sources": [
-            "kits/app/src/composites/sidebar-rail.variants.ts",
+            "kits/app/src/composites/sidebar-rail.spec-recipe.ts",
             "kits/base/src/badge.spec-recipe.ts",
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/tooltip.variants.ts"
+            "kits/base/src/tooltip.spec-recipe.ts"
           ]
         },
         {
@@ -527,60 +697,115 @@
           ]
         },
         {
+          "name": "--reddb-spatial-control-height-2xl",
+          "sources": [
+            "kits/app/src/composites/sidebar-rail.spec-recipe.ts",
+            "kits/base/src/badge.spec-recipe.ts",
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-2xs",
+          "sources": [
+            "kits/base/src/badge.spec-recipe.ts",
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/tooltip.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-3xs",
+          "sources": [
+            "kits/app/src/composites/sidebar-badge.ts",
+            "kits/base/src/badge.spec-recipe.ts",
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
           "name": "--reddb-spatial-control-height-lg",
           "sources": [
-            "kits/app/src/composites/sidebar-rail.variants.ts",
-            "kits/base/src/button.spec-recipe.ts"
+            "kits/app/src/composites/rail-tile.appearance.ts",
+            "kits/app/src/composites/sidebar-rail.spec-recipe.ts",
+            "kits/base/src/badge.spec-recipe.ts",
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/tooltip.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-control-height-md",
           "sources": [
+            "kits/app/src/composites/rail-tile.appearance.ts",
+            "kits/app/src/composites/sidebar-rail.spec-recipe.ts",
             "kits/app/src/composites/sidebar-rail.variants.ts",
             "kits/app/src/core/sidebar-rail-sizing.ts",
             "kits/base/src/badge.spec-recipe.ts",
-            "kits/base/src/button.spec-recipe.ts"
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/tooltip.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-control-height-sm",
           "sources": [
+            "kits/app/src/composites/sidebar-rail.spec-recipe.ts",
             "kits/base/src/badge.spec-recipe.ts",
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/tooltip.variants.ts"
+            "kits/base/src/tooltip.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-xl",
+          "sources": [
+            "kits/app/src/composites/sidebar-rail.spec-recipe.ts",
+            "kits/base/src/badge.spec-recipe.ts",
+            "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-control-height-xs",
           "sources": [
-            "kits/base/src/badge.spec-recipe.ts"
+            "kits/app/src/composites/sidebar-rail.spec-recipe.ts",
+            "kits/base/src/badge.spec-recipe.ts",
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/tooltip.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-gap-lg",
           "sources": [
-            "kits/app/src/composites/sidebar-rail.variants.ts"
+            "kits/app/src/composites/sidebar-rail.spec-recipe.ts",
+            "kits/base/src/divider.spec-recipe.ts",
+            "kits/base/src/divider.variants.ts"
           ]
         },
         {
           "name": "--reddb-spatial-gap-md",
           "sources": [
+            "kits/app/src/composites/sidebar-rail.spec-recipe.ts",
             "kits/app/src/composites/sidebar-rail.variants.ts",
-            "kits/base/src/badge.spec-recipe.ts"
+            "kits/base/src/badge.spec-recipe.ts",
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/core/portal-appearance.ts",
+            "kits/base/src/divider.spec-recipe.ts",
+            "kits/base/src/divider.variants.ts",
+            "kits/base/src/tooltip.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-gap-sm",
           "sources": [
+            "kits/app/src/composites/rail-tile.appearance.ts",
+            "kits/app/src/composites/sidebar-rail.spec-recipe.ts",
             "kits/app/src/composites/sidebar-rail.variants.ts",
             "kits/app/src/core/sidebar-rail-sizing.ts",
             "kits/base/src/badge.spec-recipe.ts",
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/divider.spec-recipe.ts",
             "kits/base/src/divider.variants.ts"
           ]
         },
         {
           "name": "--reddb-spatial-icon-size-lg",
           "sources": [
+            "kits/app/src/composites/sidebar-rail.spec-recipe.ts",
             "kits/app/src/composites/sidebar-rail.variants.ts",
             "kits/base/src/icon.spec-recipe.ts"
           ]
@@ -588,8 +813,11 @@
         {
           "name": "--reddb-spatial-icon-size-md",
           "sources": [
+            "kits/app/src/composites/rail-tile.appearance.ts",
+            "kits/app/src/composites/sidebar-rail.spec-recipe.ts",
             "kits/app/src/composites/sidebar-rail.variants.ts",
-            "kits/base/src/icon.spec-recipe.ts"
+            "kits/base/src/icon.spec-recipe.ts",
+            "kits/base/src/status-indicator.spec-recipe.ts"
           ]
         },
         {
@@ -599,155 +827,168 @@
           ]
         },
         {
+          "name": "--reddb-spatial-icon-size-xl",
+          "sources": [
+            "kits/app/src/composites/sidebar-rail.spec-recipe.ts",
+            "kits/base/src/icon.spec-recipe.ts"
+          ]
+        },
+        {
           "name": "--reddb-spatial-inset-lg",
           "sources": [
+            "kits/base/src/badge.spec-recipe.ts",
             "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-inset-md",
           "sources": [
-            "kits/app/src/composites/sidebar-rail.variants.ts",
+            "kits/app/src/composites/rail-tile.appearance.ts",
             "kits/base/src/badge.spec-recipe.ts",
-            "kits/base/src/button.spec-recipe.ts"
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/tooltip.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-inset-sm",
           "sources": [
-            "kits/app/src/composites/sidebar-rail.variants.ts",
+            "kits/app/src/composites/sidebar-rail.spec-recipe.ts",
             "kits/app/src/core/sidebar-rail-sizing.ts",
             "kits/base/src/badge.spec-recipe.ts",
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/tooltip.variants.ts"
+            "kits/base/src/tooltip.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-target-min",
           "sources": [
-            "kits/app/src/composites/sidebar-rail.variants.ts",
+            "kits/app/src/composites/sidebar-rail.spec-recipe.ts",
             "kits/app/src/core/sidebar-rail-sizing.ts",
             "kits/base/src/button.variants.ts"
           ]
         },
         {
+          "name": "--reddb-type-body-font-size",
+          "sources": [
+            "kits/base/src/divider.spec-recipe.ts",
+            "kits/base/src/status-indicator.spec-recipe.ts",
+            "kits/base/src/tooltip.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-body-font-weight",
+          "sources": [
+            "kits/base/src/divider.spec-recipe.ts",
+            "kits/base/src/status-indicator.spec-recipe.ts",
+            "kits/base/src/tooltip.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-body-letter-spacing",
+          "sources": [
+            "kits/base/src/divider.spec-recipe.ts",
+            "kits/base/src/status-indicator.spec-recipe.ts",
+            "kits/base/src/tooltip.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-body-line-height",
+          "sources": [
+            "kits/base/src/divider.spec-recipe.ts",
+            "kits/base/src/status-indicator.spec-recipe.ts",
+            "kits/base/src/tooltip.spec-recipe.ts"
+          ]
+        },
+        {
           "name": "--reddb-type-caption-font-size",
           "sources": [
+            "kits/app/src/composites/rail-tile.appearance.ts",
+            "kits/app/src/composites/sidebar-rail.spec-recipe.ts",
             "kits/app/src/composites/sidebar-rail.variants.ts",
             "kits/base/src/badge.spec-recipe.ts",
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/tooltip.variants.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/divider.spec-recipe.ts",
+            "kits/base/src/status-indicator.spec-recipe.ts",
+            "kits/base/src/tooltip.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-font-weight",
           "sources": [
+            "kits/app/src/composites/rail-tile.appearance.ts",
+            "kits/app/src/composites/sidebar-rail.spec-recipe.ts",
             "kits/app/src/composites/sidebar-rail.variants.ts",
             "kits/base/src/badge.spec-recipe.ts",
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/tooltip.variants.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/divider.spec-recipe.ts",
+            "kits/base/src/status-indicator.spec-recipe.ts",
+            "kits/base/src/tooltip.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-glyph-gap",
           "sources": [
             "kits/base/src/badge.spec-recipe.ts",
-            "kits/base/src/button.spec-recipe.ts"
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/status-indicator.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-glyph-size",
           "sources": [
             "kits/base/src/badge.spec-recipe.ts",
-            "kits/base/src/button.spec-recipe.ts"
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/core/icon.ts",
+            "kits/base/src/icon.spec-recipe.ts",
+            "kits/base/src/status-indicator.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-letter-spacing",
           "sources": [
+            "kits/app/src/composites/rail-tile.appearance.ts",
+            "kits/app/src/composites/sidebar-rail.spec-recipe.ts",
             "kits/app/src/composites/sidebar-rail.variants.ts",
             "kits/base/src/badge.spec-recipe.ts",
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/tooltip.variants.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/divider.spec-recipe.ts",
+            "kits/base/src/status-indicator.spec-recipe.ts",
+            "kits/base/src/tooltip.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-line-height",
           "sources": [
+            "kits/app/src/composites/rail-tile.appearance.ts",
+            "kits/app/src/composites/sidebar-rail.spec-recipe.ts",
             "kits/app/src/composites/sidebar-rail.variants.ts",
             "kits/base/src/badge.spec-recipe.ts",
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/tooltip.variants.ts",
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-font-size",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-font-weight",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-letter-spacing",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-line-height",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-font-size",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-font-weight",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-letter-spacing",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-line-height",
-          "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/divider.spec-recipe.ts",
+            "kits/base/src/status-indicator.spec-recipe.ts",
+            "kits/base/src/tooltip.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-font-size",
           "sources": [
-            "kits/app/src/composites/sidebar-rail.variants.ts",
+            "kits/app/src/composites/sidebar-rail.spec-recipe.ts",
             "kits/base/src/badge.spec-recipe.ts",
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/status-indicator.variants.ts"
+            "kits/base/src/divider.spec-recipe.ts",
+            "kits/base/src/status-indicator.spec-recipe.ts",
+            "kits/base/src/tooltip.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-font-weight",
           "sources": [
-            "kits/app/src/composites/sidebar-rail.variants.ts",
+            "kits/app/src/composites/sidebar-rail.spec-recipe.ts",
             "kits/base/src/badge.spec-recipe.ts",
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/status-indicator.variants.ts"
+            "kits/base/src/divider.spec-recipe.ts",
+            "kits/base/src/status-indicator.spec-recipe.ts",
+            "kits/base/src/tooltip.spec-recipe.ts"
           ]
         },
         {
@@ -755,7 +996,7 @@
           "sources": [
             "kits/base/src/badge.spec-recipe.ts",
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/status-indicator.variants.ts"
+            "kits/base/src/status-indicator.spec-recipe.ts"
           ]
         },
         {
@@ -763,25 +1004,57 @@
           "sources": [
             "kits/base/src/badge.spec-recipe.ts",
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/status-indicator.variants.ts"
+            "kits/base/src/status-indicator.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-letter-spacing",
           "sources": [
-            "kits/app/src/composites/sidebar-rail.variants.ts",
+            "kits/app/src/composites/sidebar-rail.spec-recipe.ts",
             "kits/base/src/badge.spec-recipe.ts",
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/status-indicator.variants.ts"
+            "kits/base/src/divider.spec-recipe.ts",
+            "kits/base/src/status-indicator.spec-recipe.ts",
+            "kits/base/src/tooltip.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-line-height",
           "sources": [
-            "kits/app/src/composites/sidebar-rail.variants.ts",
+            "kits/app/src/composites/sidebar-rail.spec-recipe.ts",
             "kits/base/src/badge.spec-recipe.ts",
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/status-indicator.variants.ts"
+            "kits/base/src/divider.spec-recipe.ts",
+            "kits/base/src/status-indicator.spec-recipe.ts",
+            "kits/base/src/tooltip.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-tag-font-size",
+          "sources": [
+            "kits/app/src/composites/sidebar-badge.ts",
+            "kits/base/src/badge.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-tag-font-weight",
+          "sources": [
+            "kits/app/src/composites/sidebar-badge.ts",
+            "kits/base/src/badge.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-tag-letter-spacing",
+          "sources": [
+            "kits/app/src/composites/sidebar-badge.ts",
+            "kits/base/src/badge.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-tag-line-height",
+          "sources": [
+            "kits/app/src/composites/sidebar-badge.ts",
+            "kits/base/src/badge.variants.ts"
           ]
         }
       ],
@@ -807,9 +1080,24 @@
           "source": "kits/app/src/composites/navigation.behavior.ts"
         },
         {
+          "declaration": "/** How the current destination is marked: `bar` (the default) or `tint`. */\nexport type SidebarRailIndicator = NonNullable<SidebarRailVariants[\"indicator\"]>;",
+          "name": "SidebarRailIndicator",
+          "source": "kits/app/src/composites/sidebar-rail.variants.ts"
+        },
+        {
           "declaration": "export interface SidebarRailItem extends NavigationMarkers {\n    /** Stable identity emitted when this item is chosen. */\n    id: string;\n    /**\n     * Accessible name and Tooltip content for the visually compact control. A tile that shows\n     * initials in icon-only mode is named `<initials>, <label>` unless `label` already holds them as words, so its\n     * name contains what it shows (WCAG 2.5.3). When a notification is present, its visible count precedes the initials.\n     */\n    label: string;\n    /** Native destination; omit for an action or contextual section menu. */\n    href?: string;\n    /** Optional glyph rendered only through the Base Icon contract. */\n    icon?: IconGlyph;\n    /**\n     * Initials or a short affordance such as \"+\" when no glyph is supplied; defaults to the first\n     * two letters of `label`, upper-cased.\n     */\n    fallback?: string;\n    /** Present but unavailable and omitted from the rail's roving focus order. */\n    disabled?: boolean;\n    /** Disclosure state when the selected rail item toggles an adjacent panel. */\n    expanded?: boolean;\n    /** Id of the adjacent panel controlled by this disclosure item. */\n    controls?: string;\n    /** Draw a horizontal divider before this destination to separate groups in the vertical rail. It adds no focus stop. */\n    separatorBefore?: boolean;\n  }",
           "name": "SidebarRailItem",
           "source": "kits/app/src/core/sidebar-rail.ts"
+        },
+        {
+          "declaration": "/** The rail's size, relative to Density: `xs`, `sm`, `md` (the default), `lg` or `xl`. */\nexport type SidebarRailSize = NonNullable<SidebarRailVariants[\"size\"]>;",
+          "name": "SidebarRailSize",
+          "source": "kits/app/src/composites/sidebar-rail.variants.ts"
+        },
+        {
+          "declaration": "export type SidebarRailVariants = VariantProps<typeof sidebarRail>;",
+          "name": "SidebarRailVariants",
+          "source": "kits/app/src/composites/sidebar-rail.variants.ts"
         },
         {
           "declaration": "export type Tone = (typeof TONES)[number];",
@@ -912,6 +1200,31 @@
               "name": "currentId",
               "required": false,
               "type": "string"
+            },
+            {
+              "default": "\"md\"",
+              "description": "Rail width, tile and icon, relative to Density: `xs`, `sm`, `md` (the default), `lg` or `xl`. Each size draws its tile one control size above the rail's own. Labelled tiles keep their per-Density geometry.",
+              "name": "size",
+              "required": false,
+              "type": "SidebarRailSize",
+              "vocabulary": [
+                "xs",
+                "sm",
+                "md",
+                "lg",
+                "xl"
+              ]
+            },
+            {
+              "default": "\"bar\"",
+              "description": "How the current destination is marked: `bar` (the default), the selection fill with a start bar, or `tint`, the raised ground and the glyph in the brand ink with no bar, on a tile that fills the rail less its gap each side.",
+              "name": "indicator",
+              "required": false,
+              "type": "SidebarRailIndicator",
+              "vocabulary": [
+                "bar",
+                "tint"
+              ]
             },
             {
               "default": "false",
@@ -1060,6 +1373,33 @@
         "name": "currentId",
         "required": false,
         "type": "string"
+      },
+      {
+        "bindable": false,
+        "default": "\"md\"",
+        "description": "Rail width, tile and icon, relative to Density: `xs`, `sm`, `md` (the default), `lg` or `xl`. Each size draws its tile one control size above the rail's own. Labelled tiles keep their per-Density geometry.",
+        "name": "size",
+        "required": false,
+        "type": "SidebarRailSize",
+        "vocabulary": [
+          "xs",
+          "sm",
+          "md",
+          "lg",
+          "xl"
+        ]
+      },
+      {
+        "bindable": false,
+        "default": "\"bar\"",
+        "description": "How the current destination is marked: `bar` (the default), the selection fill with a start bar, or `tint`, the raised ground and the glyph in the brand ink with no bar, on a tile that fills the rail less its gap each side.",
+        "name": "indicator",
+        "required": false,
+        "type": "SidebarRailIndicator",
+        "vocabulary": [
+          "bar",
+          "tint"
+        ]
       },
       {
         "bindable": false,

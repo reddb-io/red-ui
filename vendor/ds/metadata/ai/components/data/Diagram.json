@@ -15,9 +15,21 @@
     "documentation": {
       "cssVariablePatterns": [
         {
+          "name": "--reddb-color-${role}",
+          "sources": [
+            "kits/base/src/core/icon.ts"
+          ]
+        },
+        {
           "name": "--reddb-color-series-${series}",
           "sources": [
             "kits/data/src/visualization.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-icon-size-${size}",
+          "sources": [
+            "kits/base/src/core/icon.ts"
           ]
         }
       ],
@@ -26,6 +38,19 @@
           "name": "--reddb-color-background",
           "sources": [
             "kits/data/src/visualization.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-control-edge",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-control-edge-subtle",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
@@ -43,8 +68,8 @@
         {
           "name": "--reddb-color-elevation-overlay-surface",
           "sources": [
-            "kits/data/src/chart-tooltip.variants.ts",
-            "kits/data/src/internal/ChartHoverTooltip.svelte"
+            "kits/data/src/chart-actions.variants.ts",
+            "kits/data/src/chart-tooltip.variants.ts"
           ]
         },
         {
@@ -54,21 +79,166 @@
           ]
         },
         {
+          "name": "--reddb-color-feedback-danger-border",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-danger-fill",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-danger-fill-active",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-danger-foreground",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-danger-on-fill",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-danger-surface",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-info-border",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-info-fill",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-info-fill-active",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-info-foreground",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-info-on-fill",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-info-surface",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-success-border",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-success-fill",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-success-fill-active",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-success-foreground",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-success-on-fill",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-success-surface",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-warning-border",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-warning-fill",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-warning-fill-active",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-warning-foreground",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-warning-on-fill",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-feedback-warning-surface",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
           "name": "--reddb-color-focus",
           "sources": [
+            "kits/base/src/button.variants.ts",
             "kits/base/src/quiet-control.variants.ts",
-            "kits/data/react/src/VisualizationFrame.tsx",
             "kits/data/react/src/VisualizationMark.tsx",
-            "kits/data/src/internal/VisualizationFrame.svelte",
             "kits/data/src/internal/VisualizationMark.svelte"
           ]
         },
         {
           "name": "--reddb-color-foreground",
           "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/button.variants.ts",
             "kits/base/src/quiet-control.variants.ts",
-            "kits/base/src/type-roles.ts",
             "kits/data/react/src/VisualizationFrame.tsx",
+            "kits/data/src/chart-actions.variants.ts",
             "kits/data/src/chart-tooltip.variants.ts",
             "kits/data/src/internal/VisualizationFrame.svelte",
             "kits/data/src/visualization.ts"
@@ -77,8 +247,10 @@
         {
           "name": "--reddb-color-ink-muted",
           "sources": [
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/quiet-control.variants.ts",
             "kits/data/react/src/VisualizationFrame.tsx",
+            "kits/data/src/chart-actions.variants.ts",
             "kits/data/src/chart-tooltip.variants.ts",
             "kits/data/src/internal/VisualizationFrame.svelte",
             "kits/data/src/visualization.ts"
@@ -88,14 +260,34 @@
           "name": "--reddb-color-muted",
           "sources": [
             "kits/data/react/src/VisualizationFrame.tsx",
+            "kits/data/src/chart-actions.variants.ts",
             "kits/data/src/chart-tooltip.variants.ts",
             "kits/data/src/internal/VisualizationFrame.svelte",
             "kits/data/src/visualization.ts"
           ]
         },
         {
+          "name": "--reddb-color-on-primary",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-primary",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-primary-active",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
           "name": "--reddb-color-state-hover",
           "sources": [
+            "kits/base/src/button.variants.ts",
             "kits/base/src/quiet-control.variants.ts"
           ]
         },
@@ -118,8 +310,28 @@
           ]
         },
         {
+          "name": "--reddb-color-state-subtle",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/data/src/chart-actions.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-composition-chart-corner",
+          "sources": [
+            "kits/data/src/chart-actions.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-easing-emphasized",
+          "sources": [
+            "kits/base/src/core/flourish.ts"
+          ]
+        },
+        {
           "name": "--reddb-easing-spring",
           "sources": [
+            "kits/base/src/button.variants.ts",
             "kits/base/src/quiet-control.variants.ts",
             "kits/data/react/src/VisualizationMark.tsx",
             "kits/data/src/chart-tooltip.variants.ts",
@@ -129,8 +341,11 @@
         {
           "name": "--reddb-font-weight-medium",
           "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/button.variants.ts",
             "kits/base/src/quiet-control.variants.ts",
             "kits/data/react/src/VisualizationFrame.tsx",
+            "kits/data/src/chart-actions.variants.ts",
             "kits/data/src/chart-tooltip.variants.ts",
             "kits/data/src/internal/VisualizationFrame.svelte"
           ]
@@ -139,20 +354,62 @@
           "name": "--reddb-font-weight-regular",
           "sources": [
             "kits/data/react/src/VisualizationFrame.tsx",
+            "kits/data/src/chart-actions.variants.ts",
             "kits/data/src/internal/VisualizationFrame.svelte"
           ]
         },
         {
-          "name": "--reddb-layer-tooltip",
+          "name": "--reddb-glyph-gap",
           "sources": [
-            "kits/data/src/chart-tooltip.variants.ts"
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-glyph-size",
+          "sources": [
+            "kits/base/src/Button.svelte",
+            "kits/base/src/button.variants.ts",
+            "kits/base/src/core/icon.ts",
+            "kits/base/src/icon.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-layer-raised",
+          "sources": [
+            "kits/data/src/chart-actions.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-line-height-tight",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-motion-hover-lift",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-motion-pop",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-motion-pop-duration",
+          "sources": [
+            "kits/base/src/button.variants.ts"
           ]
         },
         {
           "name": "--reddb-motion-press-duration",
           "sources": [
+            "kits/base/src/button.variants.ts",
             "kits/base/src/quiet-control.variants.ts",
             "kits/data/react/src/VisualizationMark.tsx",
+            "kits/data/src/chart-actions.variants.ts",
             "kits/data/src/chart-tooltip.variants.ts",
             "kits/data/src/internal/VisualizationMark.svelte"
           ]
@@ -160,7 +417,14 @@
         {
           "name": "--reddb-motion-press-scale",
           "sources": [
+            "kits/base/src/button.variants.ts",
             "kits/base/src/quiet-control.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-motion-tempo",
+          "sources": [
+            "kits/base/src/button.variants.ts"
           ]
         },
         {
@@ -174,6 +438,8 @@
         {
           "name": "--reddb-radius-md",
           "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/data/src/chart-actions.variants.ts",
             "kits/data/src/chart-tooltip.variants.ts"
           ]
         },
@@ -184,21 +450,64 @@
           ]
         },
         {
+          "name": "--reddb-spatial-control-height-2xl",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-2xs",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-3xs",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-lg",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
           "name": "--reddb-spatial-control-height-md",
           "sources": [
+            "kits/base/src/button.spec-recipe.ts",
             "kits/data/react/src/VisualizationFrame.tsx",
+            "kits/data/src/chart-actions.variants.ts",
             "kits/data/src/internal/VisualizationFrame.svelte"
           ]
         },
         {
           "name": "--reddb-spatial-control-height-sm",
           "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/data/react/src/VisualizationFrame.tsx",
+            "kits/data/src/chart-actions.variants.ts",
+            "kits/data/src/internal/VisualizationFrame.svelte",
             "kits/data/src/internal/frame-control-classes.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-xl",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-xs",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-gap-md",
           "sources": [
+            "kits/base/src/button.spec-recipe.ts",
             "kits/data/react/src/VisualizationFrame.tsx",
             "kits/data/src/chart-tooltip.variants.ts",
             "kits/data/src/internal/VisualizationFrame.svelte"
@@ -207,22 +516,58 @@
         {
           "name": "--reddb-spatial-gap-sm",
           "sources": [
+            "kits/base/src/button.spec-recipe.ts",
             "kits/data/react/src/VisualizationFrame.tsx",
+            "kits/data/src/chart-actions.variants.ts",
             "kits/data/src/chart-tooltip.variants.ts",
             "kits/data/src/internal/VisualizationFrame.svelte"
           ]
         },
         {
+          "name": "--reddb-spatial-icon-size-lg",
+          "sources": [
+            "kits/base/src/icon.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-icon-size-md",
+          "sources": [
+            "kits/base/src/icon.spec-recipe.ts"
+          ]
+        },
+        {
           "name": "--reddb-spatial-icon-size-sm",
           "sources": [
+            "kits/base/src/icon.spec-recipe.ts",
             "kits/data/react/src/VisualizationFrame.tsx",
+            "kits/data/src/chart-actions.variants.ts",
             "kits/data/src/internal/VisualizationFrame.svelte"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-icon-size-xl",
+          "sources": [
+            "kits/base/src/icon.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-inset-lg",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-inset-md",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-inset-sm",
           "sources": [
+            "kits/base/src/button.spec-recipe.ts",
             "kits/data/react/src/VisualizationFrame.tsx",
+            "kits/data/src/chart-actions.variants.ts",
             "kits/data/src/chart-tooltip.variants.ts",
             "kits/data/src/internal/VisualizationFrame.svelte"
           ]
@@ -230,7 +575,11 @@
         {
           "name": "--reddb-spatial-target-min",
           "sources": [
+            "kits/base/src/button.variants.ts",
+            "kits/data/react/src/HitStroke.tsx",
             "kits/data/react/src/VisualizationFrame.tsx",
+            "kits/data/src/chart-actions.variants.ts",
+            "kits/data/src/internal/HitStroke.svelte",
             "kits/data/src/internal/VisualizationFrame.svelte",
             "kits/data/src/internal/frame-control-classes.ts"
           ]
@@ -238,10 +587,11 @@
         {
           "name": "--reddb-type-caption-font-size",
           "sources": [
-            "kits/base/src/type-roles.ts",
+            "kits/base/src/button.spec-recipe.ts",
             "kits/data/react/src/Diagram.tsx",
             "kits/data/react/src/VisualizationFrame.tsx",
             "kits/data/src/Diagram.svelte",
+            "kits/data/src/chart-actions.variants.ts",
             "kits/data/src/chart-tooltip.variants.ts",
             "kits/data/src/internal/VisualizationFrame.svelte"
           ]
@@ -249,21 +599,37 @@
         {
           "name": "--reddb-type-caption-font-weight",
           "sources": [
-            "kits/base/src/type-roles.ts",
+            "kits/base/src/button.spec-recipe.ts",
             "kits/data/react/src/Diagram.tsx",
             "kits/data/react/src/VisualizationFrame.tsx",
             "kits/data/src/Diagram.svelte",
+            "kits/data/src/chart-actions.variants.ts",
             "kits/data/src/chart-tooltip.variants.ts",
             "kits/data/src/internal/VisualizationFrame.svelte"
           ]
         },
         {
+          "name": "--reddb-type-caption-glyph-gap",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-caption-glyph-size",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/core/icon.ts",
+            "kits/base/src/icon.spec-recipe.ts"
+          ]
+        },
+        {
           "name": "--reddb-type-caption-letter-spacing",
           "sources": [
-            "kits/base/src/type-roles.ts",
+            "kits/base/src/button.spec-recipe.ts",
             "kits/data/react/src/Diagram.tsx",
             "kits/data/react/src/VisualizationFrame.tsx",
             "kits/data/src/Diagram.svelte",
+            "kits/data/src/chart-actions.variants.ts",
             "kits/data/src/chart-tooltip.variants.ts",
             "kits/data/src/internal/VisualizationFrame.svelte"
           ]
@@ -271,65 +637,19 @@
         {
           "name": "--reddb-type-caption-line-height",
           "sources": [
-            "kits/base/src/type-roles.ts",
+            "kits/base/src/button.spec-recipe.ts",
             "kits/data/react/src/Diagram.tsx",
             "kits/data/react/src/VisualizationFrame.tsx",
             "kits/data/src/Diagram.svelte",
+            "kits/data/src/chart-actions.variants.ts",
             "kits/data/src/chart-tooltip.variants.ts",
             "kits/data/src/internal/VisualizationFrame.svelte"
           ]
         },
         {
-          "name": "--reddb-type-display-font-size",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-font-weight",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-letter-spacing",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-line-height",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-font-size",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-font-weight",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-letter-spacing",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-line-height",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
           "name": "--reddb-type-label-font-size",
           "sources": [
+            "kits/base/src/button.spec-recipe.ts",
             "kits/data/react/src/Diagram.tsx",
             "kits/data/react/src/VisualizationFrame.tsx",
             "kits/data/src/Diagram.svelte",
@@ -339,6 +659,7 @@
         {
           "name": "--reddb-type-label-font-weight",
           "sources": [
+            "kits/base/src/button.spec-recipe.ts",
             "kits/data/react/src/Diagram.tsx",
             "kits/data/react/src/VisualizationFrame.tsx",
             "kits/data/src/Diagram.svelte",
@@ -346,8 +667,21 @@
           ]
         },
         {
+          "name": "--reddb-type-label-glyph-gap",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-label-glyph-size",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
           "name": "--reddb-type-label-letter-spacing",
           "sources": [
+            "kits/base/src/button.spec-recipe.ts",
             "kits/data/react/src/Diagram.tsx",
             "kits/data/react/src/VisualizationFrame.tsx",
             "kits/data/src/Diagram.svelte",
@@ -357,6 +691,7 @@
         {
           "name": "--reddb-type-label-line-height",
           "sources": [
+            "kits/base/src/button.spec-recipe.ts",
             "kits/data/react/src/Diagram.tsx",
             "kits/data/react/src/VisualizationFrame.tsx",
             "kits/data/src/Diagram.svelte",
@@ -396,7 +731,7 @@
           "source": "kits/data/src/visualization.ts"
         },
         {
-          "declaration": "/** Shared, browser-safe contracts. No renderer, layout engine or component registry. */\nexport type VisualizationSize = \"sm\" | \"md\" | \"lg\";",
+          "declaration": "/** Shared, browser-safe contracts. No renderer, layout engine or component registry. */\nexport type VisualizationSize = \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\";",
           "name": "VisualizationSize",
           "source": "kits/data/src/visualization.ts"
         }
@@ -463,14 +798,16 @@
             },
             {
               "default": "\"md\"",
-              "description": "Density-relative drawing height, shared across the visualization family.",
+              "description": "The diagram's scale, relative to Density: `\"xs\"` three quarters, `\"sm\"` seven eighths, `\"md\"` one, `\"lg\"` an eighth more and `\"xl\"` a quarter more. An explicit `height` wins. Defaults to `\"md\"`.",
               "name": "size",
               "required": false,
               "type": "VisualizationSize",
               "vocabulary": [
+                "xs",
                 "sm",
                 "md",
-                "lg"
+                "lg",
+                "xl"
               ]
             },
             {
@@ -589,14 +926,16 @@
       {
         "bindable": false,
         "default": "\"md\"",
-        "description": "Density-relative drawing height, shared across the visualization family.",
+        "description": "The diagram's scale, relative to Density: `\"xs\"` three quarters, `\"sm\"` seven eighths, `\"md\"` one, `\"lg\"` an eighth more and `\"xl\"` a quarter more. An explicit `height` wins. Defaults to `\"md\"`.",
         "name": "size",
         "required": false,
         "type": "VisualizationSize",
         "vocabulary": [
+          "xs",
           "sm",
           "md",
-          "lg"
+          "lg",
+          "xl"
         ]
       },
       {

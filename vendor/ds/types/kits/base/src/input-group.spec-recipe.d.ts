@@ -13,6 +13,9 @@ export declare const inputGroupSpec: import("tailwind-variants").TVReturnType<{
         lg: {
             root: string;
         };
+        xl: {
+            root: string;
+        };
     };
 }, {
     root: string;
@@ -31,6 +34,9 @@ export declare const inputGroupSpec: import("tailwind-variants").TVReturnType<{
             root: string;
         };
         lg: {
+            root: string;
+        };
+        xl: {
             root: string;
         };
     };
@@ -53,6 +59,9 @@ export declare const inputGroupSpec: import("tailwind-variants").TVReturnType<{
         lg: {
             root: string;
         };
+        xl: {
+            root: string;
+        };
     };
 }, {
     root: string;
@@ -61,4 +70,4 @@ export declare const inputGroupSpec: import("tailwind-variants").TVReturnType<{
     action: string;
 }>>;
 export type InputGroupSpecVariants = VariantProps<typeof inputGroupSpec>;
-export declare const INPUT_GROUP_SPEC_SIZE_OPTIONS: readonly ["xs", "sm", "md", "lg"];
+export declare const INPUT_GROUP_SPEC_SIZE_OPTIONS: readonly ["xs", "sm", "md", "lg", "xl"];

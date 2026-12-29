@@ -1,8 +1,15 @@
+import type { FieldSize } from "../control-size";
 import type { NavbarLink, NavbarCollapse, NavbarAlign, NavbarLogo } from "../navbar";
 /** Shared canonical Navbar properties. */
 export interface NavbarContract {
     /** Shows the standard RedDB Logo with `true`, configures a Logo with an object, or omits it with `false` (default). Custom brand content takes precedence. */
     logo?: boolean | NavbarLogo;
+    /**
+         * The product this bar names, such as `Red Request`. With the Logo shown the identity
+         * becomes the compact brand: the RedDB symbol, then this name, never the RedDB wordmark
+         * beside a product name. Without the Logo it is the name alone.
+         */
+    product?: string;
     /**
          * The destinations, in order; shown in the rail and repeated in the compact menu panel. Each
          * entry with an `href` renders a link, one without renders a ghost Button that calls its
@@ -24,6 +31,11 @@ export interface NavbarContract {
          * menu button.
          */
     open?: boolean;
+    /**
+         * The bar's size: `xs`, `sm`, `md`, `lg` or `xl`, relative to Density. Its actions, window
+         * buttons and menu button take it too, unless they name their own. Defaults to `md`.
+         */
+    size?: FieldSize;
     /** Accessible name of the navigation landmark; defaults to `Main`. */
     label?: string;
     /** Text and accessible name of the button that opens the compact menu; defaults to `Menu`. */

@@ -1,3 +1,4 @@
+import type { FieldSize } from "@reddb-io/design-system/base";
 import type { ReviewChange } from "../change-review";
 /** Review of caller-owned changes, with explicit request-only batch actions. */
 export interface ChangeReviewContract {
@@ -35,4 +36,6 @@ export interface ChangeReviewContract {
     failedLabel?: string;
     /** Outline depth of the visible review title. */
     headingLevel?: 1 | 2 | 3 | 4 | 5 | 6;
+    /** The size of the text, the space and the controls, relative to Density. Defaults to `md`. */
+    size?: FieldSize;
 }

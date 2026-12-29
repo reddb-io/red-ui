@@ -1,7 +1,7 @@
+import { type ControlSize } from "./core/control-size";
 import type { Snippet } from "svelte";
 import type { ButtonVariant } from "./button.variants";
 import { type DropdownMenuEntry } from "./dropdown-menu.behavior";
-import { type DropdownMenuSize } from "./dropdown-menu.variants";
 type Side = "top" | "right" | "bottom" | "left";
 type Align = "start" | "center" | "end";
 interface Props {
@@ -23,8 +23,8 @@ interface Props {
     onopenchange?: (open: boolean) => void;
     /** Button emphasis for the trigger. Defaults to `secondary`. */
     variant?: ButtonVariant;
-    /** Size for the trigger Button and the menu rows, relative to Density: `xs`, `sm`, `md` (the default) or `lg`. */
-    size?: DropdownMenuSize;
+    /** Size of the trigger Button, from `3xs` to `2xl`, relative to Density; `md` by default. The menu rows follow it from `xs` to `xl`. */
+    size?: ControlSize;
     /**
      * Preferred side of the trigger for the menu; collision handling may flip it. Defaults to
      * `bottom`.
@@ -32,7 +32,7 @@ interface Props {
     side?: Side;
     /** Preferred alignment of the menu along the selected side. Defaults to `start`. */
     align?: Align;
-    /** Distance in pixels between the trigger and the menu. Defaults to `8`. */
+    /** Distance in pixels between the trigger and the menu. Defaults to the region's `gap-md`, so it follows Density. */
     sideOffset?: number;
     /** Safe distance in pixels kept between the menu and the viewport edges. Defaults to `8`. */
     collisionPadding?: number;

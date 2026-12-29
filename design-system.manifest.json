@@ -1,6 +1,6 @@
 {
   "source": "reddb-io/design-system",
-  "version": "v2026.12.53",
+  "version": "v2026.12.167",
   "framework": "svelte",
   "consumer": "red-ui",
   "kits": ["data"],
@@ -59,6 +59,7 @@
         "Card",
         "Checkbox",
         "CodeBlock",
+        "codeGrammar",
         "Dialog",
         "Disclosure",
         "EmptyState",

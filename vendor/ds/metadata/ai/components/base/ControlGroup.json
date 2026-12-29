@@ -3,12 +3,12 @@
   "id": "base/ControlGroup",
   "topics": [],
   "related": [
+    "base/AppearanceRegion",
     "base/AspectRatio",
     "base/BulletsSlide",
     "base/Container",
     "base/ContentMask",
-    "base/Deck",
-    "base/Divider"
+    "base/Deck"
   ],
   "contract": {
     "category": "Layout",
@@ -73,9 +73,14 @@
               "required": false,
               "type": "ControlSize",
               "vocabulary": [
+                "3xs",
+                "2xs",
+                "xs",
                 "sm",
                 "md",
-                "lg"
+                "lg",
+                "xl",
+                "2xl"
               ]
             }
           ],
@@ -132,9 +137,14 @@
         "required": false,
         "type": "ControlSize",
         "vocabulary": [
+          "3xs",
+          "2xs",
+          "xs",
           "sm",
           "md",
-          "lg"
+          "lg",
+          "xl",
+          "2xl"
         ]
       },
       {

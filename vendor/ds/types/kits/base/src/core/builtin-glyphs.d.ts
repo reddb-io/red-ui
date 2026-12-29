@@ -13,6 +13,7 @@
 import type { BuiltinIconName } from "./icon";
 export type GlyphNode = {
     d: string;
+    fill?: "currentColor";
 } | {
     cx: string;
     cy: string;

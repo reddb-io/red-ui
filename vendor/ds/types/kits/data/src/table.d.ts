@@ -79,11 +79,55 @@ export interface TableRowRenderContext<Row extends TableRow = TableRow> {
     /** Resolved detail-page URL from `rowHref`, when configured. */
     readonly href?: string;
 }
+/** One row a bulk action could not finish. */
+export interface TableBulkFailure {
+    readonly key: TableRowKey;
+    /** Why, in the reader's words: shown in the bar, grouped, and on the row. */
+    readonly reason?: string;
+}
+/** What a bulk action reports back to `run`. Rows it does not name are done. */
+export interface TableBulkResult {
+    readonly failed?: readonly TableBulkFailure[];
+}
+/** How a bulk action ended. */
+export interface TableBulkOutcome {
+    readonly done: number;
+    readonly failed: readonly TableBulkFailure[];
+}
+/** What the rows in view match, for an action a server runs by query. */
+export interface TableBulkQuery {
+    readonly search: string;
+    readonly filters: TableFilters;
+    readonly facets: TableFacetSelection;
+}
 /** Context supplied to caller-owned `bulkActions` bar when one or more rows are checked. */
 export interface TableBulkActionsContext<Row extends TableRow = TableRow> {
+    /**
+     * The checked rows the search and filters still show, on any page: what an action must act on.
+     * Rows they hide are in `hiddenKeys` instead.
+     */
     readonly selectedKeys: readonly TableRowKey[];
     readonly selectedRows: readonly Row[];
+    /** How many rows an action covers: the selected keys, or every matching row with `allMatching`. */
+    readonly count: number;
+    /** Checked rows the search or filters hide now. They stay checked, and the bar counts them apart. */
+    readonly hiddenKeys: readonly TableRowKey[];
+    /**
+     * With `selectAllMatching`, the person chose every row that matches, pages not loaded included.
+     * Act by `query` then: `selectedKeys` holds only the rows that were on screen.
+     */
+    readonly allMatching: boolean;
+    /** The search, filters and facets the rows match. */
+    readonly query: TableBulkQuery;
+    /** A `run` is under way. */
+    readonly busy: boolean;
     readonly clear: () => void;
+    /**
+     * Runs an action over the selection. The bar shows it working; then the rows it did are
+     * unchecked, and the ones it reports in `failed` stay checked, marked and explained, ready
+     * for another try. An action that throws failed on every row.
+     */
+    readonly run: (action: () => TableBulkResult | void | Promise<TableBulkResult | void>) => Promise<TableBulkOutcome>;
 }
 /** What a caller-owned `cell` snippet receives for one read-only body cell. */
 export interface TableCellContext<Row extends TableRow = TableRow> {

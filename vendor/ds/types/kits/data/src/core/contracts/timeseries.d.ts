@@ -3,12 +3,13 @@ import type { ChartPalette } from "../chart-color";
 import type { ColorToken } from "../chart-color";
 import type { ChartTimestamp, ChartTimeRange } from "../../chart";
 import type { TimeSeriesPoint, TimeSeriesDataset, TimeSeriesVariant } from "../../time-series";
-import type { ChartNumberFormat, ChartCurve, ChartSeries, ChartSize, ChartLayout, ChartReadout, ChartHeight } from "../../chart";
+import type { ChartNumberFormat, ChartCurve, ChartSeries, ChartLayout, ChartReadout, ChartHeight } from "../../chart";
+import type { TimeSeriesSize } from "../../time-series.variants";
 import type { ChartLoading } from "../../chart-loading";
 import type { VizEventAnnotation, VizReferenceLine, VizThresholdBand } from "../../viz-core";
 /** Portable TimeSeries properties shared by native adapters. */
 export interface TimeSeriesContract {
-    /** Bounded monitor for uniformly sampled lines with optional per-sample unit counts. Uses the supplied height, formatters and domain. */
+    /** Bounded monitor for uniformly sampled lines with optional per-sample unit counts. Uses the supplied size, height, formatters and domain. Without a size, a `sparkline` is `sm`, an `inspector` `md` and an `activity` `lg`. */
     monitor?: MonitorOptions;
     /** Exact continuous sample-axis viewport, shared between panels. Omitted, fits the supplied observations. Value scales still describe the supplied data. */
     timeRange?: ChartTimeRange;
@@ -16,9 +17,9 @@ export interface TimeSeriesContract {
     activeX?: ChartTimestamp | null;
     /** `roomy` preserves the original chrome; `dense` moves details over the plot; `auto` uses dense geometry in narrow containers. Every mode inherits Density spatial roles without selecting Theme or Density. */
     layout?: ChartLayout;
-    /** `auto` follows layout: inline when roomy, otherwise overlaid during pointer/keyboard inspection. Explicit modes override placement independently. Hidden details remain in the explorer's accessible reading. */
+    /** Where the inspected values are written. `auto` (default) leaves the room to the drawing: the tooltip shows them under the pointer, and at the sample the keyboard chose. `inline` adds a line under the plot, `overlay` a box in its corner. `hidden` is the same as `auto`. Every mode keeps the explorer's accessible reading. */
     readout?: ChartReadout;
-    /** Points as `{ x, y }`, or named datasets `{ id, label, data, series? }` sharing the same axes. Dataset ids preserve legend visibility across refreshes. */
+    /** Points as `{ x, y }`, or named datasets `{ id, label, data, series? }` sharing the same axes. A point whose `y` is not finite, such as `NaN`, is a missing sample: lines, areas and bars leave a gap there, and a reading between two gaps shows as a dot. Dataset ids preserve legend visibility across refreshes. */
     data: readonly TimeSeriesPoint[] | readonly TimeSeriesDataset[];
     /** Accessible description of the represented values. */
     label?: string;
@@ -26,10 +27,10 @@ export interface TimeSeriesContract {
     variant?: TimeSeriesVariant;
     /** `smooth` (default) uses monotone curves through observations; `linear` draws straight segments. Applies to lines and areas; bars are unchanged. */
     curve?: ChartCurve;
-    /** `full` includes axes and a grid; `minimal` keeps only the plotted marks and removes their gutters. */
+    /** `full` includes axes and a grid; `minimal` keeps only the plotted marks and removes their gutters. Omitted, full, and minimal at `size="xs"` without a height of its own. */
     presentation?: "full" | "minimal";
-    /** Shared Density-relative plot height: three, six or ten control rows. An explicit `height` wins. Omitted, keeps the simple/interactive default. */
-    size?: ChartSize;
+    /** The chart's size, relative to Density: `xs` a compact tile with two rows, no axes and a tighter legend and readout, `sm` three rows, `md` six, `lg` ten and `xl` fourteen. An explicit `height` wins. Omitted, keeps the simple/interactive default rows with `md`'s legend and readout. */
+    size?: TimeSeriesSize;
     /** Stable dataset ids hidden from the plot. Bindable so a summary and its expanded view can share visibility. */
     hiddenSeries?: readonly string[];
     /** Renders a value-axis tick. Defaults to a locale-free number of at most two decimals. */

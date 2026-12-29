@@ -11,21 +11,25 @@ export declare const breadcrumbs: import("tailwind-variants").TVReturnType<{
         };
     };
 }, {
-    root: string;
     list: string;
-    item: string;
-    current: string;
     link: string;
     separator: string;
 }, undefined, {
-    overflow: {
-        wrap: {
-            list: string;
-        };
-        collapse: {
-            root: string;
+    size: {
+        xs: {
             list: string;
             item: string;
+        };
+        sm: {
+            list: string;
+            item: string;
+        };
+        md: {};
+        lg: {
+            root: string;
+        };
+        xl: {
+            root: string;
         };
     };
 }, {
@@ -34,16 +38,70 @@ export declare const breadcrumbs: import("tailwind-variants").TVReturnType<{
     item: string;
     current: string;
     link: string;
-    separator: string;
+}, import("tailwind-variants").TVReturnType<{
+    size: {
+        xs: {
+            list: string;
+            item: string;
+        };
+        sm: {
+            list: string;
+            item: string;
+        };
+        md: {};
+        lg: {
+            root: string;
+        };
+        xl: {
+            root: string;
+        };
+    };
+}, {
+    root: string;
+    list: string;
+    item: string;
+    current: string;
+    link: string;
+}, undefined, {
+    size: {
+        xs: {
+            list: string;
+            item: string;
+        };
+        sm: {
+            list: string;
+            item: string;
+        };
+        md: {};
+        lg: {
+            root: string;
+        };
+        xl: {
+            root: string;
+        };
+    };
+}, {
+    root: string;
+    list: string;
+    item: string;
+    current: string;
+    link: string;
 }, import("tailwind-variants").TVReturnTypeLike<{
-    overflow: {
-        wrap: {
-            list: string;
-        };
-        collapse: {
-            root: string;
+    size: {
+        xs: {
             list: string;
             item: string;
+        };
+        sm: {
+            list: string;
+            item: string;
+        };
+        md: {};
+        lg: {
+            root: string;
+        };
+        xl: {
+            root: string;
         };
     };
 }, {
@@ -52,6 +110,5 @@ export declare const breadcrumbs: import("tailwind-variants").TVReturnType<{
     item: string;
     current: string;
     link: string;
-    separator: string;
-}>>;
+}>>>;
 export type BreadcrumbsVariants = VariantProps<typeof breadcrumbs>;

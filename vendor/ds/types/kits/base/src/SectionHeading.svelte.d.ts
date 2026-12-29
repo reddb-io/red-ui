@@ -14,8 +14,8 @@ interface Props extends Omit<HTMLAttributes<HTMLElement>, "class" | "title"> {
      */
     level?: SectionHeadingLevel;
     /**
-     * Visual size of the title: `sm`, `md`, `lg` or the Theme's `display` role, independent of
-     * `level`. Defaults to `md`.
+     * Size of the title, the line about it and the space between them, relative to Density (`xs`,
+     * `sm`, `md`, `lg`, `xl`), or the Theme's `display` role; independent of `level`. Defaults to `md`.
      */
     size?: SectionHeadingSize;
     /** Whether a divider is drawn under the heading and its spacing kept. Defaults to `true`. */
@@ -26,6 +26,10 @@ interface Props extends Omit<HTMLAttributes<HTMLElement>, "class" | "title"> {
     actions?: Snippet;
     /** Extra classes, merged over the root slot's own. */
     class?: string;
+    /** Extra classes on the title, for a composite whose Spec sets its type role. */
+    titleClass?: string;
+    /** Extra classes on the description, for a composite whose Spec sets its type role. */
+    descriptionClass?: string;
 }
 declare const SectionHeading: import("svelte").Component<Props, {}, "">;
 type SectionHeading = ReturnType<typeof SectionHeading>;

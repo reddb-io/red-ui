@@ -1,3 +1,4 @@
+import type { FieldSize } from "@reddb-io/design-system/base";
 import type { DiffExplorerEntry } from "../../diff-explorer";
 /** Portable properties for inspecting a collection of changes. */
 export interface DiffExplorerContract {
@@ -9,4 +10,6 @@ export interface DiffExplorerContract {
     context?: string;
     /** Message when the supplied list is empty. */
     emptyLabel?: string;
+    /** The size of the bars, the list, the detail and the controls together, relative to Density. Defaults to `md`. */
+    size?: FieldSize;
 }

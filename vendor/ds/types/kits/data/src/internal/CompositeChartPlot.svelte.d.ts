@@ -1,4 +1,4 @@
-import type { CompositeLayout, CompositeModel } from "../core/composite-chart";
+import { type CompositeLayout, type CompositeModel } from "../core/composite-chart";
 interface Props {
     model: CompositeModel;
     layout: CompositeLayout;

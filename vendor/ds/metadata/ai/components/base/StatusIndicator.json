@@ -72,8 +72,7 @@
         {
           "name": "--reddb-color-foreground",
           "sources": [
-            "kits/base/src/status-indicator.variants.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/status-indicator.spec-recipe.ts"
           ]
         },
         {
@@ -83,133 +82,138 @@
           ]
         },
         {
+          "name": "--reddb-easing-emphasized",
+          "sources": [
+            "kits/base/src/core/flourish.ts"
+          ]
+        },
+        {
           "name": "--reddb-font-weight-regular",
           "sources": [
-            "kits/base/src/status-indicator.variants.ts"
+            "kits/base/src/status-indicator.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-glyph-gap",
           "sources": [
-            "kits/base/src/status-indicator.variants.ts"
+            "kits/base/src/status-indicator.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-radius-full",
           "sources": [
-            "kits/base/src/status-indicator.variants.ts"
+            "kits/base/src/status-indicator.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-icon-size-md",
+          "sources": [
+            "kits/base/src/status-indicator.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-body-font-size",
+          "sources": [
+            "kits/base/src/status-indicator.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-body-font-weight",
+          "sources": [
+            "kits/base/src/status-indicator.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-body-letter-spacing",
+          "sources": [
+            "kits/base/src/status-indicator.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-body-line-height",
+          "sources": [
+            "kits/base/src/status-indicator.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-font-size",
           "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/status-indicator.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-font-weight",
           "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/status-indicator.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-caption-glyph-gap",
+          "sources": [
+            "kits/base/src/status-indicator.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-caption-glyph-size",
+          "sources": [
+            "kits/base/src/status-indicator.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-letter-spacing",
           "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/status-indicator.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-line-height",
           "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-font-size",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-font-weight",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-letter-spacing",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-line-height",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-font-size",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-font-weight",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-letter-spacing",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-line-height",
-          "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/status-indicator.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-font-size",
           "sources": [
-            "kits/base/src/status-indicator.variants.ts"
+            "kits/base/src/status-indicator.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-font-weight",
           "sources": [
-            "kits/base/src/status-indicator.variants.ts"
+            "kits/base/src/status-indicator.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-glyph-gap",
           "sources": [
-            "kits/base/src/status-indicator.variants.ts"
+            "kits/base/src/status-indicator.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-glyph-size",
           "sources": [
-            "kits/base/src/status-indicator.variants.ts"
+            "kits/base/src/status-indicator.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-letter-spacing",
           "sources": [
-            "kits/base/src/status-indicator.variants.ts"
+            "kits/base/src/status-indicator.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-line-height",
           "sources": [
-            "kits/base/src/status-indicator.variants.ts"
+            "kits/base/src/status-indicator.spec-recipe.ts"
           ]
         }
       ],
       "types": [
+        {
+          "declaration": "export type FieldSize = (typeof FIELD_SIZES)[number];",
+          "name": "FieldSize",
+          "source": "kits/base/src/core/control-size.ts"
+        },
         {
           "declaration": "export type Tone = (typeof TONES)[number];",
           "name": "Tone",
@@ -280,6 +284,20 @@
                 "true",
                 "false"
               ]
+            },
+            {
+              "default": "\"md\"",
+              "description": "The size of the mark and its label together, relative to Density. Defaults to `md`.",
+              "name": "size",
+              "required": false,
+              "type": "FieldSize",
+              "vocabulary": [
+                "xs",
+                "sm",
+                "md",
+                "lg",
+                "xl"
+              ]
             }
           ],
           "source": "kits/base/react/src/StatusIndicator.tsx",
@@ -340,6 +358,21 @@
         "vocabulary": [
           "true",
           "false"
+        ]
+      },
+      {
+        "bindable": false,
+        "default": "\"md\"",
+        "description": "The size of the mark and its label together, relative to Density. Defaults to `md`.",
+        "name": "size",
+        "required": false,
+        "type": "FieldSize",
+        "vocabulary": [
+          "xs",
+          "sm",
+          "md",
+          "lg",
+          "xl"
         ]
       },
       {

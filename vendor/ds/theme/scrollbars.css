@@ -1,0 +1,1 @@
+@layer base{:root,:host,[data-theme],[data-color-scheme]{scrollbar-color:var(--reddb-color-ink-muted) transparent}*{scrollbar-width:thin}}

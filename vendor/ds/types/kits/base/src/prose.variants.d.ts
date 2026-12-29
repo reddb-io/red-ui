@@ -1,7 +1,7 @@
 import { type VariantProps } from "./tv";
 export declare const prose: import("tailwind-variants").TVReturnType<{
     measure: {
-        readonly prose: "max-w-prose";
+        readonly prose: "max-w-[var(--reddb-theme-measure,var(--reddb-container-prose))]";
         readonly content: "max-w-content";
         readonly full: "max-w-none";
     };
@@ -11,7 +11,7 @@ export declare const prose: import("tailwind-variants").TVReturnType<{
     };
 }, undefined, string, {
     measure: {
-        readonly prose: "max-w-prose";
+        readonly prose: "max-w-[var(--reddb-theme-measure,var(--reddb-container-prose))]";
         readonly content: "max-w-content";
         readonly full: "max-w-none";
     };
@@ -21,7 +21,7 @@ export declare const prose: import("tailwind-variants").TVReturnType<{
     };
 }, undefined, import("tailwind-variants").TVReturnTypeLike<{
     measure: {
-        readonly prose: "max-w-prose";
+        readonly prose: "max-w-[var(--reddb-theme-measure,var(--reddb-container-prose))]";
         readonly content: "max-w-content";
         readonly full: "max-w-none";
     };

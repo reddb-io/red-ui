@@ -20,15 +20,71 @@ export declare const statusIndicator: import("tailwind-variants").TVReturnType<{
     mark: string;
     label: string;
 }, undefined, {
-    tone: Record<"neutral" | "info" | "success" | "warning" | "danger", {
-        mark: string;
-    }>;
-    labelled: {
-        true: {
-            label: string;
+    size: {
+        xs: {
+            root: string;
+            mark: string;
         };
-        false: {
-            label: string;
+        sm: {
+            root: string;
+            mark: string;
+        };
+        md: {};
+        lg: {
+            root: string;
+            mark: string;
+        };
+        xl: {
+            root: string;
+            mark: string;
+        };
+    };
+}, {
+    root: string;
+    mark: string;
+    label: string;
+}, import("tailwind-variants").TVReturnType<{
+    size: {
+        xs: {
+            root: string;
+            mark: string;
+        };
+        sm: {
+            root: string;
+            mark: string;
+        };
+        md: {};
+        lg: {
+            root: string;
+            mark: string;
+        };
+        xl: {
+            root: string;
+            mark: string;
+        };
+    };
+}, {
+    root: string;
+    mark: string;
+    label: string;
+}, undefined, {
+    size: {
+        xs: {
+            root: string;
+            mark: string;
+        };
+        sm: {
+            root: string;
+            mark: string;
+        };
+        md: {};
+        lg: {
+            root: string;
+            mark: string;
+        };
+        xl: {
+            root: string;
+            mark: string;
         };
     };
 }, {
@@ -36,20 +92,28 @@ export declare const statusIndicator: import("tailwind-variants").TVReturnType<{
     mark: string;
     label: string;
 }, import("tailwind-variants").TVReturnTypeLike<{
-    tone: Record<"neutral" | "info" | "success" | "warning" | "danger", {
-        mark: string;
-    }>;
-    labelled: {
-        true: {
-            label: string;
+    size: {
+        xs: {
+            root: string;
+            mark: string;
         };
-        false: {
-            label: string;
+        sm: {
+            root: string;
+            mark: string;
+        };
+        md: {};
+        lg: {
+            root: string;
+            mark: string;
+        };
+        xl: {
+            root: string;
+            mark: string;
         };
     };
 }, {
     root: string;
     mark: string;
     label: string;
-}>>;
+}>>>;
 export type StatusIndicatorVariants = VariantProps<typeof statusIndicator>;

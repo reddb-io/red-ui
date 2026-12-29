@@ -47,7 +47,7 @@ export { type Tone } from "./tone";
  * vendored source with no bundler glob to run — the same contract the
  * application Kit's `PRIMITIVES` carries.
  */
-export declare const BASE_COMPONENTS: readonly ["Accordion", "Alert", "AlertDialog", "AppearanceSwitch", "AspectRatio", "AudioMeter", "Avatar", "Badge", "Blockquote", "Breadcrumbs", "BrowserMockup", "BulletsSlide", "Button", "Calendar", "Callout", "Card", "Carousel", "Celebration", "Checkbox", "CodeBlock", "Combobox", "Container", "ContentMask", "ContentState", "ControlGroup", "Countdown", "DateField", "DatePicker", "DateRangeField", "DateRangePicker", "Deck", "DescriptionList", "Dialog", "Disclosure", "Divider", "Drawer", "DropdownMenu", "EmptyState", "ExpandableToolbar", "Eyebrow", "Field", "Fieldset", "FigureSlide", "FileInput", "Form", "GridList", "Heading", "Highlight", "Icon", "Image", "Indicator", "InlineEdit", "Input", "InputGroup", "Kbd", "Label", "Link", "LinkPreview", "List", "ListContainer", "LoadingIndicator", "Logo", "MathExpression", "MediaObject", "Meter", "Navbar", "NavigationMenu", "NavigationScope", "Notification", "NumberField", "OneTimeCodeInput", "Pagination", "PhoneInput", "PhoneMockup", "Popover", "Progress", "Prose", "QuoteSlide", "RadialContent", "RadialProgress", "RadioGroup", "RangeCalendar", "Rating", "Reveal", "ScrollArea", "SearchSelect", "SecretValue", "SectionHeading", "SectionSlide", "Select", "Skeleton", "SkipLink", "SlideFrame", "Slider", "Snackbar", "Stack", "StateIllustration", "Statistic", "StatusIndicator", "Steps", "Swap", "Switch", "Table", "Tabs", "Text", "Textarea", "TimeField", "TimeRangeField", "Timeline", "TitleSlide", "Toaster", "ToggleButton", "ToggleGroup", "Tooltip", "Transfer", "TwoColumnSlide", "VoiceInput", "WindowControls", "WindowMockup"];
+export declare const BASE_COMPONENTS: readonly ["Accordion", "Alert", "AlertDialog", "AppearanceRegion", "AppearanceSwitch", "AspectRatio", "AudioMeter", "Avatar", "Badge", "Blockquote", "Breadcrumbs", "BrowserMockup", "BulletsSlide", "Button", "Calendar", "Callout", "Card", "Carousel", "Celebration", "Checkbox", "CodeBlock", "Combobox", "Container", "ContentMask", "ContentState", "ControlGroup", "Countdown", "DateField", "DatePicker", "DateRangeField", "DateRangePicker", "Deck", "DescriptionList", "Dialog", "Disclosure", "Divider", "Drawer", "DropdownMenu", "EmptyState", "ExpandableToolbar", "Eyebrow", "Field", "Fieldset", "FigureSlide", "FileInput", "Form", "GridList", "Heading", "Highlight", "Icon", "Image", "Indicator", "InlineEdit", "Input", "InputGroup", "Kbd", "Label", "Link", "LinkPreview", "List", "ListContainer", "LoadingIndicator", "Logo", "MathExpression", "MediaObject", "Meter", "Navbar", "NavigationMenu", "NavigationScope", "Notification", "NumberField", "NumberTicker", "OneTimeCodeInput", "Pagination", "PhoneInput", "PhoneMockup", "Popover", "Progress", "Prose", "ProseHtml", "QuoteSlide", "RadialContent", "RadialProgress", "RadioGroup", "RangeCalendar", "Rating", "Reveal", "ScrollArea", "SearchSelect", "SecretValue", "SectionHeading", "SectionSlide", "Select", "Skeleton", "SkipLink", "SlideFrame", "Slider", "Snackbar", "Stack", "StateIllustration", "Statistic", "StatusIndicator", "Steps", "Swap", "Switch", "Table", "Tabs", "Text", "Textarea", "TimeField", "TimeRangeField", "Timeline", "TitleSlide", "Toaster", "ToggleButton", "ToggleGroup", "Tooltip", "Transfer", "TwoColumnSlide", "VoiceInput", "WindowControls", "WindowMockup"];
 export type BaseComponentName = (typeof BASE_COMPONENTS)[number];
 /** The purpose vocabulary shared by every Kit catalogue. */
 export declare const PURPOSE_CATEGORIES: readonly ["Actions", "Data input", "Data display", "Navigation", "Feedback", "Layout", "Mockup"];
@@ -74,6 +74,7 @@ export declare const BASE_COMPONENT_PURPOSES: {
     readonly Accordion: "Data display";
     readonly Alert: "Feedback";
     readonly AlertDialog: "Actions";
+    readonly AppearanceRegion: "Layout";
     readonly AppearanceSwitch: "Actions";
     readonly AspectRatio: "Layout";
     readonly AudioMeter: "Data display";
@@ -146,6 +147,7 @@ export declare const BASE_COMPONENT_PURPOSES: {
     readonly Snackbar: "Feedback";
     readonly Toaster: "Feedback";
     readonly NumberField: "Data input";
+    readonly NumberTicker: "Data display";
     readonly PhoneInput: "Data input";
     readonly OneTimeCodeInput: "Data input";
     readonly Pagination: "Navigation";
@@ -153,6 +155,7 @@ export declare const BASE_COMPONENT_PURPOSES: {
     readonly Popover: "Actions";
     readonly Progress: "Feedback";
     readonly Prose: "Data display";
+    readonly ProseHtml: "Data display";
     readonly QuoteSlide: "Layout";
     readonly RadialProgress: "Feedback";
     readonly RadialContent: "Data display";
@@ -192,7 +195,7 @@ export declare const BASE_COMPONENT_PURPOSES: {
 };
 export { paginationWindow } from "./core/pagination";
 /** Components that compose another canonical Base component. */
-export declare const BASE_COMPOSITES: readonly ["Accordion", "AlertDialog", "AppearanceSwitch", "Avatar", "Breadcrumbs", "BrowserMockup", "BulletsSlide", "Calendar", "Callout", "Card", "Carousel", "Checkbox", "CodeBlock", "Combobox", "ContentState", "DateField", "DatePicker", "DateRangeField", "DateRangePicker", "Dialog", "Drawer", "DropdownMenu", "Disclosure", "ExpandableToolbar", "Field", "FigureSlide", "FileInput", "Form", "GridList", "InlineEdit", "ListContainer", "Navbar", "NavigationMenu", "Notification", "Snackbar", "NumberField", "OneTimeCodeInput", "Pagination", "PhoneInput", "PhoneMockup", "Popover", "QuoteSlide", "RadialContent", "RadioGroup", "RangeCalendar", "Rating", "SearchSelect", "SecretValue", "SectionSlide", "Select", "Slider", "Statistic", "Steps", "Swap", "Switch", "Tabs", "TimeField", "TimeRangeField", "Timeline", "TitleSlide", "Toaster", "ToggleButton", "ToggleGroup", "TwoColumnSlide", "VoiceInput", "WindowControls", "WindowMockup"];
+export declare const BASE_COMPOSITES: readonly ["Accordion", "AlertDialog", "AppearanceSwitch", "Avatar", "Breadcrumbs", "BrowserMockup", "BulletsSlide", "Calendar", "Callout", "Card", "Carousel", "Checkbox", "CodeBlock", "Combobox", "ContentState", "DateField", "DatePicker", "DateRangeField", "DateRangePicker", "Dialog", "Drawer", "DropdownMenu", "Disclosure", "ExpandableToolbar", "Field", "FigureSlide", "FileInput", "Form", "GridList", "InlineEdit", "ListContainer", "Navbar", "NavigationMenu", "Notification", "Snackbar", "NumberField", "OneTimeCodeInput", "Pagination", "PhoneInput", "PhoneMockup", "Popover", "ProseHtml", "QuoteSlide", "RadialContent", "RadioGroup", "RangeCalendar", "Rating", "SearchSelect", "SecretValue", "SectionSlide", "Select", "Slider", "Statistic", "Steps", "Swap", "Switch", "Tabs", "TimeField", "TimeRangeField", "Timeline", "TitleSlide", "Toaster", "ToggleButton", "ToggleGroup", "TwoColumnSlide", "VoiceInput", "WindowControls", "WindowMockup"];
 export type BaseCompositeName = (typeof BASE_COMPOSITES)[number];
 /** Components with no imports from another Kit component. */
 export type BasePrimitiveName = Exclude<BaseComponentName, BaseCompositeName>;
@@ -201,9 +204,12 @@ export { type IconGlyph } from "./Icon.svelte";
 export type { TimelineItem } from "./Timeline.svelte";
 export { quietControl, quietControlPreset } from "./quiet-control.variants";
 export { jsonCodeGrammar } from "./core/json-code";
+export { codeGrammar } from "./core/code-languages";
 export { type DropdownMenuEntry } from "./dropdown-menu.behavior";
 export { type ToggleGroupOption } from "./toggle-group.variants";
+export { type HeadingRole } from "./heading.variants";
 export { default as StateIllustration } from "./StateIllustration.svelte";
+export { type StateIllustrationSize } from "./state-illustration.variants";
 export { default as ContentState } from "./ContentState.svelte";
-export { CONTROL_SIZE_CONTEXT } from "./core/control-size";
+export { CONTROL_SIZE_CONTEXT, HEADER_CONTROL_SIZES, coreControlSize, resolveFieldSize, type ControlSize, type FieldSize } from "./core/control-size";
 export type { BuiltinIconName } from "./core/icon";

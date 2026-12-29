@@ -1,3 +1,4 @@
+import type { FieldSize } from "./control-size";
 /** Field's layout vocabulary is shared by every renderer. */
 export declare const FIELD_LAYOUTS: readonly ["stacked", "inline"];
 export type FieldLayout = (typeof FIELD_LAYOUTS)[number];
@@ -15,6 +16,11 @@ export interface FieldContractProps {
     id?: string;
     /** Label placement: stacked above the control, or inline beside a binary choice. */
     layout?: FieldLayout;
+    /**
+     * Size of the label, the help and the error relative to Density, which the control inside takes
+     * too unless it names its own. Defaults to the enclosing group's, else `md`.
+     */
+    size?: FieldSize;
 }
 /** The framework-neutral association passed by Field to its control. */
 export interface FieldControlProps {

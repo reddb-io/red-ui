@@ -32,6 +32,11 @@ in exported tables.
 On a linked timeline, drag horizontally at least 14 logical pixels to zoom.
 A shorter gesture activates the nearest sample and can pin its instant.
 Enter and Space activate the focused sample even without a selection callback.
+A `MetricChart` follows its group too, unless the application passes `activeX`.
+`Sparkline`, `HorizonChart` and `SmallMultiples` know their values by position. Pass
+`timestamps`, one per value, and their cursor meets the time axes at the same moment.
+Sparkline then names the time in its tooltip; `formatX` writes it your way.
+Without them they share `hoverIndex` among themselves and leave `hoverX` alone.
 A direct focus move between linked web timelines keeps the inspected instant.
 The readout and slider announce the difference from A in each series' own units.
 A zero baseline has no percentage. Missing readings and pins outside the current
@@ -94,8 +99,13 @@ command history, output buffering and reconnect policy belong to the application
 `readOnly` suppresses forwarding and updates the adapter. The component passes
 computed DS typography and palette through `update`, calls `fit` as its container
 or Density changes, retains the snapshot and offers retry on engine load failure.
-`rows` reserves Density control-height multiples, not terminal cell rows. No engine
-package, engine stylesheet or network connection is included by the Kit.
+`rows` reserves that many controls of the session's size, not terminal cell rows. No
+engine package, engine stylesheet or network connection is included by the Kit.
+
+`size` (`xs` to `xl`, `md` by default) steps the header, the screen's inset, the
+engine's type and so its cells, the reserved height and the state under the screen
+together, relative to Density. Controls in `actions` take the step below it unless
+they name their own. The state's words come in when they change.
 
 Lines and sparklines use smooth monotone curves by default; `curve="linear"`
 retains straight segments. TimeSeries and MetricChart also accept
@@ -166,21 +176,56 @@ subpath inside it.
 `TimeSeries` also accepts named datasets, each `{ id, label, data, series? }`.
 The same value and time axes serve every dataset; choose explicit Series Roles
 when a metric must retain its colour across views. Named datasets show a legend
-and shared sample readout by default (`interactive={false}` opts out).
+and can be inspected by default (`interactive={false}` opts out).
 
 Legend buttons toggle visibility by stable id without changing the shared ranges.
 Move the pointer, tap, or focus the chart and use Arrow keys, Home and End to
-inspect actual timestamps. The readout reports missing samples explicitly.
-`formatX` formats the time axis and readout. `valueDomain={[0, 100]}` fixes
+inspect actual timestamps in the tooltip, which reports missing samples explicitly.
+`formatX` formats the time axis and the readings. `valueDomain={[0, 100]}` fixes
 percentage comparisons to their full capacity; explicit bounds remain exact
 and area bounds must contain zero. The engine stays lazy and the legend
 and reserved plot height are present before it loads.
 
 `variant="bar"` draws stacked temporal columns, with positive and negative
 contributions stacked separately around zero. Missing samples stay absent.
-`presentation="minimal"` removes axes, grid and their gutters. `size="sm" |
-"md" | "lg"` reserves three/six/ten Density control rows, shared with
-Histogram; an explicit `height` wins. Existing defaults stay unchanged.
+`presentation="minimal"` removes axes, grid and their gutters.
+
+### Chart sizes
+
+Every chart below takes `size="xs" | "sm" | "md" | "lg" | "xl"`. A size is a
+number of Density control rows, so the same size is shorter on Tiny than on
+Spacious. An explicit `height` wins. Existing defaults stay unchanged.
+
+| Chart | xs | sm | md | lg | xl |
+|---|---|---|---|---|---|
+| TimeSeries, MetricChart, CompositeChart, BarChart, Histogram, PieChart, DonutChart | 2 | 3 | 6 | 10 | 14 |
+| Heatmap | 3 | 4 | 5 | 7 | 10 |
+
+Sparkline, BulletChart and GaugeChart have the same five names on their own
+steps. `xs` draws the marks alone: two rows have no room for axes, and the
+values are in the tooltip. Pass `presentation="full"` to keep them. Circles and
+calendars take the width of a narrow box, and the chart ends where they end. A
+donut's total takes a smaller text, then leaves the center, rather than being cut.
+
+The dense charts and the cards take the same five names. What a size sets
+depends on what gives each one its height:
+
+| Component | xs | sm | md | lg | xl | Sets |
+|---|---|---|---|---|---|---|
+| PercentileFan (eight without a size) | 2 | 3 | 6 | 10 | 14 | The plot, in control rows |
+| SmallMultiples | 1 | 1.5 | 2 | 3 | 4 | Each tile's plot, in control rows |
+| FunnelChart | 0.85 | 1.1 | 1.3 | 1.7 | 2.2 | Each stage, in control rows |
+| FlameGraph | 0.85 | 0.85 | 1.15 | 1.4 | 1.75 | Each frame, in control rows |
+| HorizonChart, DumbbellChart, StateTimeline | xs | sm | md | lg | xl | Each row, a control of that size |
+| ProjectionChart | 2 | 3 | 6 | 10 | 14 | The plot, in control rows, and the card around it |
+| KpiCard, MetricStrip, StateGrid, StatusBreakdown, BreakdownBar | | | | | | Inset, gaps and text roles |
+
+`xs` leaves out what the tooltip already says: the legend of a DumbbellChart or
+a PercentileFan, a tile's second line, and a FlameGraph's path and ruler until
+it is zoomed or searched. A stage and a frame are never shorter than a pointer
+target. `stageHeight`, `rowHeight`, `bandHeight`, `minTileWidth` and `height`
+still win over the size.
+
 `bind:hiddenSeries` shares hidden dataset ids with another view; legend actions
 also report `onhiddenserieschange`.
 
@@ -213,11 +258,26 @@ table or detail view. Selection never changes the denominator or group widths.
 Use explicit Series Roles to keep group identity across related charts.
 
 KpiCard keeps its optional caller-imported Sparkline seam and its zero chart
-engine boundary. The compact layout aligns title/value with the trend and
-puts signed delta, direction arrow and visible comparison context below them.
-`description` adds visible context; without it a delta shows `deltaLabel`.
+engine boundary. `description` adds visible context; without it a delta shows
+`deltaLabel`.
+
+The compact layout belongs to its value and its trend, which take about 70% of
+the card. The label is one line, the signed delta stands on the value's line,
+and `description` sits at the top end, smaller, in two lines when it has a
+` · `. A Sparkline in it is three control rows tall unless it sets `size` or
+`height`. In a card narrower than 20rem, a description with a trend is left to
+screen readers. `deltaLabel` is always read and never shown there, so do not
+repeat the comparison in `description`: "+12.4%" already is "Previous: 4.3K".
+
 Neutral cards use the raised surface without a default shadow, and polarity
 continues to determine whether a delta means improvement or regression.
+
+`tone` colours the card, its edge and its chart, and never the value: `info`,
+`success`, `warning` and `danger` say what the metric means, `primary` and
+`secondary` how much it matters. `variant="filled"` draws the tone as a solid
+ground for the one card a view leads with; the default, `tinted`, is quiet
+enough for a whole row. On a toned card the delta takes the ink too, so a card
+says one thing with colour.
 
 ## DataTable
 
@@ -274,17 +334,62 @@ function customerParams(query: TableQuery) {
 }
 ```
 
+### Acting on many rows
+
+`selectionMode="multi"` puts a checkbox on each row and one in the header for the page. While
+rows are checked, a bar shows how many and holds the buttons you render in `bulkActions`.
+
+Act on the `selectedKeys` the bar gives you, not on your own copy of `selectedRows`. A row that a
+search or filter hides stays checked, but the bar counts it apart ("2 hidden by filters") and
+leaves it out of `selectedKeys`, so "Delete" reaches exactly the rows the count says.
+
+```tsx
+<DataTable
+  caption="Databases" rows={databases} columns={columns} rowKey="id" selectionMode="multi"
+  bulkActions={({ selectedKeys, run }) => (
+    <Button size="sm" tone="danger" onClick={() => run(async () => {
+      const results = await removeDatabases(selectedKeys);
+      return { failed: results.filter((r) => r.error).map((r) => ({ key: r.id, reason: r.error })) };
+    })}>Delete</Button>
+  )}
+/>
+```
+
+- **Partial failures.** `run` shows the bar working and blocks a second click. The rows it did are
+  unchecked. The ones you return in `failed` stay checked and marked, with the reasons in the bar,
+  so the same button tries them again. If the action throws, every row counts as failed.
+- **More than one page.** Once the page is checked, the bar offers "Select all 240" for every row
+  that matches the filters.
+- **Server pages.** The table only knows the rows it was given, so the offer appears when you set
+  `selectAllMatching`. When `allMatching` is true, send `query` to the server instead of the keys.
+  A new search or filter clears the checks, because the table cannot tell which rows still match.
+
+In Rust, `DataTable::with_selection` and `with_bulk_actions` draw the same column and bar.
+`DataTableEvent::bulk_action` names the button that was pressed, `begin_bulk` returns the rows to
+act on, and `finish_bulk` takes the ones that failed.
+
+The rest of the table is there too: `with_search`, `with_facets`, `with_column_picker`,
+`with_row_menu`, `with_expanded_row`, `with_group_by`, `with_staged_edits` and `set_state`. After
+`handle_event`, `last_change` says what the person changed.
+
 ## TreeView
 
 `TreeView` renders a labelled WAI-ARIA tree with roving focus, arrow-key
-navigation, Home/End, and accumulating typeahead across visible nodes. Expansion
-and selection can be local or caller-controlled through `expanded` / `onexpandedchange`
-and `selected` / `onselectedchange`.
+navigation, Home/End, and accumulating typeahead across visible nodes. A press on a
+row selects it and opens or closes its branch, and a control you put in `leading` or
+`trailing` keeps its own press. Expansion and selection can be local or
+caller-controlled through `expanded` / `onexpandedchange` and `selected` /
+`onselectedchange`.
 
-Pass `onRename` to expose the rename action (also available with `F2`). Pass
-`onReorder` to expose drag-and-drop reordering. Both callbacks report proposed
-changes without mutating the caller's nodes; `renamable` and `reorderable` can be
-booleans or per-node predicates.
+Pass `onRename` to expose the rename action (also available with `F2`). Enter and
+leaving the field keep the name, and Escape drops it. Pass `onReorder` to expose
+drag-and-drop reordering: a line shows where the node would land, or a frame around
+the branch that takes it. Both callbacks report proposed changes without mutating the
+caller's nodes; `renamable` and `reorderable` can be booleans or per-node predicates.
+
+What a branch shows as it opens, a node that joins and one that was dropped come in as
+new rows do. A node that a filter gives back is simply there, as every node is on the
+first render.
 
 The component subpath also exports the pure generic path builder:
 
@@ -305,6 +410,9 @@ const nodes = buildPathTree({
 creates missing ancestors, naturally sorts every sibling set, and retains each
 generic value on the node for its complete input path.
 
+`size` sets the row: `2xs`, `xs`, `sm` (the default) or `md` on the row heights, or `lg`
+or `xl` at the heading's size, to read from across a room.
+
 ## JsonTree and XmlTree
 
 `JsonTree` and `XmlTree` are read-only inspectors over the `TreeView`
@@ -317,6 +425,9 @@ input that is not well formed or does not have exactly one root element.
 Every node id is its dotted path (`items.0.name`; a scalar root is `$`), and
 `onselectedchange` receives that path when a node is selected. `buildJsonTree`,
 `buildXmlTree`, and `dottedPath` are exported beside each component.
+
+Both take `size` from `xs` to `xl`, and the same size draws the same row in both. A
+`JsonTree` is `xs` by default, the dense inspector; an `XmlTree` is `md`.
 
 ## DocumentViewer
 
@@ -334,6 +445,12 @@ Selection and mode are local by default and controllable through `selected` /
 `onmodechange`. The pure extraction helpers are exported beside it:
 `extractDocumentSummary`, `filterDocuments`, `documentBody`, `documentFields`,
 `documentRaw`, and `formatDocumentValue`.
+
+`size`, from `xs` to `xl` (`md` by default), steps the list, the reader and the code
+together, relative to Density. The filter, the modes and Clear stand one step below the
+viewer and share one height. A document that joins the list while it is on screen comes in
+once, and so does the reader when it turns to another document; one that the filter brings
+back is simply there.
 
 ## HexViewer
 
@@ -357,7 +474,9 @@ which renders rows the caller already computed. Pass `before` and `after`:
 A polite live summary counts each kind above the entries. Every entry carries a
 visible `+`, `−`, or `~` marker and an announced kind, so the Theme's success,
 danger, and warning feedback roles are never the only cue. `showUnchanged`
-(default `true`) hides unchanged entries when set to `false`. `diffFields`,
+(default `true`) hides unchanged entries when set to `false`. `size`, from `xs`
+to `xl`, steps the code, the count and their insets together. An entry that
+joins the comparison while it is on screen comes in once. `diffFields`,
 `diffLines`, and `formatDiffValue` are exported beside it.
 
 ```ts
@@ -370,8 +489,13 @@ import RecordDiff, { diffFields } from "@reddb-io/design-system/data/RecordDiff"
 a line-numbered textarea of `rows` rows — whose value is mirrored by a token
 highlight layer. `value` is bindable and `onvaluechange` reports every edit.
 
-Syntax is caller-owned through `grammar`, a `CodeFieldGrammar` with
-`tokenize` and optional `completionAt` / `complete`. Without one, the field uses
+`language` highlights the text as it is typed, with the names CodeBlock takes
+(`sql`, `json`, `ts`, `shell`…). SQL and JSON are built in; the browser downloads
+each other language when a field first needs it, and the text stays editable and
+plain until then. Pass `resolved` as well to mark `{{name}}`
+variables over the syntax. For anything else, `grammar` is a `CodeFieldGrammar`
+with `tokenize` and optional `completionAt` / `complete`, and it wins over
+`language`. With neither, the field uses
 the exported reference `variableTokenGrammar(resolved)`, which highlights
 `{{name}}` tokens as resolved or unresolved against `resolved` (a list, a
 `Set`, or a predicate).
@@ -380,6 +504,13 @@ When `suggestions` are supplied, the control is a combobox: the grammar's
 completion point filters them by prefix, arrow keys move through the listbox,
 Enter or Tab inserts the active suggestion, and Escape closes it. `help`,
 `required`, `disabled`, `name`, and `placeholder` apply to the native control.
+`labelHidden` keeps the label for assistive technology only, for a field whose
+name already shows beside it.
+
+`size` takes the eight control steps, `3xs` to `2xl`, relative to Density, and
+follows the Toolbar or ControlGroup around it as an Input does. One line is an Input
+of the same size, so the two line up in a row; numbered lines are never shorter than
+three controls. The label, the help and the suggestions step with it.
 
 ```ts
 import CodeField, { variableTokenGrammar } from "@reddb-io/design-system/data/CodeField";
@@ -437,9 +568,23 @@ matrix counterpart. `Waterfall` is an accumulated-value chart; `TraceWaterfall`
 is the temporal APM view.
 
 Every figure has `label`, optional `description`, `detailHref`, a complete
-Explore data table and `size="sm" | "md" | "lg"`. Height follows Density;
+data table and `size="xs" | "sm" | "md" | "lg" | "xl"`. The table opens from the
+small **Explore data** icon in the figure's corner. Height follows Density;
 explicit `width`/`height` override it. Small containers keep plots inside a
 keyboard-scrollable region instead of shrinking labels to illegibility.
+
+What a size sets depends on what decides the height:
+
+| Figure | xs | sm | md | lg | xl |
+|---|---|---|---|---|---|
+| Sankey, MatrixHeatmap, Quadrant, Scatter, Radar, Treemap, Waterfall, ExplodedLayers: height in control rows | 4 | 6 | 10 | 14 | 20 |
+| TraceWaterfall, Gantt, SchemaDiagram, EntityRelationship, SequenceDiagram: scale of each row | 0.7 | 0.8 | 0.9 | 1 | 1.25 |
+| Diagram: scale of the whole drawing | 0.75 | 0.875 | 1 | 1.125 | 1.25 |
+
+The second group is as tall as its content, up to twenty control rows, and
+scrolls beyond. A short Scatter or Quadrant draws its marks without axes, a
+crowded Sankey column its names without values, and a low Radar fewer ring
+numbers; the tooltip and the data table keep every reading.
 Radar and Sankey assign Series Roles automatically when omitted; explicit roles
 keep application-owned color identities stable when ordering changes.
 Selection is `bind:selected` plus `onselectedchange(id)`. `interactive={false}`
@@ -551,7 +696,64 @@ optional application-owned `geography` (GeoJSON Polygon/MultiPolygon features).
 It composes PanZoomViewport, uses an equirectangular projection and splits shortest
 longitude crossings at the antimeridian. It does not measure real-world distances
 or areas. `selected` and `onselectedchange` keep routing and detail application-owned.
-An expandable textual list preserves exact locations and route descriptions.
+An expandable textual list preserves exact locations, values and route descriptions.
+
+### Country shading and proportional circles
+
+Copy the [country GeoJSON](../../apps/showcase/src/lib/fixtures/geography/ne_110m_countries.json)
+into the application or supply your own boundaries, including states and custom zones.
+Match each `regions[].id` to a GeoJSON `feature.id`. Numeric feature ids are read as strings.
+Every polygon of a matching feature gets the same shade. Omitted countries stay neutral.
+Use `points: []` for a map of regions alone.
+
+```ts
+import type { GeoMapGeography } from "@reddb-io/design-system/data/GeoMap";
+import countries from "./ne_110m_countries.json";
+
+const traffic = {
+  label: "Network traffic",
+  geography: countries as GeoMapGeography,
+  regionLabel: "Flows by country",
+  regionSeries: 1,
+  regions: [
+    { id: "USA", label: "United States", value: 46906 },
+    { id: "BRA", label: "Brazil", value: 24341 },
+  ],
+  bubbleSeries: 2,
+  maxBubbleRadius: 36,
+  points: [
+    { id: "gru", label: "São Paulo", latitude: -23.55, longitude: -46.63, value: 12000 },
+    { id: "nbo", label: "Nairobi", latitude: -1.29, longitude: 36.82, value: 3000, series: 3 },
+  ],
+} as const;
+```
+
+Pass `<GeoMap {...traffic} size="xl" />` in Svelte or React. Each layer uses
+its own maximum. Region intensity grows linearly from zero to the maximum.
+A site with four times the traffic has twice the radius. A zero gets a hollow
+marker and omitting `value` keeps the original pin. Values must be finite and
+non-negative. The radius cap is positive, in pixels, and defaults to 28.
+Bubbles shrink when zoomed out. Exact values remain available in the list.
+
+Choose `regionSeries` for the map and its legend, `bubbleSeries` for all
+bubbles and `points[].series` for individual overrides. The Application
+theme uses 1 blue, 2 orange, 3 teal, 4 violet, 5 gold and 6 magenta.
+The [interactive example](../../apps/showcase/src/lib/fixtures/geography/traffic.ts)
+uses sample data. [See the rendered map](../../apps/showcase/reviews/geo-map-values.png).
+
+In GPUI, supply the measured polygons with each `GeoMapRegion`. Use
+`.geography(...)` for unmeasured land. The input rings are longitude first.
+
+```rust
+GeoMap::new(a, "traffic", "Network traffic", [
+    GeoMapPoint::new("gru", "São Paulo", -23.55, -46.63).value(12000.),
+])
+.regions([GeoMapRegion::new("BRA", "Brazil", 24341., brazil_polygons)])
+.region_label("Flows by country")
+.region_series(SeriesRole::One)
+.bubble_series(SeriesRole::Two)
+.max_bubble_radius(36.)
+```
 
 No geographic dataset, tile server, map service or chart engine is imported by
 GeoMap. The application supplies its geometry and `attribution`; the Showcase's
@@ -574,12 +776,24 @@ Svelte or React. No rendering engine is required for the new SVG/HTML surfaces.
   follow new events only when requested. Navigating history suspends following.
   `onfollowingchange` lets the application reflect pause/resume intent.
 - `QueueView`: ordered actual slots, including empty positions; no scheduling,
-  inventory mutation or reordering is inferred.
+  inventory mutation or reordering is inferred. `size`, from `xs` to `xl`, steps the
+  cells, the gaps, the names and the states together. What takes a position, or leaves it
+  empty, while the queue is on screen comes in there.
 - `MetricStrip`: canonical KpiCards with optional line, area or column sparklines.
+- `KeyValueTable`: headers, parameters or variables as aligned one-line name and
+  value columns; `sm` is exactly one table row. Read-only rows truncate with the
+  whole value in a tooltip; `editable` adds fields, remove and add, `toggleable`
+  an enable mark. Edits are reported as the next rows through `onrowschange`
+  (`onRowsChange` in React); `rows` is bindable in Svelte.
 - `IsometricBlock`, `ObjectStack`, `IsometricScene`: portable solid projected
   geometry. Stack captions retain the exact count and disclose representative
   limits. Nonintersecting scene entities support layer filtering, selection and
   focus. These contracts do not implement physics or arbitrary 3D rendering.
+  `size` on a block or a stack, `xs` to `xl` and relative to Density, says how large
+  one unit is drawn: a plate of 4 by 3 units is 2, 3, 5, 7 or 10 `md` controls wide,
+  whatever the count, so two drawings of one size compare. They no longer grow to
+  their parent's width. A plate that joins a pile comes down onto it, and a block
+  goes to its new dimensions without passing them.
 - `SceneViewport`: static accessible children, keyboard pan/zoom, spatial grid,
   focused bounds and an optional caller-supplied `engine` factory. The factory
   receives a host, label, data and AbortSignal and returns update/pause/destroy.
@@ -638,8 +852,8 @@ never reports manual navigation. See `/examples/entity-follow` for both flavors.
 
 ## Dense mixed charts and candles
 
-`CompositeChart` combines named `line`, `area`, `column` and `candlestick`
-layers in one plot. Array order defines layering; an explicit ascending `order`
+`CompositeChart` combines named `line`, `area`, `column`, `candlestick` and
+`squares` layers in one plot. Array order defines layering; an explicit ascending `order`
 can place volume behind price. `orientation="horizontal"` turns columns into
 horizontal bars and projects lines on the same sample coordinates. Candles
 require vertical orientation. Categories cannot be mixed with continuous
@@ -662,6 +876,25 @@ inspection reports only exact observations, never interpolated values.
 />
 ```
 
+A `squares` layer counts whole units, one square each, such as the devices
+online behind any number of lines. It keeps its own scale, so it never
+stretches an axis, and every other layer is drawn over it. When one square per
+unit would be too small to count, each stands for 2, 5, 10 or more and the
+legend says so. `placement="lane"` moves the squares below the other layers
+with their own scale; alone they fill the plot. A vertical chart takes one.
+
+```svelte
+<CompositeChart
+  label="Internet activity"
+  data={[
+    { id: "devices", label: "Devices", kind: "squares", data: devicesOnline },
+    { id: "down", label: "Download", kind: "line", data: download },
+    { id: "up", label: "Upload", kind: "line", data: upload },
+  ]}
+  primaryAxis={{ label: "Mbps" }}
+/>
+```
+
 `Candlestick` is the OHLC specialization: `data` contains
 `{ x, open, high, low, close }`, and `overlays` accepts line, area and column
 layers. It reserves the series id `candles`. Indicators and trend endpoints
@@ -679,8 +912,14 @@ reference for its accessible description. Dashed/dotted line layers distinguish
 trends and targets in addition to categorical hue. Values on different scales
 share a sample coordinate; crossing lines do not imply equal units or values.
 
-The compact legend and readout use 12px text, preserving accessible control
-heights through Density. `legend="hidden"`, `interactive={false}` and
+The room belongs to the drawing. The values are in the tooltip, under the pointer
+or at the sample the keyboard chose, and the actions (**Maximize**, **Explore data**)
+are small icons. They appear while the pointer or the keyboard is on the chart, and
+stay on a touch screen. Each one keeps its accessible name. An automatic value axis
+opens to round steps, and its labels go through the axis' own `format`.
+
+The compact legend uses 12px text, preserving accessible control heights through
+Density. `legend="hidden"`, `interactive={false}` and
 `presentation="minimal"` remove optional chrome; `expandable={false}` removes
 the maximize action. The plot fills its container width. `size` and `height`
 control the inline drawing; maximization fills the available viewport instead.
@@ -691,13 +930,15 @@ invoking control through Base Dialog. Both views share visibility and inspection
 Both native adapters use the same portable normalization, geometry, clipping,
 formatting and token-backed recipes. Svelte lazily loads LayerChart and shape
 math; React lazily loads its native SVG plot and shape math, without a Svelte
-runtime. The named shell, exact readout and correctly sized placeholder render
+runtime. The named shell, exact reading and correctly sized placeholder render
 on the server. See `/kit/composite-chart`, `/kit/candlestick` and
 `/examples/mixed-charts` for working examples and the native API references.
 
 ### Comparison workspaces
 
-`Candlestick`, `CompositeChart`, `TimeSeries` and `MetricChart` accept `layout="dense" | "auto" | "roomy"` and `readout="auto" | "inline" | "overlay" | "hidden"` in both native flavors. The default `roomy` preserves the previous inline reading. `dense` overlays readings during hover or keyboard focus, freeing plot space; `auto` does this below a 32rem chart container. Explicit readout placement overrides layout. Hidden readings remain available through the explorer's exact accessible value.
+`Candlestick`, `CompositeChart`, `TimeSeries` and `MetricChart` accept `layout="dense" | "auto" | "roomy"` and `readout="auto" | "inline" | "overlay" | "hidden"` in both native flavors. `dense` takes a shorter plot, `roomy` (the default) the full one, and `auto` is dense below a 32rem chart container. By default the tooltip carries the values, so they take no room. `readout="inline"` adds a line of values under the plot, as every chart had before v2026.12.102, and `readout="overlay"` a box in its corner instead of the tooltip. Each choice keeps the explorer's exact accessible value.
+
+`BarChart`, `PieChart` and `DonutChart` offer their values as a table behind the corner's Explore data button, and an expanded `MetricChart` lists each series' statistics. `dataTable={false}` leaves the table out, for a dashboard where a list page or a list beside the chart already holds the rows. Maximize then takes the corner.
 
 Theme and Density stay independent: select Density on the application ancestor to tighten all spatial roles, then choose layout per chart. Axis and legend text remain readable. Explicit `size` or numeric `height` overrides the adaptive default plot height.
 
@@ -707,7 +948,7 @@ Use `height="fill"` on Candlestick, CompositeChart or TimeSeries inside a bounde
 
 All chart types consume ordinary `data` snapshots. `Candlestick`, `CompositeChart`, `TimeSeries` and `MetricChart` expose a shared continuous `timeRange` and a bindable `activeX` timestamp (`onactivexchange` in Svelte, `onActiveXChange` in React). Null clears the cursor and reads the latest observation. Pointer and keyboard inspection report epoch timestamps; selection stays anchored to time as old observations leave a rolling window. The nearest retained observation provides its exact reading. Escape clears inspection. The same cursor and visibility state reach the expanded view.
 
-`timeRange` sets exact numeric/Date sample-axis bounds. Sample inspection is limited to that range and drawing is clipped to it; value axes still describe all supplied observations. Composite categorical axes reject a continuous range. Keep the range and active timestamp in application state to link candles, columns, lines and areas across panels. Linked inspection keeps dense readouts visible until cleared.
+`timeRange` sets exact numeric/Date sample-axis bounds. Sample inspection is limited to that range and drawing is clipped to it; value axes still describe all supplied observations. Composite categorical axes reject a continuous range. Keep the range and active timestamp in application state to link candles, columns, lines and areas across panels. A linked chart shows its tooltip at the shared sample until the cursor is cleared.
 
 Import the portable `createChartStream` helper from `@reddb-io/design-system/data/stream` in either framework. It upserts complete observations by `x` (epoch milliseconds or Date), keeps them ordered, and bounds the receiver with `maxPoints` (600 by default) and optional `windowMs`. Later upserts at the same timestamp replace the observation, including an open candle; omitted fields are not merged. Incoming timestamps must be finite; invalid batches are rejected atomically. Financial aggregation, provider ordering/sequence validation, connection status, authentication, retries and transport remain application-owned.
 
@@ -724,13 +965,15 @@ The `/examples/realtime-charts` workspace demonstrates 4, 6 or 9 panels, open-ca
 category totals without mutating input. It inherits CompositeChart's horizontal
 orientation, dense layout, maximization and shared inspection. `columnMode="stacked"`
 uses independent positive and negative stacks; `dataLabels="value"`, `showTotals`,
-`barPadding` and `categoryLabelAngle` configure dense comparisons.
+`barPadding` and `categoryLabelAngle` configure dense comparisons. A chart without
+`series` has nothing to name, so it shows no legend; `legend="compact"` brings it back.
 
 `PieChart` and `DonutChart` take nonnegative `{ id, label, value }` contributions.
 Zero values remain in the exact data table and legend. A zero total has an empty
 state. Selection is controlled through `bind:selected` / `onSelectedChange`.
 Selecting the same slice again clears selection. Arrow keys move focus between
-slices; Enter or Space selects one. Maximize retains the same selection.
+slices; Enter or Space selects one. The slice under the pointer grows, with its value and
+its share in the tooltip. Maximize retains the same selection.
 
 Donut `thickness` is a fraction of outer radius, strictly between zero and one
 (default `0.25`). A Svelte `center` snippet or React `center(reading)` render
@@ -815,7 +1058,9 @@ quadrant with the exact `highlights` configuration displayed inline.
 
 With no contexts, pass `children` directly; no tab or request data is required. `contextToolbar` receives the active value, or `content` for a panel without tabs. Set `toolbarContexts` to limit where that toolbar appears. React uses render functions for `contextContent`, `contextToolbar` and `requestActions`.
 
-**BREAKING:** The panel's `requests`, `onrequestschange`/`onRequestsChange` and `requestActions` are deprecated for one release. Move them to `DeveloperRequestInspector` inside a caller-defined Requests context. The compatibility path still renders the existing inspector and Tools content during the deprecation window.
+Both take `size`, from `xs` to `xl`, relative to Density. Every control in the panel's header (its name, the contexts, `headerActions`, Maximize and Close) stands one step below the panel, so all are one height; a control you supply takes that step unless it names a size of its own. An inspector inside a panel takes the panel's size, and its rows are as tall as its controls. The size never changes the panel's height, which is the person's.
+
+Opened while it is watched, the panel rises out of its bar, header first. A request that is made comes into the list, its status comes in once when the answer arrives, and the details come in once when another request is chosen. Nothing moves on the first render, when a filter is cleared, or under `calm` and reduced motion.
 
 Request timing phases must be supplied measurements; missing DNS, TLS or other timings are never inferred. Drag the upper separator or use Up/Down, Home and End to resize; Maximize fills the viewport or containing host and Restore returns to the previous height.
 
@@ -837,12 +1082,26 @@ caller owns the data and every query; an explorer never fetches.
 | `StatsExplorer` | `metrics` | Numeric statistics as KPIs, gauges or a table, without changing their readings. |
 | `VectorExplorer` | `rows` | Vector metadata, coordinates and scores. `onsearch` runs a cancellable search the caller owns. |
 
+`size`, from `xs` to `xl` (`md` by default), steps an explorer as one piece, relative to
+Density: its bars, the rows of its list or table, the detail, the code and the cards or
+chart inside. `xs` fits a side panel and `xl` reads from across a room; `TableExplorer`
+stops at `lg`, as its table does. The controls in a bar stand one step below the explorer
+and all have one height, whatever they are. Leave their own sizes alone: the explorer sets
+them.
+
+An entry that joins the list while it is on screen comes in once, and so does the detail
+when it turns to another entry. One that a filter brings back was there all along and is
+simply shown. A gauge of `StatsExplorer` and a coordinate of `VectorExplorer` move to a new
+value without passing it.
+
 ## ActivityTimeline and ProjectionChart
 
 `ActivityTimeline` draws compact parent activities, each with several child
 intervals, on one shared time scale (`label`, `rows`, optional `domain`). It
 follows the collection state contract, so loading, empty and error states keep
-the timeline's frame.
+the timeline's frame. `size`, from `xs` to `xl`, steps the names, the measurements,
+the lanes with their bars and the gap between activities together. An activity that
+joins comes in as a new row does, and a bar moves to its new times without passing them.
 
 `ProjectionChart` shows a current metric (`value`) beside `recorded`
 observations and `projected` values, with `now` marking where one becomes the
@@ -985,7 +1244,16 @@ export const load: PageServerLoad = async ({ url, locals }) => {
 Compose `DashboardGrid` with 4, 6 or 12 tracks. Give `DashboardToolbar` the
 applied filters and update them in the owner. Use `VizFrame` for a named panel,
 its loading or error state, and optional table or expanded view. Keep the same
-`VizSyncGroup` store when switching views.
+`VizSyncGroup` store when switching views. With `expandable` the frame grows out
+of its place to cover the window, over any side menu, while the page keeps its
+layout; the plots inside take the room it gives them, whatever height they were
+given. A chart made of rows, such as `StateTimeline`, keeps its rows. `size`
+(`xs` to `xl`) sets the frame's inset, its rhythm and the title's role: `xs` and
+`sm` for a wall of small charts, `md` by default, `xl` for the one chart a view
+leads with. Give the chart inside its own `size`; `compact` is the `xs` chrome
+around a chart that fills a tile. `fullscreen` on `DashboardGrid` draws the whole
+board over the window the same way, for a TV: pass `onfullscreenchange` so Escape
+can leave it. Panels expanded inside it, and the application's toasts, stay on top.
 
 | Reading | Component | Input |
 | --- | --- | --- |
@@ -1011,7 +1279,7 @@ chart interaction state. Persist queries and dashboard filter values separately.
 
 Use SummaryTable inside a SettingsSection for a short list of saved rules. Supply caption, columns, rows and rowKey. Omit priority on identity and the defining value. Medium priority columns appear at the xl container role and wide ones at 4xl. Cell renderers receive the DataTable context and current tier so narrow rows can fold status into the name. The panel width drives this choice.
 
-Row activation opens the record. Use selectionMode="multi", stable selectedRows and bulkActions for explicit management. Keep actions local and independent of the row activation callback. SummaryTable shares DataTable keyboard handling and density. Use Tiny for 28px rows or Compact for 32px on fine pointers.
+Row activation opens the record. Use selectionMode="multi", stable selectedRows and bulkActions for explicit management, and act on the selectedKeys the bar gives you. Keep actions local and independent of the row activation callback. SummaryTable shares DataTable keyboard handling and density. Use Tiny for 28px rows or Compact for 32px on fine pointers.
 
 ## Compact monitors and listings
 
@@ -1031,7 +1299,7 @@ const monitor = {
 
 The compact header always uses one row. The title stays pinned, with up to 60% of the available width. Set `titleIcon` to add a glyph, `icons` to replace series names by dataset id, and `countIcon` for the count. Keep descriptive labels in the data. The keyboard explorer and hover titles include them. `legendOverflow: "scroll"` lets the readings scroll horizontally. Choose `"truncate"` for a fixed list ending in an ellipsis when whole readings no longer fit.
 
-Measurements and counts are arrays of `{ x, y }` with epoch milliseconds for x. Supply a fresh array on updates. Share a single numeric scale across compatible line series. Use `step`, `linear` or `smooth` and set `dashed` independently. The application computes aggregates such as mean latency. Keep incompatible units on separate axes or charts. Choose `inspector` for compact axes or `activity` for a larger plot. The `sparkline` view keeps the latest 31 unique timestamps by default. Use a stable component key per device to isolate pause and hover state.
+Measurements and counts are arrays of `{ x, y }` with epoch milliseconds for x. Supply a fresh array on updates. Share a single numeric scale across compatible line series. Use `step`, `linear` or `smooth` and set `dashed` independently. The application computes aggregates such as mean latency. Keep incompatible units on separate axes or charts. Choose `inspector` for compact axes or `activity` for a larger plot. Set `size` from `xs` to `xl` for another height, and the squares grow with it. A `sparkline` starts at `sm`, an `inspector` at `md` and an `activity` at `lg`. The `sparkline` view keeps the latest 31 unique timestamps by default. Use a stable component key per device to isolate pause and hover state.
 
 For small integer counts, each square represents one unit. Use `overlay`, `separate`, `only` or `off`. Narrow plots sample the matrix by available width. The cursor reads original observations. Pause, time and age default off. Pause retains a snapshot while the owner continues supplying data. Age uses wall time or the supplied replay clock `now`. Use arrows, Home, End and Escape to inspect or return to the latest point.
 

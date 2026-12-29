@@ -1,13 +1,7 @@
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
-
-const packageDir = dirname(dirname(fileURLToPath(import.meta.url)));
-const { RedClient } = await import(join(packageDir, "dist/red-client.js"));
+const { RedClient } = await import("../dist/red-client.js");
 const { runQueryTool, runListTool, runGetTool, isReadOnlyQuery, leadingVerb } =
-  await import(join(packageDir, "dist/data-tools.js"));
-const { resolveConnection } = await import(
-  join(packageDir, "dist/connection.js")
-);
+  await import("../dist/data-tools.js");
+const { resolveConnection } = await import("../dist/connection.js");
 
 let failures = 0;
 function assert(cond, msg) {

@@ -22,7 +22,8 @@ filtering, message read/archive state, configuration drafts and retries remain
 local to those examples, outside the distributed Kits.
 
 SidebarRail and SidebarNavigation destinations accept `badge`, `badgeLabel`,
-`badgeTone` and `status: { label, tone? }`. Counts and presence are independent
+`badgeTone` and `status: { label, tone? }`. A status is a small dot on the icon,
+for a state such as presence or read-only access. Counts and presence are independent
 of the selected destination, share its focus target, and remain in its
 accessible name. Numeric rail counts above 99 display `99+` while the full
 count stays accessible. SidebarPanel accepts the same markers in its heading;
@@ -35,13 +36,12 @@ applications, re-based on the DS Layers, and organized here
 
 ## What is in it
 
-Five **Primitives**, seeded from red-ui's `ui-kit` in the first two Harvest
+Four **Primitives**, seeded from red-ui's `ui-kit` in the first two Harvest
 batches (issues #7 and #8):
 
 | Component        | What it is                                                  |
 | ---------------- | ----------------------------------------------------------- |
-| `Pill`           | A round-ended token — a filter, a tag — optionally dismissible. |
-| `ListRow`        | One row of a list, rendering the element its behavior calls for. |
+| `Pill`           | A round-ended token — a filter, a tag — optionally dismissible, `xs` to `xl` as tall as the control of that size. |
 | `NavItem`        | One navigation entry, which says where you are and does not only tint. |
 | `NodeBadge`      | A reddb node and whether the cluster can reach it.           |
 | `SplitView`      | Two panes and a divider movable by pointer or by arrow key.  |
@@ -52,6 +52,8 @@ commerce surfaces, commerce catalogue contracts, comparison, and merchandising c
 
 | Component      | What it is                                                    |
 | -------------- | ------------------------------------------------------------- |
+| `ListRow`      | One row of a list, rendering the element its behavior calls for; a group header draws Base Icon's chevron. |
+| `StatusBar`    | A window's edge of readings and status controls, start and end; its readings are Base NumberTickers. |
 | `ContextMenu`  | Pointer and keyboard context commands over canonical menu rows. |
 | `CommandPalette` | Global caller-owned command search composing canonical Popover and Combobox focus. |
 | `Menubar`      | Top-level application commands with roving focus and menus.     |
@@ -213,7 +215,9 @@ focus, `aria-pressed`, and optional native submission remain the canonical
 contract. `CategoryFilter` composes Base `Fieldset` and `Checkbox`, so every
 active category is independently announced and keyboard reachable. Consumers
 own the option labels, selected values, and what changing those values does;
-neither surface selects Theme, Color Scheme, or Density.
+neither surface selects Theme, Color Scheme, or Density. `CategoryFilter` takes
+`size` from `xs` to `xl`: the header, the rows, the boxes and the counts step
+together, and without one it sits with the controls of its group.
 
 ```svelte
 <Filter legend="Availability" {filters} bind:value={availability} />
@@ -227,7 +231,9 @@ keyboard-resizable `SplitView`. Removal and addition feedback uses the Theme's
 danger and success roles, while visible `−` and `+` markers and announced
 change labels preserve the meaning without colour. All row insets and gaps
 remain live Density roles, and the component selects none of the appearance
-axes around its content.
+axes around its content. `size`, from `xs` to `xl`, steps the code, the pane
+headings and their insets together. A row that joins the comparison while it is
+on screen comes in once; those already there keep still.
 
 ```svelte
 <Diff
@@ -553,12 +559,26 @@ SidebarPanel owns the rhythm of a contextual toolbar, title with `actions`,
 Avatar leading content, supporting text, timestamps and counts. Use SectionHeading
 for labelled groups and native Buttons or DropdownMenu for panel actions.
 
+Standalone `SidebarPanel` menus in Svelte and React have a floating button
+on the inline-end edge. Use a flex row or an auto-width grid track so collapsing
+the menu releases its space. Drag the edge or focus the separator and use the
+arrow keys to resize. Reopening restores the last width and preserves the content.
+Set `resizable={false}` for a fixed panel. Inside a `SidebarLayout` panel slot,
+the layout already controls visibility and width, so the panel defaults to fixed.
+
 `backHref` and `ondismiss` are opt-in. Supplying `toolbar` replaces the complete
 contextual row, so custom actions never duplicate built-in Back or Close controls.
+In a SidebarPanel, SidebarNavigation takes the panel's ground; on its own it draws
+the sunken one. It never casts a shadow.
 SidebarNavigation also accepts a toolbar for a simpler destination-only panel.
+SidebarPanel, SidebarNavigation and NavItem take `size` from `xs` to `xl`, relative
+to Density. The controls in the panel's bars stand one step below it, `sm` in an
+`md` panel, so they need no `size`; give the list inside the panel's own.
 The `/kit/sidebar-panel` specimen exercises both forms and a rich grouped list.
 
-For a filter menu, give `SidebarPanel` a bounded height and set `titleHidden`.
+For an area menu with filters, use `SidebarLayout` with `menu.filters`. For a
+standalone filter panel, use `FilterPanel`. Only when building a custom panel,
+give `SidebarPanel` a bounded height and set `titleHidden` to lead with search.
 Use `controls` for search, one `CategoryFilter collapsible` per facet in the
 scrolling body and `footer` for persistent actions. Use `defaultCollapsed`
 for secondary facets. The native fieldset retains its selections while closed.
@@ -588,7 +608,34 @@ including label presentation and Density changes, without a second size prop.
 
 ### Coordinated primary navigation
 
-`SidebarLayout` can own the application navigation frame from one primary item list:
+Use `SidebarLayout` with `navigation` and `menu` for an area with links, search and filters. The layout draws the rail, the floating collapse and resize control on desktop, and one bottom toolbar. The current route automatically opens its `menu`. For other routes with menus, set `menu: true` on their navigation items. The layout's `currentId` selects the area. The menu's `currentId` selects a link within it.
+
+The same object works in Svelte and React. Pass the application's search and filter state, and compute each option count from the search and the other groups. Use `onvaluechange` in both nested objects in either framework.
+
+```tsx
+<SidebarLayout
+  navigation={[{ id: "requests", label: "Requests", href: "/requests" }]}
+  currentId="requests"
+  menu={{
+    title: "Requests",
+    subtitle: "Production",
+    links: [
+      { id: "all", label: "All requests", href: "/requests" },
+      { id: "failed", label: "Failed requests", href: "/requests/failed" },
+    ],
+    currentId: view,
+    search: { label: "Find a path", value: query, onvaluechange: setQuery },
+    filters: { groups, value: filters, onvaluechange: setFilters },
+    footerActions: [{ id: "reset", label: "Reset", icon: "refresh", onselect: reset }],
+    footerStatus: resultCount + " matches",
+  }}
+>
+  {content}
+</SidebarLayout>
+```
+
+Use `menu.actions` beside the title and `menu.footerActions` and `menu.footerStatus` below the scrolling links and filters. Product destinations such as the account belong in `footerNavigation` on the rail. Choose one way to supply the menu. For custom content such as rich conversation rows, replace `menu` with the `sidebar` slot and set `menuHeading={false}` if the slot already draws its title.
+
 
 ```svelte
 <SidebarLayout navigation={sections} currentId={currentSection} dockable>
@@ -608,7 +655,24 @@ Set `menu: true` on an `href` item whose page has its own menu. The link still n
 
 Keep the menu short: the links of the area first, then the filters of the table on the page. `/examples/cloud-databases` composes both. Append `?navbar=true` to compare it under a Navbar.
 
-Put commands that belong in every menu, such as Settings, Preferences or Help, in `menuFooterItems`. They are `ToolbarItem`s, drawn as a plain toolbar pinned to the foot of the menu, below its scrolling content. Excess commands collapse into an overflow. Put a short state beside them, such as a sync badge or an update button, in the `menuFooterStatus` snippet (a `ReactNode` in React). A footer link closes the phone menu, like any destination in it. Don't put Settings in `footerNavigation` as well, or anything else that only matters inside a menu. On a page reached from the toolbar, set `currentId` to that tool's `id`: nothing in the rail or the dock is marked current there. Tool ids share one namespace with the navigation ids.
+When using a custom `sidebar`, put permanent menu commands such as Preferences or Help in `menuFooterItems`. They are `ToolbarItem`s, drawn as a plain toolbar pinned to the foot of the menu, below its scrolling content. Put a short state beside them, such as a sync badge or an update button, in the `menuFooterStatus` snippet (a `ReactNode` in React).
+
+The foot of the menu is the rail's own foot: the same line over it and the same tile height, at every Density, so the last item of the rail and the commands beside it end as one bar. With `showRailLabels` each command is a tile like the rail's, as wide as the rail's own, its name under its icon. The controls never stretch across the menu. `menuFooterAlign` says where they stand: `between` (the default) puts the commands at the start and `menuFooterStatus` at the end, and `start` or `end` keeps them all at that edge. Keep to four. At Tiny, on a phone and beside a rail too short for its names, the name moves next to the icon. Without rail labels no control at the foot shows its name: each is the rail's own square, its icon alone, and what does not fit moves into More. The commands name themselves in a tooltip; give a Button of your own a `title`. Give a control of your own in `menuFooterStatus` the same tile with `railTile()`: `item` goes on the Button or on a Popover's `triggerClass`, `icon` on its Icon and `label` on its name.
+
+```svelte
+<script lang="ts">
+  const tile = railTile();
+</script>
+
+{#snippet menuFooterStatus()}
+  <Popover triggerLabel="Preferences" contentLabel="Preferences" variant="ghost" side="top" triggerClass={tile.item()}>
+    {#snippet trigger()}<Icon icon={Sliders} class={tile.icon()} /><span class={tile.label()}>Preferences</span>{/snippet}
+    <!-- Theme and density -->
+  </Popover>
+{/snippet}
+```
+
+A footer link closes the phone menu, like any destination in it. Don't put Settings in `footerNavigation` as well, or anything else that only matters inside a menu. On a page reached from the toolbar, set `currentId` to that tool's `id`: nothing in the rail or the dock is marked current there. Tool ids share one namespace with the navigation ids.
 
 On a phone the menu opens as a sheet between the header and the dock, not over them. The dock stays visible and usable, so choosing another area switches the menu in place. The sheet shares the desktop panel's sunken surface. A scrim covers the page above the dock, and choosing the scrim, pressing Escape or using the close button closes the menu and returns focus to the control that opened it. While the menu is open, the page behind it is inert and does not scroll. The main region carries `min-h-0`, so a page that scrolls its own table keeps working inside the frame.
 
@@ -635,7 +699,21 @@ Use the existing `rail` snippet for organization/workspace switchers. Those keep
 `TaskCard` accepts a shared `TaskListItem` and optional caller actions. TaskList
 composes the same content. `TelemetryRow` separates the resource measurement from
 operational status and an independent condition. `PropertyPanel` displays named
-read-only properties with optional header actions.
+read-only properties with optional header actions. Both take `size` from `xs` to `xl`,
+relative to Density, as `ActionPanel` does: the title, the text, the bar and the insets
+step together, and the controls in a panel's actions stand one step below it. A
+TelemetryRow's new condition or description comes in as an arriving row does.
+
+`TaskCard`, `TaskList`, `ActivityFeed`, `ToolActivity`, `PhaseSummary` and `NodeBadge`
+take `size` from `xs` to `xl`, relative to Density: the text, the space between lines,
+the status marks and a TaskCard's progress and inset step together. A TaskCard's own
+controls stand one step below it, as a Card's do, so a Button in `actions` needs no
+`size`. What a list says while it loads, refreshes or fails takes the list's size too.
+
+They answer what changes while they are watched, at every motion level above calm: tasks,
+entries and steps that join a list come in one stagger step apart, a reason a task gives,
+a step's next status word and a phase's new reading come in once, and a node's mark pops
+when its status changes. Nothing moves on first render.
 
 `PhaseSummary` takes explicit named gates (`pending`, `running`, `passed`,
 `failed`); neither 100% progress nor delivery count approves a result.
@@ -655,6 +733,13 @@ requirement and help/error association. Help is rendered outside the label.
 `actions` receives no naming overrides: an Install app action keeps that name
 instead of inheriting the setting title. A self-labelled Switch also fits here.
 Both flavors share the same association logic and Density-responsive recipe.
+
+`SettingsRow`, `SettingsSection` and `SettingsOverview` take `size` from `xs` to `xl`,
+relative to Density. A page gives its size to its sections, a section to its rows and a
+row to its field and its actions, so name it once, on the outermost part. Without one,
+they sit with the controls of their group. A help or an error that shows up later comes
+out from under the name, a section that opens unfolds, and the word on the command that
+opens or closes every section comes in as a new row does.
 
 ```svelte
 <SettingsRow label="Signing secret" description="Use at least 16 characters.">
@@ -738,12 +823,36 @@ failures are outside this contract and must be handled by the application.
 Supply contextual `groups`, platform-specific `keys`, optional `triggerLabel`
 and `open` / `onopenchange`. It registers no shortcuts or global listeners.
 Escape, focus containment and return use the canonical modal lifecycle.
+`size` (`xs` to `xl`, `md` by default) steps the dialog's width, the groups, the
+rows and the key caps together. A command that joins while the reference is open
+comes in as an arriving row; opening it plays nothing of its own.
 
 `/examples/operations-workbench` combines all four with Base SecretValue, an
 editable draft and Data EventLog. The recorded sample preserves canceled drafts,
 shows explicit partial apply results, supports recovery and masks sample values
 after five seconds. Its console can collapse, filter, clear and copy safe events.
 Both native flavors share the example's transition functions and visual recipe.
+
+## Sidebar space before mount
+
+A page that writes its navigation as static HTML and mounts the sidebar later
+needs the same widths, or its content jumps. `sidebarRailFrame` and
+`sidebarPanelFrame` return the attributes of the components' own outer boxes, so
+the DS stylesheet sizes both alike at every Density. They take the props that
+change the width and run anywhere, with no framework:
+
+```ts
+import { sidebarPanelFrame, sidebarRailFrame } from "@reddb-io/design-system/app/recipes";
+
+const attributes = (frame: Record<string, string>) =>
+  Object.entries(frame).map(([name, value]) => `${name}="${value}"`).join(" ");
+
+`<nav ${attributes(sidebarRailFrame({ showLabels: true }))}>…</nav>
+ <div ${attributes(sidebarPanelFrame({ theme: "application" }))}>…</div>`;
+```
+
+Rendering the components on the server needs neither: their HTML already has the
+final width.
 
 ## SidebarRail local sizing
 
@@ -791,7 +900,7 @@ and forward through `SidebarLayout.railSizing`.
 The same default gap spaces the navigation list and direct children in the
 `top` and `bottom` regions: Density `gap-md` for icon-only rails and
 `layout-gap-sm` when labels are visible. `itemGap` overrides all three stacks,
-including zero. A bottom slot can place a collapse Tooltip beside an account
+including zero. A bottom slot can place a theme switch beside an account
 DropdownMenu without duplicating that spacing. Nested caller-owned containers
 retain their own layout, and slot control/icon/avatar sizes remain caller-owned.
 
@@ -825,6 +934,9 @@ markdown.
   - Settings `selectors` sit beside it, for model, agent, effort or permission.
   - One send action becomes Stop while `status` is streaming.
   - The caller handles `onsendrequest` and `onstoprequest`.
+- `ChatMessage` is one turn: who said it and when, the caller's words, and the
+  `actions` on it. `speaker` puts an assistant's turn on a quiet surface. While
+  `status` is `streaming` the turn is busy, and its end is announced once.
 - `ToolActivity` shows what an agent did on a turn. A caller-localised `summary`
   discloses each of the `steps`, with its status and caller-owned `detail`.
 - `ApprovalPrompt` asks for a decision before an agent acts. It is a non-modal
@@ -834,12 +946,70 @@ markdown.
   canonical Meter, toned at caller `thresholds`, with a readable amount and
   optional `segments`.
 
+`ChatMessage`, `PromptComposer` and `ApprovalPrompt` take `size` from `xs` to `xl`,
+relative to Density. A turn's portrait, text and spacing step together. The
+composer's field, settings and action take the same step, level with each other. The
+Buttons in a turn's `actions` and a prompt's answers stand one step below, so they
+need no `size`.
+
+They answer what changes while they are watched, at every motion level above calm. The
+note and the actions the end of a turn brings, the word when Send becomes Stop and the
+next question of an `ApprovalPrompt` come in as an arriving row does, and the surface
+around them keeps still. Nothing moves on first render.
+
 ## OutcomeScreen
 
 `OutcomeScreen` presents a successful or failed operation (`outcome`, `title`).
 It adds an illustration, guidance (`description`, `note`) and caller-owned
 `actions`. By default it fills the viewport for a standalone result. Set
 `fullPage={false}` to place it inside a layout.
+
+## CloudResourcePicker
+
+Choose `mode="database"` or `mode="apiKey"` once in the host. The controlled
+picker accepts display metadata, the authentication realm and an `actions`
+object. A signed-out picker invokes the host's `signIn` action. A database
+creation action opens Cloud. A key creation action requires a separate review
+and confirmation. Disable rows for which the app lacks a usable credential.
+
+The [RedDB directory](../../packages/reddb-adapter/README.md#cloud-resource-directory)
+provides these props as `snapshot.picker`. Consume the separate `snapshot.target`
+only after selection. The existing `CloudDatabasePicker` remains available for
+hosts that already handle their own sign-in and database inventory.
+
+In GPUI, build `CloudResourcePicker` with `CloudAuthRealm` and `CloudResourceMode`.
+Subscribe to `organization()` and `resource()`. Replace options on every account
+or organization change. Drive the view with `CloudResourceState` and handle
+`CloudResourceAction` in the native host. Only `AcceptChargesAndCreateKey`
+requests issuance. `ReviewKey` opens a confirmation. See the
+[headless example](../../native/gpui/examples/cloud_connection.rs).
+
+## CloudDatabasePicker
+
+Use `CloudDatabasePicker` to choose an organization and search its databases by
+name or region. Supply stable IDs, a region and optional display details. Set
+`disabled` on individual rows to keep unavailable choices visible. Clear the
+database ID whenever the organization or signed-in account changes.
+
+Set `authRealm="clients"` in customer applications or `authRealm="reddb.io"`
+in staff applications. A realm identifies the sign-in context and grants no
+access by itself. When changing realms, dispose the old directory and create a
+fresh one before rendering the new inventory. In GPUI, construct a new picker
+with `CloudAuthRealm::Clients` or `CloudAuthRealm::Staff` for that session.
+
+The component is controlled. In Svelte, handle `onorganizationchange`,
+`ondatabasechange` and optional `onretry`. In React, use `onOrganizationChange`,
+`onDatabaseChange` and `onRetry`. Pass `loading` while fetching and a safe
+`error` message on failure. An empty database ID clears the selection.
+
+The [optional directory adapter](../../packages/reddb-adapter/README.md#cloud-database-directory)
+maps the Cloud inventory to these props. The picker receives only display data.
+A ready endpoint says nothing about whether the app may read or write.
+
+GPUI hosts keep an `app::CloudDatabasePicker` in the view, retain both
+`on_change` subscriptions, and call `set_organizations` and `set_databases`
+with `SelectOption` values for the current account. Clear options during
+transitions and ignore late responses. See the [example](../../native/gpui/examples/cloud_connection.rs).
 
 ## ConfigPicker
 
@@ -850,9 +1020,19 @@ through `onSelect`. Svelte supports `bind:value`, `bind:subValue` and `onselect`
 Escape closes the active picker and returns focus to its trigger. An outside
 click leaves focus with the clicked control.
 
+`size` steps the trigger, the rows, the search and the usage together, from `xs`
+to `xl` and relative to Density. The trigger is one step quieter than the size,
+as a header's Button is. Up and Down go along the choices and on to the row that
+`footerPanel` adds, Right goes into the `subOptions` and Left comes back. When the
+choice changes, what the trigger reads comes in as a new row does; the first one
+is simply there.
+
+GPUI has the same picker, with `on_open_change` and `on_select`. It keeps its own
+panel open or closed unless the caller passes `open`.
+
 ## Settings and inspection
 
-Use SettingsOverview for the scroll area and bulk disclosure toolbar. Store closed IDs in the owner. Pass the visible IDs as sections and the full list of closed IDs as collapsed. For each SettingsSection pass open and update the closed IDs with toggleSections(closed, [id]). Use matchesSetting(query, values) for search. Keep a separate set of closed keys during searches. The section keeps its children mounted when hidden so drafts and checked rows survive disclosure. Place local commands in actions.
+Use SettingsOverview for the scroll area and bulk disclosure toolbar, and its `size` for the whole page. Store closed IDs in the owner. Pass the visible IDs as sections and the full list of closed IDs as collapsed. For each SettingsSection pass open and update the closed IDs with toggleSections(closed, [id]). Use matchesSetting(query, values) for search. Keep a separate set of closed keys during searches. The section keeps its children mounted when hidden so drafts and checked rows survive disclosure. Place local commands in actions.
 
 Svelte supports bind:collapsed, bind:open and bind:value. React uses onCollapsedChange, onOpenChange and onValueChange with the corresponding values. The settings-overview example combines these controls with Data Kit SummaryTable and a locked editor.
 
@@ -888,5 +1068,7 @@ The owner filters the rows and formats `summary`. Add a period control in the se
 Use `FilterPanel` with the `navigation` slot and a search field. The bar at its foot starts with the commands that hide, show and clear the filters. Add any other with `footerItems`, put quiet commands beside the title with `headerItems` and on the search line with `searchItems`. Each takes `ToolbarItem`s: an `icon` with its `label` as tooltip, `pressed` for a toggle, `href` for a link and `separatorBefore` for a group. What does not fit moves into More. Any `SidebarPanel` accepts `headerItems` and `footerItems`. Pass `trigger` only to keep the toggle beside the title. In Svelte use snippets and `bind:open`. In React use nodes with `open` and `onOpenChange`. With `placement="below"` the filters start open right under the links. With `placement="replace"`, the choice for long menus, the panel starts on the links. Set `defaultOpen` to change either. The footer stays available. Closing keeps the selection and its count. Set `activeCount` to include search or a range. Without navigation the groups remain visible.
 
 Give consecutive `SidebarNavigation` destinations a common `group`. Use `grouped` on a standalone `CategoryFilter` for uppercase headings and a leading rule. Checked groups initially expand even with `defaultCollapsed`. An empty group leaves results unrestricted. A choice combines with its peers using OR and with other groups using AND. Pass the selected values to your query and give the filtered, sorted rows stable keys for inspection.
+
+`FilterPanel` takes `size` from `xs` to `xl` and gives it to its groups. Up to `md` everything in it reads in the caption role; `lg` reads in the label role and `xl` in the body role. A tag that joins the others comes in as an arriving row does, and groups that open again unfold.
 
 See the Svelte Device Explorer, the React example in Network Activity and the GPUI `network_activity` example.

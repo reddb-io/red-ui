@@ -7,5 +7,5 @@ import { type VariantProps } from "./tv";
  * the light scheme it is the same red as danger, so a red link would read as an
  * error (DESIGN.md, "Interactive states").
  */
-export declare const link: import("tailwind-variants").TVReturnType<{} | {} | {}, undefined, string, {} | {}, undefined, import("tailwind-variants").TVReturnTypeLike<unknown, undefined>>;
+export declare const link: import("tailwind-variants").TVReturnType<{} | {} | {} | {} | {} | {} | {}, undefined, string, {} | {} | {} | {} | ({} & {}) | ({} & {}), undefined, import("tailwind-variants").TVReturnType<{} | {} | {}, undefined, "text-foreground", {} | {}, undefined, import("tailwind-variants").TVReturnTypeLike<unknown, undefined>>>;
 export type LinkVariants = VariantProps<typeof link>;

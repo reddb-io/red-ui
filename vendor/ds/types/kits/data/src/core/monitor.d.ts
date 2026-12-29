@@ -1,7 +1,7 @@
 import type { IconGlyph } from "@reddb-io/design-system/base";
 import { type TimeSeriesDataset, type TimeSeriesPoint } from "../time-series";
 import type { ChartPalette, ColorToken } from "./chart-color";
-import type { ChartSeries } from "../chart";
+import { type ChartSeries, type ChartSize } from "../chart";
 export interface MonitorOptions {
     /** Choose a compact card, a numeric inspector or a full activity plot. */
     view: "sparkline" | "inspector" | "activity";
@@ -34,11 +34,15 @@ export interface MonitorOptions {
     /** Optional translated pair for the pause and resume controls. */
     pauseLabels?: readonly [string, string];
 }
+/** The plot's height in md controls: the chart's `size`, or its view's own. */
+export declare function monitorRows(view: MonitorOptions["view"], size?: ChartSize): number;
 /** Numeric scale for compact, nonnegative metrics. */
 export declare function monitorScale(peak: number): {
     step: number;
     max: number;
 };
+/** Round values with room for their labels: the scale's own steps when they fit, or wider ones. */
+export declare function monitorTicks(domain: readonly [number, number], step: number, height: number): number[];
 /** Unit cells hold their sample until the next one. Bound geometry by available pixels. */
 export declare function squareColumns(samples: readonly {
     devices: number;
@@ -75,8 +79,8 @@ export declare function monitorGeometry(frame: MonitorFrame, options: MonitorOpt
     separate: boolean;
     y: [number, number];
     ticks: {
-        fraction: number;
         value: number;
+        fraction: number;
     }[];
     columns: {
         sample: number;

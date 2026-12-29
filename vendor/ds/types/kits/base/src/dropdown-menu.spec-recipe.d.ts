@@ -13,6 +13,9 @@ export declare const dropdownMenuSpec: import("tailwind-variants").TVReturnType<
         lg: {
             item: string;
         };
+        xl: {
+            item: string;
+        };
     };
 }, {
     content: string;
@@ -29,6 +32,9 @@ export declare const dropdownMenuSpec: import("tailwind-variants").TVReturnType<
             item: string;
         };
         lg: {
+            item: string;
+        };
+        xl: {
             item: string;
         };
     };
@@ -49,10 +55,13 @@ export declare const dropdownMenuSpec: import("tailwind-variants").TVReturnType<
         lg: {
             item: string;
         };
+        xl: {
+            item: string;
+        };
     };
 }, {
     content: string;
     item: string;
 }>>;
 export type DropdownMenuSpecVariants = VariantProps<typeof dropdownMenuSpec>;
-export declare const DROPDOWN_MENU_SPEC_SIZE_OPTIONS: readonly ["xs", "sm", "md", "lg"];
+export declare const DROPDOWN_MENU_SPEC_SIZE_OPTIONS: readonly ["xs", "sm", "md", "lg", "xl"];

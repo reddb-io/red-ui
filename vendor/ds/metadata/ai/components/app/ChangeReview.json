@@ -32,13 +32,20 @@
           "name": "--reddb-color-control-edge",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/button.variants.ts",
             "kits/base/src/status-indicator.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-control-edge-subtle",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-color-elevation-sunken-surface",
           "sources": [
-            "kits/app/src/change-review.variants.ts"
+            "kits/app/src/composites/change-review.spec-recipe.ts"
           ]
         },
         {
@@ -64,6 +71,7 @@
           "name": "--reddb-color-feedback-danger-foreground",
           "sources": [
             "kits/app/src/change-review.variants.ts",
+            "kits/app/src/composites/change-review.spec-recipe.ts",
             "kits/base/src/button.variants.ts",
             "kits/base/src/status-indicator.variants.ts"
           ]
@@ -204,18 +212,17 @@
         {
           "name": "--reddb-color-foreground",
           "sources": [
-            "kits/app/src/change-review.variants.ts",
+            "kits/app/src/composites/change-review.spec-recipe.ts",
             "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/button.variants.ts",
             "kits/base/src/quiet-control.variants.ts",
-            "kits/base/src/status-indicator.variants.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/status-indicator.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-color-ink-muted",
           "sources": [
-            "kits/app/src/change-review.variants.ts",
+            "kits/app/src/composites/change-review.spec-recipe.ts",
             "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/quiet-control.variants.ts",
             "kits/base/src/status-indicator.variants.ts"
@@ -224,7 +231,7 @@
         {
           "name": "--reddb-color-muted",
           "sources": [
-            "kits/app/src/change-review.variants.ts"
+            "kits/app/src/composites/change-review.spec-recipe.ts"
           ]
         },
         {
@@ -271,6 +278,18 @@
           ]
         },
         {
+          "name": "--reddb-color-state-subtle",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-easing-emphasized",
+          "sources": [
+            "kits/base/src/core/flourish.ts"
+          ]
+        },
+        {
           "name": "--reddb-easing-spring",
           "sources": [
             "kits/base/src/button.variants.ts",
@@ -280,7 +299,7 @@
         {
           "name": "--reddb-font-weight-medium",
           "sources": [
-            "kits/app/src/change-review.variants.ts",
+            "kits/app/src/composites/change-review.spec-recipe.ts",
             "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/button.variants.ts",
             "kits/base/src/quiet-control.variants.ts"
@@ -289,14 +308,15 @@
         {
           "name": "--reddb-font-weight-regular",
           "sources": [
-            "kits/base/src/status-indicator.variants.ts"
+            "kits/app/src/composites/change-review.spec-recipe.ts",
+            "kits/base/src/status-indicator.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-glyph-gap",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/status-indicator.variants.ts"
+            "kits/base/src/status-indicator.spec-recipe.ts"
           ]
         },
         {
@@ -320,6 +340,18 @@
           ]
         },
         {
+          "name": "--reddb-motion-pop",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-motion-pop-duration",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
           "name": "--reddb-motion-press-duration",
           "sources": [
             "kits/base/src/button.variants.ts",
@@ -334,9 +366,15 @@
           ]
         },
         {
+          "name": "--reddb-motion-tempo",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
           "name": "--reddb-radius-full",
           "sources": [
-            "kits/base/src/status-indicator.variants.ts"
+            "kits/base/src/status-indicator.spec-recipe.ts"
           ]
         },
         {
@@ -348,7 +386,25 @@
         {
           "name": "--reddb-radius-sm",
           "sources": [
-            "kits/app/src/change-review.variants.ts"
+            "kits/app/src/composites/change-review.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-2xl",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-2xs",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-3xs",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
@@ -370,41 +426,74 @@
           ]
         },
         {
+          "name": "--reddb-spatial-control-height-xl",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-xs",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-gap-lg",
+          "sources": [
+            "kits/app/src/composites/change-review.spec-recipe.ts"
+          ]
+        },
+        {
           "name": "--reddb-spatial-gap-md",
           "sources": [
-            "kits/app/src/change-review.variants.ts"
+            "kits/app/src/composites/change-review.spec-recipe.ts",
+            "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-gap-sm",
           "sources": [
-            "kits/app/src/change-review.variants.ts"
+            "kits/app/src/composites/change-review.spec-recipe.ts",
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-icon-size-md",
+          "sources": [
+            "kits/base/src/status-indicator.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-inset-lg",
           "sources": [
+            "kits/app/src/composites/change-review.spec-recipe.ts",
             "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-inset-md",
           "sources": [
-            "kits/app/src/change-review.variants.ts",
+            "kits/app/src/composites/change-review.spec-recipe.ts",
             "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-inset-sm",
           "sources": [
-            "kits/app/src/change-review.variants.ts",
+            "kits/app/src/composites/change-review.spec-recipe.ts",
             "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-layout-gap-md",
+          "sources": [
+            "kits/app/src/composites/change-review.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-layout-gap-sm",
           "sources": [
-            "kits/app/src/change-review.variants.ts"
+            "kits/app/src/composites/change-review.spec-recipe.ts"
           ]
         },
         {
@@ -416,211 +505,203 @@
         {
           "name": "--reddb-type-body-font-size",
           "sources": [
-            "kits/app/src/change-review.variants.ts"
+            "kits/app/src/composites/change-review.spec-recipe.ts",
+            "kits/base/src/status-indicator.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-body-font-weight",
           "sources": [
-            "kits/app/src/change-review.variants.ts"
+            "kits/app/src/composites/change-review.spec-recipe.ts",
+            "kits/base/src/status-indicator.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-body-letter-spacing",
           "sources": [
-            "kits/app/src/change-review.variants.ts"
+            "kits/app/src/composites/change-review.spec-recipe.ts",
+            "kits/base/src/status-indicator.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-body-line-height",
           "sources": [
-            "kits/app/src/change-review.variants.ts"
+            "kits/app/src/composites/change-review.spec-recipe.ts",
+            "kits/base/src/status-indicator.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-font-size",
           "sources": [
-            "kits/app/src/change-review.variants.ts",
+            "kits/app/src/composites/change-review.spec-recipe.ts",
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/status-indicator.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-font-weight",
           "sources": [
-            "kits/app/src/change-review.variants.ts",
+            "kits/app/src/composites/change-review.spec-recipe.ts",
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/status-indicator.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-glyph-gap",
           "sources": [
-            "kits/base/src/button.spec-recipe.ts"
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/status-indicator.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-glyph-size",
           "sources": [
-            "kits/base/src/button.spec-recipe.ts"
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/core/icon.ts",
+            "kits/base/src/status-indicator.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-letter-spacing",
           "sources": [
-            "kits/app/src/change-review.variants.ts",
+            "kits/app/src/composites/change-review.spec-recipe.ts",
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/status-indicator.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-line-height",
           "sources": [
-            "kits/app/src/change-review.variants.ts",
+            "kits/app/src/composites/change-review.spec-recipe.ts",
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/status-indicator.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-code-font-size",
           "sources": [
-            "kits/app/src/change-review.variants.ts"
+            "kits/app/src/composites/change-review.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-code-font-weight",
           "sources": [
-            "kits/app/src/change-review.variants.ts"
+            "kits/app/src/composites/change-review.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-code-letter-spacing",
           "sources": [
-            "kits/app/src/change-review.variants.ts"
+            "kits/app/src/composites/change-review.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-code-line-height",
           "sources": [
-            "kits/app/src/change-review.variants.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-font-size",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-font-weight",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-letter-spacing",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-line-height",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-font-size",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-font-weight",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-letter-spacing",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-line-height",
-          "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/app/src/composites/change-review.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-heading-font-size",
           "sources": [
-            "kits/app/src/change-review.variants.ts"
+            "kits/app/src/composites/change-review.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-heading-font-weight",
           "sources": [
-            "kits/app/src/change-review.variants.ts"
+            "kits/app/src/composites/change-review.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-heading-letter-spacing",
           "sources": [
-            "kits/app/src/change-review.variants.ts"
+            "kits/app/src/composites/change-review.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-heading-line-height",
           "sources": [
-            "kits/app/src/change-review.variants.ts"
+            "kits/app/src/composites/change-review.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-font-size",
           "sources": [
+            "kits/app/src/composites/change-review.spec-recipe.ts",
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/status-indicator.variants.ts"
+            "kits/base/src/status-indicator.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-font-weight",
           "sources": [
+            "kits/app/src/composites/change-review.spec-recipe.ts",
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/status-indicator.variants.ts"
+            "kits/base/src/status-indicator.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-glyph-gap",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/status-indicator.variants.ts"
+            "kits/base/src/status-indicator.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-glyph-size",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/status-indicator.variants.ts"
+            "kits/base/src/status-indicator.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-letter-spacing",
           "sources": [
+            "kits/app/src/composites/change-review.spec-recipe.ts",
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/status-indicator.variants.ts"
+            "kits/base/src/status-indicator.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-line-height",
           "sources": [
+            "kits/app/src/composites/change-review.spec-recipe.ts",
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/status-indicator.variants.ts"
+            "kits/base/src/status-indicator.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-title-font-size",
+          "sources": [
+            "kits/app/src/composites/change-review.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-title-font-weight",
+          "sources": [
+            "kits/app/src/composites/change-review.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-title-letter-spacing",
+          "sources": [
+            "kits/app/src/composites/change-review.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-title-line-height",
+          "sources": [
+            "kits/app/src/composites/change-review.spec-recipe.ts"
           ]
         }
       ],
       "types": [
+        {
+          "declaration": "export type FieldSize = (typeof FIELD_SIZES)[number];",
+          "name": "FieldSize",
+          "source": "kits/base/src/core/control-size.ts"
+        },
         {
           "declaration": "export interface ReviewChange {\n  /** Unique stable identity; never a row position. */\n  id: string;\n  /** Human-readable changed entity or property. */\n  label: string;\n  /** Caller-formatted previous value; never executed. */\n  before: string;\n  /** Caller-formatted proposed value; never executed. */\n  after: string;\n  /** Observed result; omitted means pending. */\n  state?: ReviewState;\n  /** Caller-safe failure explanation. */\n  error?: string;\n  /** Optional context for the change. */\n  description?: string;\n}",
           "name": "ReviewChange",
@@ -780,6 +861,20 @@
                 "4",
                 "5",
                 "6"
+              ]
+            },
+            {
+              "default": "\"md\"",
+              "description": "The size of the text, the space and the controls, relative to Density. Defaults to `md`.",
+              "name": "size",
+              "required": false,
+              "type": "FieldSize",
+              "vocabulary": [
+                "xs",
+                "sm",
+                "md",
+                "lg",
+                "xl"
               ]
             },
             {
@@ -957,6 +1052,21 @@
           "4",
           "5",
           "6"
+        ]
+      },
+      {
+        "bindable": false,
+        "default": "\"md\"",
+        "description": "The size of the text, the space and the controls, relative to Density. Defaults to `md`.",
+        "name": "size",
+        "required": false,
+        "type": "FieldSize",
+        "vocabulary": [
+          "xs",
+          "sm",
+          "md",
+          "lg",
+          "xl"
         ]
       },
       {

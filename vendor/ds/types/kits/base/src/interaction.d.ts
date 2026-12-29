@@ -1,4 +1,8 @@
 export { watchToasterAttention } from "./core/toaster-dom";
+export { ARRIVAL_MEMORY_MS, ARRIVAL_STEPS, ArrivalTracker, EntryArrivals, arrivals } from "./core/arrivals";
+export { arriveAgain, blinkOnSelect, jumpOnChange, playOnce, popFilled, popOnChoice } from "./core/flourish";
+export { MessageArrivals } from "./core/message-arrival";
+export { UnfoldTracker } from "./core/unfold";
 export { createToastQueue } from "./core/toast-queue";
 export { isEventFromModal } from "./core/modal";
 export { warnA11y, hasAccessibleName } from "./core/a11y";

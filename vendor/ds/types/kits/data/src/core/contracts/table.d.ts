@@ -1,5 +1,6 @@
 import type { CollectionStateContract } from "@reddb-io/design-system/base";
 import type { TableActionItem, TableActionsReveal, TableBulkBarPosition, TableChange, TableColumn, TableDividers, TableFacet, TableFacetSelection, TableFilters, TableRow, TableRowKey, TableSelectionMode, TableSort, VirtualWindowOptions } from "../../table";
+import type { DataTableSize } from "../../data-table.variants";
 interface TableVirtualization extends Omit<VirtualWindowOptions, "scrollTop"> {
 }
 /** Portable Table properties shared by native adapters; its state follows the shared collection contract. */
@@ -8,6 +9,8 @@ export interface TableContract extends CollectionStateContract {
     caption: string;
     /** Row and column border treatment (`"none"` negative-space lines, `"horizontal"` clean rows, or `"grid"`). Defaults to `"horizontal"`. */
     dividers?: TableDividers;
+    /** Row height on the Density row roles: `"xs"` (row-xs) and `"sm"` (row-sm) for a dense table beside a list or inspector, `"md"` (the table row), `"lg"` (control-2xl) for a roomy overview or `"xl"` (row-lg) with room for two lines. Defaults to `"md"`. */
+    size?: DataTableSize;
     /** Alternates the background of displayed body rows with a subtle tint. Defaults to false. */
     striped?: boolean;
     /** Shows a single clean global search field that filters across all visible columns. Defaults to false. */
@@ -22,15 +25,23 @@ export interface TableContract extends CollectionStateContract {
     expandedRows?: readonly TableRowKey[];
     /** Enables leading multi-row selection checkboxes and contextual bulk action bar. Defaults to `"none"`. */
     selectionMode?: TableSelectionMode;
-    /** Controlled list of multi-selected row keys. Omitted, tracked locally when `selectionMode` is `"multi"`. */
+    /**
+         * Controlled list of multi-selected row keys. Omitted, tracked locally when `selectionMode` is `"multi"`.
+         * A row the filters hide keeps its key here: act on the `selectedKeys` that `bulkActions` receives, which leave it out.
+         */
     selectedRows?: readonly TableRowKey[];
+    /**
+         * With `totalRows`, once a page is all checked, offers every row that matches, pages not loaded included.
+         * `bulkActions` then receives `allMatching` and must act by `query`. Local rows always have the offer. Defaults to false.
+         */
+    selectAllMatching?: boolean;
     /** Controls when `rowActions` buttons appear (`"always"` or `"hover"` reveal on pointer/focus). Defaults to `"always"`. */
     actionsReveal?: TableActionsReveal;
     /** Accessible column heading for the trailing `rowActions` column. Defaults to `"Actions"`. */
     actionsLabel?: string;
     /** Placement for the multi-select bulk actions bar (`"inline"` above the table or `"floating"` dock at the bottom). Defaults to `"inline"`. */
     bulkBarPosition?: TableBulkBarPosition;
-    /** Resolves a dedicated page URL for a row (renders a semantic anchor on the `primaryLink` column and supports Enter navigation). */
+    /** Resolves a dedicated page URL for a row (renders a semantic anchor on the `primaryLink` column). A press anywhere on the row and Enter go there too; with `onselect`, a press selects and the anchor and Enter navigate. */
     rowHref?: (row: TableRow, key: TableRowKey) => string | undefined;
     /** Compact per-row `⋯` menu items (also triggered on row right-click). */
     rowMenuItems?: (row: TableRow, key: TableRowKey) => readonly TableActionItem[];
@@ -64,7 +75,11 @@ export interface TableContract extends CollectionStateContract {
          * sorting, paging and staged edits all work on copies.
          */
     rows: readonly TableRow[];
-    /** Stable row property or resolver. Falls back to the row's current data index. */
+    /**
+     * Stable row property or resolver. Falls back to the row's index in `rows`, which sorting and filtering leave alone.
+     * Rows added to the page after it first loads rise in on the motion level's
+     * settle spring, one stagger step apart; the key tells them from rows that stayed.
+     */
     rowKey?: string | ((row: TableRow, index: number) => TableRowKey);
     /** Editing capability. Columns must also opt in with `editable: true`. */
     editable?: boolean | ((row: TableRow, column: TableColumn) => boolean);

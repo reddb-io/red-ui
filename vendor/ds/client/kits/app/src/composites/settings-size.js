@@ -1,0 +1,1 @@
+import{getContext as i,setContext as o}from"svelte";import{CONTROL_SIZE_CONTEXT as t}from"@reddb-io/design-system/base";import{SETTINGS_SIZE_CONTEXT as d}from"../core/settings-size.js";function C(r){const n=i(d),S=i(t),e=r??n;return e!==void 0&&(o(d,e),o(t,e)),{around:n,group:S}}export{C as settingsSize};

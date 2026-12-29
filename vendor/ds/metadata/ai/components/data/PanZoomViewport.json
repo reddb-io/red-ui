@@ -21,6 +21,12 @@
           ]
         },
         {
+          "name": "--reddb-color-series-${series}",
+          "sources": [
+            "kits/data/src/visualization.ts"
+          ]
+        },
+        {
           "name": "--reddb-spatial-icon-size-${size}",
           "sources": [
             "kits/base/src/core/icon.ts"
@@ -29,9 +35,28 @@
       ],
       "cssVariables": [
         {
+          "name": "--reddb-color-background",
+          "sources": [
+            "kits/data/src/visualization.ts"
+          ]
+        },
+        {
           "name": "--reddb-color-control-edge",
           "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-control-edge-subtle",
+          "sources": [
             "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-elevation-raised-surface",
+          "sources": [
+            "kits/data/src/visualization.ts"
           ]
         },
         {
@@ -198,8 +223,8 @@
             "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/button.variants.ts",
             "kits/base/src/quiet-control.variants.ts",
-            "kits/base/src/type-roles.ts",
-            "kits/data/src/pan-zoom.variants.ts"
+            "kits/data/src/pan-zoom.variants.ts",
+            "kits/data/src/visualization.ts"
           ]
         },
         {
@@ -207,13 +232,15 @@
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/quiet-control.variants.ts",
-            "kits/data/src/pan-zoom.variants.ts"
+            "kits/data/src/pan-zoom.variants.ts",
+            "kits/data/src/visualization.ts"
           ]
         },
         {
           "name": "--reddb-color-muted",
           "sources": [
-            "kits/data/src/pan-zoom.variants.ts"
+            "kits/data/src/pan-zoom.variants.ts",
+            "kits/data/src/visualization.ts"
           ]
         },
         {
@@ -260,6 +287,18 @@
           ]
         },
         {
+          "name": "--reddb-color-state-subtle",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-easing-emphasized",
+          "sources": [
+            "kits/base/src/core/flourish.ts"
+          ]
+        },
+        {
           "name": "--reddb-easing-spring",
           "sources": [
             "kits/base/src/button.variants.ts",
@@ -301,6 +340,18 @@
           ]
         },
         {
+          "name": "--reddb-motion-pop",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-motion-pop-duration",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
           "name": "--reddb-motion-press-duration",
           "sources": [
             "kits/base/src/button.variants.ts",
@@ -315,10 +366,34 @@
           ]
         },
         {
+          "name": "--reddb-motion-tempo",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
           "name": "--reddb-radius-md",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
             "kits/data/src/pan-zoom.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-2xl",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-2xs",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-3xs",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
@@ -342,8 +417,27 @@
           ]
         },
         {
+          "name": "--reddb-spatial-control-height-xl",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-xs",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-gap-md",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
           "name": "--reddb-spatial-gap-sm",
           "sources": [
+            "kits/base/src/button.spec-recipe.ts",
             "kits/data/src/pan-zoom.variants.ts"
           ]
         },
@@ -375,7 +469,6 @@
           "name": "--reddb-type-caption-font-size",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/type-roles.ts",
             "kits/data/src/pan-zoom.variants.ts"
           ]
         },
@@ -383,7 +476,6 @@
           "name": "--reddb-type-caption-font-weight",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/type-roles.ts",
             "kits/data/src/pan-zoom.variants.ts"
           ]
         },
@@ -396,14 +488,14 @@
         {
           "name": "--reddb-type-caption-glyph-size",
           "sources": [
-            "kits/base/src/button.spec-recipe.ts"
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/core/icon.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-letter-spacing",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/type-roles.ts",
             "kits/data/src/pan-zoom.variants.ts"
           ]
         },
@@ -411,56 +503,7 @@
           "name": "--reddb-type-caption-line-height",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/type-roles.ts",
             "kits/data/src/pan-zoom.variants.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-font-size",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-font-weight",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-letter-spacing",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-line-height",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-font-size",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-font-weight",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-letter-spacing",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-line-height",
-          "sources": [
-            "kits/base/src/type-roles.ts"
           ]
         },
         {
@@ -512,7 +555,7 @@
           "source": "kits/data/src/pan-zoom.ts"
         },
         {
-          "declaration": "/** Shared, browser-safe contracts. No renderer, layout engine or component registry. */\nexport type VisualizationSize = \"sm\" | \"md\" | \"lg\";",
+          "declaration": "/** Shared, browser-safe contracts. No renderer, layout engine or component registry. */\nexport type VisualizationSize = \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\";",
           "name": "VisualizationSize",
           "source": "kits/data/src/visualization.ts"
         }
@@ -592,9 +635,11 @@
               "required": false,
               "type": "VisualizationSize",
               "vocabulary": [
+                "xs",
                 "sm",
                 "md",
-                "lg"
+                "lg",
+                "xl"
               ]
             },
             {
@@ -759,9 +804,11 @@
         "required": false,
         "type": "VisualizationSize",
         "vocabulary": [
+          "xs",
           "sm",
           "md",
-          "lg"
+          "lg",
+          "xl"
         ]
       },
       {

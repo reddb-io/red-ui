@@ -1,4 +1,4 @@
-import type { Snippet } from "svelte";
+import { type Snippet } from "svelte";
 import type { SettingsRowContract } from "../core/contracts/settingsrow";
 import { type FieldControlProps } from "../core/settings-row";
 interface Props extends SettingsRowContract {

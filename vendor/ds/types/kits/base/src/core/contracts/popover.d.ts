@@ -1,6 +1,7 @@
 type Side = "top" | "right" | "bottom" | "left";
 type Align = "start" | "center" | "end";
 import type { ButtonSize, ButtonVariant } from "../../button.variants";
+import type { FieldSize } from "../control-size";
 /** Canonical portable Popover properties, shared by native adapters. */
 export interface PopoverContract {
     /** Accessible name for the Button that opens the Popover. */
@@ -19,11 +20,13 @@ export interface PopoverContract {
     variant?: ButtonVariant;
     /** Trigger size. Inherits its group or defaults to md. */
     size?: ButtonSize;
+    /** Size of the opened surface, its width and inset: from `xs` (12rem) to `xl` (32rem), `md` (20rem) by default. The inset follows Density. */
+    contentSize?: FieldSize;
     /** Preferred side of the trigger; collision handling may flip it. */
     side?: Side;
     /** Preferred alignment along the selected side. */
     align?: Align;
-    /** Distance from the trigger in pixels. */
+    /** Distance from the trigger in pixels. Defaults to the region's `gap-md`, so it follows Density. */
     sideOffset?: number;
     /** Safe distance from viewport collision edges in pixels. */
     collisionPadding?: number;

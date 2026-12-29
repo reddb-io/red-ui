@@ -1,3 +1,4 @@
+import type { FieldSize } from "@reddb-io/design-system/base";
 import type { StateIllustrationAsset } from "@reddb-io/design-system/base/illustrations";
 /** A terminal result surface independent of any authorization or product flow. */
 export interface OutcomeScreenContract {
@@ -13,6 +14,8 @@ export interface OutcomeScreenContract {
     note?: string;
     /** Outline depth of the title. Defaults to 1 for a standalone screen. */
     headingLevel?: 1 | 2 | 3 | 4 | 5 | 6;
+    /** The size of the artwork, the text, the space and the screen's own controls, relative to Density. Defaults to `md`. */
+    size?: FieldSize;
     /** Override the default operation artwork with a context-specific DS illustration. */
     illustration?: StateIllustrationAsset;
 }

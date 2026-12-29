@@ -18,214 +18,199 @@
         {
           "name": "--reddb-color-foreground",
           "sources": [
-            "kits/base/src/section-heading.variants.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/section-heading.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-color-ink-muted",
           "sources": [
-            "kits/base/src/section-heading.variants.ts"
+            "kits/base/src/section-heading.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-color-muted",
           "sources": [
-            "kits/base/src/section-heading.variants.ts"
+            "kits/base/src/section-heading.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-easing-emphasized",
+          "sources": [
+            "kits/base/src/core/flourish.ts"
           ]
         },
         {
           "name": "--reddb-font-weight-medium",
           "sources": [
-            "kits/base/src/section-heading.variants.ts"
+            "kits/base/src/section-heading.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-font-weight-regular",
           "sources": [
-            "kits/base/src/section-heading.variants.ts"
+            "kits/base/src/section-heading.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-line-height-tight",
           "sources": [
-            "kits/base/src/section-heading.variants.ts"
+            "kits/base/src/section-heading.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-gap-lg",
           "sources": [
-            "kits/base/src/section-heading.variants.ts"
+            "kits/base/src/section-heading.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-gap-md",
           "sources": [
-            "kits/base/src/section-heading.variants.ts"
+            "kits/base/src/section-heading.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-gap-sm",
           "sources": [
-            "kits/base/src/section-heading.variants.ts"
+            "kits/base/src/section-heading.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-inset-md",
+          "sources": [
+            "kits/base/src/section-heading.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-inset-sm",
           "sources": [
-            "kits/base/src/section-heading.variants.ts"
+            "kits/base/src/section-heading.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-layout-gap-sm",
+          "sources": [
+            "kits/base/src/section-heading.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-body-font-size",
           "sources": [
-            "kits/base/src/section-heading.variants.ts"
+            "kits/base/src/section-heading.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-body-font-weight",
           "sources": [
-            "kits/base/src/section-heading.variants.ts"
+            "kits/base/src/section-heading.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-body-letter-spacing",
           "sources": [
-            "kits/base/src/section-heading.variants.ts"
+            "kits/base/src/section-heading.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-body-line-height",
           "sources": [
-            "kits/base/src/section-heading.variants.ts"
+            "kits/base/src/section-heading.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-font-size",
           "sources": [
-            "kits/base/src/section-heading.variants.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/section-heading.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-font-weight",
           "sources": [
-            "kits/base/src/section-heading.variants.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/section-heading.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-letter-spacing",
           "sources": [
-            "kits/base/src/section-heading.variants.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/section-heading.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-line-height",
           "sources": [
-            "kits/base/src/section-heading.variants.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/section-heading.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-display-font-size",
           "sources": [
-            "kits/base/src/section-heading.variants.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/section-heading.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-display-font-weight",
           "sources": [
-            "kits/base/src/section-heading.variants.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/section-heading.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-display-letter-spacing",
           "sources": [
-            "kits/base/src/section-heading.variants.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/section-heading.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-display-line-height",
           "sources": [
-            "kits/base/src/section-heading.variants.ts",
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-font-size",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-font-weight",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-letter-spacing",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-line-height",
-          "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/section-heading.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-heading-font-size",
           "sources": [
-            "kits/base/src/section-heading.variants.ts"
+            "kits/base/src/section-heading.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-heading-font-weight",
           "sources": [
-            "kits/base/src/section-heading.variants.ts"
+            "kits/base/src/section-heading.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-heading-letter-spacing",
           "sources": [
-            "kits/base/src/section-heading.variants.ts"
+            "kits/base/src/section-heading.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-heading-line-height",
           "sources": [
-            "kits/base/src/section-heading.variants.ts"
+            "kits/base/src/section-heading.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-title-font-size",
           "sources": [
-            "kits/base/src/section-heading.variants.ts"
+            "kits/base/src/section-heading.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-title-font-weight",
           "sources": [
-            "kits/base/src/section-heading.variants.ts"
+            "kits/base/src/section-heading.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-title-letter-spacing",
           "sources": [
-            "kits/base/src/section-heading.variants.ts"
+            "kits/base/src/section-heading.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-title-line-height",
           "sources": [
-            "kits/base/src/section-heading.variants.ts"
+            "kits/base/src/section-heading.spec-recipe.ts"
           ]
         }
       ],
@@ -236,13 +221,8 @@
           "source": "kits/base/src/section-heading.variants.ts"
         },
         {
-          "declaration": "export type SectionHeadingSize = NonNullable<SectionHeadingVariants[\"size\"]>;",
+          "declaration": "export type SectionHeadingSize = (typeof SECTION_HEADING_SIZES)[number];",
           "name": "SectionHeadingSize",
-          "source": "kits/base/src/section-heading.variants.ts"
-        },
-        {
-          "declaration": "export type SectionHeadingVariants = VariantProps<typeof sectionHeading>;",
-          "name": "SectionHeadingVariants",
           "source": "kits/base/src/section-heading.variants.ts"
         }
       ]
@@ -315,16 +295,10 @@
             },
             {
               "default": "\"md\"",
-              "description": "Visual title size.",
+              "description": "Size of the title, the line about it and the space between them, relative to Density (`xs`, `sm`, `md`, `lg`, `xl`), or the Theme's `display` role; independent of `level`. Defaults to `md`.",
               "name": "size",
               "required": false,
-              "type": "SectionHeadingSize",
-              "vocabulary": [
-                "sm",
-                "md",
-                "lg",
-                "display"
-              ]
+              "type": "SectionHeadingSize"
             },
             {
               "default": "true",
@@ -348,6 +322,18 @@
               "name": "actions",
               "required": false,
               "type": "ReactNode"
+            },
+            {
+              "description": "Extra classes on the title, for a composite whose Spec sets its type role.",
+              "name": "titleClass",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "Extra classes on the description, for a composite whose Spec sets its type role.",
+              "name": "descriptionClass",
+              "required": false,
+              "type": "string"
             }
           ],
           "source": "kits/base/react/src/SectionHeading.tsx",
@@ -417,16 +403,10 @@
       {
         "bindable": false,
         "default": "\"md\"",
-        "description": "Visual size of the title: `sm`, `md`, `lg` or the Theme's `display` role, independent of `level`. Defaults to `md`.",
+        "description": "Size of the title, the line about it and the space between them, relative to Density (`xs`, `sm`, `md`, `lg`, `xl`), or the Theme's `display` role; independent of `level`. Defaults to `md`.",
         "name": "size",
         "required": false,
-        "type": "SectionHeadingSize",
-        "vocabulary": [
-          "sm",
-          "md",
-          "lg",
-          "display"
-        ]
+        "type": "SectionHeadingSize"
       },
       {
         "bindable": false,
@@ -458,6 +438,20 @@
         "bindable": false,
         "description": "Extra classes, merged over the root slot's own.",
         "name": "class",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "bindable": false,
+        "description": "Extra classes on the title, for a composite whose Spec sets its type role.",
+        "name": "titleClass",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "bindable": false,
+        "description": "Extra classes on the description, for a composite whose Spec sets its type role.",
+        "name": "descriptionClass",
         "required": false,
         "type": "string"
       }

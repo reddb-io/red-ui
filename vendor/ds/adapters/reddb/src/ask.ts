@@ -68,15 +68,70 @@ export interface AskResponse {
   prompt_tokens?: number;
   completion_tokens?: number;
   cost_usd?: number;
+  budget_usd?: number;
+  budget_used_usd?: number;
   mode?: string;
   retry_count?: number;
 }
 
+export type AskEffort = "low" | "medium" | "high" | "xhigh" | "xxhigh";
+export type AskProgress = { event: "stage" | "tool"; name: string };
+
 export interface AskOptions {
+  effort?: AskEffort;
+  budget_usd?: string;
+  onProgress?: (progress: AskProgress) => void;
+  signal?: AbortSignal;
   thread?: string;
   provider?: string;
   model?: string;
   credential?: string;
+}
+
+export function validAskBudget(value: string): boolean {
+  return /^\d+(\.\d{1,6})?$/.test(value);
+}
+
+export async function readAskResponse(
+  response: Response,
+  progress?: AskOptions["onProgress"]
+): Promise<AskResponse> {
+  if (response.headers.get("content-type")?.split(";")[0].trim() !== "text/event-stream") {
+    return response.json();
+  }
+  if (!response.body) throw new Error("Empty ASK stream.");
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder();
+  let pending = "";
+  let event = "";
+  let data: string[] = [];
+  try {
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) throw new Error("ASK disconnected before returning an answer.");
+      pending += decoder.decode(value, { stream: true });
+      const lines = pending.split("\n");
+      pending = lines.pop()!;
+      for (const raw of lines) {
+        const line = raw.replace(/\r$/, "");
+        if (line.startsWith("event:")) event = line.slice(6).trim();
+        if (line.startsWith("data:")) data.push(line.slice(5).replace(/^ /, ""));
+        if (line !== "") continue;
+        const name = data.join("\n");
+        if (event === "stage" || event === "tool") progress?.({ event, name });
+        if (event === "result") return JSON.parse(name);
+        if (event === "error") {
+          const error = JSON.parse(name);
+          throw new Error(error.detail ?? error.error ?? "ASK failed.");
+        }
+        event = "";
+        data = [];
+      }
+    }
+  } finally {
+    await reader.cancel().catch(() => {});
+    reader.releaseLock();
+  }
 }
 
 /** A rendered piece of an answer: plain text, or a citation marker chip. */

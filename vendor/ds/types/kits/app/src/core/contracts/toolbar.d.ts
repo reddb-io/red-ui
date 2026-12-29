@@ -1,5 +1,5 @@
 import type { ToolbarItem } from "../../composites/command-surfaces.behavior";
-import type { ToolbarAppearance, ToolbarOverflow, ToolbarSize } from "../../composites/toolbar.variants";
+import type { ToolbarAppearance, ToolbarLabels, ToolbarOverflow, ToolbarSize } from "../../composites/toolbar.variants";
 type Orientation = "horizontal" | "vertical";
 /** Portable Toolbar properties shared by native adapters. */
 export interface ToolbarContract {
@@ -15,10 +15,16 @@ export interface ToolbarContract {
          * `horizontal`.
          */
     orientation?: Orientation;
-    /** Size of the item controls: `sm`, `md` or `lg`. Defaults to `md`. */
+    /** Size of the item controls, `3xs` to `2xl`, as a Button's. Unset follows the group's control size, else `md`. */
     size?: ToolbarSize;
     /** `outline` draws its own box. `plain` sits inside a panel, header or footer that already has one. Defaults to `outline`. */
     appearance?: ToolbarAppearance;
+    /**
+         * Where an item's name goes. `beside` follows the glyph, and only for an item with `showLabel`;
+         * `below` puts every name under its glyph, in tiles that share the toolbar's width and wrap
+         * instead of collapsing. Defaults to `beside`.
+         */
+    labels?: ToolbarLabels;
     /**
          * Whether arrow-key focus wraps from the last item back to the first, and the reverse. Defaults
          * to `true`.

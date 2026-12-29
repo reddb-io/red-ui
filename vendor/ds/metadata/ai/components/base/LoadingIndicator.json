@@ -16,13 +16,14 @@
       "cssVariablePatterns": [],
       "cssVariables": [
         {
-          "name": "--reddb-color-foreground",
+          "name": "--reddb-color-ink-muted",
           "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/loading-indicator.variants.ts",
+            "kits/base/src/loading-spinner.variants.ts"
           ]
         },
         {
-          "name": "--reddb-color-ink-muted",
+          "name": "--reddb-color-primary",
           "sources": [
             "kits/base/src/loading-indicator.variants.ts"
           ]
@@ -30,29 +31,71 @@
         {
           "name": "--reddb-color-primary-text",
           "sources": [
+            "kits/base/src/loading-spinner.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-duration-slow",
+          "sources": [
+            "kits/base/src/loading-indicator.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-field-fill",
+          "sources": [
+            "kits/base/src/loading-indicator.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-field-value",
+          "sources": [
             "kits/base/src/loading-indicator.variants.ts"
           ]
         },
         {
           "name": "--reddb-font-weight-regular",
           "sources": [
-            "kits/base/src/loading-indicator.variants.ts"
+            "kits/base/src/loading-spinner.variants.ts"
           ]
         },
         {
           "name": "--reddb-glyph-gap",
           "sources": [
-            "kits/base/src/loading-indicator.variants.ts"
+            "kits/base/src/loading-spinner.variants.ts"
           ]
         },
         {
           "name": "--reddb-glyph-size",
           "sources": [
-            "kits/base/src/loading-indicator.variants.ts"
+            "kits/base/src/loading-spinner.variants.ts"
           ]
         },
         {
           "name": "--reddb-line-height-tight",
+          "sources": [
+            "kits/base/src/loading-spinner.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-loader-index",
+          "sources": [
+            "kits/base/src/loading-indicator.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-motion-loop-ease",
+          "sources": [
+            "kits/base/src/loading-indicator.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-motion-tempo",
+          "sources": [
+            "kits/base/src/loading-indicator.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-radius-full",
           "sources": [
             "kits/base/src/loading-indicator.variants.ts"
           ]
@@ -60,179 +103,133 @@
         {
           "name": "--reddb-spatial-icon-size-lg",
           "sources": [
-            "kits/base/src/loading-indicator.variants.ts"
+            "kits/base/src/loading-spinner.variants.ts"
           ]
         },
         {
           "name": "--reddb-spatial-icon-size-md",
           "sources": [
-            "kits/base/src/loading-indicator.variants.ts"
+            "kits/base/src/loading-spinner.variants.ts"
           ]
         },
         {
           "name": "--reddb-spatial-icon-size-sm",
           "sources": [
-            "kits/base/src/loading-indicator.variants.ts"
+            "kits/base/src/loading-spinner.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-icon-size-xl",
+          "sources": [
+            "kits/base/src/loading-spinner.variants.ts"
           ]
         },
         {
           "name": "--reddb-type-body-font-size",
           "sources": [
-            "kits/base/src/loading-indicator.variants.ts"
+            "kits/base/src/loading-spinner.variants.ts"
           ]
         },
         {
           "name": "--reddb-type-body-font-weight",
           "sources": [
-            "kits/base/src/loading-indicator.variants.ts"
+            "kits/base/src/loading-spinner.variants.ts"
           ]
         },
         {
           "name": "--reddb-type-body-glyph-gap",
           "sources": [
-            "kits/base/src/loading-indicator.variants.ts"
+            "kits/base/src/loading-spinner.variants.ts"
           ]
         },
         {
           "name": "--reddb-type-body-glyph-size",
           "sources": [
-            "kits/base/src/loading-indicator.variants.ts"
+            "kits/base/src/loading-spinner.variants.ts"
           ]
         },
         {
           "name": "--reddb-type-body-letter-spacing",
           "sources": [
-            "kits/base/src/loading-indicator.variants.ts"
+            "kits/base/src/loading-spinner.variants.ts"
           ]
         },
         {
           "name": "--reddb-type-body-line-height",
           "sources": [
-            "kits/base/src/loading-indicator.variants.ts"
+            "kits/base/src/loading-spinner.variants.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-font-size",
           "sources": [
-            "kits/base/src/loading-indicator.variants.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/loading-spinner.variants.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-font-weight",
           "sources": [
-            "kits/base/src/loading-indicator.variants.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/loading-spinner.variants.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-glyph-gap",
           "sources": [
-            "kits/base/src/loading-indicator.variants.ts"
+            "kits/base/src/loading-spinner.variants.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-glyph-size",
           "sources": [
-            "kits/base/src/loading-indicator.variants.ts"
+            "kits/base/src/loading-spinner.variants.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-letter-spacing",
           "sources": [
-            "kits/base/src/loading-indicator.variants.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/loading-spinner.variants.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-line-height",
           "sources": [
-            "kits/base/src/loading-indicator.variants.ts",
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-font-size",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-font-weight",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-letter-spacing",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-line-height",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-font-size",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-font-weight",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-letter-spacing",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-line-height",
-          "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/loading-spinner.variants.ts"
           ]
         },
         {
           "name": "--reddb-type-label-font-size",
           "sources": [
-            "kits/base/src/loading-indicator.variants.ts"
+            "kits/base/src/loading-spinner.variants.ts"
           ]
         },
         {
           "name": "--reddb-type-label-font-weight",
           "sources": [
-            "kits/base/src/loading-indicator.variants.ts"
+            "kits/base/src/loading-spinner.variants.ts"
           ]
         },
         {
           "name": "--reddb-type-label-glyph-gap",
           "sources": [
-            "kits/base/src/loading-indicator.variants.ts"
+            "kits/base/src/loading-spinner.variants.ts"
           ]
         },
         {
           "name": "--reddb-type-label-glyph-size",
           "sources": [
-            "kits/base/src/loading-indicator.variants.ts"
+            "kits/base/src/loading-spinner.variants.ts"
           ]
         },
         {
           "name": "--reddb-type-label-letter-spacing",
           "sources": [
-            "kits/base/src/loading-indicator.variants.ts"
+            "kits/base/src/loading-spinner.variants.ts"
           ]
         },
         {
           "name": "--reddb-type-label-line-height",
           "sources": [
-            "kits/base/src/loading-indicator.variants.ts"
+            "kits/base/src/loading-spinner.variants.ts"
           ]
         }
       ],
@@ -240,6 +237,11 @@
         {
           "declaration": "export type LoadingIndicatorSize = NonNullable<LoadingIndicatorVariants[\"size\"]>;",
           "name": "LoadingIndicatorSize",
+          "source": "kits/base/src/loading-indicator.variants.ts"
+        },
+        {
+          "declaration": "/** How the wait is drawn: `spinner` (default), `dots`, `bars`, `orbit` or the RedDB `field`. */\nexport type LoadingIndicatorVariant = NonNullable<LoadingIndicatorVariants[\"variant\"]>;",
+          "name": "LoadingIndicatorVariant",
           "source": "kits/base/src/loading-indicator.variants.ts"
         },
         {
@@ -273,14 +275,16 @@
             },
             {
               "default": "\"md\"",
-              "description": "Spinner and label size: `sm`, `md` (the default) or `lg`. Beside its label the spinner follows the label's type role; with the label hidden it keeps the Density Icon size.",
+              "description": "Spinner and label size: `xs`, `sm`, `md` (the default), `lg` or `xl`. Beside its label the spinner follows the label's type role; with the label hidden it keeps the Density Icon size.",
               "name": "size",
               "required": false,
               "type": "LoadingIndicatorSize",
               "vocabulary": [
+                "xs",
                 "sm",
                 "md",
-                "lg"
+                "lg",
+                "xl"
               ]
             },
             {
@@ -293,6 +297,32 @@
                 "true",
                 "false"
               ]
+            },
+            {
+              "default": "\"spinner\"",
+              "description": "How the wait is drawn: `spinner` (the default), `dots`, `bars`, `orbit` or the RedDB `field`, the brand's file silhouette filling with red. Each becomes one slow pulse under reduced motion.",
+              "name": "variant",
+              "required": false,
+              "type": "LoadingIndicatorVariant",
+              "vocabulary": [
+                "spinner",
+                "dots",
+                "bars",
+                "orbit",
+                "field"
+              ]
+            },
+            {
+              "description": "With `variant=\"field\"`, how much is done, 0 to 1, clamped: the field fills with red up to it and the indicator becomes a progress bar. Each new value counts in on the motion level's settle time; calm and reduced motion step to it. Omitted, the field loops as an indeterminate wait. Other variants ignore it.",
+              "name": "value",
+              "required": false,
+              "type": "number"
+            },
+            {
+              "description": "With a `value`, the announced progress text (`aria-valuetext`), such as \"42%\" or \"3 of 7 tables\". Defaults to the rounded percentage.",
+              "name": "valueText",
+              "required": false,
+              "type": "string"
             }
           ],
           "source": "kits/base/react/src/LoadingIndicator.tsx",
@@ -333,14 +363,16 @@
       {
         "bindable": false,
         "default": "\"md\"",
-        "description": "Spinner and label size: `sm`, `md` (the default) or `lg`. Beside its label the spinner follows the label's type role; with the label hidden it keeps the Density Icon size.",
+        "description": "Spinner and label size: `xs`, `sm`, `md` (the default), `lg` or `xl`. Beside its label the spinner follows the label's type role; with the label hidden it keeps the Density Icon size.",
         "name": "size",
         "required": false,
         "type": "LoadingIndicatorSize",
         "vocabulary": [
+          "xs",
           "sm",
           "md",
-          "lg"
+          "lg",
+          "xl"
         ]
       },
       {
@@ -354,6 +386,35 @@
           "true",
           "false"
         ]
+      },
+      {
+        "bindable": false,
+        "default": "\"spinner\"",
+        "description": "How the wait is drawn: `spinner` (the default), `dots`, `bars`, `orbit` or the RedDB `field`, the brand's file silhouette filling with red. Each becomes one slow pulse under reduced motion.",
+        "name": "variant",
+        "required": false,
+        "type": "LoadingIndicatorVariant",
+        "vocabulary": [
+          "spinner",
+          "dots",
+          "bars",
+          "orbit",
+          "field"
+        ]
+      },
+      {
+        "bindable": false,
+        "description": "With `variant=\"field\"`, how much is done, 0 to 1, clamped: the field fills with red up to it and the indicator becomes a progress bar. Each new value counts in on the motion level's settle time; calm and reduced motion step to it. Omitted, the field loops as an indeterminate wait. Other variants ignore it.",
+        "name": "value",
+        "required": false,
+        "type": "number"
+      },
+      {
+        "bindable": false,
+        "description": "With a `value`, the announced progress text (`aria-valuetext`), such as \"42%\" or \"3 of 7 tables\". Defaults to the rounded percentage.",
+        "name": "valueText",
+        "required": false,
+        "type": "string"
       },
       {
         "bindable": false,

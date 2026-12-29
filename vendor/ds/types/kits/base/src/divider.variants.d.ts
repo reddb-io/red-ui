@@ -3,18 +3,173 @@ export declare const DIVIDER_ORIENTATIONS: readonly ["horizontal", "vertical"];
 export type DividerOrientation = (typeof DIVIDER_ORIENTATIONS)[number];
 export declare const divider: import("tailwind-variants").TVReturnType<{
     orientation: {
-        horizontal: "my-[var(--reddb-spatial-gap-sm)] h-px w-full";
-        vertical: "mx-[var(--reddb-spatial-gap-sm)] h-full w-px self-stretch";
+        vertical: {
+            root: string;
+        };
     };
-}, undefined, "shrink-0 bg-muted", {
+}, {
+    root: string;
+    rule: string;
+    label: string;
+}, undefined, {
     orientation: {
-        horizontal: "my-[var(--reddb-spatial-gap-sm)] h-px w-full";
-        vertical: "mx-[var(--reddb-spatial-gap-sm)] h-full w-px self-stretch";
+        horizontal: {
+            root: string;
+        };
+        vertical: {
+            root: string;
+        };
     };
-}, undefined, import("tailwind-variants").TVReturnTypeLike<{
+    labelled: {
+        false: {
+            root: string;
+        };
+        true: {
+            root: string;
+        };
+    };
+    size: {
+        xs: {
+            root: string;
+        };
+        sm: {
+            root: string;
+        };
+        md: {
+            root: string;
+        };
+        lg: {
+            root: string;
+            label: string;
+        };
+        xl: {
+            root: string;
+            label: string;
+        };
+    };
+}, {
+    root: string;
+    rule: string;
+    label: string;
+}, import("tailwind-variants").TVReturnType<{
     orientation: {
-        horizontal: "my-[var(--reddb-spatial-gap-sm)] h-px w-full";
-        vertical: "mx-[var(--reddb-spatial-gap-sm)] h-full w-px self-stretch";
+        horizontal: {
+            root: string;
+        };
+        vertical: {
+            root: string;
+        };
     };
-}, undefined>>;
+    labelled: {
+        false: {
+            root: string;
+        };
+        true: {
+            root: string;
+        };
+    };
+    size: {
+        xs: {
+            root: string;
+        };
+        sm: {
+            root: string;
+        };
+        md: {
+            root: string;
+        };
+        lg: {
+            root: string;
+            label: string;
+        };
+        xl: {
+            root: string;
+            label: string;
+        };
+    };
+}, {
+    root: string;
+    rule: string;
+    label: string;
+}, undefined, {
+    orientation: {
+        horizontal: {
+            root: string;
+        };
+        vertical: {
+            root: string;
+        };
+    };
+    labelled: {
+        false: {
+            root: string;
+        };
+        true: {
+            root: string;
+        };
+    };
+    size: {
+        xs: {
+            root: string;
+        };
+        sm: {
+            root: string;
+        };
+        md: {
+            root: string;
+        };
+        lg: {
+            root: string;
+            label: string;
+        };
+        xl: {
+            root: string;
+            label: string;
+        };
+    };
+}, {
+    root: string;
+    rule: string;
+    label: string;
+}, import("tailwind-variants").TVReturnTypeLike<{
+    orientation: {
+        horizontal: {
+            root: string;
+        };
+        vertical: {
+            root: string;
+        };
+    };
+    labelled: {
+        false: {
+            root: string;
+        };
+        true: {
+            root: string;
+        };
+    };
+    size: {
+        xs: {
+            root: string;
+        };
+        sm: {
+            root: string;
+        };
+        md: {
+            root: string;
+        };
+        lg: {
+            root: string;
+            label: string;
+        };
+        xl: {
+            root: string;
+            label: string;
+        };
+    };
+}, {
+    root: string;
+    rule: string;
+    label: string;
+}>>>;
 export type DividerVariants = VariantProps<typeof divider>;

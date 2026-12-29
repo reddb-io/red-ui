@@ -6,7 +6,7 @@ export interface PillContract {
     tone?: Tone;
     /** How strongly the tone is drawn: `tinted` (default), `filled` or `outline`. */
     variant?: PillVariant;
-    /** Defaults to `md`. */
+    /** The control height of its name, `xs` to `xl`, relative to Density. Defaults to `md`. */
     size?: PillSize;
     /** Accessible name for the dismiss affordance. */
     dismissLabel?: string;

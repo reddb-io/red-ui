@@ -1,3 +1,4 @@
+import { type CompositeSquares } from "./composite-squares";
 import { type ColorToken, type ChartPalette } from "./chart-color";
 import type { ChartTimeRange } from "../chart";
 import { type ChartNumberFormat, type ChartSeries } from "../chart";
@@ -25,17 +26,19 @@ export interface CandlePoint {
     /** Closing value, inside low and high. */
     close: number;
 }
-interface CompositeSeriesIdentity {
+interface CompositeLayerIdentity {
     /** Explicit color token, overriding the id palette and series role. */
     color?: ColorToken;
     /** Unique stable identity used by legend state. */
     id: string;
     /** Visible series name. */
     label: string;
-    /** Primary scale by default; secondary requires a named secondaryAxis. */
-    axis?: "primary" | "secondary";
     /** DS categorical Series Role, assigned cyclically when omitted. */
     series?: ChartSeries;
+}
+interface CompositeSeriesIdentity extends CompositeLayerIdentity {
+    /** Primary scale by default; secondary requires a named secondaryAxis. */
+    axis?: "primary" | "secondary";
     /** Ascending drawing order; array order breaks ties. */
     order?: number;
 }
@@ -59,8 +62,23 @@ export interface CompositeCandleSeries extends CompositeSeriesIdentity {
     /** Caller-owned OHLC observations; last duplicate coordinate wins. */
     data: readonly CandlePoint[];
 }
+/**
+ * Counts as squares, one for each unit, such as the devices online behind their traffic. They
+ * keep their own scale, so they never stretch the axes the other layers read, and every other
+ * layer is drawn over them. A vertical chart takes one. Muted unless `series` or `color` is given.
+ */
+export interface CompositeSquaresSeries extends CompositeLayerIdentity {
+    /** Columns of squares. */
+    kind: "squares";
+    /** Caller-owned counts: whole numbers from zero, or null when unavailable. Each holds until halfway to the next. */
+    data: readonly CompositePoint[];
+    /** `behind` the other layers (default), or in a `lane` below them with its own scale. Squares alone fill the plot. */
+    placement?: "behind" | "lane";
+    /** Formats the count in the tooltip and the readout. */
+    format?: ChartNumberFormat;
+}
 /** One layer in a composed chart. */
-export type CompositeChartSeries = CompositeValueSeries | CompositeCandleSeries;
+export type CompositeChartSeries = CompositeValueSeries | CompositeCandleSeries | CompositeSquaresSeries;
 /** A value scale; primary and secondary units are independent. */
 export interface CompositeAxis {
     /** Visible unit/scale name, paired with its side in the legend bar. */
@@ -104,6 +122,7 @@ export interface ResolvedCompositeSeries {
     paint: string;
     dash?: string;
     gradient?: boolean;
+    placement?: "behind" | "lane";
     points: ResolvedCompositePoint[];
     samples: Map<number, ResolvedCompositePoint>;
 }
@@ -161,8 +180,10 @@ export declare function compositeNearest(samples: readonly CompositeSample[], va
 export declare function compositeKey(key: string, index: number, count: number): number | undefined;
 /** Exact reading. Candle OHLC fields never collapse to just their closing value. */
 export declare function compositeReading(series: ResolvedCompositeSeries, key: number | undefined, format?: ChartNumberFormat): string;
+/** The tooltip over one sample. A candle gives its four prices a row each. */
+export declare function compositeTooltip(model: CompositeModel, inspection: ReturnType<typeof compositeInspection>): Pick<import("./chart-tooltip").ChartTooltipPayload, "title" | "items">;
 /** One shared inspection/empty-state model for inline and maximized native adapters. */
-export declare function compositeInspection(model: CompositeModel, hiddenSeries: readonly string[], active: number | undefined, primaryAxis?: CompositeAxis, secondaryAxis?: CompositeAxis, formatX?: typeof formatCompositeSample, hasLegend?: boolean): {
+export declare function compositeInspection(model: CompositeModel, hiddenSeries: readonly string[], active: number | undefined, formatX?: typeof formatCompositeSample, hasLegend?: boolean): {
     index: number;
     sample: CompositeSample;
     sampleLabel: string;
@@ -194,8 +215,13 @@ export interface CompositeLayout {
     primaryTicks: CompositeTick[];
     secondaryTicks: CompositeTick[];
     horizontal: boolean;
+    /** Where the sample axis stands: under the plot, or under the lane below it. */
+    extent: number;
+    squares?: CompositeSquares;
 }
+/** A series' name in the legend, with what a square stands for when it is not one unit. */
+export declare function compositeSeriesLabel(series: ResolvedCompositeSeries, layout: CompositeLayout): string;
 export declare const compositeProject: (value: number, domain: readonly [number, number], length: number) => number;
 /** Shared content-aware gutters and collision-free labels for native chart renderers. */
-export declare function compositeLayout(model: CompositeModel, width: number, height: number, horizontal?: boolean, presentation?: "full" | "minimal", primaryAxis?: CompositeAxis, secondaryAxis?: CompositeAxis, formatX?: typeof formatCompositeTick): CompositeLayout;
+export declare function compositeLayout(model: CompositeModel, width: number, height: number, horizontal?: boolean, presentation?: "full" | "minimal", primaryAxis?: CompositeAxis, secondaryAxis?: CompositeAxis, formatX?: typeof formatCompositeTick, hiddenSeries?: readonly string[]): CompositeLayout;
 export {};

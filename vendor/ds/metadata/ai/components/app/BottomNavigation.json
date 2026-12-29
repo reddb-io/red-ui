@@ -140,8 +140,7 @@
             "kits/app/src/primitives/nav-item.variants.ts",
             "kits/base/src/badge.variants.ts",
             "kits/base/src/quiet-control.variants.ts",
-            "kits/base/src/status-indicator.variants.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/status-indicator.spec-recipe.ts"
           ]
         },
         {
@@ -172,7 +171,19 @@
           ]
         },
         {
+          "name": "--reddb-color-series-1-text",
+          "sources": [
+            "kits/base/src/badge.variants.ts"
+          ]
+        },
+        {
           "name": "--reddb-color-series-2",
+          "sources": [
+            "kits/base/src/badge.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-series-2-text",
           "sources": [
             "kits/base/src/badge.variants.ts"
           ]
@@ -184,7 +195,19 @@
           ]
         },
         {
+          "name": "--reddb-color-series-3-text",
+          "sources": [
+            "kits/base/src/badge.variants.ts"
+          ]
+        },
+        {
           "name": "--reddb-color-series-4",
+          "sources": [
+            "kits/base/src/badge.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-series-4-text",
           "sources": [
             "kits/base/src/badge.variants.ts"
           ]
@@ -196,7 +219,31 @@
           ]
         },
         {
+          "name": "--reddb-color-series-5-text",
+          "sources": [
+            "kits/base/src/badge.variants.ts"
+          ]
+        },
+        {
           "name": "--reddb-color-series-6",
+          "sources": [
+            "kits/base/src/badge.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-series-6-text",
+          "sources": [
+            "kits/base/src/badge.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-series-highlight",
+          "sources": [
+            "kits/base/src/badge.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-series-highlight-text",
           "sources": [
             "kits/base/src/badge.variants.ts"
           ]
@@ -257,6 +304,12 @@
           ]
         },
         {
+          "name": "--reddb-easing-emphasized",
+          "sources": [
+            "kits/base/src/core/flourish.ts"
+          ]
+        },
+        {
           "name": "--reddb-easing-spring",
           "sources": [
             "kits/app/src/primitives/nav-item.variants.ts",
@@ -274,20 +327,22 @@
         {
           "name": "--reddb-font-weight-regular",
           "sources": [
-            "kits/base/src/status-indicator.variants.ts"
+            "kits/app/src/primitives/nav-item.spec-recipe.ts",
+            "kits/base/src/status-indicator.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-glyph-gap",
           "sources": [
-            "kits/app/src/primitives/nav-item.variants.ts",
+            "kits/app/src/primitives/nav-item.spec-recipe.ts",
             "kits/base/src/badge.spec-recipe.ts",
-            "kits/base/src/status-indicator.variants.ts"
+            "kits/base/src/status-indicator.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-glyph-size",
           "sources": [
+            "kits/app/src/primitives/nav-item.spec-recipe.ts",
             "kits/base/src/core/icon.ts",
             "kits/base/src/icon.spec-recipe.ts"
           ]
@@ -301,7 +356,7 @@
         {
           "name": "--reddb-line-height-tight",
           "sources": [
-            "kits/app/src/primitives/nav-item.variants.ts",
+            "kits/app/src/primitives/nav-item.spec-recipe.ts",
             "kits/base/src/badge.variants.ts"
           ]
         },
@@ -322,8 +377,9 @@
         {
           "name": "--reddb-radius-full",
           "sources": [
-            "kits/app/src/composites/bottom-navigation.variants.ts",
-            "kits/base/src/status-indicator.variants.ts"
+            "kits/app/src/composites/bottom-navigation.spec-recipe.ts",
+            "kits/base/src/badge.variants.ts",
+            "kits/base/src/status-indicator.spec-recipe.ts"
           ]
         },
         {
@@ -347,240 +403,323 @@
           ]
         },
         {
+          "name": "--reddb-spatial-control-height-2xl",
+          "sources": [
+            "kits/app/src/composites/bottom-navigation.spec-recipe.ts",
+            "kits/base/src/badge.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-2xs",
+          "sources": [
+            "kits/base/src/badge.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-3xs",
+          "sources": [
+            "kits/base/src/badge.spec-recipe.ts"
+          ]
+        },
+        {
           "name": "--reddb-spatial-control-height-lg",
           "sources": [
-            "kits/app/src/composites/bottom-navigation.variants.ts"
+            "kits/app/src/composites/bottom-navigation.spec-recipe.ts",
+            "kits/app/src/primitives/nav-item.spec-recipe.ts",
+            "kits/base/src/badge.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-control-height-md",
           "sources": [
-            "kits/app/src/primitives/nav-item.variants.ts",
+            "kits/app/src/composites/bottom-navigation.spec-recipe.ts",
+            "kits/app/src/primitives/nav-item.spec-recipe.ts",
             "kits/base/src/badge.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-control-height-sm",
           "sources": [
+            "kits/app/src/composites/bottom-navigation.spec-recipe.ts",
+            "kits/app/src/primitives/nav-item.spec-recipe.ts",
+            "kits/base/src/badge.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-xl",
+          "sources": [
+            "kits/app/src/composites/bottom-navigation.spec-recipe.ts",
+            "kits/app/src/primitives/nav-item.spec-recipe.ts",
             "kits/base/src/badge.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-control-height-xs",
           "sources": [
+            "kits/app/src/primitives/nav-item.spec-recipe.ts",
             "kits/base/src/badge.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-gap-md",
           "sources": [
+            "kits/app/src/composites/bottom-navigation.spec-recipe.ts",
+            "kits/app/src/primitives/nav-item.spec-recipe.ts",
             "kits/base/src/badge.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-gap-sm",
           "sources": [
-            "kits/app/src/composites/bottom-navigation.variants.ts",
+            "kits/app/src/composites/bottom-navigation.spec-recipe.ts",
             "kits/base/src/badge.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-icon-size-lg",
           "sources": [
+            "kits/app/src/composites/bottom-navigation.spec-recipe.ts",
+            "kits/app/src/composites/bottom-navigation.variants.ts",
             "kits/base/src/icon.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-icon-size-md",
           "sources": [
+            "kits/app/src/composites/bottom-navigation.spec-recipe.ts",
             "kits/app/src/composites/bottom-navigation.variants.ts",
-            "kits/base/src/icon.spec-recipe.ts"
+            "kits/base/src/icon.spec-recipe.ts",
+            "kits/base/src/status-indicator.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-icon-size-sm",
           "sources": [
+            "kits/app/src/composites/bottom-navigation.spec-recipe.ts",
             "kits/base/src/icon.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-icon-size-xl",
+          "sources": [
+            "kits/app/src/composites/bottom-navigation.spec-recipe.ts",
+            "kits/base/src/icon.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-inset-lg",
+          "sources": [
+            "kits/app/src/composites/bottom-navigation.spec-recipe.ts",
+            "kits/app/src/primitives/nav-item.spec-recipe.ts",
+            "kits/base/src/badge.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-inset-md",
           "sources": [
+            "kits/app/src/composites/bottom-navigation.spec-recipe.ts",
+            "kits/app/src/primitives/nav-item.spec-recipe.ts",
             "kits/base/src/badge.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-inset-sm",
           "sources": [
-            "kits/app/src/composites/bottom-navigation.variants.ts",
-            "kits/app/src/primitives/nav-item.variants.ts",
+            "kits/app/src/composites/bottom-navigation.spec-recipe.ts",
+            "kits/app/src/primitives/nav-item.spec-recipe.ts",
             "kits/base/src/badge.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-target-min",
           "sources": [
-            "kits/app/src/composites/bottom-navigation.variants.ts"
+            "kits/app/src/composites/bottom-navigation.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-body-font-size",
           "sources": [
-            "kits/app/src/primitives/nav-item.variants.ts"
+            "kits/app/src/composites/bottom-navigation.spec-recipe.ts",
+            "kits/app/src/primitives/nav-item.spec-recipe.ts",
+            "kits/base/src/status-indicator.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-body-font-weight",
           "sources": [
-            "kits/app/src/primitives/nav-item.variants.ts"
+            "kits/app/src/composites/bottom-navigation.spec-recipe.ts",
+            "kits/app/src/primitives/nav-item.spec-recipe.ts",
+            "kits/base/src/status-indicator.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-body-letter-spacing",
           "sources": [
-            "kits/app/src/primitives/nav-item.variants.ts"
+            "kits/app/src/composites/bottom-navigation.spec-recipe.ts",
+            "kits/app/src/primitives/nav-item.spec-recipe.ts",
+            "kits/base/src/status-indicator.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-body-line-height",
           "sources": [
-            "kits/app/src/primitives/nav-item.variants.ts"
+            "kits/app/src/composites/bottom-navigation.spec-recipe.ts",
+            "kits/app/src/primitives/nav-item.spec-recipe.ts",
+            "kits/base/src/status-indicator.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-font-size",
           "sources": [
-            "kits/app/src/composites/bottom-navigation.variants.ts",
+            "kits/app/src/composites/bottom-navigation.spec-recipe.ts",
+            "kits/app/src/primitives/nav-item.spec-recipe.ts",
             "kits/base/src/badge.spec-recipe.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/status-indicator.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-font-weight",
           "sources": [
-            "kits/app/src/composites/bottom-navigation.variants.ts",
+            "kits/app/src/composites/bottom-navigation.spec-recipe.ts",
+            "kits/app/src/primitives/nav-item.spec-recipe.ts",
             "kits/base/src/badge.spec-recipe.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/status-indicator.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-glyph-gap",
           "sources": [
-            "kits/base/src/badge.spec-recipe.ts"
+            "kits/app/src/primitives/nav-item.spec-recipe.ts",
+            "kits/base/src/badge.spec-recipe.ts",
+            "kits/base/src/status-indicator.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-glyph-size",
           "sources": [
-            "kits/base/src/badge.spec-recipe.ts"
+            "kits/app/src/primitives/nav-item.spec-recipe.ts",
+            "kits/base/src/badge.spec-recipe.ts",
+            "kits/base/src/core/icon.ts",
+            "kits/base/src/icon.spec-recipe.ts",
+            "kits/base/src/status-indicator.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-letter-spacing",
           "sources": [
-            "kits/app/src/composites/bottom-navigation.variants.ts",
+            "kits/app/src/composites/bottom-navigation.spec-recipe.ts",
+            "kits/app/src/primitives/nav-item.spec-recipe.ts",
             "kits/base/src/badge.spec-recipe.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/status-indicator.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-line-height",
           "sources": [
-            "kits/app/src/composites/bottom-navigation.variants.ts",
+            "kits/app/src/composites/bottom-navigation.spec-recipe.ts",
+            "kits/app/src/primitives/nav-item.spec-recipe.ts",
             "kits/base/src/badge.spec-recipe.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/status-indicator.spec-recipe.ts"
           ]
         },
         {
-          "name": "--reddb-type-display-font-size",
+          "name": "--reddb-type-heading-font-size",
           "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/app/src/primitives/nav-item.spec-recipe.ts"
           ]
         },
         {
-          "name": "--reddb-type-display-font-weight",
+          "name": "--reddb-type-heading-font-weight",
           "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/app/src/primitives/nav-item.spec-recipe.ts"
           ]
         },
         {
-          "name": "--reddb-type-display-letter-spacing",
+          "name": "--reddb-type-heading-letter-spacing",
           "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/app/src/primitives/nav-item.spec-recipe.ts"
           ]
         },
         {
-          "name": "--reddb-type-display-line-height",
+          "name": "--reddb-type-heading-line-height",
           "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-font-size",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-font-weight",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-letter-spacing",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-line-height",
-          "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/app/src/primitives/nav-item.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-font-size",
           "sources": [
+            "kits/app/src/composites/bottom-navigation.spec-recipe.ts",
+            "kits/app/src/primitives/nav-item.spec-recipe.ts",
             "kits/base/src/badge.spec-recipe.ts",
-            "kits/base/src/status-indicator.variants.ts"
+            "kits/base/src/status-indicator.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-font-weight",
           "sources": [
+            "kits/app/src/composites/bottom-navigation.spec-recipe.ts",
+            "kits/app/src/primitives/nav-item.spec-recipe.ts",
             "kits/base/src/badge.spec-recipe.ts",
-            "kits/base/src/status-indicator.variants.ts"
+            "kits/base/src/status-indicator.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-glyph-gap",
           "sources": [
-            "kits/app/src/primitives/nav-item.variants.ts",
+            "kits/app/src/primitives/nav-item.spec-recipe.ts",
             "kits/base/src/badge.spec-recipe.ts",
-            "kits/base/src/status-indicator.variants.ts"
+            "kits/base/src/status-indicator.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-glyph-size",
           "sources": [
-            "kits/app/src/primitives/nav-item.variants.ts",
+            "kits/app/src/primitives/nav-item.spec-recipe.ts",
             "kits/base/src/badge.spec-recipe.ts",
-            "kits/base/src/status-indicator.variants.ts"
+            "kits/base/src/status-indicator.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-letter-spacing",
           "sources": [
+            "kits/app/src/composites/bottom-navigation.spec-recipe.ts",
+            "kits/app/src/primitives/nav-item.spec-recipe.ts",
             "kits/base/src/badge.spec-recipe.ts",
-            "kits/base/src/status-indicator.variants.ts"
+            "kits/base/src/status-indicator.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-line-height",
           "sources": [
+            "kits/app/src/composites/bottom-navigation.spec-recipe.ts",
+            "kits/app/src/primitives/nav-item.spec-recipe.ts",
             "kits/base/src/badge.spec-recipe.ts",
-            "kits/base/src/status-indicator.variants.ts"
+            "kits/base/src/status-indicator.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-tag-font-size",
+          "sources": [
+            "kits/base/src/badge.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-tag-font-weight",
+          "sources": [
+            "kits/base/src/badge.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-tag-letter-spacing",
+          "sources": [
+            "kits/base/src/badge.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-tag-line-height",
+          "sources": [
+            "kits/base/src/badge.variants.ts"
           ]
         }
       ],
@@ -589,6 +728,11 @@
           "declaration": "interface BottomNavigationItem extends PrimaryNavigationItem {\n    /** Whether this destination's contextual menu is open, independent from currentId. */\n    expanded?: boolean;\n    /** Id of the contextual menu controlled by this item. */\n    controls?: string;\n  }",
           "name": "BottomNavigationItem",
           "source": "kits/app/src/core/contracts/bottomnavigation.ts"
+        },
+        {
+          "declaration": "export type BottomNavigationSize = (typeof BOTTOM_NAVIGATION_SIZES)[number];",
+          "name": "BottomNavigationSize",
+          "source": "kits/app/src/composites/bottom-navigation.variants.ts"
         },
         {
           "declaration": "export type IconGlyph = Component<IconGlyphProps>;",
@@ -656,6 +800,13 @@
               "type": "string"
             },
             {
+              "default": "\"md\"",
+              "description": "Size relative to Density: steps the glyph, its count and status, the name and the room around them (`xs`, `sm`, `md`, `lg`, `xl`). Defaults to `md`.",
+              "name": "size",
+              "required": false,
+              "type": "BottomNavigationSize"
+            },
+            {
               "description": "Additional navigation classes.",
               "name": "className",
               "required": false,
@@ -709,6 +860,14 @@
         "name": "currentId",
         "required": false,
         "type": "string"
+      },
+      {
+        "bindable": false,
+        "default": "\"md\"",
+        "description": "Size relative to Density: steps the glyph, its count and status, the name and the room around them (`xs`, `sm`, `md`, `lg`, `xl`). Defaults to `md`.",
+        "name": "size",
+        "required": false,
+        "type": "BottomNavigationSize"
       },
       {
         "bindable": false,

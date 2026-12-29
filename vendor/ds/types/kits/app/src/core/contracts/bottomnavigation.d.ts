@@ -1,3 +1,4 @@
+import type { BottomNavigationSize } from "../../composites/bottom-navigation.variants";
 import type { PrimaryNavigationItem } from "../../composites/navigation.behavior";
 interface BottomNavigationItem extends PrimaryNavigationItem {
     /** Whether this destination's contextual menu is open, independent from currentId. */
@@ -16,5 +17,10 @@ export interface BottomNavigationContract {
          * `items`, or the component throws. Omit it on a page that is none of these destinations.
          */
     currentId?: string;
+    /**
+         * Size relative to Density: steps the glyph, its count and status, the name and the room around
+         * them (`xs`, `sm`, `md`, `lg`, `xl`). Defaults to `md`.
+         */
+    size?: BottomNavigationSize;
 }
 export {};

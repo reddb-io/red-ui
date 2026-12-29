@@ -27,6 +27,13 @@
         {
           "name": "--reddb-color-control-edge",
           "sources": [
+            "kits/base/src/input.spec-recipe.ts",
+            "kits/base/src/input.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-control-edge-subtle",
+          "sources": [
             "kits/base/src/input.spec-recipe.ts"
           ]
         },
@@ -45,13 +52,19 @@
         {
           "name": "--reddb-color-foreground",
           "sources": [
-            "kits/base/src/input.variants.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/input.variants.ts"
           ]
         },
         {
           "name": "--reddb-color-ink-muted",
           "sources": [
+            "kits/base/src/input.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-muted",
+          "sources": [
+            "kits/base/src/input.spec-recipe.ts",
             "kits/base/src/input.variants.ts"
           ]
         },
@@ -86,6 +99,27 @@
           ]
         },
         {
+          "name": "--reddb-spatial-control-height-2xl",
+          "sources": [
+            "kits/base/src/input.spec-recipe.ts",
+            "kits/base/src/input.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-2xs",
+          "sources": [
+            "kits/base/src/input.spec-recipe.ts",
+            "kits/base/src/input.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-3xs",
+          "sources": [
+            "kits/base/src/input.spec-recipe.ts",
+            "kits/base/src/input.variants.ts"
+          ]
+        },
+        {
           "name": "--reddb-spatial-control-height-lg",
           "sources": [
             "kits/base/src/input.spec-recipe.ts",
@@ -107,6 +141,13 @@
           ]
         },
         {
+          "name": "--reddb-spatial-control-height-xl",
+          "sources": [
+            "kits/base/src/input.spec-recipe.ts",
+            "kits/base/src/input.variants.ts"
+          ]
+        },
+        {
           "name": "--reddb-spatial-control-height-xs",
           "sources": [
             "kits/base/src/input.spec-recipe.ts",
@@ -115,6 +156,12 @@
         },
         {
           "name": "--reddb-spatial-gap-md",
+          "sources": [
+            "kits/base/src/input.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-gap-sm",
           "sources": [
             "kits/base/src/input.spec-recipe.ts"
           ]
@@ -136,78 +183,6 @@
           "sources": [
             "kits/base/src/input.spec-recipe.ts"
           ]
-        },
-        {
-          "name": "--reddb-type-caption-font-size",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-caption-font-weight",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-caption-letter-spacing",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-caption-line-height",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-font-size",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-font-weight",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-letter-spacing",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-line-height",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-font-size",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-font-weight",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-letter-spacing",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-line-height",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
         }
       ],
       "types": [
@@ -220,6 +195,11 @@
           "declaration": "/** The numeric native input types report numbers; an empty number reports null. */\nexport type InputValue<Type extends string> = string extends Type ? string | number | null : Type extends \"number\" | \"range\" ? number | null : string;",
           "name": "InputValue",
           "source": "kits/base/src/core/input.ts"
+        },
+        {
+          "declaration": "export type InputVariant = NonNullable<InputVariants[\"variant\"]>;",
+          "name": "InputVariant",
+          "source": "kits/base/src/input.variants.ts"
         },
         {
           "declaration": "export type InputVariants = VariantProps<typeof input>;",
@@ -268,10 +248,14 @@
               "required": false,
               "type": "InputSize | null",
               "vocabulary": [
+                "3xs",
+                "2xs",
                 "xs",
                 "sm",
                 "md",
-                "lg"
+                "lg",
+                "xl",
+                "2xl"
               ]
             },
             {
@@ -279,6 +263,37 @@
               "name": "htmlSize",
               "required": false,
               "type": "number"
+            },
+            {
+              "description": "`outline` (default) on the page ground, or `filled`: a muted fill and a subtle edge that brightens on hover and focus; `filled` when unset inside an `AppearanceRegion` at Tiny in the Application Theme.",
+              "name": "variant",
+              "required": false,
+              "type": "InputVariant",
+              "vocabulary": [
+                "outline",
+                "filled"
+              ]
+            },
+            {
+              "description": "Writes the text in the Code role's family, for a URL, a key or a query. The size step keeps its height, inset and text size. Inside an InputGroup it follows the group's `mono` unless set here.",
+              "name": "mono",
+              "required": false,
+              "type": "boolean",
+              "vocabulary": [
+                "true",
+                "false"
+              ]
+            },
+            {
+              "default": "false",
+              "description": "Drops the inline inset, the edge and the ground at rest, so the text starts on its column (an editable pane title); the edge returns on hover and focus, beside the focus ring.",
+              "name": "flush",
+              "required": false,
+              "type": "boolean",
+              "vocabulary": [
+                "true",
+                "false"
+              ]
             },
             {
               "description": "Native value: numbers/null for number and range, strings otherwise. onChange still receives its React event.",
@@ -342,10 +357,14 @@
         "required": false,
         "type": "InputSize | null",
         "vocabulary": [
+          "3xs",
+          "2xs",
           "xs",
           "sm",
           "md",
-          "lg"
+          "lg",
+          "xl",
+          "2xl"
         ]
       },
       {
@@ -354,6 +373,40 @@
         "name": "htmlSize",
         "required": false,
         "type": "number"
+      },
+      {
+        "bindable": false,
+        "description": "`outline` (default) on the page ground, or `filled`: a muted fill and a subtle edge that brightens on hover and focus; `filled` when unset inside an `AppearanceRegion` at Tiny in the Application Theme.",
+        "name": "variant",
+        "required": false,
+        "type": "InputVariant",
+        "vocabulary": [
+          "outline",
+          "filled"
+        ]
+      },
+      {
+        "bindable": false,
+        "description": "Writes the text in the Code role's family, for a URL, a key or a query. The size step keeps its height, inset and text size. Inside an InputGroup it follows the group's `mono` unless set here.",
+        "name": "mono",
+        "required": false,
+        "type": "boolean",
+        "vocabulary": [
+          "true",
+          "false"
+        ]
+      },
+      {
+        "bindable": false,
+        "default": "false",
+        "description": "Drops the inline inset, the edge and the ground at rest, so the text starts on its column (an editable pane title); the edge returns on hover and focus, beside the focus ring.",
+        "name": "flush",
+        "required": false,
+        "type": "boolean",
+        "vocabulary": [
+          "true",
+          "false"
+        ]
       },
       {
         "bindable": false,

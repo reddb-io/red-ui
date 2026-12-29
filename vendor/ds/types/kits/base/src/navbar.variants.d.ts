@@ -56,116 +56,264 @@ export declare const navbar: import("tailwind-variants").TVReturnType<{
     panel: string;
     panelLinks: string;
 }, undefined, {
-    align: {
-        readonly start: {
-            readonly brand: "shrink-0 empty:hidden";
-            readonly links: "grow justify-start";
-            readonly actions: "ms-auto shrink-0 justify-end empty:hidden";
+    size: {
+        xs: {
+            rail: string;
+            compact: string;
+            brand: string;
+            product: string;
+            link: string;
+            actions: string;
+            panel: string;
+            panelLink: string;
         };
-        readonly center: {
-            readonly brand: "min-w-max grow basis-0 justify-start";
-            readonly links: "min-w-0 justify-center";
-            readonly actions: "min-w-max grow basis-0 justify-end";
+        sm: {
+            rail: string;
+            compact: string;
+            brand: string;
+            product: string;
+            link: string;
+            actions: string;
+            panel: string;
+            panelLink: string;
         };
-    };
-    collapse: {
-        readonly responsive: {
-            readonly rail: "hidden @3xl/navbar:flex";
-            readonly compact: "flex @3xl/navbar:hidden";
-            readonly panel: "@3xl/navbar:hidden";
+        md: {
+            rail: string;
+            compact: string;
+            brand: string;
+            product: string;
+            link: string;
+            actions: string;
+            panel: string;
+            panelLink: string;
         };
-        readonly expanded: {
-            readonly rail: "flex";
-            readonly compact: "hidden";
-            readonly panel: "hidden";
+        lg: {
+            rail: string;
+            compact: string;
+            brand: string;
+            product: string;
+            link: string;
+            actions: string;
+            panel: string;
+            panelLink: string;
         };
-        readonly collapsed: {
-            readonly rail: "hidden";
-            readonly compact: "flex";
-            readonly panel: "";
+        xl: {
+            rail: string;
+            compact: string;
+            brand: string;
+            product: string;
+            link: string;
+            actions: string;
+            panel: string;
+            panelLink: string;
         };
-    };
-    open: {
-        readonly true: {
-            readonly panel: "flex";
-        };
-        readonly false: {
-            readonly panel: "hidden";
-        };
-    };
-    leading: {
-        true: {};
     };
 }, {
     root: string;
     rail: string;
     compact: string;
     brand: string;
-    logo: string;
-    leading: string;
+    product: string;
     links: string;
-    item: string;
-    actions: string;
     link: string;
-    panelLink: string;
-    toggle: string;
+    actions: string;
     panel: string;
     panelLinks: string;
+    panelLink: string;
+}, import("tailwind-variants").TVReturnType<{
+    size: {
+        xs: {
+            rail: string;
+            compact: string;
+            brand: string;
+            product: string;
+            link: string;
+            actions: string;
+            panel: string;
+            panelLink: string;
+        };
+        sm: {
+            rail: string;
+            compact: string;
+            brand: string;
+            product: string;
+            link: string;
+            actions: string;
+            panel: string;
+            panelLink: string;
+        };
+        md: {
+            rail: string;
+            compact: string;
+            brand: string;
+            product: string;
+            link: string;
+            actions: string;
+            panel: string;
+            panelLink: string;
+        };
+        lg: {
+            rail: string;
+            compact: string;
+            brand: string;
+            product: string;
+            link: string;
+            actions: string;
+            panel: string;
+            panelLink: string;
+        };
+        xl: {
+            rail: string;
+            compact: string;
+            brand: string;
+            product: string;
+            link: string;
+            actions: string;
+            panel: string;
+            panelLink: string;
+        };
+    };
+}, {
+    root: string;
+    rail: string;
+    compact: string;
+    brand: string;
+    product: string;
+    links: string;
+    link: string;
+    actions: string;
+    panel: string;
+    panelLinks: string;
+    panelLink: string;
+}, undefined, {
+    size: {
+        xs: {
+            rail: string;
+            compact: string;
+            brand: string;
+            product: string;
+            link: string;
+            actions: string;
+            panel: string;
+            panelLink: string;
+        };
+        sm: {
+            rail: string;
+            compact: string;
+            brand: string;
+            product: string;
+            link: string;
+            actions: string;
+            panel: string;
+            panelLink: string;
+        };
+        md: {
+            rail: string;
+            compact: string;
+            brand: string;
+            product: string;
+            link: string;
+            actions: string;
+            panel: string;
+            panelLink: string;
+        };
+        lg: {
+            rail: string;
+            compact: string;
+            brand: string;
+            product: string;
+            link: string;
+            actions: string;
+            panel: string;
+            panelLink: string;
+        };
+        xl: {
+            rail: string;
+            compact: string;
+            brand: string;
+            product: string;
+            link: string;
+            actions: string;
+            panel: string;
+            panelLink: string;
+        };
+    };
+}, {
+    root: string;
+    rail: string;
+    compact: string;
+    brand: string;
+    product: string;
+    links: string;
+    link: string;
+    actions: string;
+    panel: string;
+    panelLinks: string;
+    panelLink: string;
 }, import("tailwind-variants").TVReturnTypeLike<{
-    align: {
-        readonly start: {
-            readonly brand: "shrink-0 empty:hidden";
-            readonly links: "grow justify-start";
-            readonly actions: "ms-auto shrink-0 justify-end empty:hidden";
+    size: {
+        xs: {
+            rail: string;
+            compact: string;
+            brand: string;
+            product: string;
+            link: string;
+            actions: string;
+            panel: string;
+            panelLink: string;
         };
-        readonly center: {
-            readonly brand: "min-w-max grow basis-0 justify-start";
-            readonly links: "min-w-0 justify-center";
-            readonly actions: "min-w-max grow basis-0 justify-end";
+        sm: {
+            rail: string;
+            compact: string;
+            brand: string;
+            product: string;
+            link: string;
+            actions: string;
+            panel: string;
+            panelLink: string;
         };
-    };
-    collapse: {
-        readonly responsive: {
-            readonly rail: "hidden @3xl/navbar:flex";
-            readonly compact: "flex @3xl/navbar:hidden";
-            readonly panel: "@3xl/navbar:hidden";
+        md: {
+            rail: string;
+            compact: string;
+            brand: string;
+            product: string;
+            link: string;
+            actions: string;
+            panel: string;
+            panelLink: string;
         };
-        readonly expanded: {
-            readonly rail: "flex";
-            readonly compact: "hidden";
-            readonly panel: "hidden";
+        lg: {
+            rail: string;
+            compact: string;
+            brand: string;
+            product: string;
+            link: string;
+            actions: string;
+            panel: string;
+            panelLink: string;
         };
-        readonly collapsed: {
-            readonly rail: "hidden";
-            readonly compact: "flex";
-            readonly panel: "";
+        xl: {
+            rail: string;
+            compact: string;
+            brand: string;
+            product: string;
+            link: string;
+            actions: string;
+            panel: string;
+            panelLink: string;
         };
-    };
-    open: {
-        readonly true: {
-            readonly panel: "flex";
-        };
-        readonly false: {
-            readonly panel: "hidden";
-        };
-    };
-    leading: {
-        true: {};
     };
 }, {
     root: string;
     rail: string;
     compact: string;
     brand: string;
-    logo: string;
-    leading: string;
+    product: string;
     links: string;
-    item: string;
-    actions: string;
     link: string;
-    panelLink: string;
-    toggle: string;
+    actions: string;
     panel: string;
     panelLinks: string;
-}>>;
+    panelLink: string;
+}>>>;
 export type NavbarVariants = VariantProps<typeof navbar>;

@@ -47,6 +47,7 @@
         {
           "name": "--reddb-color-elevation-raised-surface",
           "sources": [
+            "kits/base/src/card.spec-recipe.ts",
             "kits/base/src/card.variants.ts"
           ]
         },
@@ -131,27 +132,35 @@
         {
           "name": "--reddb-color-foreground",
           "sources": [
-            "kits/base/src/card.variants.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/card.spec-recipe.ts",
+            "kits/base/src/card.variants.ts"
           ]
         },
         {
           "name": "--reddb-color-ink-muted",
           "sources": [
+            "kits/base/src/card.spec-recipe.ts",
             "kits/base/src/card.variants.ts",
-            "kits/base/src/loading-indicator.variants.ts"
+            "kits/base/src/loading-spinner.variants.ts"
           ]
         },
         {
           "name": "--reddb-color-muted",
           "sources": [
+            "kits/base/src/card.spec-recipe.ts",
             "kits/base/src/card.variants.ts"
           ]
         },
         {
           "name": "--reddb-color-primary-text",
           "sources": [
-            "kits/base/src/loading-indicator.variants.ts"
+            "kits/base/src/loading-spinner.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-easing-emphasized",
+          "sources": [
+            "kits/base/src/core/flourish.ts"
           ]
         },
         {
@@ -161,16 +170,23 @@
           ]
         },
         {
+          "name": "--reddb-font-weight-medium",
+          "sources": [
+            "kits/base/src/card.spec-recipe.ts"
+          ]
+        },
+        {
           "name": "--reddb-font-weight-regular",
           "sources": [
-            "kits/base/src/loading-indicator.variants.ts"
+            "kits/base/src/card.spec-recipe.ts",
+            "kits/base/src/loading-spinner.variants.ts"
           ]
         },
         {
           "name": "--reddb-glyph-gap",
           "sources": [
             "kits/base/src/card.variants.ts",
-            "kits/base/src/loading-indicator.variants.ts"
+            "kits/base/src/loading-spinner.variants.ts"
           ]
         },
         {
@@ -178,7 +194,7 @@
           "sources": [
             "kits/base/src/core/icon.ts",
             "kits/base/src/icon.spec-recipe.ts",
-            "kits/base/src/loading-indicator.variants.ts"
+            "kits/base/src/loading-spinner.variants.ts"
           ]
         },
         {
@@ -190,8 +206,9 @@
         {
           "name": "--reddb-line-height-tight",
           "sources": [
+            "kits/base/src/card.spec-recipe.ts",
             "kits/base/src/card.variants.ts",
-            "kits/base/src/loading-indicator.variants.ts"
+            "kits/base/src/loading-spinner.variants.ts"
           ]
         },
         {
@@ -209,6 +226,7 @@
         {
           "name": "--reddb-radius-lg",
           "sources": [
+            "kits/base/src/card.spec-recipe.ts",
             "kits/base/src/card.variants.ts"
           ]
         },
@@ -219,8 +237,16 @@
           ]
         },
         {
+          "name": "--reddb-spatial-gap-lg",
+          "sources": [
+            "kits/base/src/card.spec-recipe.ts",
+            "kits/base/src/card.variants.ts"
+          ]
+        },
+        {
           "name": "--reddb-spatial-gap-md",
           "sources": [
+            "kits/base/src/card.spec-recipe.ts",
             "kits/base/src/card.variants.ts"
           ]
         },
@@ -229,6 +255,7 @@
           "sources": [
             "kits/base/react/src/Card.tsx",
             "kits/base/src/Card.svelte",
+            "kits/base/src/card.spec-recipe.ts",
             "kits/base/src/card.variants.ts"
           ]
         },
@@ -236,179 +263,181 @@
           "name": "--reddb-spatial-icon-size-lg",
           "sources": [
             "kits/base/src/icon.spec-recipe.ts",
-            "kits/base/src/loading-indicator.variants.ts"
+            "kits/base/src/loading-spinner.variants.ts"
           ]
         },
         {
           "name": "--reddb-spatial-icon-size-md",
           "sources": [
             "kits/base/src/icon.spec-recipe.ts",
-            "kits/base/src/loading-indicator.variants.ts"
+            "kits/base/src/loading-spinner.variants.ts"
           ]
         },
         {
           "name": "--reddb-spatial-icon-size-sm",
           "sources": [
             "kits/base/src/icon.spec-recipe.ts",
-            "kits/base/src/loading-indicator.variants.ts"
+            "kits/base/src/loading-spinner.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-icon-size-xl",
+          "sources": [
+            "kits/base/src/icon.spec-recipe.ts",
+            "kits/base/src/loading-spinner.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-inset-lg",
+          "sources": [
+            "kits/base/src/card.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-inset-md",
           "sources": [
-            "kits/base/src/card.variants.ts"
+            "kits/base/src/card.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-inset-sm",
           "sources": [
+            "kits/base/src/card.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-layout-gap-lg",
+          "sources": [
+            "kits/base/src/card.spec-recipe.ts",
+            "kits/base/src/card.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-layout-gap-md",
+          "sources": [
+            "kits/base/src/card.spec-recipe.ts",
             "kits/base/src/card.variants.ts"
           ]
         },
         {
           "name": "--reddb-spatial-layout-gap-sm",
           "sources": [
+            "kits/base/src/card.spec-recipe.ts",
             "kits/base/src/card.variants.ts"
           ]
         },
         {
           "name": "--reddb-type-body-font-size",
           "sources": [
-            "kits/base/src/loading-indicator.variants.ts"
+            "kits/base/src/card.spec-recipe.ts",
+            "kits/base/src/loading-spinner.variants.ts"
           ]
         },
         {
           "name": "--reddb-type-body-font-weight",
           "sources": [
-            "kits/base/src/loading-indicator.variants.ts"
+            "kits/base/src/card.spec-recipe.ts",
+            "kits/base/src/loading-spinner.variants.ts"
           ]
         },
         {
           "name": "--reddb-type-body-glyph-gap",
           "sources": [
             "kits/base/src/card.variants.ts",
-            "kits/base/src/loading-indicator.variants.ts"
+            "kits/base/src/loading-spinner.variants.ts"
           ]
         },
         {
           "name": "--reddb-type-body-glyph-size",
           "sources": [
             "kits/base/src/card.variants.ts",
-            "kits/base/src/loading-indicator.variants.ts"
+            "kits/base/src/loading-spinner.variants.ts"
           ]
         },
         {
           "name": "--reddb-type-body-letter-spacing",
           "sources": [
-            "kits/base/src/loading-indicator.variants.ts"
+            "kits/base/src/card.spec-recipe.ts",
+            "kits/base/src/loading-spinner.variants.ts"
           ]
         },
         {
           "name": "--reddb-type-body-line-height",
           "sources": [
-            "kits/base/src/loading-indicator.variants.ts"
+            "kits/base/src/card.spec-recipe.ts",
+            "kits/base/src/loading-spinner.variants.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-font-size",
           "sources": [
+            "kits/base/src/card.spec-recipe.ts",
             "kits/base/src/card.variants.ts",
-            "kits/base/src/loading-indicator.variants.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/loading-spinner.variants.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-font-weight",
           "sources": [
+            "kits/base/src/card.spec-recipe.ts",
             "kits/base/src/card.variants.ts",
-            "kits/base/src/loading-indicator.variants.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/loading-spinner.variants.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-glyph-gap",
           "sources": [
-            "kits/base/src/loading-indicator.variants.ts"
+            "kits/base/src/card.variants.ts",
+            "kits/base/src/loading-spinner.variants.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-glyph-size",
           "sources": [
-            "kits/base/src/loading-indicator.variants.ts"
+            "kits/base/src/card.variants.ts",
+            "kits/base/src/core/icon.ts",
+            "kits/base/src/icon.spec-recipe.ts",
+            "kits/base/src/loading-spinner.variants.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-letter-spacing",
           "sources": [
+            "kits/base/src/card.spec-recipe.ts",
             "kits/base/src/card.variants.ts",
-            "kits/base/src/loading-indicator.variants.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/loading-spinner.variants.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-line-height",
           "sources": [
+            "kits/base/src/card.spec-recipe.ts",
             "kits/base/src/card.variants.ts",
-            "kits/base/src/loading-indicator.variants.ts",
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-font-size",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-font-weight",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-letter-spacing",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-line-height",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-font-size",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-font-weight",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-letter-spacing",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-line-height",
-          "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/loading-spinner.variants.ts"
           ]
         },
         {
           "name": "--reddb-type-heading-font-size",
           "sources": [
+            "kits/base/src/card.spec-recipe.ts",
             "kits/base/src/card.variants.ts"
           ]
         },
         {
           "name": "--reddb-type-heading-font-weight",
+          "sources": [
+            "kits/base/src/card.spec-recipe.ts",
+            "kits/base/src/card.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-heading-glyph-gap",
+          "sources": [
+            "kits/base/src/card.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-heading-glyph-size",
           "sources": [
             "kits/base/src/card.variants.ts"
           ]
@@ -416,49 +445,81 @@
         {
           "name": "--reddb-type-heading-letter-spacing",
           "sources": [
+            "kits/base/src/card.spec-recipe.ts",
             "kits/base/src/card.variants.ts"
           ]
         },
         {
           "name": "--reddb-type-heading-line-height",
           "sources": [
+            "kits/base/src/card.spec-recipe.ts",
             "kits/base/src/card.variants.ts"
           ]
         },
         {
           "name": "--reddb-type-label-font-size",
           "sources": [
-            "kits/base/src/loading-indicator.variants.ts"
+            "kits/base/src/card.spec-recipe.ts",
+            "kits/base/src/loading-spinner.variants.ts"
           ]
         },
         {
           "name": "--reddb-type-label-font-weight",
           "sources": [
-            "kits/base/src/loading-indicator.variants.ts"
+            "kits/base/src/card.spec-recipe.ts",
+            "kits/base/src/loading-spinner.variants.ts"
           ]
         },
         {
           "name": "--reddb-type-label-glyph-gap",
           "sources": [
-            "kits/base/src/loading-indicator.variants.ts"
+            "kits/base/src/card.variants.ts",
+            "kits/base/src/loading-spinner.variants.ts"
           ]
         },
         {
           "name": "--reddb-type-label-glyph-size",
           "sources": [
-            "kits/base/src/loading-indicator.variants.ts"
+            "kits/base/src/card.variants.ts",
+            "kits/base/src/loading-spinner.variants.ts"
           ]
         },
         {
           "name": "--reddb-type-label-letter-spacing",
           "sources": [
-            "kits/base/src/loading-indicator.variants.ts"
+            "kits/base/src/card.spec-recipe.ts",
+            "kits/base/src/loading-spinner.variants.ts"
           ]
         },
         {
           "name": "--reddb-type-label-line-height",
           "sources": [
-            "kits/base/src/loading-indicator.variants.ts"
+            "kits/base/src/card.spec-recipe.ts",
+            "kits/base/src/loading-spinner.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-title-font-size",
+          "sources": [
+            "kits/base/src/card.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-title-font-weight",
+          "sources": [
+            "kits/base/src/card.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-title-letter-spacing",
+          "sources": [
+            "kits/base/src/card.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-title-line-height",
+          "sources": [
+            "kits/base/src/card.spec-recipe.ts"
           ]
         }
       ],
@@ -494,9 +555,19 @@
           "source": "kits/base/src/card.variants.ts"
         },
         {
-          "declaration": "export type CardPadding = NonNullable<CardVariants[\"padding\"]>;",
+          "declaration": "export type CardPadding = Exclude<NonNullable<CardSpecVariants[\"padding\"]>, \"auto\">;",
           "name": "CardPadding",
           "source": "kits/base/src/card.variants.ts"
+        },
+        {
+          "declaration": "export type CardSize = NonNullable<CardVariants[\"size\"]>;",
+          "name": "CardSize",
+          "source": "kits/base/src/card.variants.ts"
+        },
+        {
+          "declaration": "export type CardSpecVariants = VariantProps<typeof cardSpec>;",
+          "name": "CardSpecVariants",
+          "source": "kits/base/src/card.spec-recipe.ts"
         },
         {
           "declaration": "export type CardTone = Tone;",
@@ -632,7 +703,13 @@
             },
             {
               "default": "\"md\"",
-              "description": "Density-owned inset applied to every section. Defaults to `md`.",
+              "description": "Size of the whole Card relative to Density: its insets, title, text and rhythm, and the controls inside, one step below. `xs` fits a dense panel, `md` (default) a page and `xl` a card that leads it.",
+              "name": "size",
+              "required": false,
+              "type": "CardSize"
+            },
+            {
+              "description": "Density-owned inset applied to every section, in place of the size's own.",
               "name": "padding",
               "required": false,
               "type": "CardPadding",
@@ -890,7 +967,14 @@
       {
         "bindable": false,
         "default": "\"md\"",
-        "description": "Density-owned inset applied to every section. Defaults to `md`.",
+        "description": "Size of the whole Card relative to Density: its insets, title, text and rhythm, and the controls inside, one step below. `xs` fits a dense panel, `md` (default) a page and `xl` a card that leads it.",
+        "name": "size",
+        "required": false,
+        "type": "CardSize"
+      },
+      {
+        "bindable": false,
+        "description": "Density-owned inset applied to every section, in place of the size's own.",
         "name": "padding",
         "required": false,
         "type": "CardPadding",

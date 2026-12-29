@@ -1,0 +1,1 @@
+import{tv as e}from"@reddb-io/design-system/base/recipes";const t=e({base:"text-foreground overflow-visible",variants:{size:{xs:"",sm:"",md:"",lg:"",xl:""}},defaultVariants:{size:"md"}}),r=["xs","sm","md","lg","xl"];export{r as SPARKLINE_SPEC_SIZE_OPTIONS,t as sparklineSpec};

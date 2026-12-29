@@ -1,1 +1,1 @@
-import{getContext as i,setContext as o}from"svelte";const e=Symbol("reddb:visualization-hover");function r(t){o(e,t)}function v(){return i(e)}export{v as getVisualizationHover,r as setVisualizationHover};
+import{getContext as o,setContext as n}from"svelte";const e=Symbol("reddb:visualization-hover");function r(t){n(e,t)}function a(){return o(e)}export{a as getVisualizationHover,r as setVisualizationHover};

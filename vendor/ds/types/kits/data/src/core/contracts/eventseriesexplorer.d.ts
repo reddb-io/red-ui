@@ -1,3 +1,4 @@
+import type { FieldSize } from "@reddb-io/design-system/base";
 import type { EventSeries } from "../../event-series-explorer";
 /** Portable event series inspection. */
 export interface EventSeriesExplorerContract {
@@ -9,4 +10,6 @@ export interface EventSeriesExplorerContract {
     context?: string;
     /** Message when the result has no time and value shape. */
     emptyLabel?: string;
+    /** The size of the bar, the chart and the table together, relative to Density. Defaults to `md`. */
+    size?: FieldSize;
 }

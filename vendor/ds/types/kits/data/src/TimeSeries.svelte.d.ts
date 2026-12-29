@@ -1,5 +1,6 @@
 export type { ChartCurve, ChartNumberFormat, ChartSeries, ChartSize, ChartLayout, ChartReadout, ChartHeight, ChartTimestamp, ChartTimeRange } from "./chart";
 export type { ChartLoading } from "./chart-loading";
+export type { TimeSeriesSize } from "./time-series.variants";
 export type { TimeSeriesPoint, TimeSeriesDataset } from "./time-series";
 export type { TimeSeriesVariant } from "./time-series";
 import type { TimeSeriesContract } from "./core/contracts/timeseries";

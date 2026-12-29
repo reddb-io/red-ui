@@ -1,5 +1,5 @@
 import type { HTMLAttributes } from "svelte/elements";
-import { type DescriptionListGap, type DescriptionListItem } from "./description-list.variants";
+import { type DescriptionListGap, type DescriptionListItem, type DescriptionListSize } from "./description-list.variants";
 interface Props extends Omit<HTMLAttributes<HTMLDListElement>, "class"> {
     /**
      * The term and detail pairs, in order; each side is a string or a Snippet. Renders nothing when
@@ -10,6 +10,12 @@ interface Props extends Omit<HTMLAttributes<HTMLDListElement>, "class"> {
     gap?: DescriptionListGap;
     /** Subtle hairline separators between consecutive rows. Defaults to `true`. */
     dividers?: boolean;
+    /**
+     * Each pair's row: `xs` exactly row-xs in the caption role and `sm` exactly row-sm, for a dense
+     * readout; `md` (the default) the padded rows `gap` sets; `lg` those rows with the lg control
+     * height as their floor.
+     */
+    size?: DescriptionListSize;
     /** Extra classes merged onto the `dl` root. */
     class?: string;
 }

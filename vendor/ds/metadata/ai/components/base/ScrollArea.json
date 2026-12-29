@@ -3,12 +3,12 @@
   "id": "base/ScrollArea",
   "topics": [],
   "related": [
+    "base/AppearanceRegion",
     "base/AspectRatio",
     "base/BulletsSlide",
     "base/Container",
     "base/ContentMask",
-    "base/ControlGroup",
-    "base/Deck"
+    "base/ControlGroup"
   ],
   "contract": {
     "category": "Layout",

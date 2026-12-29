@@ -1,45 +1,73 @@
 import { type VariantProps } from "@reddb-io/design-system/base/recipes";
 export declare const kpiCardSpec: import("tailwind-variants").TVReturnType<{
-    [key: string]: {
-        [key: string]: import("tailwind-variants").ClassValue | {
-            label?: import("tailwind-variants").ClassValue;
-            root?: import("tailwind-variants").ClassValue;
-            value?: import("tailwind-variants").ClassValue;
-            sparkline?: import("tailwind-variants").ClassValue;
+    size: {
+        xs: {
+            root: string;
+            value: string;
+        };
+        sm: {
+            root: string;
+        };
+        md: {};
+        lg: {
+            root: string;
+        };
+        xl: {
+            root: string;
+            value: string;
         };
     };
-} | {
-    [x: string]: {
-        [x: string]: import("tailwind-variants").ClassValue | {
-            label?: import("tailwind-variants").ClassValue;
-            root?: import("tailwind-variants").ClassValue;
-            value?: import("tailwind-variants").ClassValue;
-            sparkline?: import("tailwind-variants").ClassValue;
-        };
-    };
-} | {}, {
+}, {
     root: string;
     label: string;
     value: string;
     sparkline: string;
 }, undefined, {
-    [key: string]: {
-        [key: string]: import("tailwind-variants").ClassValue | {
-            label?: import("tailwind-variants").ClassValue;
-            root?: import("tailwind-variants").ClassValue;
-            value?: import("tailwind-variants").ClassValue;
-            sparkline?: import("tailwind-variants").ClassValue;
+    size: {
+        xs: {
+            root: string;
+            value: string;
+        };
+        sm: {
+            root: string;
+        };
+        md: {};
+        lg: {
+            root: string;
+        };
+        xl: {
+            root: string;
+            value: string;
         };
     };
-} | {}, {
+}, {
     root: string;
     label: string;
     value: string;
     sparkline: string;
-}, import("tailwind-variants").TVReturnTypeLike<unknown, {
+}, import("tailwind-variants").TVReturnTypeLike<{
+    size: {
+        xs: {
+            root: string;
+            value: string;
+        };
+        sm: {
+            root: string;
+        };
+        md: {};
+        lg: {
+            root: string;
+        };
+        xl: {
+            root: string;
+            value: string;
+        };
+    };
+}, {
     root: string;
     label: string;
     value: string;
     sparkline: string;
 }>>;
 export type KpiCardSpecVariants = VariantProps<typeof kpiCardSpec>;
+export declare const KPI_CARD_SPEC_SIZE_OPTIONS: readonly ["xs", "sm", "md", "lg", "xl"];

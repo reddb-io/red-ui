@@ -24,7 +24,7 @@
         {
           "name": "--reddb-color-control-edge",
           "sources": [
-            "kits/base/src/textarea.variants.ts"
+            "kits/base/src/textarea.spec-recipe.ts"
           ]
         },
         {
@@ -42,8 +42,7 @@
         {
           "name": "--reddb-color-foreground",
           "sources": [
-            "kits/base/src/textarea.variants.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/textarea.spec-recipe.ts"
           ]
         },
         {
@@ -53,7 +52,19 @@
           ]
         },
         {
+          "name": "--reddb-editable-text-lg",
+          "sources": [
+            "kits/base/src/textarea.variants.ts"
+          ]
+        },
+        {
           "name": "--reddb-editable-text-md",
+          "sources": [
+            "kits/base/src/textarea.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-editable-text-sm",
           "sources": [
             "kits/base/src/textarea.variants.ts"
           ]
@@ -67,101 +78,82 @@
         {
           "name": "--reddb-radius-md",
           "sources": [
-            "kits/base/src/textarea.variants.ts"
+            "kits/base/src/textarea.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-2xl",
+          "sources": [
+            "kits/base/src/textarea.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-control-height-lg",
           "sources": [
-            "kits/base/src/textarea.variants.ts"
+            "kits/base/src/textarea.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-md",
+          "sources": [
+            "kits/base/src/textarea.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-sm",
+          "sources": [
+            "kits/base/src/textarea.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-xl",
+          "sources": [
+            "kits/base/src/textarea.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-gap-md",
+          "sources": [
+            "kits/base/src/textarea.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-gap-sm",
+          "sources": [
+            "kits/base/src/textarea.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-inset-lg",
+          "sources": [
+            "kits/base/src/textarea.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-inset-md",
           "sources": [
-            "kits/base/src/textarea.variants.ts"
+            "kits/base/src/textarea.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-inset-sm",
           "sources": [
-            "kits/base/src/textarea.variants.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-caption-font-size",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-caption-font-weight",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-caption-letter-spacing",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-caption-line-height",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-font-size",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-font-weight",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-letter-spacing",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-line-height",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-font-size",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-font-weight",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-letter-spacing",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-line-height",
-          "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/textarea.spec-recipe.ts"
           ]
         }
       ],
-      "types": []
+      "types": [
+        {
+          "declaration": "export type TextareaSize = NonNullable<TextareaVariants[\"size\"]>;",
+          "name": "TextareaSize",
+          "source": "kits/base/src/textarea.variants.ts"
+        },
+        {
+          "declaration": "export type TextareaVariants = VariantProps<typeof textarea>;",
+          "name": "TextareaVariants",
+          "source": "kits/base/src/textarea.variants.ts"
+        }
+      ]
     },
     "events": [
       {
@@ -190,6 +182,19 @@
               "name": "onValueChange",
               "required": false,
               "type": "(value: string) => void"
+            },
+            {
+              "description": "Size of the insets and the text relative to Density, level with an Input of the same size. Defaults to the enclosing group's, else `md`.",
+              "name": "size",
+              "required": false,
+              "type": "TextareaSize",
+              "vocabulary": [
+                "xs",
+                "sm",
+                "md",
+                "lg",
+                "xl"
+              ]
             }
           ],
           "source": "kits/base/react/src/Textarea.tsx",
@@ -232,6 +237,20 @@
         "name": "onvaluechange",
         "required": false,
         "type": "(value: string) => void"
+      },
+      {
+        "bindable": false,
+        "description": "Size of the insets and the text relative to Density, level with an Input of the same size. Defaults to the enclosing group's, else `md`.",
+        "name": "size",
+        "required": false,
+        "type": "TextareaSize",
+        "vocabulary": [
+          "xs",
+          "sm",
+          "md",
+          "lg",
+          "xl"
+        ]
       },
       {
         "bindable": true,

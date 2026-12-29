@@ -1,4 +1,4 @@
-import type { TabItem, TabsSize } from "../../tabs.variants";
+import type { TabItem, TabsSize, TabsVariant } from "../../tabs.variants";
 /** Canonical portable Tabs properties, shared by native adapters. */
 export interface TabsContract {
     /** Accessible name for the tablist. */
@@ -18,9 +18,17 @@ export interface TabsContract {
     followHash?: boolean;
     /**
          * The trigger size, relative to Density: `xs` for a dense tool strip, then Button's and the fields' `sm` (default, the compact tablist Tabs always drew), `md` and `lg`, so the
-         * tablist sits level with peers of the same size.
+         * tablist sits level with peers of the same size. A pane's primary navigation takes `md`: its Label role reads a
+         * step above the section eyebrows under it (12 over 11px at Tiny, 14 over 12px elsewhere), where `sm`'s caption
+         * would match them. `sm` is a strip inside a section.
          */
     size?: TabsSize;
+    /**
+         * How the selection is drawn: `underline` (default), a rule under the list with the active
+         * tab on a selected surface, or `text`, the quiet strip where only the active label's ink
+         * and weight change. Unset inside an `AppearanceRegion` at Tiny in the Application Theme, `text`.
+         */
+    variant?: TabsVariant;
     /**
          * Draws only the tablist. The caller renders the selected section in its own region, for a
          * tab strip that drives a split view or a panel elsewhere. Defaults to `false`.

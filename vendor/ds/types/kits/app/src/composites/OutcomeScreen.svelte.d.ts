@@ -1,4 +1,4 @@
-import type { Snippet } from "svelte";
+import { type Snippet } from "svelte";
 import type { OutcomeScreenContract } from "../core/contracts/outcomescreen";
 interface Props extends OutcomeScreenContract {
     /** Optional product identity, supplied by the host. */

@@ -6,7 +6,7 @@ export type ChartTimestamp = number | Date;
 /** Exact continuous sample-axis bounds shared between comparison panels. */
 export type ChartTimeRange = readonly [ChartTimestamp, ChartTimestamp];
 /** Shared Density-relative plot height; `height` remains the explicit pixel override. */
-export type ChartSize = "sm" | "md" | "lg";
+export type ChartSize = "xs" | "sm" | "md" | "lg" | "xl";
 /** Chart-local chrome configuration. All lengths still inherit the surrounding Density. */
 export type ChartLayout = "auto" | "dense" | "roomy";
 /** Exact sample details can stay inline, overlay the plot during inspection, or remain available to assistive technology only. */
@@ -15,11 +15,21 @@ export type ChartReadout = "auto" | "inline" | "overlay" | "hidden";
 export type ChartHeight = number | "fill";
 /** Smooth monotone interpolation, or literal straight segments between observations. */
 export type ChartCurve = "smooth" | "linear";
+/** The plot's height for each size, in md control rows of the current Density. */
 export declare const CHART_ROWS: {
+    readonly xs: 2;
     readonly sm: 3;
     readonly md: 6;
     readonly lg: 10;
+    readonly xl: 14;
 };
+/** Whether a chart draws its axes and grid, or its marks alone. */
+export type ChartPresentation = "full" | "minimal";
+/**
+ * An `xs` plot is two rows tall and its axis text alone would take one of them, so
+ * without a height of its own it draws the marks and leaves the values to the readout.
+ */
+export declare function chartPresentation(presentation: ChartPresentation | undefined, size: ChartSize | undefined, height: ChartHeight | undefined): ChartPresentation;
 /** Renders one numeric value as axis or bin text. */
 export type ChartNumberFormat = (value: number) => string;
 /**

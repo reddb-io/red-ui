@@ -21,6 +21,11 @@ export interface ChartTooltipPayload {
     /** Structured series/value rows shown with swatches and tabular numbers. */
     readonly items: readonly ChartTooltipItem[];
 }
+/**
+ * A lone reading takes one line, its sample beside its value: the chart's own title already
+ * names it. Several readings keep the sample as their heading.
+ */
+export declare function tooltipReading(sample: string, items: readonly ChartTooltipItem[], alone: boolean): Pick<ChartTooltipPayload, "title" | "items">;
 export interface TooltipPlacement {
     readonly left: number;
     readonly top: number;

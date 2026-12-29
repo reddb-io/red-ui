@@ -1,1 +1,1 @@
-import{tv as t}from"./tv.js";import{typeRoleMerge as e}from"./type-roles.js";const r=t({slots:{root:"inline-flex items-baseline gap-[var(--reddb-spatial-gap-sm)] text-foreground",label:"text-body text-ink-muted",value:"font-code text-title font-medium numeric"}},e);export{r as countdown};
+import{countdownSpec as o}from"./countdown.spec-recipe.js";import{tv as t}from"./tv.js";import{typeRoleMerge as r}from"./type-roles.js";const a=t({extend:o,slots:{root:""}},r);export{a as countdown};

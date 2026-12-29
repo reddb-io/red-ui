@@ -2,11 +2,10 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "urn:reddb:design-system:discovery:1",
   "type": "object", "additionalProperties": false,
-  "required": ["$schema", "schemaVersion", "catalogueSha256", "components"],
+  "required": ["$schema", "schemaVersion", "components"],
   "properties": {
     "$schema": { "const": "./index.schema.json" },
     "schemaVersion": { "const": 1 },
-    "catalogueSha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
     "release": { "type": "object", "additionalProperties": false, "required": ["version", "revision"], "properties": { "version": { "type": "string" }, "revision": { "type": "string", "pattern": "^[a-f0-9]{40}$" } } },
     "components": { "type": "array", "items": {
       "type": "object", "additionalProperties": false,

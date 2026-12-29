@@ -1,0 +1,1 @@
+import{UnfoldTracker as t}from"./unfold.js";class o{#e=new t;update(s){const r=Object.keys(s),a=this.#e.update(r,r.filter(e=>!!s[e]));return Object.fromEntries(r.filter(e=>a.has(e)).map(e=>[e,e]))}}export{o as MessageArrivals};

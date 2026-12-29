@@ -29,6 +29,18 @@
       ],
       "cssVariables": [
         {
+          "name": "--reddb-chart-grow",
+          "sources": [
+            "kits/data/src/chart-layout.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-chart-room",
+          "sources": [
+            "kits/data/src/chart-layout.variants.ts"
+          ]
+        },
+        {
           "name": "--reddb-color-background",
           "sources": [
             "kits/base/src/input.variants.ts",
@@ -40,8 +52,23 @@
           "name": "--reddb-color-control-edge",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/button.variants.ts",
             "kits/base/src/input.spec-recipe.ts",
+            "kits/base/src/input.variants.ts",
             "kits/data/src/graph.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-control-edge-subtle",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/input.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-elevation-overlay-surface",
+          "sources": [
+            "kits/data/src/chart-layout.variants.ts"
           ]
         },
         {
@@ -207,7 +234,6 @@
             "kits/base/src/input.variants.ts",
             "kits/base/src/quiet-control.variants.ts",
             "kits/base/src/toggle-button.variants.ts",
-            "kits/base/src/type-roles.ts",
             "kits/data/react/src/Graph.tsx",
             "kits/data/src/Graph.svelte"
           ]
@@ -226,8 +252,12 @@
         {
           "name": "--reddb-color-muted",
           "sources": [
+            "kits/base/src/input.spec-recipe.ts",
+            "kits/base/src/input.variants.ts",
             "kits/data/react/src/Graph.tsx",
-            "kits/data/src/Graph.svelte"
+            "kits/data/src/Graph.svelte",
+            "kits/data/src/chart-layout.variants.ts",
+            "kits/data/src/chart.ts"
           ]
         },
         {
@@ -239,7 +269,8 @@
         {
           "name": "--reddb-color-primary",
           "sources": [
-            "kits/base/src/button.spec-recipe.ts"
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/data/src/chart.ts"
           ]
         },
         {
@@ -311,6 +342,18 @@
           ]
         },
         {
+          "name": "--reddb-color-state-subtle",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-easing-emphasized",
+          "sources": [
+            "kits/base/src/core/flourish.ts"
+          ]
+        },
+        {
           "name": "--reddb-easing-spring",
           "sources": [
             "kits/base/src/button.variants.ts",
@@ -360,6 +403,12 @@
           ]
         },
         {
+          "name": "--reddb-layer-raised",
+          "sources": [
+            "kits/data/src/chart-layout.variants.ts"
+          ]
+        },
+        {
           "name": "--reddb-line-height-normal",
           "sources": [
             "kits/base/src/input.variants.ts"
@@ -378,6 +427,18 @@
           ]
         },
         {
+          "name": "--reddb-motion-pop",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-motion-pop-duration",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
           "name": "--reddb-motion-press-duration",
           "sources": [
             "kits/base/src/button.variants.ts",
@@ -391,6 +452,12 @@
             "kits/base/src/button.variants.ts",
             "kits/base/src/quiet-control.variants.ts",
             "kits/base/src/toggle-button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-motion-tempo",
+          "sources": [
+            "kits/base/src/button.variants.ts"
           ]
         },
         {
@@ -415,6 +482,30 @@
           ]
         },
         {
+          "name": "--reddb-spatial-control-height-2xl",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/input.spec-recipe.ts",
+            "kits/base/src/input.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-2xs",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/input.spec-recipe.ts",
+            "kits/base/src/input.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-3xs",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/input.spec-recipe.ts",
+            "kits/base/src/input.variants.ts"
+          ]
+        },
+        {
           "name": "--reddb-spatial-control-height-lg",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
@@ -427,7 +518,8 @@
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/input.spec-recipe.ts",
-            "kits/base/src/input.variants.ts"
+            "kits/base/src/input.variants.ts",
+            "kits/data/src/chart-layout.variants.ts"
           ]
         },
         {
@@ -439,8 +531,17 @@
           ]
         },
         {
+          "name": "--reddb-spatial-control-height-xl",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/input.spec-recipe.ts",
+            "kits/base/src/input.variants.ts"
+          ]
+        },
+        {
           "name": "--reddb-spatial-control-height-xs",
           "sources": [
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/input.spec-recipe.ts",
             "kits/base/src/input.variants.ts"
           ]
@@ -448,6 +549,7 @@
         {
           "name": "--reddb-spatial-gap-md",
           "sources": [
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/input.spec-recipe.ts",
             "kits/data/react/src/Graph.tsx",
             "kits/data/src/Graph.svelte"
@@ -456,6 +558,8 @@
         {
           "name": "--reddb-spatial-gap-sm",
           "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/input.spec-recipe.ts",
             "kits/data/react/src/Graph.tsx",
             "kits/data/src/Graph.svelte"
           ]
@@ -480,7 +584,8 @@
             "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/input.spec-recipe.ts",
             "kits/data/react/src/Graph.tsx",
-            "kits/data/src/Graph.svelte"
+            "kits/data/src/Graph.svelte",
+            "kits/data/src/chart-layout.variants.ts"
           ]
         },
         {
@@ -523,7 +628,6 @@
           "name": "--reddb-type-caption-font-size",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/type-roles.ts",
             "kits/data/react/src/Graph.tsx",
             "kits/data/src/Graph.svelte"
           ]
@@ -532,7 +636,6 @@
           "name": "--reddb-type-caption-font-weight",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/type-roles.ts",
             "kits/data/react/src/Graph.tsx",
             "kits/data/src/Graph.svelte"
           ]
@@ -546,14 +649,14 @@
         {
           "name": "--reddb-type-caption-glyph-size",
           "sources": [
-            "kits/base/src/button.spec-recipe.ts"
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/core/icon.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-letter-spacing",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/type-roles.ts",
             "kits/data/react/src/Graph.tsx",
             "kits/data/src/Graph.svelte"
           ]
@@ -562,57 +665,8 @@
           "name": "--reddb-type-caption-line-height",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/type-roles.ts",
             "kits/data/react/src/Graph.tsx",
             "kits/data/src/Graph.svelte"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-font-size",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-font-weight",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-letter-spacing",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-line-height",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-font-size",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-font-weight",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-letter-spacing",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-line-height",
-          "sources": [
-            "kits/base/src/type-roles.ts"
           ]
         },
         {

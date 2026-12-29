@@ -26,77 +26,131 @@ export declare const progress: import("tailwind-variants").TVReturnType<{
         };
     };
 }, {
-    root: string;
     summary: string;
-    label: string;
-    value: string;
-    track: string;
     indicator: string;
 }, undefined, {
-    tone: {
-        neutral: {
-            indicator: "bg-foreground";
+    size: {
+        xs: {
+            label: string;
+            value: string;
+            track: string;
         };
-        info: {
-            indicator: "bg-feedback-info-foreground";
+        sm: {
+            label: string;
+            value: string;
+            track: string;
         };
-        success: {
-            indicator: "bg-feedback-success-foreground";
+        md: {};
+        lg: {
+            root: string;
+            label: string;
+            value: string;
+            track: string;
         };
-        warning: {
-            indicator: "bg-feedback-warning-foreground";
-        };
-        danger: {
-            indicator: "bg-feedback-danger-foreground";
-        };
-    };
-    indeterminate: {
-        true: {
-            indicator: string;
-        };
-        false: {
-            indicator: string;
+        xl: {
+            root: string;
+            label: string;
+            value: string;
+            track: string;
         };
     };
 }, {
     root: string;
-    summary: string;
     label: string;
     value: string;
     track: string;
-    indicator: string;
+}, import("tailwind-variants").TVReturnType<{
+    size: {
+        xs: {
+            label: string;
+            value: string;
+            track: string;
+        };
+        sm: {
+            label: string;
+            value: string;
+            track: string;
+        };
+        md: {};
+        lg: {
+            root: string;
+            label: string;
+            value: string;
+            track: string;
+        };
+        xl: {
+            root: string;
+            label: string;
+            value: string;
+            track: string;
+        };
+    };
+}, {
+    root: string;
+    label: string;
+    value: string;
+    track: string;
+}, undefined, {
+    size: {
+        xs: {
+            label: string;
+            value: string;
+            track: string;
+        };
+        sm: {
+            label: string;
+            value: string;
+            track: string;
+        };
+        md: {};
+        lg: {
+            root: string;
+            label: string;
+            value: string;
+            track: string;
+        };
+        xl: {
+            root: string;
+            label: string;
+            value: string;
+            track: string;
+        };
+    };
+}, {
+    root: string;
+    label: string;
+    value: string;
+    track: string;
 }, import("tailwind-variants").TVReturnTypeLike<{
-    tone: {
-        neutral: {
-            indicator: "bg-foreground";
+    size: {
+        xs: {
+            label: string;
+            value: string;
+            track: string;
         };
-        info: {
-            indicator: "bg-feedback-info-foreground";
+        sm: {
+            label: string;
+            value: string;
+            track: string;
         };
-        success: {
-            indicator: "bg-feedback-success-foreground";
+        md: {};
+        lg: {
+            root: string;
+            label: string;
+            value: string;
+            track: string;
         };
-        warning: {
-            indicator: "bg-feedback-warning-foreground";
-        };
-        danger: {
-            indicator: "bg-feedback-danger-foreground";
-        };
-    };
-    indeterminate: {
-        true: {
-            indicator: string;
-        };
-        false: {
-            indicator: string;
+        xl: {
+            root: string;
+            label: string;
+            value: string;
+            track: string;
         };
     };
 }, {
     root: string;
-    summary: string;
     label: string;
     value: string;
     track: string;
-    indicator: string;
-}>>;
+}>>>;
 export type ProgressVariants = VariantProps<typeof progress>;

@@ -36,7 +36,7 @@ const FIXTURE: QueryResult = {
 describe("renderGraphHtml (golden snapshot)", () => {
   it("matches the captured snapshot for the fixture", () => {
     expect(renderGraphHtml(FIXTURE)).toMatchInlineSnapshot(
-      `"<section class="graph"><header class="summary">3 nodes · 2 edges</header><ul class="nodes"><li class="node" data-id="1">Ada</li><li class="node" data-id="2">Grace</li><li class="node" data-id="3">Linus</li></ul><ul class="edges"><li class="edge">1 → [KNOWS] 2</li><li class="edge">1 → [KNOWS] 3</li></ul></section>"`
+      `"<section class="graph"><header class="summary">3 nodes · 2 edges</header><ul class="nodes"><li class="node" data-id="1">Ada</li><li class="node" data-id="2">Grace</li><li class="node" data-id="3">Linus</li></ul><ul class="edges"><li class="edge">1 to 2 [KNOWS]</li><li class="edge">1 to 3 [KNOWS]</li></ul></section>"`
     );
   });
 });

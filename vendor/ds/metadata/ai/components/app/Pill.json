@@ -103,8 +103,7 @@
           "name": "--reddb-color-foreground",
           "sources": [
             "kits/app/src/primitives/pill.variants.ts",
-            "kits/base/src/quiet-control.variants.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/quiet-control.variants.ts"
           ]
         },
         {
@@ -162,8 +161,15 @@
           ]
         },
         {
+          "name": "--reddb-font-weight-regular",
+          "sources": [
+            "kits/app/src/primitives/pill.spec-recipe.ts"
+          ]
+        },
+        {
           "name": "--reddb-line-height-tight",
           "sources": [
+            "kits/app/src/primitives/pill.spec-recipe.ts",
             "kits/app/src/primitives/pill.variants.ts"
           ]
         },
@@ -182,119 +188,140 @@
         {
           "name": "--reddb-radius-full",
           "sources": [
+            "kits/app/src/primitives/pill.spec-recipe.ts",
             "kits/app/src/primitives/pill.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-lg",
+          "sources": [
+            "kits/app/src/primitives/pill.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-md",
+          "sources": [
+            "kits/app/src/primitives/pill.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-sm",
+          "sources": [
+            "kits/app/src/primitives/pill.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-xl",
+          "sources": [
+            "kits/app/src/primitives/pill.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-xs",
+          "sources": [
+            "kits/app/src/primitives/pill.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-gap-md",
+          "sources": [
+            "kits/app/src/primitives/pill.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-gap-sm",
+          "sources": [
+            "kits/app/src/primitives/pill.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-inset-md",
+          "sources": [
+            "kits/app/src/primitives/pill.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-inset-sm",
           "sources": [
-            "kits/app/src/primitives/pill.variants.ts"
+            "kits/app/src/primitives/pill.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-body-font-size",
           "sources": [
-            "kits/app/src/primitives/pill.variants.ts"
+            "kits/app/src/primitives/pill.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-body-font-weight",
           "sources": [
-            "kits/app/src/primitives/pill.variants.ts"
+            "kits/app/src/primitives/pill.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-body-letter-spacing",
           "sources": [
-            "kits/app/src/primitives/pill.variants.ts"
+            "kits/app/src/primitives/pill.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-body-line-height",
           "sources": [
-            "kits/app/src/primitives/pill.variants.ts"
+            "kits/app/src/primitives/pill.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-font-size",
           "sources": [
-            "kits/app/src/primitives/pill.variants.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/app/src/primitives/pill.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-font-weight",
           "sources": [
-            "kits/app/src/primitives/pill.variants.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/app/src/primitives/pill.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-letter-spacing",
           "sources": [
-            "kits/app/src/primitives/pill.variants.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/app/src/primitives/pill.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-line-height",
           "sources": [
-            "kits/app/src/primitives/pill.variants.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/app/src/primitives/pill.spec-recipe.ts"
           ]
         },
         {
-          "name": "--reddb-type-display-font-size",
+          "name": "--reddb-type-heading-font-size",
           "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/app/src/primitives/pill.spec-recipe.ts"
           ]
         },
         {
-          "name": "--reddb-type-display-font-weight",
+          "name": "--reddb-type-heading-font-weight",
           "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/app/src/primitives/pill.spec-recipe.ts"
           ]
         },
         {
-          "name": "--reddb-type-display-letter-spacing",
+          "name": "--reddb-type-heading-letter-spacing",
           "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/app/src/primitives/pill.spec-recipe.ts"
           ]
         },
         {
-          "name": "--reddb-type-display-line-height",
+          "name": "--reddb-type-heading-line-height",
           "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-font-size",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-font-weight",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-letter-spacing",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-line-height",
-          "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/app/src/primitives/pill.spec-recipe.ts"
           ]
         }
       ],
       "types": [
         {
-          "declaration": "export type PillSize = keyof typeof SIZE;",
+          "declaration": "export type PillSize = (typeof PILL_SIZES)[number];",
           "name": "PillSize",
           "source": "kits/app/src/primitives/pill.variants.ts"
         },
@@ -379,14 +406,10 @@
             },
             {
               "default": "\"md\"",
-              "description": "Defaults to `md`.",
+              "description": "The control height of its name, `xs` to `xl`, relative to Density. Defaults to `md`.",
               "name": "size",
               "required": false,
-              "type": "PillSize",
-              "vocabulary": [
-                "sm",
-                "md"
-              ]
+              "type": "PillSize"
             },
             {
               "default": "\"Remove\"",
@@ -472,14 +495,10 @@
       {
         "bindable": false,
         "default": "\"md\"",
-        "description": "Defaults to `md`.",
+        "description": "The control height of its name, `xs` to `xl`, relative to Density. Defaults to `md`.",
         "name": "size",
         "required": false,
-        "type": "PillSize",
-        "vocabulary": [
-          "sm",
-          "md"
-        ]
+        "type": "PillSize"
       },
       {
         "bindable": false,

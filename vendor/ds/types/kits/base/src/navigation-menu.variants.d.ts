@@ -10,17 +10,6 @@ export declare const navigationMenu: import("tailwind-variants").TVReturnType<{
             control: string;
         };
     };
-    size: {
-        sm: {
-            control: string;
-        };
-        md: {
-            control: string;
-        };
-        lg: {
-            control: string;
-        };
-    };
 }, {
     root: string;
     list: string;
@@ -30,66 +19,112 @@ export declare const navigationMenu: import("tailwind-variants").TVReturnType<{
     link: string;
     description: string;
 }, undefined, {
-    orientation: {
-        horizontal: {
-            list: string;
-            control: string;
-        };
-        vertical: {
-            list: string;
-            control: string;
-        };
-    };
     size: {
+        xs: {
+            control: string;
+            link: string;
+            description: string;
+        };
         sm: {
             control: string;
+            link: string;
+            description: string;
         };
-        md: {
-            control: string;
-        };
+        md: {};
         lg: {
             control: string;
         };
+        xl: {
+            control: string;
+            link: string;
+        };
     };
 }, {
-    root: string;
-    list: string;
     control: string;
-    content: string;
+    links: string;
+    link: string;
+    description: string;
+}, import("tailwind-variants").TVReturnType<{
+    size: {
+        xs: {
+            control: string;
+            link: string;
+            description: string;
+        };
+        sm: {
+            control: string;
+            link: string;
+            description: string;
+        };
+        md: {};
+        lg: {
+            control: string;
+        };
+        xl: {
+            control: string;
+            link: string;
+        };
+    };
+}, {
+    control: string;
+    links: string;
+    link: string;
+    description: string;
+}, undefined, {
+    size: {
+        xs: {
+            control: string;
+            link: string;
+            description: string;
+        };
+        sm: {
+            control: string;
+            link: string;
+            description: string;
+        };
+        md: {};
+        lg: {
+            control: string;
+        };
+        xl: {
+            control: string;
+            link: string;
+        };
+    };
+}, {
+    control: string;
     links: string;
     link: string;
     description: string;
 }, import("tailwind-variants").TVReturnTypeLike<{
-    orientation: {
-        horizontal: {
-            list: string;
-            control: string;
-        };
-        vertical: {
-            list: string;
-            control: string;
-        };
-    };
     size: {
+        xs: {
+            control: string;
+            link: string;
+            description: string;
+        };
         sm: {
             control: string;
+            link: string;
+            description: string;
         };
-        md: {
-            control: string;
-        };
+        md: {};
         lg: {
             control: string;
         };
+        xl: {
+            control: string;
+            link: string;
+        };
     };
 }, {
-    root: string;
-    list: string;
     control: string;
-    content: string;
     links: string;
     link: string;
     description: string;
-}>>;
+}>>>;
 export type NavigationMenuVariants = VariantProps<typeof navigationMenu>;
 export type NavigationMenuOrientation = NonNullable<NavigationMenuVariants["orientation"]>;
-export type NavigationMenuSize = NonNullable<NavigationMenuVariants["size"]>;
+/** The steps of a NavigationMenu, relative to Density; `md` is the default. */
+export declare const NAVIGATION_MENU_SIZES: readonly ["xs", "sm", "md", "lg", "xl"];
+export type NavigationMenuSize = (typeof NAVIGATION_MENU_SIZES)[number];

@@ -7,8 +7,8 @@ export declare const slideLayout: import("tailwind-variants").TVReturnType<{
             header?: import("tailwind-variants").ClassValue;
             list?: import("tailwind-variants").ClassValue;
             columns?: import("tailwind-variants").ClassValue;
-            quote?: import("tailwind-variants").ClassValue;
             figure?: import("tailwind-variants").ClassValue;
+            quote?: import("tailwind-variants").ClassValue;
             column?: import("tailwind-variants").ClassValue;
             centred?: import("tailwind-variants").ClassValue;
             lede?: import("tailwind-variants").ClassValue;
@@ -25,8 +25,8 @@ export declare const slideLayout: import("tailwind-variants").TVReturnType<{
             header?: import("tailwind-variants").ClassValue;
             list?: import("tailwind-variants").ClassValue;
             columns?: import("tailwind-variants").ClassValue;
-            quote?: import("tailwind-variants").ClassValue;
             figure?: import("tailwind-variants").ClassValue;
+            quote?: import("tailwind-variants").ClassValue;
             column?: import("tailwind-variants").ClassValue;
             centred?: import("tailwind-variants").ClassValue;
             lede?: import("tailwind-variants").ClassValue;
@@ -57,8 +57,8 @@ export declare const slideLayout: import("tailwind-variants").TVReturnType<{
             header?: import("tailwind-variants").ClassValue;
             list?: import("tailwind-variants").ClassValue;
             columns?: import("tailwind-variants").ClassValue;
-            quote?: import("tailwind-variants").ClassValue;
             figure?: import("tailwind-variants").ClassValue;
+            quote?: import("tailwind-variants").ClassValue;
             column?: import("tailwind-variants").ClassValue;
             centred?: import("tailwind-variants").ClassValue;
             lede?: import("tailwind-variants").ClassValue;

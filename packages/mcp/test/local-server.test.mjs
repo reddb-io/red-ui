@@ -1,20 +1,21 @@
 import { chmodSync } from "node:fs";
 import { homedir } from "node:os";
 import { dirname, join, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const packageDir = dirname(here);
 const {
   looksLikeLockContention,
   resolveLocalFilePath,
   resolveRedBinary,
   spawnLocalServer,
   stopAllLocalServers,
-} = await import(join(packageDir, "dist/local-server.js"));
+} = await import("../dist/local-server.js");
 
-const FAKE_RED = join(here, "fake-red.mjs");
-chmodSync(FAKE_RED, 0o755);
+const windows = process.platform === "win32";
+const FAKE_RED = windows ? process.execPath : join(here, "fake-red.mjs");
+if (windows) process.chdir(here);
+else chmodSync(FAKE_RED, 0o755);
 
 function assert(condition, message) {
   if (!condition) throw new Error(message);
@@ -32,8 +33,9 @@ async function isUp(baseUrl) {
 }
 
 // --- resolveLocalFilePath: normalize fuzzy targets to an fs path -------------
+const absolute = resolve("/data/app.rdb");
 assert(
-  resolveLocalFilePath("file:///data/app.rdb") === "/data/app.rdb",
+  resolveLocalFilePath(pathToFileURL(absolute).href) === absolute,
   "file:// should map to its path"
 );
 assert(

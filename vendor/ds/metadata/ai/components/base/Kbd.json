@@ -18,8 +18,7 @@
         {
           "name": "--reddb-color-foreground",
           "sources": [
-            "kits/base/src/kbd.variants.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/kbd.spec-recipe.ts"
           ]
         },
         {
@@ -31,7 +30,7 @@
         {
           "name": "--reddb-color-muted",
           "sources": [
-            "kits/base/src/kbd.variants.ts"
+            "kits/base/src/kbd.spec-recipe.ts"
           ]
         },
         {
@@ -43,13 +42,37 @@
         {
           "name": "--reddb-radius-sm",
           "sources": [
-            "kits/base/src/kbd.variants.ts"
+            "kits/base/src/kbd.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-2xs",
+          "sources": [
+            "kits/base/src/kbd.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-3xs",
+          "sources": [
+            "kits/base/src/kbd.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-md",
+          "sources": [
+            "kits/base/src/kbd.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-sm",
+          "sources": [
+            "kits/base/src/kbd.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-control-height-xs",
           "sources": [
-            "kits/base/src/kbd.variants.ts"
+            "kits/base/src/kbd.spec-recipe.ts"
           ]
         },
         {
@@ -61,77 +84,53 @@
         {
           "name": "--reddb-type-caption-font-size",
           "sources": [
-            "kits/base/src/kbd.variants.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/kbd.spec-recipe.ts",
+            "kits/base/src/kbd.variants.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-font-weight",
           "sources": [
-            "kits/base/src/kbd.variants.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/kbd.spec-recipe.ts",
+            "kits/base/src/kbd.variants.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-letter-spacing",
           "sources": [
-            "kits/base/src/kbd.variants.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/kbd.spec-recipe.ts",
+            "kits/base/src/kbd.variants.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-line-height",
           "sources": [
-            "kits/base/src/kbd.variants.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/kbd.spec-recipe.ts",
+            "kits/base/src/kbd.variants.ts"
           ]
         },
         {
-          "name": "--reddb-type-display-font-size",
+          "name": "--reddb-type-label-font-size",
           "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/kbd.spec-recipe.ts"
           ]
         },
         {
-          "name": "--reddb-type-display-font-weight",
+          "name": "--reddb-type-label-font-weight",
           "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/kbd.spec-recipe.ts"
           ]
         },
         {
-          "name": "--reddb-type-display-letter-spacing",
+          "name": "--reddb-type-label-letter-spacing",
           "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/kbd.spec-recipe.ts"
           ]
         },
         {
-          "name": "--reddb-type-display-line-height",
+          "name": "--reddb-type-label-line-height",
           "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-font-size",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-font-weight",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-letter-spacing",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-line-height",
-          "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/kbd.spec-recipe.ts"
           ]
         }
       ],
@@ -179,13 +178,16 @@
             },
             {
               "default": "\"md\"",
-              "description": "Key cap size; follows surrounding type rather than Density.",
+              "description": "Key cap size, relative to Density: `xs` (the cap for running text), `sm`, `md` (the default), `lg` or `xl`.",
               "name": "size",
               "required": false,
               "type": "KbdSize",
               "vocabulary": [
+                "xs",
                 "sm",
-                "md"
+                "md",
+                "lg",
+                "xl"
               ]
             }
           ],
@@ -235,13 +237,16 @@
       {
         "bindable": false,
         "default": "\"md\"",
-        "description": "Key cap size: `sm` or `md` (the default). It follows the surrounding type, not Density.",
+        "description": "Key cap size, relative to Density: `xs` (the cap for running text), `sm`, `md` (the default), `lg` or `xl`.",
         "name": "size",
         "required": false,
         "type": "KbdSize",
         "vocabulary": [
+          "xs",
           "sm",
-          "md"
+          "md",
+          "lg",
+          "xl"
         ]
       },
       {

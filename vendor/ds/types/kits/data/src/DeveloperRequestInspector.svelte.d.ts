@@ -1,8 +1,7 @@
-import type { Snippet } from "svelte";
+import { type Snippet } from "svelte";
+import type { DeveloperRequestInspectorContract } from "./core/contracts/developerrequestinspector";
 import type { DeveloperRequest } from "./developer-panel";
-interface Props {
-    /** Sanitized request snapshot in chronological order, owned by the host. */
-    requests: readonly DeveloperRequest[];
+interface Props extends DeveloperRequestInspectorContract {
     /** Called when the user asks to clear the request log. */
     onrequestschange?: (requests: readonly DeveloperRequest[]) => void;
     /** Host-owned controls for the selected request. */

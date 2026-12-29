@@ -1,26 +1,47 @@
 import { type VariantProps } from "./tv";
 export declare const form: import("tailwind-variants").TVReturnType<{
+    size: {
+        readonly xs: string;
+        readonly sm: string;
+        readonly md: string;
+        readonly lg: string;
+        readonly xl: string;
+    };
     dividers: {
         false: "";
-        true: "gap-0 divide-y divide-muted/60 [&>*]:py-[var(--reddb-composition-form-row-inset,var(--reddb-spatial-inset-md))] [&>*:first-child]:pt-0";
+        true: "gap-0 divide-y divide-muted [&>*]:py-[var(--reddb-composition-form-row-inset,var(--reddb-spatial-inset-md))] [&>*:first-child]:pt-0";
     };
     editBar: {
         true: "";
         false: "";
     };
-}, undefined, "grid gap-[var(--reddb-spatial-layout-gap-md)]", {
+}, undefined, "grid", {
+    size: {
+        readonly xs: string;
+        readonly sm: string;
+        readonly md: string;
+        readonly lg: string;
+        readonly xl: string;
+    };
     dividers: {
         false: "";
-        true: "gap-0 divide-y divide-muted/60 [&>*]:py-[var(--reddb-composition-form-row-inset,var(--reddb-spatial-inset-md))] [&>*:first-child]:pt-0";
+        true: "gap-0 divide-y divide-muted [&>*]:py-[var(--reddb-composition-form-row-inset,var(--reddb-spatial-inset-md))] [&>*:first-child]:pt-0";
     };
     editBar: {
         true: "";
         false: "";
     };
 }, undefined, import("tailwind-variants").TVReturnTypeLike<{
+    size: {
+        readonly xs: string;
+        readonly sm: string;
+        readonly md: string;
+        readonly lg: string;
+        readonly xl: string;
+    };
     dividers: {
         false: "";
-        true: "gap-0 divide-y divide-muted/60 [&>*]:py-[var(--reddb-composition-form-row-inset,var(--reddb-spatial-inset-md))] [&>*:first-child]:pt-0";
+        true: "gap-0 divide-y divide-muted [&>*]:py-[var(--reddb-composition-form-row-inset,var(--reddb-spatial-inset-md))] [&>*:first-child]:pt-0";
     };
     editBar: {
         true: "";
@@ -28,6 +49,13 @@ export declare const form: import("tailwind-variants").TVReturnType<{
     };
 }, undefined>>;
 export declare const formFields: import("tailwind-variants").TVReturnType<{
+    size: {
+        readonly xs: string;
+        readonly sm: string;
+        readonly md: string;
+        readonly lg: string;
+        readonly xl: string;
+    };
     measure: {
         full: "w-full";
         prose: "w-full max-w-[var(--reddb-container-prose)]";
@@ -35,9 +63,16 @@ export declare const formFields: import("tailwind-variants").TVReturnType<{
     };
     dividers: {
         false: "";
-        true: "gap-0 divide-y divide-muted/60 [&>*]:py-[var(--reddb-spatial-inset-md)] [&>*:first-child]:pt-0 [&>*:last-child]:pb-0";
+        true: "gap-0 divide-y divide-muted [&>*]:py-[var(--reddb-spatial-inset-md)] [&>*:first-child]:pt-0 [&>*:last-child]:pb-0";
     };
-}, undefined, "grid min-w-0 gap-[var(--reddb-spatial-layout-gap-md)]", {
+}, undefined, "grid min-w-0", {
+    size: {
+        readonly xs: string;
+        readonly sm: string;
+        readonly md: string;
+        readonly lg: string;
+        readonly xl: string;
+    };
     measure: {
         full: "w-full";
         prose: "w-full max-w-[var(--reddb-container-prose)]";
@@ -45,9 +80,16 @@ export declare const formFields: import("tailwind-variants").TVReturnType<{
     };
     dividers: {
         false: "";
-        true: "gap-0 divide-y divide-muted/60 [&>*]:py-[var(--reddb-spatial-inset-md)] [&>*:first-child]:pt-0 [&>*:last-child]:pb-0";
+        true: "gap-0 divide-y divide-muted [&>*]:py-[var(--reddb-spatial-inset-md)] [&>*:first-child]:pt-0 [&>*:last-child]:pb-0";
     };
 }, undefined, import("tailwind-variants").TVReturnTypeLike<{
+    size: {
+        readonly xs: string;
+        readonly sm: string;
+        readonly md: string;
+        readonly lg: string;
+        readonly xl: string;
+    };
     measure: {
         full: "w-full";
         prose: "w-full max-w-[var(--reddb-container-prose)]";
@@ -55,10 +97,25 @@ export declare const formFields: import("tailwind-variants").TVReturnType<{
     };
     dividers: {
         false: "";
-        true: "gap-0 divide-y divide-muted/60 [&>*]:py-[var(--reddb-spatial-inset-md)] [&>*:first-child]:pt-0 [&>*:last-child]:pb-0";
+        true: "gap-0 divide-y divide-muted [&>*]:py-[var(--reddb-spatial-inset-md)] [&>*:first-child]:pt-0 [&>*:last-child]:pb-0";
     };
 }, undefined>>;
 export declare const formEditBar: import("tailwind-variants").TVReturnType<{
+    size: {
+        xs: {
+            bar: string;
+        };
+        sm: {
+            bar: string;
+        };
+        md: {};
+        lg: {
+            bar: string;
+        };
+        xl: {
+            bar: string;
+        };
+    };
     actionsAlign: {
         start: {
             bar: string;
@@ -71,48 +128,142 @@ export declare const formEditBar: import("tailwind-variants").TVReturnType<{
     };
 }, {
     bar: string;
-    status: string;
     saved: string;
     error: string;
-    actions: string;
     pencil: string;
 }, undefined, {
-    actionsAlign: {
-        start: {
+    size: {
+        xs: {
+            root: string;
             bar: string;
-            actions: string;
         };
-        end: {
+        sm: {
+            root: string;
             bar: string;
-            actions: string;
+        };
+        md: {};
+        lg: {
+            root: string;
+            bar: string;
+            status: string;
+            saved: string;
+            error: string;
+        };
+        xl: {
+            root: string;
+            bar: string;
+            status: string;
+            saved: string;
+            error: string;
         };
     };
 }, {
+    root: string;
     bar: string;
     status: string;
     saved: string;
     error: string;
     actions: string;
-    pencil: string;
+}, import("tailwind-variants").TVReturnType<{
+    size: {
+        xs: {
+            root: string;
+            bar: string;
+        };
+        sm: {
+            root: string;
+            bar: string;
+        };
+        md: {};
+        lg: {
+            root: string;
+            bar: string;
+            status: string;
+            saved: string;
+            error: string;
+        };
+        xl: {
+            root: string;
+            bar: string;
+            status: string;
+            saved: string;
+            error: string;
+        };
+    };
+}, {
+    root: string;
+    bar: string;
+    status: string;
+    saved: string;
+    error: string;
+    actions: string;
+}, undefined, {
+    size: {
+        xs: {
+            root: string;
+            bar: string;
+        };
+        sm: {
+            root: string;
+            bar: string;
+        };
+        md: {};
+        lg: {
+            root: string;
+            bar: string;
+            status: string;
+            saved: string;
+            error: string;
+        };
+        xl: {
+            root: string;
+            bar: string;
+            status: string;
+            saved: string;
+            error: string;
+        };
+    };
+}, {
+    root: string;
+    bar: string;
+    status: string;
+    saved: string;
+    error: string;
+    actions: string;
 }, import("tailwind-variants").TVReturnTypeLike<{
-    actionsAlign: {
-        start: {
+    size: {
+        xs: {
+            root: string;
             bar: string;
-            actions: string;
         };
-        end: {
+        sm: {
+            root: string;
             bar: string;
-            actions: string;
+        };
+        md: {};
+        lg: {
+            root: string;
+            bar: string;
+            status: string;
+            saved: string;
+            error: string;
+        };
+        xl: {
+            root: string;
+            bar: string;
+            status: string;
+            saved: string;
+            error: string;
         };
     };
 }, {
+    root: string;
     bar: string;
     status: string;
     saved: string;
     error: string;
     actions: string;
-    pencil: string;
-}>>;
+}>>>;
 export type FormVariants = VariantProps<typeof form>;
 export type FormFieldsVariants = VariantProps<typeof formFields>;
 export type FormEditBarVariants = VariantProps<typeof formEditBar>;

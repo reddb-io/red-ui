@@ -46,90 +46,136 @@ export declare const meter: import("tailwind-variants").TVReturnType<{
     };
 }, {
     root: string;
-    summary: string;
     label: string;
     value: string;
     track: string;
+    summary: string;
     indicator: string;
 }, undefined, {
-    layout: {
-        stacked: {};
-        inline: {
+    size: {
+        xs: {
+            label: string;
+            value: string;
+            track: string;
+        };
+        sm: {
+            label: string;
+            value: string;
+            track: string;
+        };
+        md: {};
+        lg: {
             root: string;
-            summary: string;
+            label: string;
+            value: string;
+            track: string;
+        };
+        xl: {
+            root: string;
+            label: string;
             value: string;
             track: string;
         };
     };
-    labelHidden: {
-        true: {
+}, {
+    root: string;
+    label: string;
+    value: string;
+    track: string;
+}, import("tailwind-variants").TVReturnType<{
+    size: {
+        xs: {
             label: string;
+            value: string;
+            track: string;
         };
-    };
-    tone: {
-        neutral: {
-            indicator: "bg-foreground";
+        sm: {
+            label: string;
+            value: string;
+            track: string;
         };
-        info: {
-            indicator: "bg-feedback-info-foreground";
+        md: {};
+        lg: {
+            root: string;
+            label: string;
+            value: string;
+            track: string;
         };
-        success: {
-            indicator: "bg-feedback-success-foreground";
-        };
-        warning: {
-            indicator: "bg-feedback-warning-foreground";
-        };
-        danger: {
-            indicator: "bg-feedback-danger-foreground";
+        xl: {
+            root: string;
+            label: string;
+            value: string;
+            track: string;
         };
     };
 }, {
     root: string;
-    summary: string;
     label: string;
     value: string;
     track: string;
-    indicator: string;
+}, undefined, {
+    size: {
+        xs: {
+            label: string;
+            value: string;
+            track: string;
+        };
+        sm: {
+            label: string;
+            value: string;
+            track: string;
+        };
+        md: {};
+        lg: {
+            root: string;
+            label: string;
+            value: string;
+            track: string;
+        };
+        xl: {
+            root: string;
+            label: string;
+            value: string;
+            track: string;
+        };
+    };
+}, {
+    root: string;
+    label: string;
+    value: string;
+    track: string;
 }, import("tailwind-variants").TVReturnTypeLike<{
-    layout: {
-        stacked: {};
-        inline: {
+    size: {
+        xs: {
+            label: string;
+            value: string;
+            track: string;
+        };
+        sm: {
+            label: string;
+            value: string;
+            track: string;
+        };
+        md: {};
+        lg: {
             root: string;
-            summary: string;
+            label: string;
+            value: string;
+            track: string;
+        };
+        xl: {
+            root: string;
+            label: string;
             value: string;
             track: string;
         };
     };
-    labelHidden: {
-        true: {
-            label: string;
-        };
-    };
-    tone: {
-        neutral: {
-            indicator: "bg-foreground";
-        };
-        info: {
-            indicator: "bg-feedback-info-foreground";
-        };
-        success: {
-            indicator: "bg-feedback-success-foreground";
-        };
-        warning: {
-            indicator: "bg-feedback-warning-foreground";
-        };
-        danger: {
-            indicator: "bg-feedback-danger-foreground";
-        };
-    };
 }, {
     root: string;
-    summary: string;
     label: string;
     value: string;
     track: string;
-    indicator: string;
-}>>;
+}>>>;
 export type MeterVariants = VariantProps<typeof meter>;
 export type MeterTone = Tone;
 /** The tones a Meter accepts: the shared vocabulary. */

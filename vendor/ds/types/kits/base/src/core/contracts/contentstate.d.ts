@@ -1,3 +1,4 @@
+import type { FieldSize } from "../control-size";
 import type { SkeletonContract } from "./skeleton";
 export declare const CONTENT_STATES: readonly ["loading", "ready", "empty", "error"];
 export type ContentLoadState = (typeof CONTENT_STATES)[number];
@@ -9,6 +10,8 @@ export interface ContentStateContract extends Omit<SkeletonContract, "label"> {
     label: string;
     /** Definite height reserved before the request, shared by loading, ready, empty and error. Accepts positive pixels or a CSS length (including Density token calculations); fill means 100% of a bounded parent. Overflow remains keyboard-scrollable. Omitted, content determines height and matching a skeleton shape alone cannot guarantee layout stability. */
     height?: number | string;
+    /** The size of the default skeleton, empty state, error alert and retry action, relative to Density. Defaults to `md`. */
+    size?: FieldSize;
     /** Default empty-state title when no empty content is supplied. Defaults to No results. */
     emptyTitle?: string;
     /** Optional explanation beneath the default empty-state title. */

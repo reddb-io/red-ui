@@ -25,54 +25,108 @@ export declare const navItem: import("tailwind-variants").TVReturnType<{
     label: string;
     trailing: string;
 }, undefined, {
-    current: {
-        /** Where you are. */
-        readonly true: {
-            readonly root: "border-foreground bg-state-selected font-medium text-foreground";
+    size: {
+        xs: {
+            root: string;
+            glyph: string;
         };
-        /** Everywhere else you could go. */
-        readonly false: {
-            readonly root: "border-transparent bg-transparent text-ink-muted";
+        sm: {
+            root: string;
+            glyph: string;
         };
-    };
-    disabled: {
-        /** Present, visibly unavailable, and unreachable by pointer or by tab. */
-        readonly true: {
-            readonly root: "pointer-events-none opacity-50";
+        md: {
+            root: string;
+            glyph: string;
         };
-        readonly false: {
-            readonly root: "";
+        lg: {
+            root: string;
+            glyph: string;
+        };
+        xl: {
+            root: string;
+            glyph: string;
         };
     };
 }, {
     root: string;
-    icon: string;
-    label: string;
-    trailing: string;
+    glyph: string;
+}, import("tailwind-variants").TVReturnType<{
+    size: {
+        xs: {
+            root: string;
+            glyph: string;
+        };
+        sm: {
+            root: string;
+            glyph: string;
+        };
+        md: {
+            root: string;
+            glyph: string;
+        };
+        lg: {
+            root: string;
+            glyph: string;
+        };
+        xl: {
+            root: string;
+            glyph: string;
+        };
+    };
+}, {
+    root: string;
+    glyph: string;
+}, undefined, {
+    size: {
+        xs: {
+            root: string;
+            glyph: string;
+        };
+        sm: {
+            root: string;
+            glyph: string;
+        };
+        md: {
+            root: string;
+            glyph: string;
+        };
+        lg: {
+            root: string;
+            glyph: string;
+        };
+        xl: {
+            root: string;
+            glyph: string;
+        };
+    };
+}, {
+    root: string;
+    glyph: string;
 }, import("tailwind-variants").TVReturnTypeLike<{
-    current: {
-        /** Where you are. */
-        readonly true: {
-            readonly root: "border-foreground bg-state-selected font-medium text-foreground";
+    size: {
+        xs: {
+            root: string;
+            glyph: string;
         };
-        /** Everywhere else you could go. */
-        readonly false: {
-            readonly root: "border-transparent bg-transparent text-ink-muted";
+        sm: {
+            root: string;
+            glyph: string;
         };
-    };
-    disabled: {
-        /** Present, visibly unavailable, and unreachable by pointer or by tab. */
-        readonly true: {
-            readonly root: "pointer-events-none opacity-50";
+        md: {
+            root: string;
+            glyph: string;
         };
-        readonly false: {
-            readonly root: "";
+        lg: {
+            root: string;
+            glyph: string;
+        };
+        xl: {
+            root: string;
+            glyph: string;
         };
     };
 }, {
     root: string;
-    icon: string;
-    label: string;
-    trailing: string;
-}>>;
+    glyph: string;
+}>>>;
 export type NavItemVariants = VariantProps<typeof navItem>;

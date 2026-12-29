@@ -1,42 +1,33 @@
 import { type VariantProps } from "./tv";
 export declare const calendar: import("tailwind-variants").TVReturnType<{
-    [key: string]: {
-        [key: string]: import("tailwind-variants").ClassValue | {
-            heading?: import("tailwind-variants").ClassValue;
-            root?: import("tailwind-variants").ClassValue;
-            header?: import("tailwind-variants").ClassValue;
-            navigation?: import("tailwind-variants").ClassValue;
-            months?: import("tailwind-variants").ClassValue;
-            grid?: import("tailwind-variants").ClassValue;
-            gridHead?: import("tailwind-variants").ClassValue;
-            gridRow?: import("tailwind-variants").ClassValue;
-            headCell?: import("tailwind-variants").ClassValue;
-            cell?: import("tailwind-variants").ClassValue;
-            day?: import("tailwind-variants").ClassValue;
+    size: {
+        xs: {
+            navigation: string;
+            day: string;
+        };
+        sm: {
+            navigation: string;
+            day: string;
+        };
+        md: {
+            navigation: string;
+            day: string;
+        };
+        lg: {
+            navigation: string;
+            day: string;
+        };
+        xl: {
+            navigation: string;
+            day: string;
         };
     };
-} | {
-    [x: string]: {
-        [x: string]: import("tailwind-variants").ClassValue | {
-            heading?: import("tailwind-variants").ClassValue;
-            root?: import("tailwind-variants").ClassValue;
-            header?: import("tailwind-variants").ClassValue;
-            navigation?: import("tailwind-variants").ClassValue;
-            months?: import("tailwind-variants").ClassValue;
-            grid?: import("tailwind-variants").ClassValue;
-            gridHead?: import("tailwind-variants").ClassValue;
-            gridRow?: import("tailwind-variants").ClassValue;
-            headCell?: import("tailwind-variants").ClassValue;
-            cell?: import("tailwind-variants").ClassValue;
-            day?: import("tailwind-variants").ClassValue;
-        };
-    };
-} | {}, {
+}, {
     root: string;
     header: string;
     navigation: string;
     heading: string;
-    months: string;
+    title: string;
     grid: string;
     gridHead: string;
     gridRow: string;
@@ -44,44 +35,220 @@ export declare const calendar: import("tailwind-variants").TVReturnType<{
     cell: string;
     day: string;
 }, undefined, {
-    [key: string]: {
-        [key: string]: import("tailwind-variants").ClassValue | {
-            heading?: import("tailwind-variants").ClassValue;
-            root?: import("tailwind-variants").ClassValue;
-            header?: import("tailwind-variants").ClassValue;
-            navigation?: import("tailwind-variants").ClassValue;
-            months?: import("tailwind-variants").ClassValue;
-            grid?: import("tailwind-variants").ClassValue;
-            gridHead?: import("tailwind-variants").ClassValue;
-            gridRow?: import("tailwind-variants").ClassValue;
-            headCell?: import("tailwind-variants").ClassValue;
-            cell?: import("tailwind-variants").ClassValue;
-            day?: import("tailwind-variants").ClassValue;
+    size: {
+        xs: {
+            root: string;
+            heading: string;
+            title: string;
+            headCell: string;
+            day: string;
+            glyph: string;
+        };
+        sm: {
+            root: string;
+            heading: string;
+            title: string;
+            headCell: string;
+            day: string;
+            glyph: string;
+        };
+        md: {
+            root: string;
+            heading: string;
+            title: string;
+            headCell: string;
+            day: string;
+            glyph: string;
+        };
+        lg: {
+            root: string;
+            heading: string;
+            title: string;
+            headCell: string;
+            day: string;
+            glyph: string;
+        };
+        xl: {
+            root: string;
+            heading: string;
+            title: string;
+            headCell: string;
+            day: string;
+            glyph: string;
         };
     };
-} | {}, {
+}, {
     root: string;
     header: string;
-    navigation: string;
     heading: string;
     months: string;
-    grid: string;
-    gridHead: string;
-    gridRow: string;
+    title: string;
     headCell: string;
-    cell: string;
     day: string;
-}, import("tailwind-variants").TVReturnTypeLike<unknown, {
+    glyph: string;
+}, import("tailwind-variants").TVReturnType<{
+    size: {
+        xs: {
+            root: string;
+            heading: string;
+            title: string;
+            headCell: string;
+            day: string;
+            glyph: string;
+        };
+        sm: {
+            root: string;
+            heading: string;
+            title: string;
+            headCell: string;
+            day: string;
+            glyph: string;
+        };
+        md: {
+            root: string;
+            heading: string;
+            title: string;
+            headCell: string;
+            day: string;
+            glyph: string;
+        };
+        lg: {
+            root: string;
+            heading: string;
+            title: string;
+            headCell: string;
+            day: string;
+            glyph: string;
+        };
+        xl: {
+            root: string;
+            heading: string;
+            title: string;
+            headCell: string;
+            day: string;
+            glyph: string;
+        };
+    };
+}, {
     root: string;
     header: string;
-    navigation: string;
     heading: string;
     months: string;
-    grid: string;
-    gridHead: string;
-    gridRow: string;
+    title: string;
     headCell: string;
-    cell: string;
     day: string;
-}>>;
+    glyph: string;
+}, undefined, {
+    size: {
+        xs: {
+            root: string;
+            heading: string;
+            title: string;
+            headCell: string;
+            day: string;
+            glyph: string;
+        };
+        sm: {
+            root: string;
+            heading: string;
+            title: string;
+            headCell: string;
+            day: string;
+            glyph: string;
+        };
+        md: {
+            root: string;
+            heading: string;
+            title: string;
+            headCell: string;
+            day: string;
+            glyph: string;
+        };
+        lg: {
+            root: string;
+            heading: string;
+            title: string;
+            headCell: string;
+            day: string;
+            glyph: string;
+        };
+        xl: {
+            root: string;
+            heading: string;
+            title: string;
+            headCell: string;
+            day: string;
+            glyph: string;
+        };
+    };
+}, {
+    root: string;
+    header: string;
+    heading: string;
+    months: string;
+    title: string;
+    headCell: string;
+    day: string;
+    glyph: string;
+}, import("tailwind-variants").TVReturnTypeLike<{
+    size: {
+        xs: {
+            root: string;
+            heading: string;
+            title: string;
+            headCell: string;
+            day: string;
+            glyph: string;
+        };
+        sm: {
+            root: string;
+            heading: string;
+            title: string;
+            headCell: string;
+            day: string;
+            glyph: string;
+        };
+        md: {
+            root: string;
+            heading: string;
+            title: string;
+            headCell: string;
+            day: string;
+            glyph: string;
+        };
+        lg: {
+            root: string;
+            heading: string;
+            title: string;
+            headCell: string;
+            day: string;
+            glyph: string;
+        };
+        xl: {
+            root: string;
+            heading: string;
+            title: string;
+            headCell: string;
+            day: string;
+            glyph: string;
+        };
+    };
+}, {
+    root: string;
+    header: string;
+    heading: string;
+    months: string;
+    title: string;
+    headCell: string;
+    day: string;
+    glyph: string;
+}>>>;
+/** The arrows' glyph at each size, as the Spec's `glyph`. */
+export declare const CALENDAR_GLYPHS: {
+    readonly xs: "sm";
+    readonly sm: "sm";
+    readonly md: "md";
+    readonly lg: "md";
+    readonly xl: "lg";
+};
 export type CalendarVariants = VariantProps<typeof calendar>;

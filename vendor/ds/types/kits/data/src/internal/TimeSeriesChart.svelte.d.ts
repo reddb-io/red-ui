@@ -10,18 +10,18 @@ interface Props {
     datasets: readonly ResolvedTimeSeries[];
     domain: [number, number];
     samples: readonly (number | Date)[];
-    valueDomain?: [number, number];
+    /** The value scale, shared with every overlay. */
+    valueDomain: [number, number];
     cursor?: number | Date;
     formatX?: (value: number | Date) => string;
-    /** `area` fills to zero; `line` reads the data's own range. */
+    /** `area` fills to zero. */
     variant: "line" | "area" | "stacked-area" | "bar";
     curve: ChartCurve;
     presentation: "full" | "minimal";
-    barDomain: [number, number];
+    /** Values the axis and its grid mark; none in a minimal drawing. */
+    valueTicks?: number[];
     /** Value-axis tick formatter. */
     format: ChartNumberFormat;
-    /** Zero for an area, none for a line. */
-    baseline: number | undefined;
     /** Drawing width in px. */
     width: number;
     /** Drawing height in px. */

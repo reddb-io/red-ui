@@ -34,6 +34,16 @@ export declare function clampFraction(fraction: number, bounds?: SplitBounds): n
  */
 export declare function fractionAt(offset: number, size: number, bounds?: SplitBounds): number | null;
 /**
+ * A drag at `offset` along a container `size` long: the fraction it commits,
+ * held inside `bounds`, and the stretch in px drawn past the bound it is held
+ * at (`rubberBand`, up to `reach`; 0 within bounds or when `reach` is 0).
+ * `null` when the container cannot be measured, as `fractionAt`.
+ */
+export declare function dragAt(offset: number, size: number, bounds?: SplitBounds, reach?: number): {
+    fraction: number;
+    stretch: number;
+} | null;
+/**
  * The fraction `key` moves the divider to, or `null` when the key means
  * nothing here.
  *

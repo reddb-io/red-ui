@@ -6,10 +6,6 @@ export type PillVariant = (typeof PILL_VARIANTS)[number];
 /** The tones a Pill accepts: the shared vocabulary. */
 export declare const PILL_TONES: readonly ["neutral", "info", "success", "warning", "danger"];
 export type PillTone = Tone;
-declare const SIZE: {
-    readonly sm: "px-2.5 py-0.5 text-caption";
-    readonly md: "px-[var(--reddb-spatial-inset-sm)] py-1 text-body";
-};
 export declare const pill: import("tailwind-variants").TVReturnType<{
     tone: {
         readonly neutral: "";
@@ -23,45 +19,39 @@ export declare const pill: import("tailwind-variants").TVReturnType<{
         readonly filled: "";
         readonly outline: "";
     };
+}, undefined, "whitespace-nowrap", {
     size: {
-        readonly sm: "px-2.5 py-0.5 text-caption";
-        readonly md: "px-[var(--reddb-spatial-inset-sm)] py-1 text-body";
+        xs: "px-[var(--reddb-spatial-gap-md)] min-h-[var(--reddb-spatial-control-height-xs)] text-caption font-regular leading-tight";
+        sm: "px-[var(--reddb-spatial-gap-md)] min-h-[var(--reddb-spatial-control-height-sm)] text-caption font-regular leading-tight";
+        md: "";
+        lg: "gap-[var(--reddb-spatial-gap-md)] px-[var(--reddb-spatial-inset-md)] min-h-[var(--reddb-spatial-control-height-lg)]";
+        xl: "gap-[var(--reddb-spatial-gap-md)] px-[var(--reddb-spatial-inset-md)] min-h-[var(--reddb-spatial-control-height-xl)] text-heading font-regular leading-tight";
     };
-}, undefined, "inline-flex items-center gap-1.5 rounded-full border leading-tight whitespace-nowrap", {
-    tone: {
-        readonly neutral: "";
-        readonly info: "";
-        readonly success: "";
-        readonly warning: "";
-        readonly danger: "";
-    };
-    variant: {
-        readonly tinted: "";
-        readonly filled: "";
-        readonly outline: "";
-    };
+}, undefined, import("tailwind-variants").TVReturnType<{
     size: {
-        readonly sm: "px-2.5 py-0.5 text-caption";
-        readonly md: "px-[var(--reddb-spatial-inset-sm)] py-1 text-body";
+        xs: "px-[var(--reddb-spatial-gap-md)] min-h-[var(--reddb-spatial-control-height-xs)] text-caption font-regular leading-tight";
+        sm: "px-[var(--reddb-spatial-gap-md)] min-h-[var(--reddb-spatial-control-height-sm)] text-caption font-regular leading-tight";
+        md: "";
+        lg: "gap-[var(--reddb-spatial-gap-md)] px-[var(--reddb-spatial-inset-md)] min-h-[var(--reddb-spatial-control-height-lg)]";
+        xl: "gap-[var(--reddb-spatial-gap-md)] px-[var(--reddb-spatial-inset-md)] min-h-[var(--reddb-spatial-control-height-xl)] text-heading font-regular leading-tight";
+    };
+}, undefined, "inline-flex flex-row items-center gap-[var(--reddb-spatial-gap-sm)] px-[var(--reddb-spatial-inset-sm)] min-h-[var(--reddb-spatial-control-height-md)] rounded-full border border-transparent text-body font-regular leading-tight", {
+    size: {
+        xs: "px-[var(--reddb-spatial-gap-md)] min-h-[var(--reddb-spatial-control-height-xs)] text-caption font-regular leading-tight";
+        sm: "px-[var(--reddb-spatial-gap-md)] min-h-[var(--reddb-spatial-control-height-sm)] text-caption font-regular leading-tight";
+        md: "";
+        lg: "gap-[var(--reddb-spatial-gap-md)] px-[var(--reddb-spatial-inset-md)] min-h-[var(--reddb-spatial-control-height-lg)]";
+        xl: "gap-[var(--reddb-spatial-gap-md)] px-[var(--reddb-spatial-inset-md)] min-h-[var(--reddb-spatial-control-height-xl)] text-heading font-regular leading-tight";
     };
 }, undefined, import("tailwind-variants").TVReturnTypeLike<{
-    tone: {
-        readonly neutral: "";
-        readonly info: "";
-        readonly success: "";
-        readonly warning: "";
-        readonly danger: "";
-    };
-    variant: {
-        readonly tinted: "";
-        readonly filled: "";
-        readonly outline: "";
-    };
     size: {
-        readonly sm: "px-2.5 py-0.5 text-caption";
-        readonly md: "px-[var(--reddb-spatial-inset-sm)] py-1 text-body";
+        xs: "px-[var(--reddb-spatial-gap-md)] min-h-[var(--reddb-spatial-control-height-xs)] text-caption font-regular leading-tight";
+        sm: "px-[var(--reddb-spatial-gap-md)] min-h-[var(--reddb-spatial-control-height-sm)] text-caption font-regular leading-tight";
+        md: "";
+        lg: "gap-[var(--reddb-spatial-gap-md)] px-[var(--reddb-spatial-inset-md)] min-h-[var(--reddb-spatial-control-height-lg)]";
+        xl: "gap-[var(--reddb-spatial-gap-md)] px-[var(--reddb-spatial-inset-md)] min-h-[var(--reddb-spatial-control-height-xl)] text-heading font-regular leading-tight";
     };
-}, undefined>>;
+}, undefined>>>;
 /**
  * The dismiss affordance, styled to inherit the Pill's own colour. The glyph
  * stays small, but its hit area is the target floor centred on it (`hitArea`): 24px under a fine pointer (WCAG 2.2 SC 2.5.8), 44px under a
@@ -71,6 +61,6 @@ export declare const pill: import("tailwind-variants").TVReturnType<{
  */
 export declare const pillDismiss: import("tailwind-variants").TVReturnType<{} | {} | {}, undefined, string, {} | {}, undefined, import("tailwind-variants").TVReturnTypeLike<unknown, undefined>>;
 export type PillVariants = VariantProps<typeof pill>;
-export type PillSize = keyof typeof SIZE;
-export declare const PILL_SIZES: readonly PillSize[];
-export {};
+/** Every Pill size, smallest first. */
+export declare const PILL_SIZES: readonly ["xs", "sm", "md", "lg", "xl"];
+export type PillSize = (typeof PILL_SIZES)[number];

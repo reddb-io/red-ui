@@ -1,3 +1,4 @@
+import type { FieldSize } from "@reddb-io/design-system/base";
 import type { VectorRow, VectorSearchRequest, VectorSearchResponse } from "../../vector-explorer";
 /** Portable vector browsing and search. Database work is explicitly injected. */
 export interface VectorExplorerContract {
@@ -11,4 +12,6 @@ export interface VectorExplorerContract {
     searchResults?: VectorSearchResponse;
     /** Runs a search through the host. Reject to retain the draft and show an error. */
     onsearch?: (request: VectorSearchRequest, signal: AbortSignal) => Promise<VectorSearchResponse>;
+    /** The size of the bars, the list, the detail and the controls together, relative to Density. Defaults to `md`. */
+    size?: FieldSize;
 }

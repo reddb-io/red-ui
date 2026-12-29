@@ -1,5 +1,22 @@
 import { type VariantProps } from "./tv";
 export declare const toaster: import("tailwind-variants").TVReturnType<{
+    size: {
+        xs: {
+            region: string;
+        };
+        sm: {
+            region: string;
+        };
+        md: {
+            region: string;
+        };
+        lg: {
+            region: string;
+        };
+        xl: {
+            region: string;
+        };
+    };
     position: {
         "bottom-end": {
             region: string;
@@ -27,6 +44,23 @@ export declare const toaster: import("tailwind-variants").TVReturnType<{
     detail: string;
     action: string;
 }, undefined, {
+    size: {
+        xs: {
+            region: string;
+        };
+        sm: {
+            region: string;
+        };
+        md: {
+            region: string;
+        };
+        lg: {
+            region: string;
+        };
+        xl: {
+            region: string;
+        };
+    };
     position: {
         "bottom-end": {
             region: string;
@@ -54,6 +88,23 @@ export declare const toaster: import("tailwind-variants").TVReturnType<{
     detail: string;
     action: string;
 }, import("tailwind-variants").TVReturnTypeLike<{
+    size: {
+        xs: {
+            region: string;
+        };
+        sm: {
+            region: string;
+        };
+        md: {
+            region: string;
+        };
+        lg: {
+            region: string;
+        };
+        xl: {
+            region: string;
+        };
+    };
     position: {
         "bottom-end": {
             region: string;

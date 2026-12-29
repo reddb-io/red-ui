@@ -6,7 +6,7 @@ interface Props extends Omit<HTMLAttributes<HTMLElement>, "children" | "class"> 
     keys?: readonly string[];
     /** Visual separator hidden from assistive technology. */
     separator?: string;
-    /** Key cap size: `sm` or `md` (the default). It follows the surrounding type, not Density. */
+    /** Key cap size, relative to Density: `xs` (the cap for running text), `sm`, `md` (the default), `lg` or `xl`. */
     size?: KbdSize;
     /** Extra classes merged onto each key cap, not onto a chord's wrapper. */
     class?: string;

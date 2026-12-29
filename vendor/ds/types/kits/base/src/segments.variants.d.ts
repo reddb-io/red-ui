@@ -1,36 +1,66 @@
 export declare const segments: import("tailwind-variants").TVReturnType<{
-    [key: string]: {
-        [key: string]: import("tailwind-variants").ClassValue | {
-            track?: import("tailwind-variants").ClassValue;
-            cell?: import("tailwind-variants").ClassValue;
-            fill?: import("tailwind-variants").ClassValue;
+    size: {
+        xs: {
+            cell: string | undefined;
+        };
+        sm: {
+            cell: string | undefined;
+        };
+        md: {
+            cell: string | undefined;
+        };
+        lg: {
+            cell: string | undefined;
+        };
+        xl: {
+            cell: string | undefined;
         };
     };
-} | {
-    [x: string]: {
-        [x: string]: import("tailwind-variants").ClassValue | {
-            track?: import("tailwind-variants").ClassValue;
-            cell?: import("tailwind-variants").ClassValue;
-            fill?: import("tailwind-variants").ClassValue;
-        };
-    };
-} | {}, {
+}, {
     track: string;
     cell: string;
     fill: string;
 }, undefined, {
-    [key: string]: {
-        [key: string]: import("tailwind-variants").ClassValue | {
-            track?: import("tailwind-variants").ClassValue;
-            cell?: import("tailwind-variants").ClassValue;
-            fill?: import("tailwind-variants").ClassValue;
+    size: {
+        xs: {
+            cell: string | undefined;
+        };
+        sm: {
+            cell: string | undefined;
+        };
+        md: {
+            cell: string | undefined;
+        };
+        lg: {
+            cell: string | undefined;
+        };
+        xl: {
+            cell: string | undefined;
         };
     };
-} | {}, {
+}, {
     track: string;
     cell: string;
     fill: string;
-}, import("tailwind-variants").TVReturnTypeLike<unknown, {
+}, import("tailwind-variants").TVReturnTypeLike<{
+    size: {
+        xs: {
+            cell: string | undefined;
+        };
+        sm: {
+            cell: string | undefined;
+        };
+        md: {
+            cell: string | undefined;
+        };
+        lg: {
+            cell: string | undefined;
+        };
+        xl: {
+            cell: string | undefined;
+        };
+    };
+}, {
     track: string;
     cell: string;
     fill: string;

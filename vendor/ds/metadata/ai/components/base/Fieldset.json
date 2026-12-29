@@ -18,15 +18,24 @@
         {
           "name": "--reddb-color-feedback-danger-foreground",
           "sources": [
+            "kits/base/src/field.spec-recipe.ts",
             "kits/base/src/field.variants.ts"
           ]
         },
         {
           "name": "--reddb-color-foreground",
           "sources": [
+            "kits/base/src/field.spec-recipe.ts",
             "kits/base/src/field.variants.ts",
-            "kits/base/src/fieldset.variants.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/fieldset.spec-recipe.ts",
+            "kits/base/src/fieldset.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-ink-hint",
+          "sources": [
+            "kits/base/src/field.spec-recipe.ts",
+            "kits/base/src/field.variants.ts"
           ]
         },
         {
@@ -37,126 +46,146 @@
           ]
         },
         {
+          "name": "--reddb-font-weight-medium",
+          "sources": [
+            "kits/base/src/field.spec-recipe.ts",
+            "kits/base/src/fieldset.spec-recipe.ts"
+          ]
+        },
+        {
           "name": "--reddb-font-weight-regular",
           "sources": [
+            "kits/base/src/field.spec-recipe.ts",
             "kits/base/src/field.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-gap-lg",
+          "sources": [
+            "kits/base/src/field.variants.ts",
+            "kits/base/src/fieldset.spec-recipe.ts",
+            "kits/base/src/fieldset.variants.ts"
           ]
         },
         {
           "name": "--reddb-spatial-gap-md",
           "sources": [
-            "kits/base/src/field.variants.ts"
+            "kits/base/src/field.spec-recipe.ts",
+            "kits/base/src/field.variants.ts",
+            "kits/base/src/fieldset.spec-recipe.ts",
+            "kits/base/src/fieldset.variants.ts"
           ]
         },
         {
           "name": "--reddb-spatial-gap-sm",
           "sources": [
+            "kits/base/src/field.spec-recipe.ts",
             "kits/base/src/field.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-layout-gap-md",
+          "sources": [
+            "kits/base/src/fieldset.spec-recipe.ts",
+            "kits/base/src/fieldset.variants.ts"
           ]
         },
         {
           "name": "--reddb-spatial-layout-gap-sm",
           "sources": [
+            "kits/base/src/fieldset.spec-recipe.ts",
             "kits/base/src/fieldset.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-body-font-size",
+          "sources": [
+            "kits/base/src/field.spec-recipe.ts",
+            "kits/base/src/fieldset.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-body-font-weight",
+          "sources": [
+            "kits/base/src/field.spec-recipe.ts",
+            "kits/base/src/fieldset.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-body-letter-spacing",
+          "sources": [
+            "kits/base/src/field.spec-recipe.ts",
+            "kits/base/src/fieldset.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-body-line-height",
+          "sources": [
+            "kits/base/src/field.spec-recipe.ts",
+            "kits/base/src/fieldset.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-font-size",
           "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/field.spec-recipe.ts",
+            "kits/base/src/fieldset.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-font-weight",
           "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/field.spec-recipe.ts",
+            "kits/base/src/fieldset.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-letter-spacing",
           "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/field.spec-recipe.ts",
+            "kits/base/src/fieldset.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-line-height",
           "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-font-size",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-font-weight",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-letter-spacing",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-line-height",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-font-size",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-font-weight",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-letter-spacing",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-line-height",
-          "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/field.spec-recipe.ts",
+            "kits/base/src/fieldset.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-font-size",
           "sources": [
+            "kits/base/src/field.spec-recipe.ts",
             "kits/base/src/field.variants.ts",
+            "kits/base/src/fieldset.spec-recipe.ts",
             "kits/base/src/fieldset.variants.ts"
           ]
         },
         {
           "name": "--reddb-type-label-font-weight",
           "sources": [
+            "kits/base/src/field.spec-recipe.ts",
             "kits/base/src/field.variants.ts",
+            "kits/base/src/fieldset.spec-recipe.ts",
             "kits/base/src/fieldset.variants.ts"
           ]
         },
         {
           "name": "--reddb-type-label-letter-spacing",
           "sources": [
+            "kits/base/src/field.spec-recipe.ts",
             "kits/base/src/field.variants.ts",
+            "kits/base/src/fieldset.spec-recipe.ts",
             "kits/base/src/fieldset.variants.ts"
           ]
         },
         {
           "name": "--reddb-type-label-line-height",
           "sources": [
+            "kits/base/src/field.spec-recipe.ts",
             "kits/base/src/field.variants.ts",
+            "kits/base/src/fieldset.spec-recipe.ts",
             "kits/base/src/fieldset.variants.ts"
           ]
         }
@@ -166,6 +195,11 @@
           "declaration": "/** The framework-neutral association passed by Field to its control. */\nexport interface FieldControlProps {\n  /** The id the label targets. */\n  id: string;\n  /** Native required semantics, when the Field declares them. */\n  required?: true;\n  /** Space-separated help and error ids. */\n  \"aria-describedby\"?: string;\n  /** Present only while the Field has an error. */\n  \"aria-invalid\"?: \"true\";\n  /** The Field's current error id. */\n  \"aria-errormessage\"?: string;\n}",
           "name": "FieldControlProps",
           "source": "kits/base/src/core/field.ts"
+        },
+        {
+          "declaration": "export type FieldSize = (typeof FIELD_SIZES)[number];",
+          "name": "FieldSize",
+          "source": "kits/base/src/core/control-size.ts"
         },
         {
           "declaration": "/** A group association leaves every native control's id and requirement intact. */\nexport type FieldsetControlProps = Omit<FieldControlProps, \"id\" | \"required\">;",
@@ -206,6 +240,19 @@
               "name": "error",
               "required": false,
               "type": "string"
+            },
+            {
+              "description": "Size of the legend, the rhythm, the help and the error relative to Density, which the controls inside take too. Defaults to the enclosing group's, else `md`.",
+              "name": "size",
+              "required": false,
+              "type": "FieldSize",
+              "vocabulary": [
+                "xs",
+                "sm",
+                "md",
+                "lg",
+                "xl"
+              ]
             },
             {
               "description": "Extra classes merged onto the legend.",
@@ -267,6 +314,20 @@
         "name": "error",
         "required": false,
         "type": "string"
+      },
+      {
+        "bindable": false,
+        "description": "Size of the legend, the rhythm, the help and the error relative to Density, which the controls inside take too. Defaults to the enclosing group's, else `md`.",
+        "name": "size",
+        "required": false,
+        "type": "FieldSize",
+        "vocabulary": [
+          "xs",
+          "sm",
+          "md",
+          "lg",
+          "xl"
+        ]
       },
       {
         "bindable": true,

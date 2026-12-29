@@ -1,16 +1,13 @@
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { join } from "node:path";
 
-const here = dirname(fileURLToPath(import.meta.url));
-const packageDir = dirname(here);
 const {
   resolveEmbedDir,
   startEmbedServer,
   renderHostHtml,
   stopAllEmbedServers,
-} = await import(join(packageDir, "dist/embed-server.js"));
+} = await import("../dist/embed-server.js");
 
 function assert(condition, message) {
   if (!condition) throw new Error(message);

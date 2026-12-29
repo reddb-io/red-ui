@@ -1,0 +1,1 @@
+import{tv as e}from"./tv.js";import{typeRoleMerge as r}from"./type-roles.js";import{numberTickerSpec as t}from"./number-ticker.spec-recipe.js";const m=e({extend:t,base:"whitespace-nowrap"},r);export{m as numberTicker};

@@ -1,10 +1,13 @@
 import type { ComponentProps } from "svelte";
+import type { DialogSize } from "./dialog.variants";
 import Dialog from "./Dialog.svelte";
-type Props = Omit<ComponentProps<typeof Dialog>, "actions" | "class" | "initialFocus" | "showClose"> & {
+type Props = Omit<ComponentProps<typeof Dialog>, "actions" | "class" | "initialFocus" | "showClose" | "size"> & {
     /** Visible label for the destructive confirmation action. */
     confirmLabel: string;
     /** Visible label for the safe action. Defaults to `Cancel`. */
     cancelLabel?: string;
+    /** Width of the alert, from `xs` (20rem) to `xl` (42rem); `md` (28rem) by default, narrower than a Dialog's. */
+    size?: DialogSize;
     /**
      * Called once when the destructive action is confirmed. Return a promise to
      * keep the dialog open, with the confirmation busy, until it settles: it

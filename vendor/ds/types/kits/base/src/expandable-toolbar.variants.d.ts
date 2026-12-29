@@ -1,4 +1,30 @@
 export declare const expandableToolbar: import("tailwind-variants").TVReturnType<{
+    size: {
+        "3xs": {
+            root: string;
+        };
+        "2xs": {
+            root: string;
+        };
+        xs: {
+            root: string;
+        };
+        sm: {
+            root: string;
+        };
+        md: {
+            root: string;
+        };
+        lg: {
+            root: string;
+        };
+        xl: {
+            root: string;
+        };
+        "2xl": {
+            root: string;
+        };
+    };
     radius: {
         theme: {
             surface: string;
@@ -55,6 +81,32 @@ export declare const expandableToolbar: import("tailwind-variants").TVReturnType
     control: string;
     divider: string;
 }, undefined, {
+    size: {
+        "3xs": {
+            root: string;
+        };
+        "2xs": {
+            root: string;
+        };
+        xs: {
+            root: string;
+        };
+        sm: {
+            root: string;
+        };
+        md: {
+            root: string;
+        };
+        lg: {
+            root: string;
+        };
+        xl: {
+            root: string;
+        };
+        "2xl": {
+            root: string;
+        };
+    };
     radius: {
         theme: {
             surface: string;
@@ -111,6 +163,32 @@ export declare const expandableToolbar: import("tailwind-variants").TVReturnType
     control: string;
     divider: string;
 }, import("tailwind-variants").TVReturnTypeLike<{
+    size: {
+        "3xs": {
+            root: string;
+        };
+        "2xs": {
+            root: string;
+        };
+        xs: {
+            root: string;
+        };
+        sm: {
+            root: string;
+        };
+        md: {
+            root: string;
+        };
+        lg: {
+            root: string;
+        };
+        xl: {
+            root: string;
+        };
+        "2xl": {
+            root: string;
+        };
+    };
     radius: {
         theme: {
             surface: string;

@@ -4,7 +4,7 @@ export declare const chartHoverTooltipClasses: {
     readonly title: "min-w-0 max-w-full truncate font-medium text-foreground";
     readonly subtitle: "max-w-full truncate font-code text-ink-muted numeric";
     readonly list: "m-0 flex list-none flex-col gap-[var(--reddb-spatial-gap-sm)] p-0";
-    readonly row: "flex items-center justify-between gap-[var(--reddb-spatial-gap-md)]";
+    readonly row: "flex items-center justify-between gap-[var(--reddb-spatial-inset-sm)]";
     readonly labelGroup: "flex min-w-0 items-center gap-[var(--reddb-spatial-gap-sm)]";
     readonly swatch: "size-[var(--reddb-spatial-gap-md)] shrink-0 rounded-full";
     readonly label: "truncate text-ink-muted";
@@ -53,7 +53,7 @@ export declare const chartHoverTooltip: import("tailwind-variants").TVReturnType
     readonly title: "min-w-0 max-w-full truncate font-medium text-foreground";
     readonly subtitle: "max-w-full truncate font-code text-ink-muted numeric";
     readonly list: "m-0 flex list-none flex-col gap-[var(--reddb-spatial-gap-sm)] p-0";
-    readonly row: "flex items-center justify-between gap-[var(--reddb-spatial-gap-md)]";
+    readonly row: "flex items-center justify-between gap-[var(--reddb-spatial-inset-sm)]";
     readonly labelGroup: "flex min-w-0 items-center gap-[var(--reddb-spatial-gap-sm)]";
     readonly swatch: "size-[var(--reddb-spatial-gap-md)] shrink-0 rounded-full";
     readonly label: "truncate text-ink-muted";
@@ -83,7 +83,7 @@ export declare const chartHoverTooltip: import("tailwind-variants").TVReturnType
     readonly title: "min-w-0 max-w-full truncate font-medium text-foreground";
     readonly subtitle: "max-w-full truncate font-code text-ink-muted numeric";
     readonly list: "m-0 flex list-none flex-col gap-[var(--reddb-spatial-gap-sm)] p-0";
-    readonly row: "flex items-center justify-between gap-[var(--reddb-spatial-gap-md)]";
+    readonly row: "flex items-center justify-between gap-[var(--reddb-spatial-inset-sm)]";
     readonly labelGroup: "flex min-w-0 items-center gap-[var(--reddb-spatial-gap-sm)]";
     readonly swatch: "size-[var(--reddb-spatial-gap-md)] shrink-0 rounded-full";
     readonly label: "truncate text-ink-muted";
@@ -96,7 +96,7 @@ export declare const chartHoverTooltip: import("tailwind-variants").TVReturnType
     readonly title: "min-w-0 max-w-full truncate font-medium text-foreground";
     readonly subtitle: "max-w-full truncate font-code text-ink-muted numeric";
     readonly list: "m-0 flex list-none flex-col gap-[var(--reddb-spatial-gap-sm)] p-0";
-    readonly row: "flex items-center justify-between gap-[var(--reddb-spatial-gap-md)]";
+    readonly row: "flex items-center justify-between gap-[var(--reddb-spatial-inset-sm)]";
     readonly labelGroup: "flex min-w-0 items-center gap-[var(--reddb-spatial-gap-sm)]";
     readonly swatch: "size-[var(--reddb-spatial-gap-md)] shrink-0 rounded-full";
     readonly label: "truncate text-ink-muted";

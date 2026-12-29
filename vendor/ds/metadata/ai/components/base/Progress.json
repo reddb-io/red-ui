@@ -45,29 +45,48 @@
         {
           "name": "--reddb-color-foreground",
           "sources": [
+            "kits/base/src/meter.spec-recipe.ts",
             "kits/base/src/meter.variants.ts",
-            "kits/base/src/progress.variants.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/progress.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-color-ink-muted",
           "sources": [
-            "kits/base/src/meter.variants.ts"
+            "kits/base/src/meter.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-color-muted",
           "sources": [
-            "kits/base/src/meter.variants.ts",
-            "kits/base/src/progress.variants.ts",
+            "kits/base/src/meter.spec-recipe.ts",
+            "kits/base/src/progress.spec-recipe.ts",
             "kits/base/src/segments.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-duration-slow",
+          "sources": [
+            "kits/base/src/progress.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-font-weight-medium",
+          "sources": [
+            "kits/base/src/meter.spec-recipe.ts",
+            "kits/base/src/progress.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-font-weight-regular",
           "sources": [
-            "kits/base/src/meter.variants.ts",
+            "kits/base/src/meter.spec-recipe.ts",
+            "kits/base/src/progress.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-motion-loop-ease",
+          "sources": [
             "kits/base/src/progress.variants.ts"
           ]
         },
@@ -79,130 +98,129 @@
           ]
         },
         {
+          "name": "--reddb-motion-tempo",
+          "sources": [
+            "kits/base/src/progress.variants.ts"
+          ]
+        },
+        {
           "name": "--reddb-radius-full",
           "sources": [
+            "kits/base/src/meter.spec-recipe.ts",
             "kits/base/src/meter.variants.ts",
-            "kits/base/src/progress.variants.ts"
+            "kits/base/src/progress.spec-recipe.ts",
+            "kits/base/src/progress.variants.ts",
+            "kits/base/src/segments.variants.ts"
           ]
         },
         {
           "name": "--reddb-spatial-gap-md",
           "sources": [
+            "kits/base/src/meter.spec-recipe.ts",
             "kits/base/src/meter.variants.ts",
-            "kits/base/src/progress.variants.ts",
-            "kits/base/src/segments.variants.ts"
+            "kits/base/src/progress.spec-recipe.ts",
+            "kits/base/src/progress.variants.ts"
           ]
         },
         {
           "name": "--reddb-spatial-gap-sm",
           "sources": [
-            "kits/base/src/meter.variants.ts",
-            "kits/base/src/progress.variants.ts",
+            "kits/base/src/meter.spec-recipe.ts",
+            "kits/base/src/progress.spec-recipe.ts",
             "kits/base/src/segments.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-body-font-size",
+          "sources": [
+            "kits/base/src/meter.spec-recipe.ts",
+            "kits/base/src/progress.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-body-font-weight",
+          "sources": [
+            "kits/base/src/meter.spec-recipe.ts",
+            "kits/base/src/progress.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-body-letter-spacing",
+          "sources": [
+            "kits/base/src/meter.spec-recipe.ts",
+            "kits/base/src/progress.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-body-line-height",
+          "sources": [
+            "kits/base/src/meter.spec-recipe.ts",
+            "kits/base/src/progress.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-font-size",
           "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/meter.spec-recipe.ts",
+            "kits/base/src/progress.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-font-weight",
           "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/meter.spec-recipe.ts",
+            "kits/base/src/progress.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-letter-spacing",
           "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/meter.spec-recipe.ts",
+            "kits/base/src/progress.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-line-height",
           "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-font-size",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-font-weight",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-letter-spacing",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-line-height",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-font-size",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-font-weight",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-letter-spacing",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-line-height",
-          "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/meter.spec-recipe.ts",
+            "kits/base/src/progress.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-font-size",
           "sources": [
-            "kits/base/src/meter.variants.ts",
-            "kits/base/src/progress.variants.ts"
+            "kits/base/src/meter.spec-recipe.ts",
+            "kits/base/src/progress.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-font-weight",
           "sources": [
-            "kits/base/src/meter.variants.ts",
-            "kits/base/src/progress.variants.ts"
+            "kits/base/src/meter.spec-recipe.ts",
+            "kits/base/src/progress.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-letter-spacing",
           "sources": [
-            "kits/base/src/meter.variants.ts",
-            "kits/base/src/progress.variants.ts"
+            "kits/base/src/meter.spec-recipe.ts",
+            "kits/base/src/progress.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-line-height",
           "sources": [
-            "kits/base/src/meter.variants.ts",
-            "kits/base/src/progress.variants.ts"
+            "kits/base/src/meter.spec-recipe.ts",
+            "kits/base/src/progress.spec-recipe.ts"
           ]
         }
       ],
       "types": [
+        {
+          "declaration": "export type FieldSize = (typeof FIELD_SIZES)[number];",
+          "name": "FieldSize",
+          "source": "kits/base/src/core/control-size.ts"
+        },
         {
           "declaration": "export type Tone = (typeof TONES)[number];",
           "name": "Tone",
@@ -281,6 +299,20 @@
               "vocabulary": [
                 "true",
                 "false"
+              ]
+            },
+            {
+              "default": "\"md\"",
+              "description": "The size of the bar, its label and its value together, relative to Density. Defaults to `md`.",
+              "name": "size",
+              "required": false,
+              "type": "FieldSize",
+              "vocabulary": [
+                "xs",
+                "sm",
+                "md",
+                "lg",
+                "xl"
               ]
             },
             {
@@ -386,6 +418,21 @@
           "success",
           "warning",
           "danger"
+        ]
+      },
+      {
+        "bindable": false,
+        "default": "\"md\"",
+        "description": "The size of the bar, its label and its value together, relative to Density. Defaults to `md`.",
+        "name": "size",
+        "required": false,
+        "type": "FieldSize",
+        "vocabulary": [
+          "xs",
+          "sm",
+          "md",
+          "lg",
+          "xl"
         ]
       },
       {

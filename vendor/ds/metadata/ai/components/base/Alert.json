@@ -16,7 +16,20 @@
   "contract": {
     "category": "Feedback",
     "documentation": {
-      "cssVariablePatterns": [],
+      "cssVariablePatterns": [
+        {
+          "name": "--reddb-type-${role}-glyph-gap",
+          "sources": [
+            "kits/base/src/alert.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-${role}-glyph-size",
+          "sources": [
+            "kits/base/src/alert.variants.ts"
+          ]
+        }
+      ],
       "cssVariables": [
         {
           "name": "--reddb-color-feedback-danger-border",
@@ -93,8 +106,7 @@
         {
           "name": "--reddb-color-foreground",
           "sources": [
-            "kits/base/src/alert.variants.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/alert.variants.ts"
           ]
         },
         {
@@ -111,140 +123,152 @@
           ]
         },
         {
+          "name": "--reddb-font-weight-regular",
+          "sources": [
+            "kits/base/src/alert.spec-recipe.ts"
+          ]
+        },
+        {
           "name": "--reddb-radius-md",
           "sources": [
-            "kits/base/src/alert.variants.ts"
+            "kits/base/src/alert.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-gap-md",
+          "sources": [
+            "kits/base/src/alert.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-gap-sm",
           "sources": [
             "kits/base/react/src/Alert.tsx",
-            "kits/base/src/Alert.svelte"
+            "kits/base/src/Alert.svelte",
+            "kits/base/src/alert.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-inset-lg",
+          "sources": [
+            "kits/base/src/alert.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-inset-md",
           "sources": [
-            "kits/base/src/alert.variants.ts"
+            "kits/base/src/alert.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-inset-sm",
           "sources": [
-            "kits/base/src/alert.variants.ts"
+            "kits/base/src/alert.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-body-font-size",
           "sources": [
-            "kits/base/src/alert.variants.ts"
+            "kits/base/src/alert.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-body-font-weight",
           "sources": [
-            "kits/base/src/alert.variants.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-body-glyph-gap",
-          "sources": [
-            "kits/base/src/alert.variants.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-body-glyph-size",
-          "sources": [
-            "kits/base/src/alert.variants.ts"
+            "kits/base/src/alert.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-body-letter-spacing",
           "sources": [
-            "kits/base/src/alert.variants.ts"
+            "kits/base/src/alert.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-body-line-height",
           "sources": [
-            "kits/base/src/alert.variants.ts"
+            "kits/base/src/alert.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-font-size",
           "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/alert.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-font-weight",
           "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/alert.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-letter-spacing",
           "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/alert.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-line-height",
           "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/alert.spec-recipe.ts"
           ]
         },
         {
-          "name": "--reddb-type-display-font-size",
+          "name": "--reddb-type-heading-font-size",
           "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/alert.spec-recipe.ts"
           ]
         },
         {
-          "name": "--reddb-type-display-font-weight",
+          "name": "--reddb-type-heading-font-weight",
           "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/alert.spec-recipe.ts"
           ]
         },
         {
-          "name": "--reddb-type-display-letter-spacing",
+          "name": "--reddb-type-heading-letter-spacing",
           "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/alert.spec-recipe.ts"
           ]
         },
         {
-          "name": "--reddb-type-display-line-height",
+          "name": "--reddb-type-heading-line-height",
           "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/alert.spec-recipe.ts"
           ]
         },
         {
-          "name": "--reddb-type-eyebrow-font-size",
+          "name": "--reddb-type-label-font-size",
           "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/alert.spec-recipe.ts"
           ]
         },
         {
-          "name": "--reddb-type-eyebrow-font-weight",
+          "name": "--reddb-type-label-font-weight",
           "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/alert.spec-recipe.ts"
           ]
         },
         {
-          "name": "--reddb-type-eyebrow-letter-spacing",
+          "name": "--reddb-type-label-letter-spacing",
           "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/alert.spec-recipe.ts"
           ]
         },
         {
-          "name": "--reddb-type-eyebrow-line-height",
+          "name": "--reddb-type-label-line-height",
           "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/alert.spec-recipe.ts"
           ]
         }
       ],
       "types": [
+        {
+          "declaration": "export type AlertSize = (typeof ALERT_SIZES)[number];",
+          "name": "AlertSize",
+          "source": "kits/base/src/alert.variants.ts"
+        },
         {
           "declaration": "export type Tone = (typeof TONES)[number];",
           "name": "Tone",
@@ -300,6 +324,13 @@
                 "warning",
                 "danger"
               ]
+            },
+            {
+              "default": "\"md\"",
+              "description": "`xs`, `sm`, `md` (default), `lg` or `xl`: the inset and type role, each relative to Density.",
+              "name": "size",
+              "required": false,
+              "type": "AlertSize"
             },
             {
               "description": "Optional visible heading; this is message content, not the native title tooltip.",
@@ -360,6 +391,14 @@
           "warning",
           "danger"
         ]
+      },
+      {
+        "bindable": false,
+        "default": "\"md\"",
+        "description": "`xs`, `sm`, `md` (default), `lg` or `xl`: the inset and type role, each relative to Density.",
+        "name": "size",
+        "required": false,
+        "type": "AlertSize"
       },
       {
         "bindable": false,

@@ -3,7 +3,7 @@ import type { HTMLAnchorAttributes, HTMLButtonAttributes } from "svelte/elements
 import { type ButtonSize, type ButtonTone, type ButtonVariant } from "./button.variants";
 import type { BuiltinIconName } from "./core/icon";
 interface Common {
-    /** Emphasis. Defaults to `secondary`; choose `primary` for the leading action. */
+    /** Emphasis. Defaults to `secondary`, or `text` at `xs` and below inside an `AppearanceRegion` at Tiny in the Application Theme; choose `primary` for the leading action. */
     variant?: ButtonVariant;
     /** What the action means: the shared tone vocabulary. Defaults to `neutral`. */
     tone?: ButtonTone;
@@ -13,6 +13,8 @@ interface Common {
     icon?: BuiltinIconName;
     /** Waiting state: keep the label, show a spinner, and become inert. */
     loading?: boolean;
+    /** Finished state: the spinner or `icon` becomes a check that pops in and draws itself. Change the label too (`Copied`, `Saved`) so it is announced, and clear `done` after a moment. Ignored while `loading`. */
+    done?: boolean;
     /** Full width, for a control that should fill its column. */
     block?: boolean;
     /** Out of action, using the native state available to each element. */

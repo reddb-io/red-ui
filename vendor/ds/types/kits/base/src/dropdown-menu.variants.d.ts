@@ -13,6 +13,9 @@ export declare const dropdownMenu: import("tailwind-variants").TVReturnType<{
         lg: {
             item: string;
         };
+        xl: {
+            item: string;
+        };
     };
 }, {
     content: string;
@@ -38,6 +41,9 @@ export declare const dropdownMenu: import("tailwind-variants").TVReturnType<{
         lg: {
             item: string;
         };
+        xl: {
+            item: string;
+        };
     };
 }, {
     content: string;
@@ -54,6 +60,9 @@ export declare const dropdownMenu: import("tailwind-variants").TVReturnType<{
             item: string;
         };
         lg: {
+            item: string;
+        };
+        xl: {
             item: string;
         };
     };
@@ -74,6 +83,9 @@ export declare const dropdownMenu: import("tailwind-variants").TVReturnType<{
         lg: {
             item: string;
         };
+        xl: {
+            item: string;
+        };
     };
 }, {
     content: string;
@@ -92,6 +104,9 @@ export declare const dropdownMenu: import("tailwind-variants").TVReturnType<{
         lg: {
             item: string;
         };
+        xl: {
+            item: string;
+        };
     };
 }, {
     content: string;
@@ -99,4 +114,4 @@ export declare const dropdownMenu: import("tailwind-variants").TVReturnType<{
 }>>>;
 export type DropdownMenuVariants = VariantProps<typeof dropdownMenu>;
 export type DropdownMenuSize = NonNullable<DropdownMenuVariants["size"]>;
-export declare const DROPDOWN_MENU_SIZES: readonly ["xs", "sm", "md", "lg"];
+export declare const DROPDOWN_MENU_SIZES: readonly ["xs", "sm", "md", "lg", "xl"];

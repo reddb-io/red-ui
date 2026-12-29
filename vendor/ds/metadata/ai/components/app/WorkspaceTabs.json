@@ -31,19 +31,27 @@
         {
           "name": "--reddb-color-control-edge",
           "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-control-edge-subtle",
+          "sources": [
             "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-color-elevation-base-border",
           "sources": [
+            "kits/app/src/composites/workspace-tabs.spec-recipe.ts",
             "kits/app/src/workspace-tabs.variants.ts"
           ]
         },
         {
           "name": "--reddb-color-elevation-sunken-surface",
           "sources": [
-            "kits/app/src/workspace-tabs.variants.ts"
+            "kits/app/src/composites/workspace-tabs.spec-recipe.ts"
           ]
         },
         {
@@ -201,17 +209,17 @@
         {
           "name": "--reddb-color-foreground",
           "sources": [
+            "kits/app/src/composites/workspace-tabs.spec-recipe.ts",
             "kits/app/src/workspace-tabs.variants.ts",
             "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/button.variants.ts",
-            "kits/base/src/quiet-control.variants.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/quiet-control.variants.ts"
           ]
         },
         {
           "name": "--reddb-color-ink-muted",
           "sources": [
-            "kits/app/src/workspace-tabs.variants.ts",
+            "kits/app/src/composites/workspace-tabs.spec-recipe.ts",
             "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/quiet-control.variants.ts"
           ]
@@ -261,6 +269,18 @@
           ]
         },
         {
+          "name": "--reddb-color-state-subtle",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-easing-emphasized",
+          "sources": [
+            "kits/base/src/core/flourish.ts"
+          ]
+        },
+        {
           "name": "--reddb-easing-spring",
           "sources": [
             "kits/app/src/workspace-tabs.variants.ts",
@@ -280,6 +300,7 @@
         {
           "name": "--reddb-glyph-gap",
           "sources": [
+            "kits/app/src/composites/workspace-tabs.spec-recipe.ts",
             "kits/base/src/button.spec-recipe.ts"
           ]
         },
@@ -304,6 +325,18 @@
           ]
         },
         {
+          "name": "--reddb-motion-pop",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-motion-pop-duration",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
           "name": "--reddb-motion-press-duration",
           "sources": [
             "kits/app/src/workspace-tabs.variants.ts",
@@ -317,6 +350,12 @@
             "kits/app/src/workspace-tabs.variants.ts",
             "kits/base/src/button.variants.ts",
             "kits/base/src/quiet-control.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-motion-tempo",
+          "sources": [
+            "kits/base/src/button.variants.ts"
           ]
         },
         {
@@ -338,14 +377,36 @@
           ]
         },
         {
+          "name": "--reddb-spatial-control-height-2xl",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-2xs",
+          "sources": [
+            "kits/app/src/workspace-tabs.variants.ts",
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-3xs",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
           "name": "--reddb-spatial-control-height-lg",
           "sources": [
+            "kits/app/src/composites/workspace-tabs.spec-recipe.ts",
+            "kits/app/src/workspace-tabs.variants.ts",
             "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-control-height-md",
           "sources": [
+            "kits/app/src/composites/workspace-tabs.spec-recipe.ts",
             "kits/app/src/workspace-tabs.variants.ts",
             "kits/base/src/button.spec-recipe.ts"
           ]
@@ -353,32 +414,58 @@
         {
           "name": "--reddb-spatial-control-height-sm",
           "sources": [
+            "kits/app/src/composites/workspace-tabs.spec-recipe.ts",
             "kits/app/src/workspace-tabs.variants.ts",
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-xl",
+          "sources": [
+            "kits/app/src/composites/workspace-tabs.spec-recipe.ts",
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-xs",
+          "sources": [
+            "kits/app/src/composites/workspace-tabs.spec-recipe.ts",
+            "kits/app/src/workspace-tabs.variants.ts",
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-gap-md",
+          "sources": [
+            "kits/app/src/composites/workspace-tabs.spec-recipe.ts",
             "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-gap-sm",
           "sources": [
-            "kits/app/src/workspace-tabs.variants.ts"
+            "kits/app/src/composites/workspace-tabs.spec-recipe.ts",
+            "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-inset-lg",
           "sources": [
+            "kits/app/src/composites/workspace-tabs.spec-recipe.ts",
             "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-inset-md",
           "sources": [
-            "kits/app/src/workspace-tabs.variants.ts",
+            "kits/app/src/composites/workspace-tabs.spec-recipe.ts",
             "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-inset-sm",
           "sources": [
+            "kits/app/src/composites/workspace-tabs.spec-recipe.ts",
             "kits/app/src/workspace-tabs.variants.ts",
             "kits/base/src/button.spec-recipe.ts"
           ]
@@ -386,6 +473,7 @@
         {
           "name": "--reddb-spatial-target-min",
           "sources": [
+            "kits/app/src/composites/workspace-tabs.spec-recipe.ts",
             "kits/app/src/workspace-tabs.variants.ts",
             "kits/base/src/button.variants.ts"
           ]
@@ -393,152 +481,109 @@
         {
           "name": "--reddb-type-body-font-size",
           "sources": [
-            "kits/app/src/workspace-tabs.variants.ts"
+            "kits/app/src/composites/workspace-tabs.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-body-font-weight",
           "sources": [
-            "kits/app/src/workspace-tabs.variants.ts"
+            "kits/app/src/composites/workspace-tabs.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-body-letter-spacing",
           "sources": [
-            "kits/app/src/workspace-tabs.variants.ts"
+            "kits/app/src/composites/workspace-tabs.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-body-line-height",
           "sources": [
-            "kits/app/src/workspace-tabs.variants.ts"
+            "kits/app/src/composites/workspace-tabs.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-font-size",
           "sources": [
-            "kits/app/src/workspace-tabs.variants.ts",
-            "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/app/src/composites/workspace-tabs.spec-recipe.ts",
+            "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-font-weight",
           "sources": [
-            "kits/app/src/workspace-tabs.variants.ts",
-            "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/app/src/composites/workspace-tabs.spec-recipe.ts",
+            "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-glyph-gap",
           "sources": [
+            "kits/app/src/composites/workspace-tabs.spec-recipe.ts",
             "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-glyph-size",
           "sources": [
-            "kits/base/src/button.spec-recipe.ts"
+            "kits/app/src/composites/workspace-tabs.spec-recipe.ts",
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/core/icon.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-letter-spacing",
           "sources": [
-            "kits/app/src/workspace-tabs.variants.ts",
-            "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/app/src/composites/workspace-tabs.spec-recipe.ts",
+            "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-line-height",
           "sources": [
-            "kits/app/src/workspace-tabs.variants.ts",
-            "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-font-size",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-font-weight",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-letter-spacing",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-line-height",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-font-size",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-font-weight",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-letter-spacing",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-line-height",
-          "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/app/src/composites/workspace-tabs.spec-recipe.ts",
+            "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-font-size",
           "sources": [
+            "kits/app/src/composites/workspace-tabs.spec-recipe.ts",
             "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-font-weight",
           "sources": [
+            "kits/app/src/composites/workspace-tabs.spec-recipe.ts",
             "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-glyph-gap",
           "sources": [
+            "kits/app/src/composites/workspace-tabs.spec-recipe.ts",
             "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-glyph-size",
           "sources": [
+            "kits/app/src/composites/workspace-tabs.spec-recipe.ts",
             "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-letter-spacing",
           "sources": [
+            "kits/app/src/composites/workspace-tabs.spec-recipe.ts",
             "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-line-height",
           "sources": [
+            "kits/app/src/composites/workspace-tabs.spec-recipe.ts",
             "kits/base/src/button.spec-recipe.ts"
           ]
         }
@@ -547,6 +592,11 @@
         {
           "declaration": "export interface WorkspaceTab {\n  /** Stable application-owned identity. */\n  id: string;\n  /** Visible tab name. */\n  label: string;\n  /** Native destination. NavigationScope may intercept owned, unmodified clicks. */\n  href?: string;\n  /** Whether the application accepts close requests. */\n  closable?: boolean;\n  /** Caller-observed unsaved changes, independent of execution. */\n  dirty?: boolean;\n  /** Caller-observed operation in progress. */\n  busy?: boolean;\n  /** Prevent selection and closing. */\n  disabled?: boolean;\n}",
           "name": "WorkspaceTab",
+          "source": "kits/app/src/core/workspace-tabs.ts"
+        },
+        {
+          "declaration": "/** The tab row's sizes, from its Component Spec. */\nexport type WorkspaceTabsSize = \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\";",
+          "name": "WorkspaceTabsSize",
           "source": "kits/app/src/core/workspace-tabs.ts"
         }
       ]
@@ -591,6 +641,20 @@
               "name": "items",
               "required": true,
               "type": "readonly WorkspaceTab[]"
+            },
+            {
+              "default": "\"md\"",
+              "description": "Tab row size relative to Density: `md` (default) is a workspace's row, `sm` and `xs` a tool window's denser strip, `lg` a touch-first workspace, `xl` one read from across a room.",
+              "name": "size",
+              "required": false,
+              "type": "WorkspaceTabsSize",
+              "vocabulary": [
+                "xs",
+                "sm",
+                "md",
+                "lg",
+                "xl"
+              ]
             },
             {
               "description": "Selected document; absent or removed selections fall back to the first enabled item.",
@@ -710,6 +774,21 @@
         "name": "items",
         "required": true,
         "type": "readonly WorkspaceTab[]"
+      },
+      {
+        "bindable": false,
+        "default": "\"md\"",
+        "description": "Tab row size relative to Density: `md` (default) is a workspace's row, `sm` and `xs` a tool window's denser strip, `lg` a touch-first workspace, `xl` one read from across a room.",
+        "name": "size",
+        "required": false,
+        "type": "WorkspaceTabsSize",
+        "vocabulary": [
+          "xs",
+          "sm",
+          "md",
+          "lg",
+          "xl"
+        ]
       },
       {
         "bindable": false,

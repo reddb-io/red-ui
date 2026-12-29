@@ -18,6 +18,12 @@ export interface DialogContract {
     open?: boolean;
     /** Whether a click outside the surface dismisses it. Defaults to true. */
     dismissible?: boolean;
-    /** Maximum inline size of the surface. Defaults to `md`. */
+    /** Maximum width of the surface, from `xs` (20rem) to `xl` (the page's widest layout). Defaults to `md`. */
     size?: DialogSize;
+    /**
+         * ID of the element the surface opens out of: a table row, a chart tile. On
+         * opening it morphs from that element on the settle spring; at calm or under
+         * reduced motion it enters as it always does.
+         */
+    morphFrom?: string;
 }

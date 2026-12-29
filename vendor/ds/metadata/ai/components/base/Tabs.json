@@ -32,7 +32,20 @@
       ],
       "cssVariables": [
         {
+          "name": "--reddb-color-accent-copy",
+          "sources": [
+            "kits/base/src/tabs.variants.ts"
+          ]
+        },
+        {
           "name": "--reddb-color-control-edge",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-control-edge-subtle",
           "sources": [
             "kits/base/src/button.spec-recipe.ts"
           ]
@@ -196,8 +209,7 @@
             "kits/base/src/button.variants.ts",
             "kits/base/src/quiet-control.variants.ts",
             "kits/base/src/tabs.spec-recipe.ts",
-            "kits/base/src/tabs.variants.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/tabs.variants.ts"
           ]
         },
         {
@@ -206,6 +218,12 @@
             "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/quiet-control.variants.ts",
             "kits/base/src/tabs.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-ink-subtle",
+          "sources": [
+            "kits/base/src/tabs.spec-recipe.ts"
           ]
         },
         {
@@ -259,9 +277,15 @@
           ]
         },
         {
+          "name": "--reddb-color-state-subtle",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
           "name": "--reddb-easing-emphasized",
           "sources": [
-            "kits/base/src/tabs.variants.ts"
+            "kits/base/src/core/flourish.ts"
           ]
         },
         {
@@ -278,6 +302,12 @@
             "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/button.variants.ts",
             "kits/base/src/quiet-control.variants.ts",
+            "kits/base/src/tabs.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-font-weight-regular",
+          "sources": [
             "kits/base/src/tabs.variants.ts"
           ]
         },
@@ -310,6 +340,18 @@
           ]
         },
         {
+          "name": "--reddb-motion-pop",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-motion-pop-duration",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
           "name": "--reddb-motion-press-duration",
           "sources": [
             "kits/base/src/button.variants.ts",
@@ -326,14 +368,45 @@
           ]
         },
         {
+          "name": "--reddb-motion-tempo",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
           "name": "--reddb-radius-md",
           "sources": [
-            "kits/base/src/button.spec-recipe.ts"
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/tabs.variants.ts"
           ]
         },
         {
           "name": "--reddb-radius-none",
           "sources": [
+            "kits/base/src/tabs.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-2xl",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/tabs.spec-recipe.ts",
+            "kits/base/src/tabs.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-2xs",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/tabs.spec-recipe.ts",
+            "kits/base/src/tabs.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-3xs",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/tabs.spec-recipe.ts",
             "kits/base/src/tabs.variants.ts"
           ]
         },
@@ -362,8 +435,17 @@
           ]
         },
         {
+          "name": "--reddb-spatial-control-height-xl",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/tabs.spec-recipe.ts",
+            "kits/base/src/tabs.variants.ts"
+          ]
+        },
+        {
           "name": "--reddb-spatial-control-height-xs",
           "sources": [
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/tabs.spec-recipe.ts",
             "kits/base/src/tabs.variants.ts"
           ]
@@ -371,34 +453,70 @@
         {
           "name": "--reddb-spatial-gap-md",
           "sources": [
-            "kits/base/src/tabs.spec-recipe.ts"
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/core/portal-appearance.ts",
+            "kits/base/src/tabs.spec-recipe.ts",
+            "kits/base/src/tabs.variants.ts"
           ]
         },
         {
           "name": "--reddb-spatial-gap-sm",
           "sources": [
-            "kits/base/src/tabs.spec-recipe.ts"
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/tabs.spec-recipe.ts",
+            "kits/base/src/tabs.variants.ts"
           ]
         },
         {
           "name": "--reddb-spatial-inset-lg",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/tabs.spec-recipe.ts"
+            "kits/base/src/tabs.spec-recipe.ts",
+            "kits/base/src/tabs.variants.ts"
           ]
         },
         {
           "name": "--reddb-spatial-inset-md",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/tabs.spec-recipe.ts"
+            "kits/base/src/tabs.spec-recipe.ts",
+            "kits/base/src/tabs.variants.ts"
           ]
         },
         {
           "name": "--reddb-spatial-inset-sm",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/tabs.spec-recipe.ts"
+            "kits/base/src/tabs.spec-recipe.ts",
+            "kits/base/src/tabs.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-row-2xs",
+          "sources": [
+            "kits/base/src/tabs.spec-recipe.ts",
+            "kits/base/src/tabs.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-row-md",
+          "sources": [
+            "kits/base/src/tabs.spec-recipe.ts",
+            "kits/base/src/tabs.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-row-sm",
+          "sources": [
+            "kits/base/src/tabs.spec-recipe.ts",
+            "kits/base/src/tabs.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-row-xs",
+          "sources": [
+            "kits/base/src/tabs.spec-recipe.ts",
+            "kits/base/src/tabs.variants.ts"
           ]
         },
         {
@@ -411,16 +529,14 @@
           "name": "--reddb-type-caption-font-size",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/tabs.spec-recipe.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/tabs.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-font-weight",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/tabs.spec-recipe.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/tabs.spec-recipe.ts"
           ]
         },
         {
@@ -434,6 +550,7 @@
           "name": "--reddb-type-caption-glyph-size",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/core/icon.ts",
             "kits/base/src/tabs.spec-recipe.ts"
           ]
         },
@@ -441,64 +558,38 @@
           "name": "--reddb-type-caption-letter-spacing",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/tabs.spec-recipe.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/tabs.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-line-height",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/tabs.spec-recipe.ts",
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-font-size",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-font-weight",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-letter-spacing",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-line-height",
-          "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/tabs.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-eyebrow-font-size",
           "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/tabs.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-eyebrow-font-weight",
           "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/tabs.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-eyebrow-letter-spacing",
           "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/tabs.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-eyebrow-line-height",
           "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/tabs.spec-recipe.ts"
           ]
         },
         {
@@ -546,13 +637,18 @@
       ],
       "types": [
         {
-          "declaration": "export interface TabItem {\n  value: string;\n  label: string;\n  disabled?: boolean;\n}",
+          "declaration": "export interface TabItem {\n  value: string;\n  label: string;\n  disabled?: boolean;\n  /**\n   * A visible eyebrow heading the run of tabs that share it, such as `Request` and `Response`\n   * in a vertical nav. Tabs stay one list in reading order; the label is presentational.\n   */\n  group?: string;\n}",
           "name": "TabItem",
           "source": "kits/base/src/tabs.variants.ts"
         },
         {
-          "declaration": "/** A Tabs' size, relative to Density: `xs` for a dense tool strip, then Button's and the fields' `sm | md | lg`. */\nexport type TabsSize = NonNullable<TabsVariants[\"size\"]>;",
+          "declaration": "/** A Tabs' size, relative to Density: Button's and the fields' eight steps, `3xs` to `2xl`. */\nexport type TabsSize = NonNullable<TabsVariants[\"size\"]>;",
           "name": "TabsSize",
+          "source": "kits/base/src/tabs.variants.ts"
+        },
+        {
+          "declaration": "/** How a Tabs draws its selection: `underline` (default) or the quiet `text`. */\nexport type TabsVariant = NonNullable<TabsVariants[\"variant\"]>;",
+          "name": "TabsVariant",
           "source": "kits/base/src/tabs.variants.ts"
         },
         {
@@ -632,15 +728,29 @@
             },
             {
               "default": "\"sm\"",
-              "description": "The trigger size, relative to Density: `xs` for a dense tool strip, then Button's and the fields' `sm` (default, the compact tablist Tabs always drew), `md` and `lg`, so the tablist sits level with peers of the same size.",
+              "description": "The trigger size, relative to Density: `xs` for a dense tool strip, then Button's and the fields' `sm` (default, the compact tablist Tabs always drew), `md` and `lg`, so the tablist sits level with peers of the same size. A pane's primary navigation takes `md`: its Label role reads a step above the section eyebrows under it (12 over 11px at Tiny, 14 over 12px elsewhere), where `sm`'s caption would match them. `sm` is a strip inside a section.",
               "name": "size",
               "required": false,
               "type": "TabsSize",
               "vocabulary": [
+                "3xs",
+                "2xs",
                 "xs",
                 "sm",
                 "md",
-                "lg"
+                "lg",
+                "xl",
+                "2xl"
+              ]
+            },
+            {
+              "description": "How the selection is drawn: `underline` (default), a rule under the list with the active tab on a selected surface, or `text`, the quiet strip where only the active label's ink and weight change. Unset inside an `AppearanceRegion` at Tiny in the Application Theme, `text`.",
+              "name": "variant",
+              "required": false,
+              "type": "TabsVariant",
+              "vocabulary": [
+                "underline",
+                "text"
               ]
             },
             {
@@ -824,15 +934,30 @@
       {
         "bindable": false,
         "default": "\"sm\"",
-        "description": "The trigger size, relative to Density: `xs` for a dense tool strip, then Button's and the fields' `sm` (default, the compact tablist Tabs always drew), `md` and `lg`, so the tablist sits level with peers of the same size.",
+        "description": "The trigger size, relative to Density: `xs` for a dense tool strip, then Button's and the fields' `sm` (default, the compact tablist Tabs always drew), `md` and `lg`, so the tablist sits level with peers of the same size. A pane's primary navigation takes `md`: its Label role reads a step above the section eyebrows under it (12 over 11px at Tiny, 14 over 12px elsewhere), where `sm`'s caption would match them. `sm` is a strip inside a section.",
         "name": "size",
         "required": false,
         "type": "TabsSize",
         "vocabulary": [
+          "3xs",
+          "2xs",
           "xs",
           "sm",
           "md",
-          "lg"
+          "lg",
+          "xl",
+          "2xl"
+        ]
+      },
+      {
+        "bindable": false,
+        "description": "How the selection is drawn: `underline` (default), a rule under the list with the active tab on a selected surface, or `text`, the quiet strip where only the active label's ink and weight change. Unset inside an `AppearanceRegion` at Tiny in the Application Theme, `text`.",
+        "name": "variant",
+        "required": false,
+        "type": "TabsVariant",
+        "vocabulary": [
+          "underline",
+          "text"
         ]
       },
       {

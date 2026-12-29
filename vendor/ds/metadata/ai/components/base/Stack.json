@@ -10,8 +10,8 @@
     "base/Container",
     "app/PageHeading",
     "base/Form",
-    "base/AspectRatio",
-    "base/BulletsSlide"
+    "base/AppearanceRegion",
+    "base/AspectRatio"
   ],
   "contract": {
     "category": "Layout",

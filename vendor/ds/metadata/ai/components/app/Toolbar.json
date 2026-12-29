@@ -36,14 +36,27 @@
         {
           "name": "--reddb-color-control-edge",
           "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-control-edge-subtle",
+          "sources": [
             "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-elevation-base-surface",
+          "sources": [
+            "kits/app/src/composites/toolbar.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-color-elevation-overlay-border",
           "sources": [
-            "kits/base/src/popover.variants.ts",
-            "kits/base/src/tooltip.variants.ts"
+            "kits/base/src/popover.spec-recipe.ts",
+            "kits/base/src/tooltip.spec-recipe.ts"
           ]
         },
         {
@@ -55,8 +68,8 @@
         {
           "name": "--reddb-color-elevation-overlay-surface",
           "sources": [
-            "kits/base/src/popover.variants.ts",
-            "kits/base/src/tooltip.variants.ts"
+            "kits/base/src/popover.spec-recipe.ts",
+            "kits/base/src/tooltip.spec-recipe.ts"
           ]
         },
         {
@@ -214,20 +227,22 @@
         {
           "name": "--reddb-color-foreground",
           "sources": [
+            "kits/app/src/composites/rail-tile.appearance.ts",
             "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/button.variants.ts",
             "kits/base/src/dropdown-menu.spec-recipe.ts",
-            "kits/base/src/kbd.variants.ts",
-            "kits/base/src/link.variants.ts",
+            "kits/base/src/kbd.spec-recipe.ts",
+            "kits/base/src/link.spec-recipe.ts",
             "kits/base/src/quiet-control.variants.ts",
-            "kits/base/src/tooltip.variants.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/tooltip.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-color-ink-muted",
           "sources": [
+            "kits/app/src/composites/rail-tile.appearance.ts",
             "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/divider.spec-recipe.ts",
             "kits/base/src/dropdown-menu.variants.ts",
             "kits/base/src/kbd.variants.ts",
             "kits/base/src/quiet-control.variants.ts"
@@ -236,10 +251,11 @@
         {
           "name": "--reddb-color-muted",
           "sources": [
+            "kits/app/src/composites/toolbar.spec-recipe.ts",
             "kits/app/src/composites/toolbar.variants.ts",
-            "kits/base/src/divider.variants.ts",
+            "kits/base/src/divider.spec-recipe.ts",
             "kits/base/src/dropdown-menu.variants.ts",
-            "kits/base/src/kbd.variants.ts"
+            "kits/base/src/kbd.spec-recipe.ts"
           ]
         },
         {
@@ -289,6 +305,62 @@
           ]
         },
         {
+          "name": "--reddb-color-state-subtle",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-composition-rail-tile-basis",
+          "sources": [
+            "kits/app/src/composites/rail-tile.appearance.ts"
+          ]
+        },
+        {
+          "name": "--reddb-composition-rail-tile-flow",
+          "sources": [
+            "kits/app/src/composites/rail-tile.appearance.ts"
+          ]
+        },
+        {
+          "name": "--reddb-composition-rail-tile-gap",
+          "sources": [
+            "kits/app/src/composites/rail-tile.appearance.ts"
+          ]
+        },
+        {
+          "name": "--reddb-composition-rail-tile-grow",
+          "sources": [
+            "kits/app/src/composites/rail-tile.appearance.ts"
+          ]
+        },
+        {
+          "name": "--reddb-composition-rail-tile-height",
+          "sources": [
+            "kits/app/src/composites/rail-tile.appearance.ts",
+            "kits/app/src/composites/toolbar.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-composition-rail-tile-icon",
+          "sources": [
+            "kits/app/src/composites/rail-tile.appearance.ts",
+            "kits/app/src/composites/toolbar.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-composition-rail-tile-width",
+          "sources": [
+            "kits/app/src/composites/rail-tile.appearance.ts"
+          ]
+        },
+        {
+          "name": "--reddb-composition-rail-unit",
+          "sources": [
+            "kits/app/src/composites/rail-tile.appearance.ts"
+          ]
+        },
+        {
           "name": "--reddb-composition-tooltip-flex",
           "sources": [
             "kits/base/src/Tooltip.svelte"
@@ -298,6 +370,12 @@
           "name": "--reddb-composition-tooltip-width",
           "sources": [
             "kits/base/src/Tooltip.svelte"
+          ]
+        },
+        {
+          "name": "--reddb-easing-emphasized",
+          "sources": [
+            "kits/base/src/core/flourish.ts"
           ]
         },
         {
@@ -311,6 +389,7 @@
         {
           "name": "--reddb-font-weight-medium",
           "sources": [
+            "kits/app/src/composites/toolbar.spec-recipe.ts",
             "kits/app/src/composites/toolbar.variants.ts",
             "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/button.variants.ts",
@@ -321,6 +400,7 @@
         {
           "name": "--reddb-font-weight-regular",
           "sources": [
+            "kits/base/src/divider.spec-recipe.ts",
             "kits/base/src/dropdown-menu.spec-recipe.ts"
           ]
         },
@@ -357,6 +437,8 @@
         {
           "name": "--reddb-line-height-tight",
           "sources": [
+            "kits/app/src/composites/rail-tile.appearance.ts",
+            "kits/app/src/composites/toolbar.spec-recipe.ts",
             "kits/app/src/composites/toolbar.variants.ts",
             "kits/base/src/button.variants.ts",
             "kits/base/src/dropdown-menu.variants.ts",
@@ -365,6 +447,18 @@
         },
         {
           "name": "--reddb-motion-hover-lift",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-motion-pop",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-motion-pop-duration",
           "sources": [
             "kits/base/src/button.variants.ts"
           ]
@@ -386,9 +480,15 @@
           ]
         },
         {
+          "name": "--reddb-motion-tempo",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
           "name": "--reddb-radius-lg",
           "sources": [
-            "kits/base/src/popover.variants.ts"
+            "kits/base/src/popover.spec-recipe.ts"
           ]
         },
         {
@@ -396,16 +496,17 @@
           "sources": [
             "kits/app/react/src/Toolbar.tsx",
             "kits/app/src/composites/Toolbar.svelte",
+            "kits/app/src/composites/toolbar.spec-recipe.ts",
             "kits/app/src/composites/toolbar.variants.ts",
             "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/dropdown-menu.spec-recipe.ts",
-            "kits/base/src/tooltip.variants.ts"
+            "kits/base/src/tooltip.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-radius-sm",
           "sources": [
-            "kits/base/src/kbd.variants.ts",
+            "kits/base/src/kbd.spec-recipe.ts",
             "kits/base/src/link.variants.ts"
           ]
         },
@@ -417,17 +518,73 @@
           ]
         },
         {
+          "name": "--reddb-spatial-control-height-2xl",
+          "sources": [
+            "kits/app/src/composites/toolbar.spec-recipe.ts",
+            "kits/app/src/composites/toolbar.variants.ts",
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-2xs",
+          "sources": [
+            "kits/app/src/composites/toolbar.spec-recipe.ts",
+            "kits/app/src/composites/toolbar.variants.ts",
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/kbd.spec-recipe.ts",
+            "kits/base/src/tooltip.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-3xs",
+          "sources": [
+            "kits/app/src/composites/toolbar.spec-recipe.ts",
+            "kits/app/src/composites/toolbar.variants.ts",
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/kbd.spec-recipe.ts"
+          ]
+        },
+        {
           "name": "--reddb-spatial-control-height-lg",
           "sources": [
+            "kits/app/src/composites/rail-tile.appearance.ts",
+            "kits/app/src/composites/toolbar.spec-recipe.ts",
             "kits/app/src/composites/toolbar.variants.ts",
             "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/dropdown-menu.spec-recipe.ts",
-            "kits/base/src/dropdown-menu.variants.ts"
+            "kits/base/src/dropdown-menu.variants.ts",
+            "kits/base/src/tooltip.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-control-height-md",
           "sources": [
+            "kits/app/src/composites/rail-tile.appearance.ts",
+            "kits/app/src/composites/toolbar.spec-recipe.ts",
+            "kits/app/src/composites/toolbar.variants.ts",
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/dropdown-menu.spec-recipe.ts",
+            "kits/base/src/dropdown-menu.variants.ts",
+            "kits/base/src/kbd.spec-recipe.ts",
+            "kits/base/src/tooltip.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-sm",
+          "sources": [
+            "kits/app/src/composites/toolbar.spec-recipe.ts",
+            "kits/app/src/composites/toolbar.variants.ts",
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/dropdown-menu.spec-recipe.ts",
+            "kits/base/src/dropdown-menu.variants.ts",
+            "kits/base/src/kbd.spec-recipe.ts",
+            "kits/base/src/tooltip.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-xl",
+          "sources": [
+            "kits/app/src/composites/toolbar.spec-recipe.ts",
             "kits/app/src/composites/toolbar.variants.ts",
             "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/dropdown-menu.spec-recipe.ts",
@@ -435,33 +592,45 @@
           ]
         },
         {
-          "name": "--reddb-spatial-control-height-sm",
+          "name": "--reddb-spatial-control-height-xs",
           "sources": [
+            "kits/app/src/composites/toolbar.spec-recipe.ts",
             "kits/app/src/composites/toolbar.variants.ts",
             "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/dropdown-menu.spec-recipe.ts",
             "kits/base/src/dropdown-menu.variants.ts",
-            "kits/base/src/tooltip.variants.ts"
+            "kits/base/src/kbd.spec-recipe.ts",
+            "kits/base/src/tooltip.spec-recipe.ts"
           ]
         },
         {
-          "name": "--reddb-spatial-control-height-xs",
+          "name": "--reddb-spatial-gap-lg",
           "sources": [
-            "kits/base/src/dropdown-menu.spec-recipe.ts",
-            "kits/base/src/dropdown-menu.variants.ts",
-            "kits/base/src/kbd.variants.ts"
+            "kits/base/src/divider.spec-recipe.ts",
+            "kits/base/src/divider.variants.ts"
           ]
         },
         {
           "name": "--reddb-spatial-gap-md",
           "sources": [
-            "kits/base/src/dropdown-menu.spec-recipe.ts"
+            "kits/app/src/composites/toolbar.spec-recipe.ts",
+            "kits/app/src/composites/toolbar.variants.ts",
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/core/portal-appearance.ts",
+            "kits/base/src/divider.spec-recipe.ts",
+            "kits/base/src/divider.variants.ts",
+            "kits/base/src/dropdown-menu.spec-recipe.ts",
+            "kits/base/src/tooltip.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-gap-sm",
           "sources": [
+            "kits/app/src/composites/rail-tile.appearance.ts",
+            "kits/app/src/composites/toolbar.spec-recipe.ts",
             "kits/app/src/composites/toolbar.variants.ts",
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/divider.spec-recipe.ts",
             "kits/base/src/divider.variants.ts",
             "kits/base/src/kbd.variants.ts",
             "kits/base/src/link.variants.ts"
@@ -476,6 +645,7 @@
         {
           "name": "--reddb-spatial-icon-size-md",
           "sources": [
+            "kits/app/src/composites/rail-tile.appearance.ts",
             "kits/app/src/composites/toolbar.variants.ts",
             "kits/base/src/icon.spec-recipe.ts"
           ]
@@ -483,35 +653,49 @@
         {
           "name": "--reddb-spatial-icon-size-sm",
           "sources": [
+            "kits/app/src/composites/toolbar.variants.ts",
+            "kits/base/src/icon.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-icon-size-xl",
+          "sources": [
             "kits/base/src/icon.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-inset-lg",
           "sources": [
+            "kits/app/src/composites/toolbar.spec-recipe.ts",
             "kits/app/src/composites/toolbar.variants.ts",
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/dropdown-menu.spec-recipe.ts"
+            "kits/base/src/dropdown-menu.spec-recipe.ts",
+            "kits/base/src/popover.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-inset-md",
           "sources": [
+            "kits/app/src/composites/rail-tile.appearance.ts",
+            "kits/app/src/composites/toolbar.spec-recipe.ts",
             "kits/app/src/composites/toolbar.variants.ts",
             "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/dropdown-menu.spec-recipe.ts",
             "kits/base/src/dropdown-menu.variants.ts",
-            "kits/base/src/popover.variants.ts"
+            "kits/base/src/popover.spec-recipe.ts",
+            "kits/base/src/tooltip.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-inset-sm",
           "sources": [
+            "kits/app/src/composites/toolbar.spec-recipe.ts",
             "kits/app/src/composites/toolbar.variants.ts",
             "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/dropdown-menu.spec-recipe.ts",
             "kits/base/src/dropdown-menu.variants.ts",
-            "kits/base/src/tooltip.variants.ts"
+            "kits/base/src/popover.spec-recipe.ts",
+            "kits/base/src/tooltip.spec-recipe.ts"
           ]
         },
         {
@@ -522,27 +706,77 @@
           ]
         },
         {
+          "name": "--reddb-type-body-font-size",
+          "sources": [
+            "kits/base/src/divider.spec-recipe.ts",
+            "kits/base/src/dropdown-menu.spec-recipe.ts",
+            "kits/base/src/tooltip.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-body-font-weight",
+          "sources": [
+            "kits/base/src/divider.spec-recipe.ts",
+            "kits/base/src/dropdown-menu.spec-recipe.ts",
+            "kits/base/src/tooltip.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-body-glyph-gap",
+          "sources": [
+            "kits/base/src/dropdown-menu.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-body-glyph-size",
+          "sources": [
+            "kits/base/src/dropdown-menu.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-body-letter-spacing",
+          "sources": [
+            "kits/base/src/divider.spec-recipe.ts",
+            "kits/base/src/dropdown-menu.spec-recipe.ts",
+            "kits/base/src/tooltip.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-body-line-height",
+          "sources": [
+            "kits/base/src/divider.spec-recipe.ts",
+            "kits/base/src/dropdown-menu.spec-recipe.ts",
+            "kits/base/src/tooltip.spec-recipe.ts"
+          ]
+        },
+        {
           "name": "--reddb-type-caption-font-size",
           "sources": [
+            "kits/app/src/composites/rail-tile.appearance.ts",
+            "kits/app/src/composites/toolbar.spec-recipe.ts",
             "kits/app/src/composites/toolbar.variants.ts",
             "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/divider.spec-recipe.ts",
             "kits/base/src/dropdown-menu.spec-recipe.ts",
             "kits/base/src/dropdown-menu.variants.ts",
+            "kits/base/src/kbd.spec-recipe.ts",
             "kits/base/src/kbd.variants.ts",
-            "kits/base/src/tooltip.variants.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/tooltip.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-font-weight",
           "sources": [
+            "kits/app/src/composites/rail-tile.appearance.ts",
+            "kits/app/src/composites/toolbar.spec-recipe.ts",
             "kits/app/src/composites/toolbar.variants.ts",
             "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/divider.spec-recipe.ts",
             "kits/base/src/dropdown-menu.spec-recipe.ts",
             "kits/base/src/dropdown-menu.variants.ts",
+            "kits/base/src/kbd.spec-recipe.ts",
             "kits/base/src/kbd.variants.ts",
-            "kits/base/src/tooltip.variants.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/tooltip.spec-recipe.ts"
           ]
         },
         {
@@ -556,95 +790,63 @@
           "name": "--reddb-type-caption-glyph-size",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/dropdown-menu.variants.ts"
+            "kits/base/src/core/icon.ts",
+            "kits/base/src/dropdown-menu.variants.ts",
+            "kits/base/src/icon.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-letter-spacing",
           "sources": [
+            "kits/app/src/composites/rail-tile.appearance.ts",
+            "kits/app/src/composites/toolbar.spec-recipe.ts",
             "kits/app/src/composites/toolbar.variants.ts",
             "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/divider.spec-recipe.ts",
             "kits/base/src/dropdown-menu.spec-recipe.ts",
             "kits/base/src/dropdown-menu.variants.ts",
+            "kits/base/src/kbd.spec-recipe.ts",
             "kits/base/src/kbd.variants.ts",
-            "kits/base/src/tooltip.variants.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/tooltip.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-line-height",
           "sources": [
+            "kits/app/src/composites/rail-tile.appearance.ts",
+            "kits/app/src/composites/toolbar.spec-recipe.ts",
             "kits/app/src/composites/toolbar.variants.ts",
             "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/divider.spec-recipe.ts",
             "kits/base/src/dropdown-menu.spec-recipe.ts",
             "kits/base/src/dropdown-menu.variants.ts",
+            "kits/base/src/kbd.spec-recipe.ts",
             "kits/base/src/kbd.variants.ts",
-            "kits/base/src/tooltip.variants.ts",
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-font-size",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-font-weight",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-letter-spacing",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-line-height",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-font-size",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-font-weight",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-letter-spacing",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-line-height",
-          "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/tooltip.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-font-size",
           "sources": [
+            "kits/app/src/composites/toolbar.spec-recipe.ts",
             "kits/app/src/composites/toolbar.variants.ts",
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/dropdown-menu.spec-recipe.ts"
+            "kits/base/src/divider.spec-recipe.ts",
+            "kits/base/src/dropdown-menu.spec-recipe.ts",
+            "kits/base/src/kbd.spec-recipe.ts",
+            "kits/base/src/tooltip.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-font-weight",
           "sources": [
+            "kits/app/src/composites/toolbar.spec-recipe.ts",
             "kits/app/src/composites/toolbar.variants.ts",
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/dropdown-menu.spec-recipe.ts"
+            "kits/base/src/divider.spec-recipe.ts",
+            "kits/base/src/dropdown-menu.spec-recipe.ts",
+            "kits/base/src/kbd.spec-recipe.ts",
+            "kits/base/src/tooltip.spec-recipe.ts"
           ]
         },
         {
@@ -664,17 +866,25 @@
         {
           "name": "--reddb-type-label-letter-spacing",
           "sources": [
+            "kits/app/src/composites/toolbar.spec-recipe.ts",
             "kits/app/src/composites/toolbar.variants.ts",
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/dropdown-menu.spec-recipe.ts"
+            "kits/base/src/divider.spec-recipe.ts",
+            "kits/base/src/dropdown-menu.spec-recipe.ts",
+            "kits/base/src/kbd.spec-recipe.ts",
+            "kits/base/src/tooltip.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-line-height",
           "sources": [
+            "kits/app/src/composites/toolbar.spec-recipe.ts",
             "kits/app/src/composites/toolbar.variants.ts",
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/dropdown-menu.spec-recipe.ts"
+            "kits/base/src/divider.spec-recipe.ts",
+            "kits/base/src/dropdown-menu.spec-recipe.ts",
+            "kits/base/src/kbd.spec-recipe.ts",
+            "kits/base/src/tooltip.spec-recipe.ts"
           ]
         }
       ],
@@ -713,6 +923,11 @@
           "declaration": "/** One action or destination in a Toolbar. */\nexport interface ToolbarItem extends CommandItem {\n  /** Glyph drawn through the Base Icon contract. The label becomes its accessible name and tooltip. */\n  icon?: IconGlyph | BuiltinIconName;\n  /** Draw the label beside the glyph. Items without a glyph always show it. */\n  showLabel?: boolean;\n  /** On or off state of a toggle, such as bulk edit. */\n  pressed?: boolean;\n  /** Whether the region this item shows or hides is open. */\n  expanded?: boolean;\n  /** Id of the region this item shows or hides. */\n  controls?: string;\n  /** Draw a divider before this item to separate groups. It adds no focus stop. */\n  separatorBefore?: boolean;\n}",
           "name": "ToolbarItem",
           "source": "kits/app/src/composites/command-surfaces.behavior.ts"
+        },
+        {
+          "declaration": "/** Where an item's name goes: `beside` its glyph (the default) or `below` it, in tiles. */\nexport type ToolbarLabels = NonNullable<ToolbarVariants[\"labels\"]>;",
+          "name": "ToolbarLabels",
+          "source": "kits/app/src/composites/toolbar.variants.ts"
         },
         {
           "declaration": "export type ToolbarOverflow = NonNullable<ToolbarVariants[\"overflow\"]>;",
@@ -766,7 +981,7 @@
               ]
             },
             {
-              "description": "Size of the item controls: `sm`, `md` or `lg`. Defaults to `md`.",
+              "description": "Size of the item controls, `3xs` to `2xl`, as a Button's. Unset follows the group's control size, else `md`.",
               "name": "size",
               "required": false,
               "type": "ToolbarSize"
@@ -777,6 +992,13 @@
               "name": "appearance",
               "required": false,
               "type": "ToolbarAppearance"
+            },
+            {
+              "default": "\"beside\"",
+              "description": "Where an item's name goes. `beside` follows the glyph, and only for an item with `showLabel`; `below` puts every name under its glyph, in tiles that share the toolbar's width and wrap instead of collapsing. Defaults to `beside`.",
+              "name": "labels",
+              "required": false,
+              "type": "ToolbarLabels"
             },
             {
               "default": "true",
@@ -866,7 +1088,7 @@
       },
       {
         "bindable": false,
-        "description": "Size of the item controls: `sm`, `md` or `lg`. Defaults to `md`.",
+        "description": "Size of the item controls, `3xs` to `2xl`, as a Button's. Unset follows the group's control size, else `md`.",
         "name": "size",
         "required": false,
         "type": "ToolbarSize"
@@ -878,6 +1100,14 @@
         "name": "appearance",
         "required": false,
         "type": "ToolbarAppearance"
+      },
+      {
+        "bindable": false,
+        "default": "\"beside\"",
+        "description": "Where an item's name goes. `beside` follows the glyph, and only for an item with `showLabel`; `below` puts every name under its glyph, in tiles that share the toolbar's width and wrap instead of collapsing. Defaults to `beside`.",
+        "name": "labels",
+        "required": false,
+        "type": "ToolbarLabels"
       },
       {
         "bindable": false,
