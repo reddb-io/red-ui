@@ -1,6 +1,6 @@
 {
   "version": "v2026.12.167",
-  "revision": "852e25404299c6f264c2f4ba6e0d7a8a8887356d",
+  "revision": "c458c559a2b8c9b0a8828db8a219fa92069a909e",
   "distribution": {
     "format": "compiled",
     "minify": true,
@@ -7657,7 +7657,7 @@
     "metadata/ai/components/data/TimeSeries.json": "89cf6c7bc890cfe46a92a83084a7174a7a40d847acbbee5803609a69d2137cca",
     "metadata/ai/components/data/TreeView.json": "41f66a098a7751c6a3490f94e7cef49c93a95a3f748a9a5697be39403c2a5fda",
     "metadata/ai/components/data/VectorExplorer.json": "3cd50f1d4e83a55aab546622a24e175c2729dab9978c312f5bc0ae70aab8071c",
-    "metadata/ai/index.json": "39ce662269ae9eb4940815f5521e5d44c1ee4a730c321c1d9b33d11d518fd814",
+    "metadata/ai/index.json": "abf8e03f44bb3f578e16024e4b4b7fef5785d8a4580242ca7c1fe6be4472ef0d",
     "metadata/ai/index.schema.json": "3cebe1d54c876a78b9c0aef5fc7f2dd30f76d60c87b1f1aadb85bc4f57b0fbb8",
     "package.json": "6dc858909ff4be4454e13d26fc51e38c4ed8cd2d71413802f679e0523af48a53"
   }
