@@ -1,47 +1,98 @@
 import { type VariantProps } from "./tv";
 export declare const dateRangePicker: import("tailwind-variants").TVReturnType<{
-    [key: string]: {
-        [key: string]: import("tailwind-variants").ClassValue | {
-            root?: import("tailwind-variants").ClassValue;
-            content?: import("tailwind-variants").ClassValue;
-            trigger?: import("tailwind-variants").ClassValue;
-            field?: import("tailwind-variants").ClassValue;
-            calendar?: import("tailwind-variants").ClassValue;
+    size: {
+        "3xs": {
+            field: string;
+        };
+        "2xs": {
+            field: string;
+        };
+        xs: {
+            field: string;
+        };
+        sm: {
+            field: string;
+        };
+        md: {
+            field: string;
+        };
+        lg: {
+            field: string;
+        };
+        xl: {
+            field: string;
+        };
+        "2xl": {
+            field: string;
         };
     };
-} | {
-    [x: string]: {
-        [x: string]: import("tailwind-variants").ClassValue | {
-            root?: import("tailwind-variants").ClassValue;
-            content?: import("tailwind-variants").ClassValue;
-            trigger?: import("tailwind-variants").ClassValue;
-            field?: import("tailwind-variants").ClassValue;
-            calendar?: import("tailwind-variants").ClassValue;
-        };
-    };
-} | {}, {
+}, {
     root: string;
     field: string;
     trigger: string;
     content: string;
     calendar: string;
 }, undefined, {
-    [key: string]: {
-        [key: string]: import("tailwind-variants").ClassValue | {
-            root?: import("tailwind-variants").ClassValue;
-            content?: import("tailwind-variants").ClassValue;
-            trigger?: import("tailwind-variants").ClassValue;
-            field?: import("tailwind-variants").ClassValue;
-            calendar?: import("tailwind-variants").ClassValue;
+    size: {
+        "3xs": {
+            field: string;
+        };
+        "2xs": {
+            field: string;
+        };
+        xs: {
+            field: string;
+        };
+        sm: {
+            field: string;
+        };
+        md: {
+            field: string;
+        };
+        lg: {
+            field: string;
+        };
+        xl: {
+            field: string;
+        };
+        "2xl": {
+            field: string;
         };
     };
-} | {}, {
+}, {
     root: string;
     field: string;
     trigger: string;
     content: string;
     calendar: string;
-}, import("tailwind-variants").TVReturnTypeLike<unknown, {
+}, import("tailwind-variants").TVReturnTypeLike<{
+    size: {
+        "3xs": {
+            field: string;
+        };
+        "2xs": {
+            field: string;
+        };
+        xs: {
+            field: string;
+        };
+        sm: {
+            field: string;
+        };
+        md: {
+            field: string;
+        };
+        lg: {
+            field: string;
+        };
+        xl: {
+            field: string;
+        };
+        "2xl": {
+            field: string;
+        };
+    };
+}, {
     root: string;
     field: string;
     trigger: string;

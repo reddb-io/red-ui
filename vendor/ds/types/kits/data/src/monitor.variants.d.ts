@@ -16,6 +16,7 @@ export declare const monitorStyles: import("tailwind-variants").TVReturnType<{
     };
 }, {
     root: string;
+    probe: string;
     header: string;
     title: string;
     titleText: string;
@@ -51,6 +52,7 @@ export declare const monitorStyles: import("tailwind-variants").TVReturnType<{
     };
 }, {
     root: string;
+    probe: string;
     header: string;
     title: string;
     titleText: string;
@@ -86,6 +88,7 @@ export declare const monitorStyles: import("tailwind-variants").TVReturnType<{
     };
 }, {
     root: string;
+    probe: string;
     header: string;
     title: string;
     titleText: string;

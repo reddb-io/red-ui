@@ -30,15 +30,15 @@
         {
           "name": "--reddb-color-foreground",
           "sources": [
-            "kits/base/src/link.variants.ts",
-            "kits/base/src/timeline.variants.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/link.spec-recipe.ts",
+            "kits/base/src/timeline.spec-recipe.ts",
+            "kits/base/src/timeline.variants.ts"
           ]
         },
         {
           "name": "--reddb-color-ink-muted",
           "sources": [
-            "kits/base/src/timeline.variants.ts"
+            "kits/base/src/timeline.spec-recipe.ts"
           ]
         },
         {
@@ -50,13 +50,13 @@
         {
           "name": "--reddb-font-weight-medium",
           "sources": [
-            "kits/base/src/timeline.variants.ts"
+            "kits/base/src/timeline.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-radius-full",
           "sources": [
-            "kits/base/src/timeline.variants.ts"
+            "kits/base/src/timeline.spec-recipe.ts"
           ]
         },
         {
@@ -66,8 +66,16 @@
           ]
         },
         {
+          "name": "--reddb-spatial-gap-lg",
+          "sources": [
+            "kits/base/src/timeline.spec-recipe.ts",
+            "kits/base/src/timeline.variants.ts"
+          ]
+        },
+        {
           "name": "--reddb-spatial-gap-md",
           "sources": [
+            "kits/base/src/timeline.spec-recipe.ts",
             "kits/base/src/timeline.variants.ts"
           ]
         },
@@ -75,6 +83,26 @@
           "name": "--reddb-spatial-gap-sm",
           "sources": [
             "kits/base/src/link.variants.ts",
+            "kits/base/src/timeline.spec-recipe.ts",
+            "kits/base/src/timeline.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-icon-size-lg",
+          "sources": [
+            "kits/base/src/timeline.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-icon-size-md",
+          "sources": [
+            "kits/base/src/timeline.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-layout-gap-sm",
+          "sources": [
+            "kits/base/src/timeline.spec-recipe.ts",
             "kits/base/src/timeline.variants.ts"
           ]
         },
@@ -87,125 +115,106 @@
         {
           "name": "--reddb-type-body-font-size",
           "sources": [
-            "kits/base/src/timeline.variants.ts"
+            "kits/base/src/timeline.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-body-font-weight",
           "sources": [
-            "kits/base/src/timeline.variants.ts"
+            "kits/base/src/timeline.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-body-letter-spacing",
           "sources": [
-            "kits/base/src/timeline.variants.ts"
+            "kits/base/src/timeline.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-body-line-height",
           "sources": [
-            "kits/base/src/timeline.variants.ts"
+            "kits/base/src/timeline.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-font-size",
           "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/timeline.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-font-weight",
           "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/timeline.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-letter-spacing",
           "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/timeline.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-line-height",
           "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/timeline.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-code-font-size",
           "sources": [
-            "kits/base/src/timeline.variants.ts"
+            "kits/base/src/timeline.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-code-font-weight",
           "sources": [
-            "kits/base/src/timeline.variants.ts"
+            "kits/base/src/timeline.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-code-letter-spacing",
           "sources": [
-            "kits/base/src/timeline.variants.ts"
+            "kits/base/src/timeline.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-code-line-height",
           "sources": [
-            "kits/base/src/timeline.variants.ts"
+            "kits/base/src/timeline.spec-recipe.ts"
           ]
         },
         {
-          "name": "--reddb-type-display-font-size",
+          "name": "--reddb-type-heading-font-size",
           "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/timeline.spec-recipe.ts"
           ]
         },
         {
-          "name": "--reddb-type-display-font-weight",
+          "name": "--reddb-type-heading-font-weight",
           "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/timeline.spec-recipe.ts"
           ]
         },
         {
-          "name": "--reddb-type-display-letter-spacing",
+          "name": "--reddb-type-heading-letter-spacing",
           "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/timeline.spec-recipe.ts"
           ]
         },
         {
-          "name": "--reddb-type-display-line-height",
+          "name": "--reddb-type-heading-line-height",
           "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-font-size",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-font-weight",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-letter-spacing",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-line-height",
-          "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/timeline.spec-recipe.ts"
           ]
         }
       ],
       "types": [
+        {
+          "declaration": "export type FieldSize = (typeof FIELD_SIZES)[number];",
+          "name": "FieldSize",
+          "source": "kits/base/src/core/control-size.ts"
+        },
         {
           "declaration": "export interface TimelineItem {\n  /** Stable entry identity. */\n  id: string;\n  /** Visible entry heading. */\n  title: string;\n  /** Machine-readable date or time accepted by native `<time>`. */\n  datetime: string;\n  /** Caller-owned visible rendering of the date or time. */\n  time: string;\n  /** Supporting event detail. */\n  description?: string;\n  /** Optional destination for the entry heading. */\n  href?: string;\n}",
           "name": "TimelineItem",
@@ -265,6 +274,20 @@
               "type": "string"
             },
             {
+              "default": "\"md\"",
+              "description": "The size of the markers, the text and the space between entries, relative to Density. Defaults to `md`.",
+              "name": "size",
+              "required": false,
+              "type": "FieldSize",
+              "vocabulary": [
+                "xs",
+                "sm",
+                "md",
+                "lg",
+                "xl"
+              ]
+            },
+            {
               "description": "Extra classes, merged over the root slot's own.",
               "name": "className",
               "required": false,
@@ -312,6 +335,21 @@
         "name": "label",
         "required": false,
         "type": "string"
+      },
+      {
+        "bindable": false,
+        "default": "\"md\"",
+        "description": "The size of the markers, the text and the space between entries, relative to Density. Defaults to `md`.",
+        "name": "size",
+        "required": false,
+        "type": "FieldSize",
+        "vocabulary": [
+          "xs",
+          "sm",
+          "md",
+          "lg",
+          "xl"
+        ]
       },
       {
         "bindable": false,

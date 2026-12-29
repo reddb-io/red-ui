@@ -32,9 +32,9 @@ export interface ToolbarItem extends CommandItem {
     separatorBefore?: boolean;
 }
 /** A glyph alone needs a tooltip: the label is then only its accessible name. */
-export declare function toolbarIconOnly(item: ToolbarItem): boolean;
-/** The row policy a Toolbar applies: only a horizontal toolbar collapses; a vertical one stacks. */
-export declare function toolbarOverflow(orientation: "horizontal" | "vertical", overflow: "wrap" | "collapse"): "wrap" | "collapse";
+export declare function toolbarIconOnly(item: ToolbarItem, labels?: "beside" | "below"): boolean;
+/** The row policy a Toolbar applies: only a horizontal toolbar collapses; a vertical one stacks and tiles wrap. */
+export declare function toolbarOverflow(orientation: "horizontal" | "vertical", overflow: "wrap" | "collapse", labels?: "beside" | "below"): "wrap" | "collapse";
 /**
  * Toolbar items that collapsed into More, as DropdownMenu rows: an enabled
  * destination keeps its `href`, an action keeps its `onselect`, and a disabled
@@ -43,11 +43,12 @@ export declare function toolbarOverflow(orientation: "horizontal" | "vertical", 
 export declare function toolbarMenuItems(items: readonly ToolbarItem[]): ToolbarMenuItem[];
 /** Capture focus before a resize removes the item, then transfer it after rendering. */
 export declare function toolbarFocusAfterCollapse(root: HTMLElement, hidden: readonly string[]): (() => void) | undefined;
-/** A collapsed Toolbar item as a glyph-free DropdownMenu row. */
+/** A collapsed Toolbar item as a DropdownMenu row. A toggle stays one that is on or off. */
 interface ToolbarMenuItem {
     id: string;
     label: string;
     href?: string;
+    checked?: boolean;
     disabled?: boolean;
     onselect?: () => void;
 }

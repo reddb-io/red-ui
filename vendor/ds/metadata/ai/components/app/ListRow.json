@@ -13,7 +13,20 @@
   "contract": {
     "category": "Data display",
     "documentation": {
-      "cssVariablePatterns": [],
+      "cssVariablePatterns": [
+        {
+          "name": "--reddb-color-${role}",
+          "sources": [
+            "kits/base/src/core/icon.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-icon-size-${size}",
+          "sources": [
+            "kits/base/src/core/icon.ts"
+          ]
+        }
+      ],
       "cssVariables": [
         {
           "name": "--reddb-color-focus",
@@ -24,23 +37,28 @@
         {
           "name": "--reddb-color-foreground",
           "sources": [
-            "kits/app/src/primitives/list-row.spec-recipe.ts",
-            "kits/app/src/primitives/list-row.variants.ts",
-            "kits/base/src/quiet-control.variants.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/app/src/composites/list-row.spec-recipe.ts",
+            "kits/app/src/composites/list-row.variants.ts",
+            "kits/base/src/quiet-control.variants.ts"
           ]
         },
         {
           "name": "--reddb-color-ink-muted",
           "sources": [
-            "kits/app/src/primitives/list-row.spec-recipe.ts",
+            "kits/app/src/composites/list-row.spec-recipe.ts",
             "kits/base/src/quiet-control.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-ink-subtle",
+          "sources": [
+            "kits/app/src/composites/list-row.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-color-muted",
           "sources": [
-            "kits/app/src/primitives/list-row.variants.ts"
+            "kits/app/src/composites/list-row.spec-recipe.ts"
           ]
         },
         {
@@ -64,26 +82,47 @@
         {
           "name": "--reddb-color-state-selected",
           "sources": [
-            "kits/app/src/primitives/list-row.variants.ts",
+            "kits/app/src/composites/list-row.variants.ts",
             "kits/base/src/quiet-control.variants.ts"
           ]
         },
         {
           "name": "--reddb-easing-spring",
           "sources": [
+            "kits/app/src/composites/list-row.variants.ts",
             "kits/base/src/quiet-control.variants.ts"
           ]
         },
         {
           "name": "--reddb-font-weight-medium",
           "sources": [
-            "kits/app/src/primitives/list-row.variants.ts",
+            "kits/app/src/composites/list-row.variants.ts",
             "kits/base/src/quiet-control.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-font-weight-regular",
+          "sources": [
+            "kits/app/src/composites/list-row.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-font-weight-semibold",
+          "sources": [
+            "kits/app/src/composites/list-row.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-glyph-size",
+          "sources": [
+            "kits/base/src/core/icon.ts",
+            "kits/base/src/icon.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-motion-press-duration",
           "sources": [
+            "kits/app/src/composites/list-row.variants.ts",
             "kits/base/src/quiet-control.variants.ts"
           ]
         },
@@ -94,182 +133,244 @@
           ]
         },
         {
-          "name": "--reddb-spatial-control-height-lg",
+          "name": "--reddb-radius-sm",
           "sources": [
-            "kits/app/src/primitives/list-row.spec-recipe.ts"
+            "kits/app/src/composites/list-row.spec-recipe.ts"
           ]
         },
         {
-          "name": "--reddb-spatial-control-height-sm",
+          "name": "--reddb-spatial-control-height-2xl",
           "sources": [
-            "kits/app/src/primitives/list-row.spec-recipe.ts"
+            "kits/app/src/composites/list-row.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-xl",
+          "sources": [
+            "kits/app/src/composites/list-row.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-gap-lg",
           "sources": [
-            "kits/app/src/primitives/list-row.spec-recipe.ts"
+            "kits/app/src/composites/list-row.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-gap-md",
           "sources": [
-            "kits/app/src/primitives/list-row.spec-recipe.ts"
+            "kits/app/src/composites/list-row.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-gap-sm",
           "sources": [
-            "kits/app/src/primitives/list-row.spec-recipe.ts"
+            "kits/app/src/composites/list-row.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-icon-size-lg",
+          "sources": [
+            "kits/base/src/icon.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-icon-size-md",
+          "sources": [
+            "kits/base/src/icon.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-icon-size-sm",
+          "sources": [
+            "kits/base/src/icon.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-icon-size-xl",
+          "sources": [
+            "kits/base/src/icon.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-inset-lg",
           "sources": [
-            "kits/app/src/primitives/list-row.spec-recipe.ts"
+            "kits/app/src/composites/list-row.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-inset-md",
           "sources": [
             "kits/app/react/src/ListRow.tsx",
-            "kits/app/src/primitives/ListRow.svelte",
-            "kits/app/src/primitives/list-row.spec-recipe.ts"
+            "kits/app/src/composites/ListRow.svelte",
+            "kits/app/src/composites/list-row.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-inset-sm",
           "sources": [
-            "kits/app/src/primitives/list-row.spec-recipe.ts"
+            "kits/app/src/composites/list-row.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-row-md",
+          "sources": [
+            "kits/app/src/composites/list-row.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-row-sm",
+          "sources": [
+            "kits/app/src/composites/list-row.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-row-xs",
+          "sources": [
+            "kits/app/src/composites/list-row.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-table-inset",
           "sources": [
-            "kits/app/src/primitives/list-row.spec-recipe.ts"
+            "kits/app/src/composites/list-row.spec-recipe.ts"
           ]
         },
         {
-          "name": "--reddb-spatial-table-row",
+          "name": "--reddb-type-body-font-size",
           "sources": [
-            "kits/app/src/primitives/list-row.spec-recipe.ts"
+            "kits/app/src/composites/list-row.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-body-font-weight",
+          "sources": [
+            "kits/app/src/composites/list-row.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-body-letter-spacing",
+          "sources": [
+            "kits/app/src/composites/list-row.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-body-line-height",
+          "sources": [
+            "kits/app/src/composites/list-row.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-font-size",
           "sources": [
-            "kits/app/src/primitives/list-row.spec-recipe.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/app/src/composites/list-row.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-font-weight",
           "sources": [
-            "kits/app/src/primitives/list-row.spec-recipe.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/app/src/composites/list-row.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-caption-glyph-size",
+          "sources": [
+            "kits/base/src/core/icon.ts",
+            "kits/base/src/icon.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-letter-spacing",
           "sources": [
-            "kits/app/src/primitives/list-row.spec-recipe.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/app/src/composites/list-row.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-line-height",
           "sources": [
-            "kits/app/src/primitives/list-row.spec-recipe.ts",
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-font-size",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-font-weight",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-letter-spacing",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-line-height",
-          "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/app/src/composites/list-row.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-eyebrow-font-size",
           "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/app/src/composites/list-row.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-eyebrow-font-weight",
           "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/app/src/composites/list-row.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-eyebrow-letter-spacing",
           "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/app/src/composites/list-row.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-eyebrow-line-height",
           "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/app/src/composites/list-row.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-font-size",
           "sources": [
-            "kits/app/src/primitives/list-row.spec-recipe.ts"
+            "kits/app/src/composites/list-row.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-font-weight",
           "sources": [
-            "kits/app/src/primitives/list-row.spec-recipe.ts"
+            "kits/app/src/composites/list-row.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-letter-spacing",
           "sources": [
-            "kits/app/src/primitives/list-row.spec-recipe.ts"
+            "kits/app/src/composites/list-row.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-line-height",
           "sources": [
-            "kits/app/src/primitives/list-row.spec-recipe.ts"
+            "kits/app/src/composites/list-row.spec-recipe.ts"
           ]
         }
       ],
       "types": [
         {
+          "declaration": "/** A leading rail's width: a Density icon size, or a width in `ch`. */\nexport type ListRowLeadingWidth = (typeof LIST_ROW_LEADING_WIDTHS)[number] | `${number}ch`;",
+          "name": "ListRowLeadingWidth",
+          "source": "kits/app/src/composites/list-row.variants.ts"
+        },
+        {
           "declaration": "export type ListRowSize = NonNullable<ListRowVariants[\"size\"]>;",
           "name": "ListRowSize",
-          "source": "kits/app/src/primitives/list-row.variants.ts"
+          "source": "kits/app/src/composites/list-row.variants.ts"
+        },
+        {
+          "declaration": "export type ListRowVariant = NonNullable<ListRowVariants[\"variant\"]>;",
+          "name": "ListRowVariant",
+          "source": "kits/app/src/composites/list-row.variants.ts"
         },
         {
           "declaration": "export type ListRowVariants = VariantProps<typeof listRow>;",
           "name": "ListRowVariants",
-          "source": "kits/app/src/primitives/list-row.variants.ts"
+          "source": "kits/app/src/composites/list-row.variants.ts"
         }
       ]
     },
-    "events": [],
+    "events": [
+      {
+        "description": "Called with the next state when the row, as a disclosure, toggles.",
+        "dialect": "state",
+        "name": "onexpandedchange",
+        "type": "(expanded: boolean) => void"
+      }
+    ],
     "forwardsAttributesTo": [
       "native element"
     ],
@@ -297,7 +398,7 @@
       "react": {
         "api": {
           "forwardsNativeProps": true,
-          "kind": "Primitive",
+          "kind": "Composite",
           "kit": "app",
           "name": "ListRow",
           "nativeAttributes": [
@@ -325,7 +426,7 @@
               "type": "string"
             },
             {
-              "description": "Row height and inset, relative to Density: `xs`, `sm` (exactly a one-line table row), `md` (the default) or `lg`.",
+              "description": "Row height and inset, relative to Density: `xs`, `sm` (the default, a `group` header's too), `md` (exactly a one-line table row), `lg` or `xl`.",
               "name": "size",
               "required": false,
               "type": "ListRowSize",
@@ -333,7 +434,48 @@
                 "xs",
                 "sm",
                 "md",
-                "lg"
+                "lg",
+                "xl"
+              ]
+            },
+            {
+              "default": "\"list\"",
+              "description": "The row's chrome: `list` (the default) draws a divider under each row; `nav`, for a sidebar tree or navigation, has no divider and a rounded selected fill; `group` is a collection header: an eyebrow title (uppercase, muted, tracked) with its `count` and disclosure chevron at the end, and no divider.",
+              "name": "variant",
+              "required": false,
+              "type": "ListRowVariant",
+              "vocabulary": [
+                "list",
+                "nav",
+                "group"
+              ]
+            },
+            {
+              "description": "A muted count at the row's end, such as how many items a `group` holds. Zero is shown.",
+              "name": "count",
+              "required": false,
+              "type": "number"
+            },
+            {
+              "description": "Whether the rows this one heads are shown, bindable. Set it, or listen for its change, and the row becomes a disclosure: pressing it toggles, and a chevron at its end points down while expanded. Defaults to expanded.",
+              "name": "expanded",
+              "required": false,
+              "type": "boolean",
+              "vocabulary": [
+                "true",
+                "false"
+              ]
+            },
+            {
+              "description": "A fixed width for the leading rail, so titles align across rows whose leading tags differ (GET, PATCH, DELETE): a Density icon size, or a width in `ch` such as `\"6ch\"`. A row without leading content keeps the empty rail.",
+              "name": "leadingWidth",
+              "required": false,
+              "type": "ListRowLeadingWidth",
+              "vocabulary": [
+                "icon-sm",
+                "icon-md",
+                "icon-lg",
+                "icon-xl"
               ]
             },
             {
@@ -351,6 +493,17 @@
               "default": "false",
               "description": "The row cannot be activated: it keeps its place, half-strength, and ignores the pointer.",
               "name": "disabled",
+              "required": false,
+              "type": "boolean",
+              "vocabulary": [
+                "true",
+                "false"
+              ]
+            },
+            {
+              "default": "false",
+              "description": "The row is briefly locked, such as while its item is busy: no hover, press or selection, its action rail included, but drawn at full strength. Use `disabled` for a row that is unavailable.",
+              "name": "inert",
               "required": false,
               "type": "boolean",
               "vocabulary": [
@@ -390,6 +543,12 @@
               "type": "ReactNode"
             },
             {
+              "description": "Called with the next state when the row, as a disclosure, toggles.",
+              "name": "onExpandedChange",
+              "required": false,
+              "type": "(expanded: boolean) => void"
+            },
+            {
               "description": "Additional root classes.",
               "name": "className",
               "required": false,
@@ -414,12 +573,12 @@
           "baselineDisposition": "outside-baseline",
           "capability": "list-row"
         },
-        "source": "kits/app/src/primitives/ListRow.svelte",
+        "source": "kits/app/src/composites/ListRow.svelte",
         "specifier": "@reddb-io/design-system/app",
         "status": "available"
       }
     },
-    "kind": "Primitive",
+    "kind": "Composite",
     "kit": "app",
     "name": "ListRow",
     "props": [
@@ -446,7 +605,7 @@
       },
       {
         "bindable": false,
-        "description": "Row height and inset, relative to Density: `xs`, `sm` (exactly a one-line table row), `md` (the default) or `lg`.",
+        "description": "Row height and inset, relative to Density: `xs`, `sm` (the default, a `group` header's too), `md` (exactly a one-line table row), `lg` or `xl`.",
         "name": "size",
         "required": false,
         "type": "ListRowSize",
@@ -454,7 +613,52 @@
           "xs",
           "sm",
           "md",
-          "lg"
+          "lg",
+          "xl"
+        ]
+      },
+      {
+        "bindable": false,
+        "default": "\"list\"",
+        "description": "The row's chrome: `list` (the default) draws a divider under each row; `nav`, for a sidebar tree or navigation, has no divider and a rounded selected fill; `group` is a collection header: an eyebrow title (uppercase, muted, tracked) with its `count` and disclosure chevron at the end, and no divider.",
+        "name": "variant",
+        "required": false,
+        "type": "ListRowVariant",
+        "vocabulary": [
+          "list",
+          "nav",
+          "group"
+        ]
+      },
+      {
+        "bindable": false,
+        "description": "A muted count at the row's end, such as how many items a `group` holds. Zero is shown.",
+        "name": "count",
+        "required": false,
+        "type": "number"
+      },
+      {
+        "bindable": true,
+        "description": "Whether the rows this one heads are shown, bindable. Set it, or listen for its change, and the row becomes a disclosure: pressing it toggles, and a chevron at its end points down while expanded. Defaults to expanded.",
+        "name": "expanded",
+        "required": false,
+        "type": "boolean",
+        "vocabulary": [
+          "true",
+          "false"
+        ]
+      },
+      {
+        "bindable": false,
+        "description": "A fixed width for the leading rail, so titles align across rows whose leading tags differ (GET, PATCH, DELETE): a Density icon size, or a width in `ch` such as `\"6ch\"`. A row without leading content keeps the empty rail.",
+        "name": "leadingWidth",
+        "required": false,
+        "type": "ListRowLeadingWidth",
+        "vocabulary": [
+          "icon-sm",
+          "icon-md",
+          "icon-lg",
+          "icon-xl"
         ]
       },
       {
@@ -474,6 +678,18 @@
         "default": "false",
         "description": "The row cannot be activated: it keeps its place, half-strength, and ignores the pointer.",
         "name": "disabled",
+        "required": false,
+        "type": "boolean",
+        "vocabulary": [
+          "true",
+          "false"
+        ]
+      },
+      {
+        "bindable": false,
+        "default": "false",
+        "description": "The row is briefly locked, such as while its item is busy: no hover, press or selection, its action rail included, but drawn at full strength. Use `disabled` for a row that is unavailable.",
+        "name": "inert",
         "required": false,
         "type": "boolean",
         "vocabulary": [
@@ -516,6 +732,13 @@
         "name": "children",
         "required": false,
         "type": "Snippet"
+      },
+      {
+        "bindable": false,
+        "description": "Called with the next state when the row, as a disclosure, toggles.",
+        "name": "onexpandedchange",
+        "required": false,
+        "type": "(expanded: boolean) => void"
       },
       {
         "bindable": false,
@@ -583,7 +806,7 @@
         "type": "Snippet"
       }
     ],
-    "source": "kits/app/src/primitives/ListRow.svelte",
+    "source": "kits/app/src/composites/ListRow.svelte",
     "specifier": "@reddb-io/design-system/app"
   }
 }

@@ -1,10 +1,4 @@
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
-
-const packageDir = dirname(dirname(fileURLToPath(import.meta.url)));
-const { classifyTarget } = await import(
-  join(packageDir, "dist/target-mode.js")
-);
+const { classifyTarget } = await import("../dist/target-mode.js");
 
 function assertEq(actual, expected, label) {
   if (actual !== expected)

@@ -11,6 +11,8 @@
     "./adapters/reddb/cdc-stream-client": "./adapters/reddb/src/cdc-stream-client.ts",
     "./adapters/reddb/change-sql": "./adapters/reddb/src/change-sql.ts",
     "./adapters/reddb/client": "./adapters/reddb/src/client.ts",
+    "./adapters/reddb/cloud-databases": "./adapters/reddb/src/cloud-databases.ts",
+    "./adapters/reddb/cloud-resources": "./adapters/reddb/src/cloud-resources.ts",
     "./adapters/reddb/cluster-status": "./adapters/reddb/src/cluster-status.ts",
     "./adapters/reddb/connection-bootstrap": "./adapters/reddb/src/connection-bootstrap.ts",
     "./adapters/reddb/connection-provider": "./adapters/reddb/src/connection-provider.ts",
@@ -264,6 +266,12 @@
     "./styles/application.css": "./styles/application.css",
     "./styles/base.css": "./styles/base.css"
   },
+  "imports": {
+    "#base/code-engine": {
+      "browser": "./client/kits/base/src/core/code-engine.browser.js",
+      "default": "./server/kits/base/src/core/code-engine.js"
+    }
+  },
   "dependencies": {
     "@reddb-io/browser": "0.8.0",
     "@tauri-apps/api": "^2.5.0",
@@ -271,6 +279,7 @@
     "@tauri-apps/plugin-http": "^2.5.9",
     "bits-ui": "^2.19.5",
     "clsx": "^2.1.1",
+    "highlight.js": "11.13.0",
     "tailwind-merge": "^3.6.0",
     "tailwind-variants": "^3.1.1"
   },

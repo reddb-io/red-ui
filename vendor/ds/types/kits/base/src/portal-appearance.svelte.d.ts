@@ -4,5 +4,6 @@ export declare function portalAppearance(open: () => boolean): {
         [x: symbol]: (element: HTMLElement) => () => void;
     };
     readonly attributes: Record<string, string>;
+    readonly gap: number;
     readonly container: HTMLElement | undefined;
 };

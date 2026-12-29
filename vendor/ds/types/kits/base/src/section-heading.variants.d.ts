@@ -1,27 +1,161 @@
 import { type VariantProps } from "./tv";
+/**
+ * The Spec (section-heading.spec.json) owns the title's and the line's type
+ * roles, the space between the parts and the rule under them. In Marketing the
+ * display role grows to the Brand display tier with the heading's own
+ * container width rather than the window's.
+ */
 export declare const sectionHeading: import("tailwind-variants").TVReturnType<{
+    [key: string]: {
+        [key: string]: import("tailwind-variants").ClassValue | {
+            root?: import("tailwind-variants").ClassValue;
+            description?: import("tailwind-variants").ClassValue;
+            actions?: import("tailwind-variants").ClassValue;
+            group?: import("tailwind-variants").ClassValue;
+        };
+    };
+} | {
     size: {
-        readonly sm: {
-            readonly title: "text-heading leading-tight";
-            readonly description: "text-caption";
+        xs: import("tailwind-variants").ClassValue | {
+            root?: import("tailwind-variants").ClassValue;
+            description?: import("tailwind-variants").ClassValue;
+            actions?: import("tailwind-variants").ClassValue;
+            group?: import("tailwind-variants").ClassValue;
         };
-        readonly md: {
-            readonly title: "text-heading leading-tight";
+        sm: import("tailwind-variants").ClassValue | {
+            root?: import("tailwind-variants").ClassValue;
+            description?: import("tailwind-variants").ClassValue;
+            actions?: import("tailwind-variants").ClassValue;
+            group?: import("tailwind-variants").ClassValue;
         };
-        readonly lg: {
-            readonly title: "text-title font-medium leading-tight";
+        md: import("tailwind-variants").ClassValue | {
+            root?: import("tailwind-variants").ClassValue;
+            description?: import("tailwind-variants").ClassValue;
+            actions?: import("tailwind-variants").ClassValue;
+            group?: import("tailwind-variants").ClassValue;
         };
-        readonly display: {
-            readonly title: "text-display";
-            readonly description: "text-heading font-regular";
+        lg: import("tailwind-variants").ClassValue | {
+            root?: import("tailwind-variants").ClassValue;
+            description?: import("tailwind-variants").ClassValue;
+            actions?: import("tailwind-variants").ClassValue;
+            group?: import("tailwind-variants").ClassValue;
+        };
+        xl: import("tailwind-variants").ClassValue | {
+            root?: import("tailwind-variants").ClassValue;
+            description?: import("tailwind-variants").ClassValue;
+            actions?: import("tailwind-variants").ClassValue;
+            group?: import("tailwind-variants").ClassValue;
+        };
+        display: import("tailwind-variants").ClassValue | {
+            root?: import("tailwind-variants").ClassValue;
+            description?: import("tailwind-variants").ClassValue;
+            actions?: import("tailwind-variants").ClassValue;
+            group?: import("tailwind-variants").ClassValue;
         };
     };
     rule: {
-        readonly true: {
-            readonly root: "border-b border-muted pb-[var(--reddb-spatial-inset-sm)]";
+        true: import("tailwind-variants").ClassValue | {
+            root?: import("tailwind-variants").ClassValue;
+            description?: import("tailwind-variants").ClassValue;
+            actions?: import("tailwind-variants").ClassValue;
+            group?: import("tailwind-variants").ClassValue;
         };
-        readonly false: {
-            readonly root: "border-b border-transparent pb-0";
+        false: import("tailwind-variants").ClassValue | {
+            root?: import("tailwind-variants").ClassValue;
+            description?: import("tailwind-variants").ClassValue;
+            actions?: import("tailwind-variants").ClassValue;
+            group?: import("tailwind-variants").ClassValue;
+        };
+    };
+}, {
+    root: string;
+    group: string;
+    description: string;
+    actions: string;
+}, undefined, {
+    size: {
+        xs: {
+            root: string;
+            group: string;
+            title: string;
+            description: string;
+            actions: string;
+        };
+        sm: {
+            title: string;
+            description: string;
+        };
+        md: {
+            title: string;
+        };
+        lg: {
+            title: string;
+        };
+        xl: {
+            root: string;
+            group: string;
+            text: string;
+            title: string;
+            description: string;
+        };
+        display: {
+            title: string;
+            description: string;
+        };
+    };
+    rule: {
+        true: {
+            root: string;
+        };
+        false: {
+            root: string;
+        };
+    };
+}, {
+    root: string;
+    group: string;
+    leading: string;
+    text: string;
+    title: string;
+    description: string;
+    actions: string;
+}, import("tailwind-variants").TVReturnType<{
+    size: {
+        xs: {
+            root: string;
+            group: string;
+            title: string;
+            description: string;
+            actions: string;
+        };
+        sm: {
+            title: string;
+            description: string;
+        };
+        md: {
+            title: string;
+        };
+        lg: {
+            title: string;
+        };
+        xl: {
+            root: string;
+            group: string;
+            text: string;
+            title: string;
+            description: string;
+        };
+        display: {
+            title: string;
+            description: string;
+        };
+    };
+    rule: {
+        true: {
+            root: string;
+        };
+        false: {
+            root: string;
         };
     };
 }, {
@@ -34,27 +168,41 @@ export declare const sectionHeading: import("tailwind-variants").TVReturnType<{
     actions: string;
 }, undefined, {
     size: {
-        readonly sm: {
-            readonly title: "text-heading leading-tight";
-            readonly description: "text-caption";
+        xs: {
+            root: string;
+            group: string;
+            title: string;
+            description: string;
+            actions: string;
         };
-        readonly md: {
-            readonly title: "text-heading leading-tight";
+        sm: {
+            title: string;
+            description: string;
         };
-        readonly lg: {
-            readonly title: "text-title font-medium leading-tight";
+        md: {
+            title: string;
         };
-        readonly display: {
-            readonly title: "text-display";
-            readonly description: "text-heading font-regular";
+        lg: {
+            title: string;
+        };
+        xl: {
+            root: string;
+            group: string;
+            text: string;
+            title: string;
+            description: string;
+        };
+        display: {
+            title: string;
+            description: string;
         };
     };
     rule: {
-        readonly true: {
-            readonly root: "border-b border-muted pb-[var(--reddb-spatial-inset-sm)]";
+        true: {
+            root: string;
         };
-        readonly false: {
-            readonly root: "border-b border-transparent pb-0";
+        false: {
+            root: string;
         };
     };
 }, {
@@ -67,27 +215,41 @@ export declare const sectionHeading: import("tailwind-variants").TVReturnType<{
     actions: string;
 }, import("tailwind-variants").TVReturnTypeLike<{
     size: {
-        readonly sm: {
-            readonly title: "text-heading leading-tight";
-            readonly description: "text-caption";
+        xs: {
+            root: string;
+            group: string;
+            title: string;
+            description: string;
+            actions: string;
         };
-        readonly md: {
-            readonly title: "text-heading leading-tight";
+        sm: {
+            title: string;
+            description: string;
         };
-        readonly lg: {
-            readonly title: "text-title font-medium leading-tight";
+        md: {
+            title: string;
         };
-        readonly display: {
-            readonly title: "text-display";
-            readonly description: "text-heading font-regular";
+        lg: {
+            title: string;
+        };
+        xl: {
+            root: string;
+            group: string;
+            text: string;
+            title: string;
+            description: string;
+        };
+        display: {
+            title: string;
+            description: string;
         };
     };
     rule: {
-        readonly true: {
-            readonly root: "border-b border-muted pb-[var(--reddb-spatial-inset-sm)]";
+        true: {
+            root: string;
         };
-        readonly false: {
-            readonly root: "border-b border-transparent pb-0";
+        false: {
+            root: string;
         };
     };
 }, {
@@ -98,9 +260,10 @@ export declare const sectionHeading: import("tailwind-variants").TVReturnType<{
     title: string;
     description: string;
     actions: string;
-}>>;
+}>>>;
 export type SectionHeadingVariants = VariantProps<typeof sectionHeading>;
-export type SectionHeadingSize = NonNullable<SectionHeadingVariants["size"]>;
-export declare const SECTION_HEADING_SIZES: readonly SectionHeadingSize[];
+/** The sizes of a SectionHeading, relative to Density, then the Theme's display role. `md` is the default. */
+export declare const SECTION_HEADING_SIZES: readonly ["xs", "sm", "md", "lg", "xl", "display"];
+export type SectionHeadingSize = (typeof SECTION_HEADING_SIZES)[number];
 export declare const SECTION_HEADING_LEVELS: readonly [1, 2, 3, 4, 5, 6];
 export type SectionHeadingLevel = (typeof SECTION_HEADING_LEVELS)[number];

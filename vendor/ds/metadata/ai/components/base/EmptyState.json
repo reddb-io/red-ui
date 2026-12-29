@@ -21,228 +21,212 @@
         {
           "name": "--reddb-color-foreground",
           "sources": [
-            "kits/base/src/empty-state.variants.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/empty-state.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-color-ink-muted",
           "sources": [
-            "kits/base/src/empty-state.variants.ts"
+            "kits/base/src/empty-state.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-color-muted",
           "sources": [
-            "kits/base/src/empty-state.variants.ts"
+            "kits/base/src/empty-state.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-font-weight-medium",
           "sources": [
-            "kits/base/src/empty-state.variants.ts"
-          ]
-        },
-        {
-          "name": "--reddb-line-height-tight",
-          "sources": [
-            "kits/base/src/empty-state.variants.ts"
+            "kits/base/src/empty-state.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-radius-lg",
           "sources": [
-            "kits/base/src/empty-state.variants.ts"
+            "kits/base/src/empty-state.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-radius-md",
           "sources": [
-            "kits/base/src/empty-state.variants.ts"
+            "kits/base/src/empty-state.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-gap-lg",
           "sources": [
-            "kits/base/src/empty-state.variants.ts"
+            "kits/base/src/empty-state.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-gap-md",
           "sources": [
-            "kits/base/src/empty-state.variants.ts"
+            "kits/base/src/empty-state.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-gap-sm",
+          "sources": [
+            "kits/base/src/empty-state.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-inset-lg",
           "sources": [
-            "kits/base/src/empty-state.variants.ts"
+            "kits/base/src/empty-state.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-inset-md",
           "sources": [
-            "kits/base/src/empty-state.variants.ts"
+            "kits/base/src/empty-state.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-inset-sm",
+          "sources": [
+            "kits/base/src/empty-state.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-layout-gap-sm",
+          "sources": [
+            "kits/base/src/empty-state.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-section-gap",
+          "sources": [
+            "kits/base/src/empty-state.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-body-font-size",
           "sources": [
-            "kits/base/src/empty-state.variants.ts"
+            "kits/base/src/empty-state.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-body-font-weight",
           "sources": [
-            "kits/base/src/empty-state.variants.ts"
+            "kits/base/src/empty-state.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-body-letter-spacing",
           "sources": [
-            "kits/base/src/empty-state.variants.ts"
+            "kits/base/src/empty-state.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-body-line-height",
           "sources": [
-            "kits/base/src/empty-state.variants.ts"
+            "kits/base/src/empty-state.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-font-size",
           "sources": [
-            "kits/base/src/empty-state.variants.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/empty-state.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-font-weight",
           "sources": [
-            "kits/base/src/empty-state.variants.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/empty-state.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-letter-spacing",
           "sources": [
-            "kits/base/src/empty-state.variants.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/empty-state.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-line-height",
           "sources": [
-            "kits/base/src/empty-state.variants.ts",
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-font-size",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-font-weight",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-letter-spacing",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-line-height",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-font-size",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-font-weight",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-letter-spacing",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-line-height",
-          "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/empty-state.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-heading-font-size",
           "sources": [
-            "kits/base/src/empty-state.variants.ts"
+            "kits/base/src/empty-state.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-heading-font-weight",
           "sources": [
-            "kits/base/src/empty-state.variants.ts"
+            "kits/base/src/empty-state.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-heading-letter-spacing",
           "sources": [
-            "kits/base/src/empty-state.variants.ts"
+            "kits/base/src/empty-state.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-heading-line-height",
           "sources": [
-            "kits/base/src/empty-state.variants.ts"
+            "kits/base/src/empty-state.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-font-size",
           "sources": [
-            "kits/base/src/empty-state.variants.ts"
+            "kits/base/src/empty-state.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-font-weight",
           "sources": [
-            "kits/base/src/empty-state.variants.ts"
+            "kits/base/src/empty-state.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-letter-spacing",
           "sources": [
-            "kits/base/src/empty-state.variants.ts"
+            "kits/base/src/empty-state.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-line-height",
           "sources": [
-            "kits/base/src/empty-state.variants.ts"
+            "kits/base/src/empty-state.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-title-font-size",
+          "sources": [
+            "kits/base/src/empty-state.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-title-font-weight",
+          "sources": [
+            "kits/base/src/empty-state.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-title-letter-spacing",
+          "sources": [
+            "kits/base/src/empty-state.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-title-line-height",
+          "sources": [
+            "kits/base/src/empty-state.spec-recipe.ts"
           ]
         }
       ],
       "types": [
         {
-          "declaration": "export type EmptyStateSize = NonNullable<EmptyStateVariants[\"size\"]>;",
+          "declaration": "export type EmptyStateSize = (typeof EMPTY_STATE_SPEC_SIZE_OPTIONS)[number];",
           "name": "EmptyStateSize",
-          "source": "kits/base/src/empty-state.variants.ts"
-        },
-        {
-          "declaration": "export type EmptyStateVariants = VariantProps<typeof emptyState>;",
-          "name": "EmptyStateVariants",
           "source": "kits/base/src/empty-state.variants.ts"
         }
       ]
@@ -304,13 +288,16 @@
             },
             {
               "default": "\"md\"",
-              "description": "Defaults to `md`.",
+              "description": "The size of the title, the copy, the inset and the space between parts, relative to Density. Defaults to `md`.",
               "name": "size",
               "required": false,
               "type": "EmptyStateSize",
               "vocabulary": [
+                "xs",
                 "sm",
-                "md"
+                "md",
+                "lg",
+                "xl"
               ]
             },
             {
@@ -394,13 +381,16 @@
       {
         "bindable": false,
         "default": "\"md\"",
-        "description": "Defaults to `md`.",
+        "description": "The size of the title, the copy, the inset and the space between parts, relative to Density. Defaults to `md`.",
         "name": "size",
         "required": false,
         "type": "EmptyStateSize",
         "vocabulary": [
+          "xs",
           "sm",
-          "md"
+          "md",
+          "lg",
+          "xl"
         ]
       },
       {

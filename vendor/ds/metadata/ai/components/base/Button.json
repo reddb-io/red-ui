@@ -34,6 +34,13 @@
         {
           "name": "--reddb-color-control-edge",
           "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-control-edge-subtle",
+          "sources": [
             "kits/base/src/button.spec-recipe.ts"
           ]
         },
@@ -193,8 +200,7 @@
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/button.variants.ts",
-            "kits/base/src/quiet-control.variants.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/quiet-control.variants.ts"
           ]
         },
         {
@@ -248,6 +254,18 @@
           ]
         },
         {
+          "name": "--reddb-color-state-subtle",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-easing-emphasized",
+          "sources": [
+            "kits/base/src/core/flourish.ts"
+          ]
+        },
+        {
           "name": "--reddb-easing-spring",
           "sources": [
             "kits/base/src/button.variants.ts",
@@ -290,6 +308,18 @@
           ]
         },
         {
+          "name": "--reddb-motion-pop",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-motion-pop-duration",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
           "name": "--reddb-motion-press-duration",
           "sources": [
             "kits/base/src/button.variants.ts",
@@ -304,7 +334,31 @@
           ]
         },
         {
+          "name": "--reddb-motion-tempo",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
           "name": "--reddb-radius-md",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-2xl",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-2xs",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-3xs",
           "sources": [
             "kits/base/src/button.spec-recipe.ts"
           ]
@@ -323,6 +377,30 @@
         },
         {
           "name": "--reddb-spatial-control-height-sm",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-xl",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-xs",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-gap-md",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-gap-sm",
           "sources": [
             "kits/base/src/button.spec-recipe.ts"
           ]
@@ -354,15 +432,13 @@
         {
           "name": "--reddb-type-caption-font-size",
           "sources": [
-            "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-font-weight",
           "sources": [
-            "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
@@ -374,69 +450,20 @@
         {
           "name": "--reddb-type-caption-glyph-size",
           "sources": [
-            "kits/base/src/button.spec-recipe.ts"
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/core/icon.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-letter-spacing",
           "sources": [
-            "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-line-height",
           "sources": [
-            "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-font-size",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-font-weight",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-letter-spacing",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-line-height",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-font-size",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-font-weight",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-letter-spacing",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-line-height",
-          "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
@@ -522,15 +549,16 @@
           ],
           "props": [
             {
-              "default": "\"secondary\"",
-              "description": "Emphasis; secondary is the default.",
+              "description": "Emphasis; secondary is the default, or `text` at `xs` and below inside an `AppearanceRegion` at Tiny in the Application Theme.",
               "name": "variant",
               "required": false,
               "type": "ButtonVariant",
               "vocabulary": [
                 "primary",
                 "secondary",
-                "ghost"
+                "soft",
+                "ghost",
+                "text"
               ]
             },
             {
@@ -552,9 +580,14 @@
               "required": false,
               "type": "ButtonSize",
               "vocabulary": [
+                "3xs",
+                "2xs",
+                "xs",
                 "sm",
                 "md",
-                "lg"
+                "lg",
+                "xl",
+                "2xl"
               ]
             },
             {
@@ -597,13 +630,35 @@
                 "play",
                 "plug",
                 "loader",
-                "sliders-horizontal"
+                "sliders-horizontal",
+                "info",
+                "triangle-alert",
+                "circle-alert",
+                "star",
+                "star-filled",
+                "ellipsis",
+                "grip-vertical",
+                "arrow-right",
+                "arrow-up",
+                "arrow-down",
+                "table"
               ]
             },
             {
               "default": "false",
               "description": "Keep the label, add a spinner and prevent activation.",
               "name": "loading",
+              "required": false,
+              "type": "boolean",
+              "vocabulary": [
+                "true",
+                "false"
+              ]
+            },
+            {
+              "default": "false",
+              "description": "Finished state: the spinner or `icon` becomes a check that pops in and draws itself. Change the label too (`Copied`, `Saved`) so it is announced, and clear `done` after a moment. Ignored while `loading`.",
+              "name": "done",
               "required": false,
               "type": "boolean",
               "vocabulary": [
@@ -669,15 +724,16 @@
     "props": [
       {
         "bindable": false,
-        "default": "\"secondary\"",
-        "description": "Emphasis. Defaults to `secondary`; choose `primary` for the leading action.",
+        "description": "Emphasis. Defaults to `secondary`, or `text` at `xs` and below inside an `AppearanceRegion` at Tiny in the Application Theme; choose `primary` for the leading action.",
         "name": "variant",
         "required": false,
         "type": "ButtonVariant",
         "vocabulary": [
           "primary",
           "secondary",
-          "ghost"
+          "soft",
+          "ghost",
+          "text"
         ]
       },
       {
@@ -701,9 +757,14 @@
         "required": false,
         "type": "ButtonSize",
         "vocabulary": [
+          "3xs",
+          "2xs",
+          "xs",
           "sm",
           "md",
-          "lg"
+          "lg",
+          "xl",
+          "2xl"
         ]
       },
       {
@@ -747,7 +808,18 @@
           "play",
           "plug",
           "loader",
-          "sliders-horizontal"
+          "sliders-horizontal",
+          "info",
+          "triangle-alert",
+          "circle-alert",
+          "star",
+          "star-filled",
+          "ellipsis",
+          "grip-vertical",
+          "arrow-right",
+          "arrow-up",
+          "arrow-down",
+          "table"
         ]
       },
       {
@@ -755,6 +827,18 @@
         "default": "false",
         "description": "Waiting state: keep the label, show a spinner, and become inert.",
         "name": "loading",
+        "required": false,
+        "type": "boolean",
+        "vocabulary": [
+          "true",
+          "false"
+        ]
+      },
+      {
+        "bindable": false,
+        "default": "false",
+        "description": "Finished state: the spinner or `icon` becomes a check that pops in and draws itself. Change the label too (`Copied`, `Saved`) so it is announced, and clear `done` after a moment. Ignored while `loading`.",
+        "name": "done",
         "required": false,
         "type": "boolean",
         "vocabulary": [

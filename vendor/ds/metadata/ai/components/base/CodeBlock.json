@@ -31,6 +31,13 @@
         {
           "name": "--reddb-color-control-edge",
           "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-control-edge-subtle",
+          "sources": [
             "kits/base/src/button.spec-recipe.ts"
           ]
         },
@@ -91,8 +98,7 @@
         {
           "name": "--reddb-color-feedback-info-foreground",
           "sources": [
-            "kits/base/src/button.variants.ts",
-            "kits/base/src/code-block.variants.ts"
+            "kits/base/src/button.variants.ts"
           ]
         },
         {
@@ -128,8 +134,7 @@
         {
           "name": "--reddb-color-feedback-success-foreground",
           "sources": [
-            "kits/base/src/button.variants.ts",
-            "kits/base/src/code-block.variants.ts"
+            "kits/base/src/button.variants.ts"
           ]
         },
         {
@@ -165,7 +170,8 @@
         {
           "name": "--reddb-color-feedback-warning-foreground",
           "sources": [
-            "kits/base/src/button.variants.ts"
+            "kits/base/src/button.variants.ts",
+            "kits/base/src/code-block.variants.ts"
           ]
         },
         {
@@ -177,7 +183,8 @@
         {
           "name": "--reddb-color-feedback-warning-surface",
           "sources": [
-            "kits/base/src/button.variants.ts"
+            "kits/base/src/button.variants.ts",
+            "kits/base/src/code-block.variants.ts"
           ]
         },
         {
@@ -193,22 +200,29 @@
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/button.variants.ts",
+            "kits/base/src/code-block.spec-recipe.ts",
             "kits/base/src/code-block.variants.ts",
-            "kits/base/src/quiet-control.variants.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/quiet-control.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-ink-faint",
+          "sources": [
+            "kits/base/src/code-block.variants.ts"
           ]
         },
         {
           "name": "--reddb-color-ink-muted",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/code-block.variants.ts",
+            "kits/base/src/code-block.spec-recipe.ts",
             "kits/base/src/quiet-control.variants.ts"
           ]
         },
         {
           "name": "--reddb-color-muted",
           "sources": [
+            "kits/base/src/code-block.spec-recipe.ts",
             "kits/base/src/code-block.variants.ts"
           ]
         },
@@ -228,12 +242,6 @@
           "name": "--reddb-color-primary-active",
           "sources": [
             "kits/base/src/button.variants.ts"
-          ]
-        },
-        {
-          "name": "--reddb-color-primary-text",
-          "sources": [
-            "kits/base/src/code-block.variants.ts"
           ]
         },
         {
@@ -262,10 +270,64 @@
           ]
         },
         {
+          "name": "--reddb-color-state-subtle",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-syntax-comment",
+          "sources": [
+            "kits/base/src/code-block.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-syntax-function",
+          "sources": [
+            "kits/base/src/code-block.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-syntax-keyword",
+          "sources": [
+            "kits/base/src/code-block.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-syntax-number",
+          "sources": [
+            "kits/base/src/code-block.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-syntax-string",
+          "sources": [
+            "kits/base/src/code-block.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-syntax-type",
+          "sources": [
+            "kits/base/src/code-block.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-easing-emphasized",
+          "sources": [
+            "kits/base/src/core/flourish.ts"
+          ]
+        },
+        {
           "name": "--reddb-easing-spring",
           "sources": [
             "kits/base/src/button.variants.ts",
             "kits/base/src/quiet-control.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-font-weight-bold",
+          "sources": [
+            "kits/base/src/code-block.variants.ts"
           ]
         },
         {
@@ -274,6 +336,18 @@
             "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/button.variants.ts",
             "kits/base/src/quiet-control.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-font-weight-regular",
+          "sources": [
+            "kits/base/src/code-block.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-font-weight-semibold",
+          "sources": [
+            "kits/base/src/code-block.variants.ts"
           ]
         },
         {
@@ -292,9 +366,15 @@
           ]
         },
         {
-          "name": "--reddb-line-height-relaxed",
+          "name": "--reddb-letter-spacing-normal",
           "sources": [
-            "kits/base/src/code-block.variants.ts"
+            "kits/base/src/code-block.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-line-height-normal",
+          "sources": [
+            "kits/base/src/code-block.spec-recipe.ts"
           ]
         },
         {
@@ -305,6 +385,18 @@
         },
         {
           "name": "--reddb-motion-hover-lift",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-motion-pop",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-motion-pop-duration",
           "sources": [
             "kits/base/src/button.variants.ts"
           ]
@@ -324,8 +416,15 @@
           ]
         },
         {
+          "name": "--reddb-motion-tempo",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
           "name": "--reddb-radius-lg",
           "sources": [
+            "kits/base/src/code-block.spec-recipe.ts",
             "kits/base/src/code-block.variants.ts"
           ]
         },
@@ -338,7 +437,32 @@
         {
           "name": "--reddb-radius-none",
           "sources": [
+            "kits/base/src/code-block.spec-recipe.ts",
             "kits/base/src/code-block.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-radius-sm",
+          "sources": [
+            "kits/base/src/code-block.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-2xl",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-2xs",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-3xs",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
@@ -360,29 +484,51 @@
           ]
         },
         {
+          "name": "--reddb-spatial-control-height-xl",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-xs",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
           "name": "--reddb-spatial-gap-md",
           "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/code-block.spec-recipe.ts",
             "kits/base/src/code-block.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-gap-sm",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/code-block.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-inset-lg",
           "sources": [
-            "kits/base/src/button.spec-recipe.ts"
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/code-block.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-inset-md",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/code-block.variants.ts"
+            "kits/base/src/code-block.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-inset-sm",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/code-block.variants.ts"
+            "kits/base/src/code-block.spec-recipe.ts"
           ]
         },
         {
@@ -394,39 +540,39 @@
         {
           "name": "--reddb-type-body-font-size",
           "sources": [
-            "kits/base/src/code-block.variants.ts"
+            "kits/base/src/code-block.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-body-font-weight",
           "sources": [
-            "kits/base/src/code-block.variants.ts"
+            "kits/base/src/code-block.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-body-letter-spacing",
           "sources": [
-            "kits/base/src/code-block.variants.ts"
+            "kits/base/src/code-block.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-body-line-height",
           "sources": [
-            "kits/base/src/code-block.variants.ts"
+            "kits/base/src/code-block.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-font-size",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/code-block.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-font-weight",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/code-block.spec-recipe.ts"
           ]
         },
         {
@@ -438,93 +584,70 @@
         {
           "name": "--reddb-type-caption-glyph-size",
           "sources": [
-            "kits/base/src/button.spec-recipe.ts"
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/core/icon.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-letter-spacing",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/code-block.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-line-height",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/code-block.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-code-font-size",
           "sources": [
-            "kits/base/src/code-block.variants.ts"
+            "kits/base/src/code-block.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-code-font-weight",
           "sources": [
-            "kits/base/src/code-block.variants.ts"
+            "kits/base/src/code-block.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-code-letter-spacing",
           "sources": [
-            "kits/base/src/code-block.variants.ts"
+            "kits/base/src/code-block.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-code-line-height",
           "sources": [
-            "kits/base/src/code-block.variants.ts"
+            "kits/base/src/code-block.spec-recipe.ts"
           ]
         },
         {
-          "name": "--reddb-type-display-font-size",
+          "name": "--reddb-type-heading-font-size",
           "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/code-block.spec-recipe.ts"
           ]
         },
         {
-          "name": "--reddb-type-display-font-weight",
+          "name": "--reddb-type-heading-font-weight",
           "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/code-block.spec-recipe.ts"
           ]
         },
         {
-          "name": "--reddb-type-display-letter-spacing",
+          "name": "--reddb-type-heading-letter-spacing",
           "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/code-block.spec-recipe.ts"
           ]
         },
         {
-          "name": "--reddb-type-display-line-height",
+          "name": "--reddb-type-heading-line-height",
           "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-font-size",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-font-weight",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-letter-spacing",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-line-height",
-          "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/code-block.spec-recipe.ts"
           ]
         },
         {
@@ -566,7 +689,12 @@
       ],
       "types": [
         {
-          "declaration": "/** One span of highlighted source: its exact text and the grammar's kind for it. */\nexport interface CodeToken {\n  /** Grammar-owned kind; `keyword`, `string`, `number` and `comment` have a role, the rest read as text. */\n  kind: string;\n  /** Exact source text of the span; the spans concatenate back to the code. */\n  value: string;\n}",
+          "declaration": "/** A half-open span of the code, in UTF-16 offsets: `start` inclusive, `end` exclusive. */\nexport interface CodeRange {\n  start: number;\n  end: number;\n}",
+          "name": "CodeRange",
+          "source": "kits/base/src/code-block.variants.ts"
+        },
+        {
+          "declaration": "/** One span of highlighted source: its exact text and the grammar's kind for it. */\nexport interface CodeToken {\n  /** Grammar-owned kind; `keyword`, `type`, `function`, `string`, `number` and `comment` have a role, the rest read as text. */\n  kind: string;\n  /** Exact source text of the span; the spans concatenate back to the code. */\n  value: string;\n}",
           "name": "CodeToken",
           "source": "kits/base/src/code-block.variants.ts"
         },
@@ -574,6 +702,11 @@
           "declaration": "/**\n * A synchronous tokenizer. It runs wherever the CodeBlock renders — on the\n * server too — so the highlighted spans are in the prerendered HTML and\n * hydration adopts them instead of repainting the block. The Data Kit's\n * `CodeFieldGrammar` satisfies it, so one grammar highlights both.\n */\nexport interface CodeTokenizer {\n  tokenize(code: string): readonly CodeToken[];\n}",
           "name": "CodeTokenizer",
           "source": "kits/base/src/code-block.variants.ts"
+        },
+        {
+          "declaration": "export type FieldSize = (typeof FIELD_SIZES)[number];",
+          "name": "FieldSize",
+          "source": "kits/base/src/core/control-size.ts"
         }
       ]
     },
@@ -599,20 +732,20 @@
               "type": "string"
             },
             {
-              "description": "Optional human-readable language label.",
+              "description": "The code's language, shown in the toolbar and used to highlight it: `sql` (with RedDB's own commands), `json`, `typescript`, `javascript`, `bash`, `rust`, `python`, `go`, `xml`, `css`, `yaml` or `toml`, or a common name for one (`ts`, `TypeScript`, `shell`, `html`). Any other label shows as written over plain text. SQL and JSON are built in; a browser downloads the others only when it has to colour one the server did not.",
               "name": "language",
               "required": false,
               "type": "string"
             },
             {
-              "description": "Synchronous exact-source tokenizer, rendered on the server as well as in the browser.",
+              "description": "A synchronous tokenizer of your own (a Data Kit `CodeFieldGrammar` fits), for a language the DS does not highlight; it wins over `language`. Highlighting happens during render, on the server too, so the prerendered HTML is already highlighted. `false` keeps the code plain whatever its label.",
               "name": "grammar",
               "required": false,
-              "type": "CodeTokenizer"
+              "type": "CodeTokenizer | false"
             },
             {
               "default": "false",
-              "description": "Show non-selectable, decorative line numbers.",
+              "description": "Show non-selectable, decorative line numbers in the faint ink.",
               "name": "lineNumbers",
               "required": false,
               "type": "boolean",
@@ -620,6 +753,60 @@
                 "true",
                 "false"
               ]
+            },
+            {
+              "default": "\"md\"",
+              "description": "The size of the code, the language, the insets and the copy Button, relative to Density. Defaults to `md`.",
+              "name": "size",
+              "required": false,
+              "type": "FieldSize",
+              "vocabulary": [
+                "xs",
+                "sm",
+                "md",
+                "lg",
+                "xl"
+              ]
+            },
+            {
+              "default": "false",
+              "description": "Draw no frame and no radius, for a block that fills a well whose ground and edges are already drawn.",
+              "name": "flush",
+              "required": false,
+              "type": "boolean",
+              "vocabulary": [
+                "true",
+                "false"
+              ]
+            },
+            {
+              "default": "true",
+              "description": "Show the toolbar (the language and the copy Button). Off, for a pane that already offers copy beside the code.",
+              "name": "toolbar",
+              "required": false,
+              "type": "boolean",
+              "vocabulary": [
+                "true",
+                "false"
+              ]
+            },
+            {
+              "description": "Marks every match of a literal search (ASCII letters ignore case) in the Highlight's mark fill.",
+              "name": "query",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "Marks these spans (UTF-16 offsets, in order, not overlapping) instead of a query's matches.",
+              "name": "highlight",
+              "required": false,
+              "type": "readonly CodeRange[]"
+            },
+            {
+              "description": "The match emphasised as current (bold over a warning underline) and scrolled into view.",
+              "name": "currentMatch",
+              "required": false,
+              "type": "number"
             },
             {
               "default": "\"Copy code\"",
@@ -691,22 +878,22 @@
       },
       {
         "bindable": false,
-        "description": "Optional human-readable language label.",
+        "description": "The code's language, shown in the toolbar and used to highlight it: `sql` (with RedDB's own commands), `json`, `typescript`, `javascript`, `bash`, `rust`, `python`, `go`, `xml`, `css`, `yaml` or `toml`, or a common name for one (`ts`, `TypeScript`, `shell`, `html`). Any other label shows as written over plain text. SQL and JSON are built in; a browser downloads the others only when it has to colour one the server did not.",
         "name": "language",
         "required": false,
         "type": "string"
       },
       {
         "bindable": false,
-        "description": "A synchronous tokenizer (a Data Kit `CodeFieldGrammar` fits) that highlights the code into token spans during render — on the server too, so the prerendered HTML is already highlighted. Omitted, the code renders as plain text.",
+        "description": "A synchronous tokenizer of your own (a Data Kit `CodeFieldGrammar` fits), for a language the DS does not highlight; it wins over `language`. Highlighting happens during render, on the server too, so the prerendered HTML is already highlighted. `false` keeps the code plain whatever its label.",
         "name": "grammar",
         "required": false,
-        "type": "CodeTokenizer"
+        "type": "CodeTokenizer | false"
       },
       {
         "bindable": false,
         "default": "false",
-        "description": "Show non-selectable, decorative line numbers.",
+        "description": "Show non-selectable, decorative line numbers in the faint ink.",
         "name": "lineNumbers",
         "required": false,
         "type": "boolean",
@@ -714,6 +901,66 @@
           "true",
           "false"
         ]
+      },
+      {
+        "bindable": false,
+        "default": "\"md\"",
+        "description": "The size of the code, the language, the insets and the copy Button, relative to Density. Defaults to `md`.",
+        "name": "size",
+        "required": false,
+        "type": "FieldSize",
+        "vocabulary": [
+          "xs",
+          "sm",
+          "md",
+          "lg",
+          "xl"
+        ]
+      },
+      {
+        "bindable": false,
+        "default": "false",
+        "description": "Draw no frame and no radius, for a block that fills a well whose ground and edges are already drawn.",
+        "name": "flush",
+        "required": false,
+        "type": "boolean",
+        "vocabulary": [
+          "true",
+          "false"
+        ]
+      },
+      {
+        "bindable": false,
+        "default": "true",
+        "description": "Show the toolbar (the language and the copy Button). Off, for a pane that already offers copy beside the code.",
+        "name": "toolbar",
+        "required": false,
+        "type": "boolean",
+        "vocabulary": [
+          "true",
+          "false"
+        ]
+      },
+      {
+        "bindable": false,
+        "description": "Marks every match of a literal search (ASCII letters ignore case) in the Highlight's mark fill. `codeMatchRanges` gives the same matches, for a \"2 of 5\" count.",
+        "name": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "bindable": false,
+        "description": "Marks these spans (UTF-16 offsets, in order, not overlapping) instead of a query's matches.",
+        "name": "highlight",
+        "required": false,
+        "type": "readonly CodeRange[]"
+      },
+      {
+        "bindable": false,
+        "description": "The match emphasised as current (bold over a warning underline) and scrolled into view.",
+        "name": "currentMatch",
+        "required": false,
+        "type": "number"
       },
       {
         "bindable": false,

@@ -1,45 +1,94 @@
 import { type VariantProps } from "./tv";
+import { type InputSize } from "./input.variants";
 export declare const fileInput: import("tailwind-variants").TVReturnType<{
-    [key: string]: {
-        [key: string]: import("tailwind-variants").ClassValue | {
-            root?: import("tailwind-variants").ClassValue;
-            control?: import("tailwind-variants").ClassValue;
-            field?: import("tailwind-variants").ClassValue;
-            filename?: import("tailwind-variants").ClassValue;
-        };
-    };
-} | {
-    [x: string]: {
-        [x: string]: import("tailwind-variants").ClassValue | {
-            root?: import("tailwind-variants").ClassValue;
-            control?: import("tailwind-variants").ClassValue;
-            field?: import("tailwind-variants").ClassValue;
-            filename?: import("tailwind-variants").ClassValue;
-        };
-    };
-} | {}, {
+    size: Record<InputSize, {
+        choose: string;
+        filename: string;
+        field: string;
+        control: string;
+    } | {
+        choose: string;
+        filename: string;
+        field: string;
+        control: string;
+    } | {
+        choose: "px-[var(--reddb-spatial-inset-sm)]";
+        filename: "px-[var(--reddb-spatial-inset-sm)]";
+        field: string;
+        control: string;
+    } | {
+        choose: "px-[var(--reddb-spatial-inset-md)]";
+        filename: "px-[var(--reddb-spatial-inset-md)]";
+        field: string;
+        control: string;
+    }>;
+}, {
     root: string;
     field: string;
+    frame: string;
     control: string;
+    face: string;
+    choose: string;
     filename: string;
 }, undefined, {
-    [key: string]: {
-        [key: string]: import("tailwind-variants").ClassValue | {
-            root?: import("tailwind-variants").ClassValue;
-            control?: import("tailwind-variants").ClassValue;
-            field?: import("tailwind-variants").ClassValue;
-            filename?: import("tailwind-variants").ClassValue;
-        };
-    };
-} | {}, {
+    size: Record<InputSize, {
+        choose: string;
+        filename: string;
+        field: string;
+        control: string;
+    } | {
+        choose: string;
+        filename: string;
+        field: string;
+        control: string;
+    } | {
+        choose: "px-[var(--reddb-spatial-inset-sm)]";
+        filename: "px-[var(--reddb-spatial-inset-sm)]";
+        field: string;
+        control: string;
+    } | {
+        choose: "px-[var(--reddb-spatial-inset-md)]";
+        filename: "px-[var(--reddb-spatial-inset-md)]";
+        field: string;
+        control: string;
+    }>;
+}, {
     root: string;
     field: string;
+    frame: string;
     control: string;
+    face: string;
+    choose: string;
     filename: string;
-}, import("tailwind-variants").TVReturnTypeLike<unknown, {
+}, import("tailwind-variants").TVReturnTypeLike<{
+    size: Record<InputSize, {
+        choose: string;
+        filename: string;
+        field: string;
+        control: string;
+    } | {
+        choose: string;
+        filename: string;
+        field: string;
+        control: string;
+    } | {
+        choose: "px-[var(--reddb-spatial-inset-sm)]";
+        filename: "px-[var(--reddb-spatial-inset-sm)]";
+        field: string;
+        control: string;
+    } | {
+        choose: "px-[var(--reddb-spatial-inset-md)]";
+        filename: "px-[var(--reddb-spatial-inset-md)]";
+        field: string;
+        control: string;
+    }>;
+}, {
     root: string;
     field: string;
+    frame: string;
     control: string;
+    face: string;
+    choose: string;
     filename: string;
 }>>;
 export type FileInputVariants = VariantProps<typeof fileInput>;

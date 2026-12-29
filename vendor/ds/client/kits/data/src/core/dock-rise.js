@@ -1,0 +1,1 @@
+import{playOnce as n}from"@reddb-io/design-system/base/interaction";class a{#e;turn(i,e){this.#e===!1&&e&&n(i,"data-dock-rising"),e||i?.removeAttribute("data-dock-rising"),this.#e=e}}export{a as DockRise};

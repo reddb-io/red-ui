@@ -1,3 +1,4 @@
+import type { FieldSize } from "@reddb-io/design-system/base";
 import type { ShortcutGroup } from "../shortcut-help";
 /** Contextual keyboard reference; command registration remains application-owned. */
 export interface ShortcutHelpContract {
@@ -13,4 +14,6 @@ export interface ShortcutHelpContract {
     onopenchange?: (open: boolean) => void;
     /** Empty reference explanation. */
     emptyLabel?: string;
+    /** The size of the dialog, the groups, the rows and the key caps together, relative to Density. Defaults to `md`. */
+    size?: FieldSize;
 }

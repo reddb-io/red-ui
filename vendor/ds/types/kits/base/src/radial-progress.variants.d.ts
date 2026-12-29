@@ -1,6 +1,10 @@
 import { type VariantProps } from "./tv";
 export declare const radialProgress: import("tailwind-variants").TVReturnType<{
     size: {
+        readonly xs: {
+            readonly root: "size-[var(--reddb-spatial-control-height-xs)]";
+            readonly value: "sr-only";
+        };
         readonly sm: {
             readonly root: "size-[max(var(--reddb-spatial-control-height-sm)*2,var(--reddb-type-caption-font-size)*4)]";
             readonly value: "text-caption";
@@ -12,6 +16,10 @@ export declare const radialProgress: import("tailwind-variants").TVReturnType<{
         readonly lg: {
             readonly root: "size-[max(var(--reddb-spatial-control-height-lg)*2.4,var(--reddb-type-body-font-size)*4)]";
             readonly value: "text-body";
+        };
+        readonly xl: {
+            readonly root: "size-[max(var(--reddb-spatial-control-height-xl)*3,var(--reddb-type-title-font-size)*4)]";
+            readonly value: "text-title";
         };
     };
     tone: {
@@ -49,6 +57,10 @@ export declare const radialProgress: import("tailwind-variants").TVReturnType<{
     value: string;
 }, undefined, {
     size: {
+        readonly xs: {
+            readonly root: "size-[var(--reddb-spatial-control-height-xs)]";
+            readonly value: "sr-only";
+        };
         readonly sm: {
             readonly root: "size-[max(var(--reddb-spatial-control-height-sm)*2,var(--reddb-type-caption-font-size)*4)]";
             readonly value: "text-caption";
@@ -60,6 +72,10 @@ export declare const radialProgress: import("tailwind-variants").TVReturnType<{
         readonly lg: {
             readonly root: "size-[max(var(--reddb-spatial-control-height-lg)*2.4,var(--reddb-type-body-font-size)*4)]";
             readonly value: "text-body";
+        };
+        readonly xl: {
+            readonly root: "size-[max(var(--reddb-spatial-control-height-xl)*3,var(--reddb-type-title-font-size)*4)]";
+            readonly value: "text-title";
         };
     };
     tone: {
@@ -97,6 +113,10 @@ export declare const radialProgress: import("tailwind-variants").TVReturnType<{
     value: string;
 }, import("tailwind-variants").TVReturnTypeLike<{
     size: {
+        readonly xs: {
+            readonly root: "size-[var(--reddb-spatial-control-height-xs)]";
+            readonly value: "sr-only";
+        };
         readonly sm: {
             readonly root: "size-[max(var(--reddb-spatial-control-height-sm)*2,var(--reddb-type-caption-font-size)*4)]";
             readonly value: "text-caption";
@@ -108,6 +128,10 @@ export declare const radialProgress: import("tailwind-variants").TVReturnType<{
         readonly lg: {
             readonly root: "size-[max(var(--reddb-spatial-control-height-lg)*2.4,var(--reddb-type-body-font-size)*4)]";
             readonly value: "text-body";
+        };
+        readonly xl: {
+            readonly root: "size-[max(var(--reddb-spatial-control-height-xl)*3,var(--reddb-type-title-font-size)*4)]";
+            readonly value: "text-title";
         };
     };
     tone: {

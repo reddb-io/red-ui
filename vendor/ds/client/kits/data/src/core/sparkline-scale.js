@@ -1,0 +1,1 @@
+function l(t,i){let n=i==="line"?1/0:0,e=i==="line"?-1/0:0;for(const r of t)Number.isFinite(r)&&(n=Math.min(n,r),e=Math.max(e,r));return n>e?[0,1]:n<e?[n,e]:i==="line"?[n-1,e+1]:[n,n+1]}export{l as sparklineDomain};

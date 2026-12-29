@@ -2,9 +2,10 @@
 // (not sufficient) for UI absorption: delivered hosts still need runtime proof.
 import { readdir, readFile, writeFile, mkdir } from "node:fs/promises";
 import { createRequire } from "node:module";
-import { resolve, relative } from "node:path";
+import { resolve, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 const root = fileURLToPath(new URL("../", import.meta.url));
+const projectPath = (path) => relative(root, path).split(sep).join("/");
 const { parse } = createRequire(
   new URL("../packages/ui/package.json", import.meta.url)
 )("svelte/compiler");
@@ -44,7 +45,7 @@ const ts = createRequire(import.meta.url)("typescript");
 const localImplementation = [];
 for (const sourceRoot of ["packages/ui/src", "packages/ui-kit/src"]) {
   for (const path of await files(resolve(root, sourceRoot))) {
-    if (relative(root, path) === "packages/ui/src/app.d.ts") continue;
+    if (projectPath(path) === "packages/ui/src/app.d.ts") continue;
     const source = await readFile(path, "utf8");
     let facade = false;
     if (path.endsWith(".ts")) {
@@ -66,7 +67,7 @@ for (const sourceRoot of ["packages/ui/src", "packages/ui-kit/src"]) {
     } else if (path.endsWith(".css")) {
       facade = /^@import "@reddb-io\/design-system\/[^"\n]+";\s*$/.test(source);
     }
-    if (!facade) localImplementation.push(relative(root, path));
+    if (!facade) localImplementation.push(projectPath(path));
   }
 }
 const manifest = JSON.parse(
@@ -83,7 +84,7 @@ for (const sourceRoot of ["packages/ui/src", "packages/ui-kit/src"]) {
       (path) => path.endsWith(".svelte") && !path.endsWith(".fixture.svelte")
     )
     .sort()) {
-    if (testFixtures.some((entry) => entry.file === relative(root, path)))
+    if (testFixtures.some((entry) => entry.file === projectPath(path)))
       continue;
     const source = await readFile(path, "utf8"),
       counts = {};
@@ -120,7 +121,7 @@ for (const sourceRoot of ["packages/ui/src", "packages/ui-kit/src"]) {
     const legacyCount = [...source.matchAll(legacy)].length;
     if (legacyCount) counts["local:legacy-tokens"] = legacyCount;
     if (Object.keys(counts).length)
-      findings.push({ file: relative(root, path), counts });
+      findings.push({ file: projectPath(path), counts });
   }
 }
 findings.sort((a, b) => a.file.localeCompare(b.file));

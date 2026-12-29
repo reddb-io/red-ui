@@ -21,7 +21,7 @@
         {
           "name": "--reddb-color-control-edge",
           "sources": [
-            "kits/base/src/pagination.variants.ts"
+            "kits/base/src/pagination.spec-recipe.ts"
           ]
         },
         {
@@ -34,10 +34,10 @@
         {
           "name": "--reddb-color-foreground",
           "sources": [
-            "kits/base/src/link.variants.ts",
+            "kits/base/src/link.spec-recipe.ts",
+            "kits/base/src/pagination.spec-recipe.ts",
             "kits/base/src/pagination.variants.ts",
-            "kits/base/src/quiet-control.variants.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/quiet-control.variants.ts"
           ]
         },
         {
@@ -72,6 +72,12 @@
           ]
         },
         {
+          "name": "--reddb-easing-emphasized",
+          "sources": [
+            "kits/base/src/core/flourish.ts"
+          ]
+        },
+        {
           "name": "--reddb-easing-spring",
           "sources": [
             "kits/base/src/quiet-control.variants.ts"
@@ -82,6 +88,12 @@
           "sources": [
             "kits/base/src/pagination.variants.ts",
             "kits/base/src/quiet-control.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-font-weight-regular",
+          "sources": [
+            "kits/base/src/pagination.spec-recipe.ts"
           ]
         },
         {
@@ -99,7 +111,7 @@
         {
           "name": "--reddb-radius-md",
           "sources": [
-            "kits/base/src/pagination.variants.ts"
+            "kits/base/src/pagination.spec-recipe.ts"
           ]
         },
         {
@@ -109,22 +121,85 @@
           ]
         },
         {
+          "name": "--reddb-spatial-control-height-2xl",
+          "sources": [
+            "kits/base/src/pagination.spec-recipe.ts",
+            "kits/base/src/pagination.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-2xs",
+          "sources": [
+            "kits/base/src/pagination.spec-recipe.ts",
+            "kits/base/src/pagination.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-3xs",
+          "sources": [
+            "kits/base/src/pagination.spec-recipe.ts",
+            "kits/base/src/pagination.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-lg",
+          "sources": [
+            "kits/base/src/pagination.spec-recipe.ts",
+            "kits/base/src/pagination.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-md",
+          "sources": [
+            "kits/base/src/pagination.spec-recipe.ts",
+            "kits/base/src/pagination.variants.ts"
+          ]
+        },
+        {
           "name": "--reddb-spatial-control-height-sm",
           "sources": [
+            "kits/base/src/pagination.spec-recipe.ts",
             "kits/base/src/pagination.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-xl",
+          "sources": [
+            "kits/base/src/pagination.spec-recipe.ts",
+            "kits/base/src/pagination.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-xs",
+          "sources": [
+            "kits/base/src/pagination.spec-recipe.ts",
+            "kits/base/src/pagination.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-gap-md",
+          "sources": [
+            "kits/base/src/pagination.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-gap-sm",
           "sources": [
             "kits/base/src/link.variants.ts",
+            "kits/base/src/pagination.spec-recipe.ts",
             "kits/base/src/pagination.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-inset-md",
+          "sources": [
+            "kits/base/src/pagination.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-inset-sm",
           "sources": [
-            "kits/base/src/pagination.variants.ts"
+            "kits/base/src/pagination.spec-recipe.ts"
           ]
         },
         {
@@ -134,79 +209,84 @@
           ]
         },
         {
+          "name": "--reddb-type-body-font-size",
+          "sources": [
+            "kits/base/src/pagination.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-body-font-weight",
+          "sources": [
+            "kits/base/src/pagination.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-body-letter-spacing",
+          "sources": [
+            "kits/base/src/pagination.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-body-line-height",
+          "sources": [
+            "kits/base/src/pagination.spec-recipe.ts"
+          ]
+        },
+        {
           "name": "--reddb-type-caption-font-size",
           "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/pagination.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-font-weight",
           "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/pagination.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-letter-spacing",
           "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/pagination.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-line-height",
           "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/pagination.spec-recipe.ts"
           ]
         },
         {
-          "name": "--reddb-type-display-font-size",
+          "name": "--reddb-type-label-font-size",
           "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/pagination.spec-recipe.ts"
           ]
         },
         {
-          "name": "--reddb-type-display-font-weight",
+          "name": "--reddb-type-label-font-weight",
           "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/pagination.spec-recipe.ts"
           ]
         },
         {
-          "name": "--reddb-type-display-letter-spacing",
+          "name": "--reddb-type-label-letter-spacing",
           "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/pagination.spec-recipe.ts"
           ]
         },
         {
-          "name": "--reddb-type-display-line-height",
+          "name": "--reddb-type-label-line-height",
           "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-font-size",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-font-weight",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-letter-spacing",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-line-height",
-          "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/pagination.spec-recipe.ts"
           ]
         }
       ],
       "types": [
+        {
+          "declaration": "export type ControlSize = (typeof CONTROL_SIZES)[number];",
+          "name": "ControlSize",
+          "source": "kits/base/src/core/control-size.ts"
+        },
         {
           "declaration": "export interface PaginationPage {\n  /** Visible page number and stable link identity. */\n  page: number;\n  /** Native link destination. Required unless the Pagination reports pages through its page-change callback instead. */\n  href?: string;\n  /** Whether this page is currently viewed. */\n  current?: boolean;\n}",
           "name": "PaginationPage",
@@ -285,6 +365,22 @@
               "name": "status",
               "required": false,
               "type": "string"
+            },
+            {
+              "description": "The size of every page and step, relative to Density. Defaults to the group's, or `sm`.",
+              "name": "size",
+              "required": false,
+              "type": "ControlSize",
+              "vocabulary": [
+                "3xs",
+                "2xs",
+                "xs",
+                "sm",
+                "md",
+                "lg",
+                "xl",
+                "2xl"
+              ]
             },
             {
               "description": "Extra classes, merged over the root slot's own.",
@@ -383,6 +479,23 @@
         "name": "status",
         "required": false,
         "type": "string"
+      },
+      {
+        "bindable": false,
+        "description": "The size of every page and step, relative to Density. Defaults to the group's, or `sm`.",
+        "name": "size",
+        "required": false,
+        "type": "ControlSize",
+        "vocabulary": [
+          "3xs",
+          "2xs",
+          "xs",
+          "sm",
+          "md",
+          "lg",
+          "xl",
+          "2xl"
+        ]
       },
       {
         "bindable": false,

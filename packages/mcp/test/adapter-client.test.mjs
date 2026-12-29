@@ -3,9 +3,8 @@ import { existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 const dir = dirname(dirname(fileURLToPath(import.meta.url)));
-const { RedClient, runQueryPreferStream } = await import(
-  join(dir, "dist/red-client.js")
-);
+const { RedClient, runQueryPreferStream } =
+  await import("../dist/red-client.js");
 const client = new RedClient("https://example.invalid", {
   fetch: async () => Response.json({}),
 });

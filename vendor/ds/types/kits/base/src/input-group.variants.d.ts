@@ -8,6 +8,7 @@ export declare const inputGroup: import("tailwind-variants").TVReturnType<{
         sm: {};
         md: {};
         lg: {};
+        xl: {};
     };
 }, {
     root: string;
@@ -26,6 +27,9 @@ export declare const inputGroup: import("tailwind-variants").TVReturnType<{
             root: string;
         };
         lg: {
+            root: string;
+        };
+        xl: {
             root: string;
         };
     };
@@ -48,6 +52,9 @@ export declare const inputGroup: import("tailwind-variants").TVReturnType<{
         lg: {
             root: string;
         };
+        xl: {
+            root: string;
+        };
     };
 }, {
     root: string;
@@ -68,6 +75,9 @@ export declare const inputGroup: import("tailwind-variants").TVReturnType<{
         lg: {
             root: string;
         };
+        xl: {
+            root: string;
+        };
     };
 }, {
     root: string;
@@ -86,6 +96,9 @@ export declare const inputGroup: import("tailwind-variants").TVReturnType<{
             root: string;
         };
         lg: {
+            root: string;
+        };
+        xl: {
             root: string;
         };
     };

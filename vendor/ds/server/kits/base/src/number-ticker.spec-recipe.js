@@ -1,0 +1,1 @@
+import{tv as e}from"./tv.js";const t=e({base:"numeric",variants:{family:{code:"font-code",inherit:""}},defaultVariants:{family:"code"}}),i=["code","inherit"];export{i as NUMBER_TICKER_SPEC_FAMILY_OPTIONS,t as numberTickerSpec};

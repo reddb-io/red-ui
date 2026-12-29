@@ -29,6 +29,12 @@
       ],
       "cssVariables": [
         {
+          "name": "--reddb-color-accent-copy",
+          "sources": [
+            "kits/base/src/tabs.variants.ts"
+          ]
+        },
+        {
           "name": "--reddb-color-background",
           "sources": [
             "kits/base/src/input.variants.ts"
@@ -36,6 +42,15 @@
         },
         {
           "name": "--reddb-color-control-edge",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/button.variants.ts",
+            "kits/base/src/input.spec-recipe.ts",
+            "kits/base/src/input.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-control-edge-subtle",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/input.spec-recipe.ts"
@@ -205,9 +220,7 @@
             "kits/base/src/quiet-control.variants.ts",
             "kits/base/src/tabs.spec-recipe.ts",
             "kits/base/src/tabs.variants.ts",
-            "kits/base/src/type-roles.ts",
-            "kits/data/react/src/DocumentViewer.tsx",
-            "kits/data/src/DocumentViewer.svelte"
+            "kits/data/src/document-viewer.spec-recipe.ts"
           ]
         },
         {
@@ -217,16 +230,24 @@
             "kits/base/src/input.variants.ts",
             "kits/base/src/quiet-control.variants.ts",
             "kits/base/src/tabs.variants.ts",
-            "kits/data/react/src/DocumentViewer.tsx",
-            "kits/data/src/DocumentViewer.svelte"
+            "kits/data/src/document-viewer.spec-recipe.ts",
+            "kits/data/src/document-viewer.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-ink-subtle",
+          "sources": [
+            "kits/base/src/tabs.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-color-muted",
           "sources": [
+            "kits/base/src/input.spec-recipe.ts",
+            "kits/base/src/input.variants.ts",
             "kits/base/src/tabs.variants.ts",
-            "kits/data/react/src/DocumentViewer.tsx",
-            "kits/data/src/DocumentViewer.svelte"
+            "kits/data/src/document-viewer.spec-recipe.ts",
+            "kits/data/src/document-viewer.variants.ts"
           ]
         },
         {
@@ -274,9 +295,15 @@
           ]
         },
         {
+          "name": "--reddb-color-state-subtle",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
           "name": "--reddb-easing-emphasized",
           "sources": [
-            "kits/base/src/tabs.variants.ts"
+            "kits/base/src/core/flourish.ts"
           ]
         },
         {
@@ -312,8 +339,14 @@
             "kits/base/src/button.variants.ts",
             "kits/base/src/quiet-control.variants.ts",
             "kits/base/src/tabs.variants.ts",
-            "kits/data/react/src/DocumentViewer.tsx",
-            "kits/data/src/DocumentViewer.svelte"
+            "kits/data/src/document-viewer.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-font-weight-regular",
+          "sources": [
+            "kits/base/src/tabs.variants.ts",
+            "kits/data/src/document-viewer.spec-recipe.ts"
           ]
         },
         {
@@ -332,9 +365,16 @@
           ]
         },
         {
+          "name": "--reddb-letter-spacing-normal",
+          "sources": [
+            "kits/data/src/document-viewer.spec-recipe.ts"
+          ]
+        },
+        {
           "name": "--reddb-line-height-normal",
           "sources": [
-            "kits/base/src/input.variants.ts"
+            "kits/base/src/input.variants.ts",
+            "kits/data/src/document-viewer.spec-recipe.ts"
           ]
         },
         {
@@ -345,6 +385,18 @@
         },
         {
           "name": "--reddb-motion-hover-lift",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-motion-pop",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-motion-pop-duration",
           "sources": [
             "kits/base/src/button.variants.ts"
           ]
@@ -366,10 +418,15 @@
           ]
         },
         {
+          "name": "--reddb-motion-tempo",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
           "name": "--reddb-radius-lg",
           "sources": [
-            "kits/data/react/src/DocumentViewer.tsx",
-            "kits/data/src/DocumentViewer.svelte"
+            "kits/data/src/document-viewer.spec-recipe.ts"
           ]
         },
         {
@@ -377,13 +434,43 @@
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/input.spec-recipe.ts",
-            "kits/data/react/src/DocumentViewer.tsx",
-            "kits/data/src/DocumentViewer.svelte"
+            "kits/base/src/tabs.variants.ts",
+            "kits/data/src/document-viewer.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-radius-none",
           "sources": [
+            "kits/base/src/tabs.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-2xl",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/input.spec-recipe.ts",
+            "kits/base/src/input.variants.ts",
+            "kits/base/src/tabs.spec-recipe.ts",
+            "kits/base/src/tabs.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-2xs",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/input.spec-recipe.ts",
+            "kits/base/src/input.variants.ts",
+            "kits/base/src/tabs.spec-recipe.ts",
+            "kits/base/src/tabs.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-3xs",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/input.spec-recipe.ts",
+            "kits/base/src/input.variants.ts",
+            "kits/base/src/tabs.spec-recipe.ts",
             "kits/base/src/tabs.variants.ts"
           ]
         },
@@ -418,8 +505,9 @@
           ]
         },
         {
-          "name": "--reddb-spatial-control-height-xs",
+          "name": "--reddb-spatial-control-height-xl",
           "sources": [
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/input.spec-recipe.ts",
             "kits/base/src/input.variants.ts",
             "kits/base/src/tabs.spec-recipe.ts",
@@ -427,20 +515,41 @@
           ]
         },
         {
+          "name": "--reddb-spatial-control-height-xs",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/input.spec-recipe.ts",
+            "kits/base/src/input.variants.ts",
+            "kits/base/src/tabs.spec-recipe.ts",
+            "kits/base/src/tabs.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-gap-lg",
+          "sources": [
+            "kits/data/src/document-viewer.spec-recipe.ts"
+          ]
+        },
+        {
           "name": "--reddb-spatial-gap-md",
           "sources": [
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/input.spec-recipe.ts",
             "kits/base/src/tabs.spec-recipe.ts",
-            "kits/data/react/src/DocumentViewer.tsx",
-            "kits/data/src/DocumentViewer.svelte"
+            "kits/base/src/tabs.variants.ts",
+            "kits/data/src/document-viewer.spec-recipe.ts",
+            "kits/data/src/document-viewer.variants.ts"
           ]
         },
         {
           "name": "--reddb-spatial-gap-sm",
           "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/input.spec-recipe.ts",
             "kits/base/src/tabs.spec-recipe.ts",
-            "kits/data/react/src/DocumentViewer.tsx",
-            "kits/data/src/DocumentViewer.svelte"
+            "kits/base/src/tabs.variants.ts",
+            "kits/data/src/document-viewer.spec-recipe.ts",
+            "kits/data/src/document-viewer.variants.ts"
           ]
         },
         {
@@ -448,7 +557,9 @@
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/input.spec-recipe.ts",
-            "kits/base/src/tabs.spec-recipe.ts"
+            "kits/base/src/tabs.spec-recipe.ts",
+            "kits/base/src/tabs.variants.ts",
+            "kits/data/src/document-viewer.spec-recipe.ts"
           ]
         },
         {
@@ -457,8 +568,8 @@
             "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/input.spec-recipe.ts",
             "kits/base/src/tabs.spec-recipe.ts",
-            "kits/data/react/src/DocumentViewer.tsx",
-            "kits/data/src/DocumentViewer.svelte"
+            "kits/base/src/tabs.variants.ts",
+            "kits/data/src/document-viewer.spec-recipe.ts"
           ]
         },
         {
@@ -467,8 +578,36 @@
             "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/input.spec-recipe.ts",
             "kits/base/src/tabs.spec-recipe.ts",
-            "kits/data/react/src/DocumentViewer.tsx",
-            "kits/data/src/DocumentViewer.svelte"
+            "kits/base/src/tabs.variants.ts",
+            "kits/data/src/document-viewer.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-row-2xs",
+          "sources": [
+            "kits/base/src/tabs.spec-recipe.ts",
+            "kits/base/src/tabs.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-row-md",
+          "sources": [
+            "kits/base/src/tabs.spec-recipe.ts",
+            "kits/base/src/tabs.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-row-sm",
+          "sources": [
+            "kits/base/src/tabs.spec-recipe.ts",
+            "kits/base/src/tabs.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-row-xs",
+          "sources": [
+            "kits/base/src/tabs.spec-recipe.ts",
+            "kits/base/src/tabs.variants.ts"
           ]
         },
         {
@@ -480,29 +619,25 @@
         {
           "name": "--reddb-type-body-font-size",
           "sources": [
-            "kits/data/react/src/DocumentViewer.tsx",
-            "kits/data/src/DocumentViewer.svelte"
+            "kits/data/src/document-viewer.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-body-font-weight",
           "sources": [
-            "kits/data/react/src/DocumentViewer.tsx",
-            "kits/data/src/DocumentViewer.svelte"
+            "kits/data/src/document-viewer.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-body-letter-spacing",
           "sources": [
-            "kits/data/react/src/DocumentViewer.tsx",
-            "kits/data/src/DocumentViewer.svelte"
+            "kits/data/src/document-viewer.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-body-line-height",
           "sources": [
-            "kits/data/react/src/DocumentViewer.tsx",
-            "kits/data/src/DocumentViewer.svelte"
+            "kits/data/src/document-viewer.spec-recipe.ts"
           ]
         },
         {
@@ -510,7 +645,7 @@
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/tabs.spec-recipe.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/data/src/document-viewer.spec-recipe.ts"
           ]
         },
         {
@@ -518,7 +653,7 @@
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/tabs.spec-recipe.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/data/src/document-viewer.spec-recipe.ts"
           ]
         },
         {
@@ -532,6 +667,7 @@
           "name": "--reddb-type-caption-glyph-size",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/core/icon.ts",
             "kits/base/src/tabs.spec-recipe.ts"
           ]
         },
@@ -540,7 +676,7 @@
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/tabs.spec-recipe.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/data/src/document-viewer.spec-recipe.ts"
           ]
         },
         {
@@ -548,125 +684,123 @@
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/tabs.spec-recipe.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/data/src/document-viewer.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-code-font-size",
           "sources": [
-            "kits/data/react/src/DocumentViewer.tsx",
-            "kits/data/src/DocumentViewer.svelte"
+            "kits/data/src/document-viewer.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-code-font-weight",
           "sources": [
-            "kits/data/react/src/DocumentViewer.tsx",
-            "kits/data/src/DocumentViewer.svelte"
+            "kits/data/src/document-viewer.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-code-letter-spacing",
           "sources": [
-            "kits/data/react/src/DocumentViewer.tsx",
-            "kits/data/src/DocumentViewer.svelte"
+            "kits/data/src/document-viewer.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-code-line-height",
           "sources": [
-            "kits/data/react/src/DocumentViewer.tsx",
-            "kits/data/src/DocumentViewer.svelte"
+            "kits/data/src/document-viewer.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-display-font-size",
           "sources": [
-            "kits/base/src/heading.spec-recipe.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/heading.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-display-font-weight",
           "sources": [
-            "kits/base/src/heading.spec-recipe.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/heading.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-display-letter-spacing",
           "sources": [
-            "kits/base/src/heading.spec-recipe.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/heading.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-display-line-height",
           "sources": [
-            "kits/base/src/heading.spec-recipe.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/heading.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-eyebrow-font-size",
           "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/tabs.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-eyebrow-font-weight",
           "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/tabs.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-eyebrow-letter-spacing",
           "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/tabs.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-eyebrow-line-height",
           "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/tabs.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-heading-font-size",
           "sources": [
-            "kits/base/src/heading.spec-recipe.ts"
+            "kits/base/src/heading.spec-recipe.ts",
+            "kits/data/src/document-viewer.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-heading-font-weight",
           "sources": [
-            "kits/base/src/heading.spec-recipe.ts"
+            "kits/base/src/heading.spec-recipe.ts",
+            "kits/data/src/document-viewer.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-heading-letter-spacing",
           "sources": [
-            "kits/base/src/heading.spec-recipe.ts"
+            "kits/base/src/heading.spec-recipe.ts",
+            "kits/data/src/document-viewer.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-heading-line-height",
           "sources": [
-            "kits/base/src/heading.spec-recipe.ts"
+            "kits/base/src/heading.spec-recipe.ts",
+            "kits/data/src/document-viewer.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-font-size",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/tabs.spec-recipe.ts"
+            "kits/base/src/tabs.spec-recipe.ts",
+            "kits/data/src/document-viewer.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-font-weight",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/tabs.spec-recipe.ts"
+            "kits/base/src/tabs.spec-recipe.ts",
+            "kits/data/src/document-viewer.spec-recipe.ts"
           ]
         },
         {
@@ -687,38 +821,44 @@
           "name": "--reddb-type-label-letter-spacing",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/tabs.spec-recipe.ts"
+            "kits/base/src/tabs.spec-recipe.ts",
+            "kits/data/src/document-viewer.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-line-height",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/tabs.spec-recipe.ts"
+            "kits/base/src/tabs.spec-recipe.ts",
+            "kits/data/src/document-viewer.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-title-font-size",
           "sources": [
-            "kits/base/src/heading.spec-recipe.ts"
+            "kits/base/src/heading.spec-recipe.ts",
+            "kits/data/src/document-viewer.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-title-font-weight",
           "sources": [
-            "kits/base/src/heading.spec-recipe.ts"
+            "kits/base/src/heading.spec-recipe.ts",
+            "kits/data/src/document-viewer.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-title-letter-spacing",
           "sources": [
-            "kits/base/src/heading.spec-recipe.ts"
+            "kits/base/src/heading.spec-recipe.ts",
+            "kits/data/src/document-viewer.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-title-line-height",
           "sources": [
-            "kits/base/src/heading.spec-recipe.ts"
+            "kits/base/src/heading.spec-recipe.ts",
+            "kits/data/src/document-viewer.spec-recipe.ts"
           ]
         }
       ],
@@ -752,6 +892,11 @@
           "declaration": "/** Pure extraction and filtering for the dependency-free Document viewer. */\n\nexport type DocumentValue = Readonly<Record<string, unknown>>;",
           "name": "DocumentValue",
           "source": "kits/data/src/document.ts"
+        },
+        {
+          "declaration": "export type FieldSize = (typeof FIELD_SIZES)[number];",
+          "name": "FieldSize",
+          "source": "kits/base/src/core/control-size.ts"
         }
       ]
     },
@@ -813,6 +958,20 @@
                 "body",
                 "fields",
                 "raw"
+              ]
+            },
+            {
+              "default": "\"md\"",
+              "description": "The size of the bars, the list, the document and the controls together, relative to Density. Defaults to `md`.",
+              "name": "size",
+              "required": false,
+              "type": "FieldSize",
+              "vocabulary": [
+                "xs",
+                "sm",
+                "md",
+                "lg",
+                "xl"
               ]
             },
             {
@@ -908,6 +1067,21 @@
           "body",
           "fields",
           "raw"
+        ]
+      },
+      {
+        "bindable": false,
+        "default": "\"md\"",
+        "description": "The size of the bars, the list, the document and the controls together, relative to Density. Defaults to `md`.",
+        "name": "size",
+        "required": false,
+        "type": "FieldSize",
+        "vocabulary": [
+          "xs",
+          "sm",
+          "md",
+          "lg",
+          "xl"
         ]
       },
       {

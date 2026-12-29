@@ -1,3 +1,4 @@
+import type { FieldSize } from "../control-size";
 /** Canonical portable Tooltip properties, shared by native adapters. */
 export interface TooltipContract {
     /**
@@ -7,4 +8,6 @@ export interface TooltipContract {
     label?: string;
     /** Supplemental description shown by the Tooltip. */
     content: string;
+    /** Size of the hint, relative to Density: `xs`, `sm`, `md` (the default), `lg` or `xl`. The trigger keeps its own. */
+    size?: FieldSize;
 }

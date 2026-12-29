@@ -96,8 +96,7 @@
         {
           "name": "--reddb-color-foreground",
           "sources": [
-            "kits/base/src/badge.variants.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/badge.variants.ts"
           ]
         },
         {
@@ -119,7 +118,19 @@
           ]
         },
         {
+          "name": "--reddb-color-series-1-text",
+          "sources": [
+            "kits/base/src/badge.variants.ts"
+          ]
+        },
+        {
           "name": "--reddb-color-series-2",
+          "sources": [
+            "kits/base/src/badge.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-series-2-text",
           "sources": [
             "kits/base/src/badge.variants.ts"
           ]
@@ -131,7 +142,19 @@
           ]
         },
         {
+          "name": "--reddb-color-series-3-text",
+          "sources": [
+            "kits/base/src/badge.variants.ts"
+          ]
+        },
+        {
           "name": "--reddb-color-series-4",
+          "sources": [
+            "kits/base/src/badge.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-series-4-text",
           "sources": [
             "kits/base/src/badge.variants.ts"
           ]
@@ -143,9 +166,39 @@
           ]
         },
         {
+          "name": "--reddb-color-series-5-text",
+          "sources": [
+            "kits/base/src/badge.variants.ts"
+          ]
+        },
+        {
           "name": "--reddb-color-series-6",
           "sources": [
             "kits/base/src/badge.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-series-6-text",
+          "sources": [
+            "kits/base/src/badge.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-series-highlight",
+          "sources": [
+            "kits/base/src/badge.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-series-highlight-text",
+          "sources": [
+            "kits/base/src/badge.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-easing-emphasized",
+          "sources": [
+            "kits/base/src/core/flourish.ts"
           ]
         },
         {
@@ -167,6 +220,12 @@
           ]
         },
         {
+          "name": "--reddb-radius-full",
+          "sources": [
+            "kits/base/src/badge.variants.ts"
+          ]
+        },
+        {
           "name": "--reddb-radius-md",
           "sources": [
             "kits/base/src/badge.spec-recipe.ts"
@@ -179,6 +238,30 @@
           ]
         },
         {
+          "name": "--reddb-spatial-control-height-2xl",
+          "sources": [
+            "kits/base/src/badge.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-2xs",
+          "sources": [
+            "kits/base/src/badge.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-3xs",
+          "sources": [
+            "kits/base/src/badge.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-lg",
+          "sources": [
+            "kits/base/src/badge.spec-recipe.ts"
+          ]
+        },
+        {
           "name": "--reddb-spatial-control-height-md",
           "sources": [
             "kits/base/src/badge.spec-recipe.ts"
@@ -186,6 +269,12 @@
         },
         {
           "name": "--reddb-spatial-control-height-sm",
+          "sources": [
+            "kits/base/src/badge.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-xl",
           "sources": [
             "kits/base/src/badge.spec-recipe.ts"
           ]
@@ -209,6 +298,12 @@
           ]
         },
         {
+          "name": "--reddb-spatial-inset-lg",
+          "sources": [
+            "kits/base/src/badge.spec-recipe.ts"
+          ]
+        },
+        {
           "name": "--reddb-spatial-inset-md",
           "sources": [
             "kits/base/src/badge.spec-recipe.ts"
@@ -223,15 +318,13 @@
         {
           "name": "--reddb-type-caption-font-size",
           "sources": [
-            "kits/base/src/badge.spec-recipe.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/badge.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-font-weight",
           "sources": [
-            "kits/base/src/badge.spec-recipe.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/badge.spec-recipe.ts"
           ]
         },
         {
@@ -249,63 +342,13 @@
         {
           "name": "--reddb-type-caption-letter-spacing",
           "sources": [
-            "kits/base/src/badge.spec-recipe.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/badge.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-line-height",
           "sources": [
-            "kits/base/src/badge.spec-recipe.ts",
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-font-size",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-font-weight",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-letter-spacing",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-line-height",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-font-size",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-font-weight",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-letter-spacing",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-line-height",
-          "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/badge.spec-recipe.ts"
           ]
         },
         {
@@ -342,6 +385,30 @@
           "name": "--reddb-type-label-line-height",
           "sources": [
             "kits/base/src/badge.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-tag-font-size",
+          "sources": [
+            "kits/base/src/badge.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-tag-font-weight",
+          "sources": [
+            "kits/base/src/badge.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-tag-letter-spacing",
+          "sources": [
+            "kits/base/src/badge.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-tag-line-height",
+          "sources": [
+            "kits/base/src/badge.variants.ts"
           ]
         }
       ],
@@ -423,32 +490,37 @@
               ]
             },
             {
-              "default": "\"tinted\"",
-              "description": "Status emphasis, tinted by default.",
+              "description": "Status emphasis: tinted (default), filled, outline, neutral (the muted fill with the tone's ink) or text (the ink alone). Unset inside an `AppearanceRegion` at Tiny in the Application Theme, `neutral`, or `text` for the neutral tone.",
               "name": "variant",
               "required": false,
               "type": "BadgeVariant",
               "vocabulary": [
                 "tinted",
                 "filled",
-                "outline"
+                "outline",
+                "neutral",
+                "text"
               ]
             },
             {
-              "default": "\"sm\"",
-              "description": "xs, sm (default), md or lg, each relative to Density.",
+              "default": "\"2xs\"",
+              "description": "`3xs` to `2xl`, each the matching control height relative to Density; `2xs` (default) is the compact label.",
               "name": "size",
               "required": false,
               "type": "BadgeSize",
               "vocabulary": [
+                "3xs",
+                "2xs",
                 "xs",
                 "sm",
                 "md",
-                "lg"
+                "lg",
+                "xl",
+                "2xl"
               ]
             },
             {
-              "description": "A categorical colour, series-1 to series-6, replacing the tone's colour.",
+              "description": "A categorical colour, series-1 to series-6 or series-highlight (the house red, once per view), replacing the tone's colour.",
               "name": "series",
               "required": false,
               "type": "BadgeSeries",
@@ -458,7 +530,19 @@
                 "series-3",
                 "series-4",
                 "series-5",
-                "series-6"
+                "series-6",
+                "series-highlight"
+              ]
+            },
+            {
+              "default": "false",
+              "description": "Sets the label in the code family, for a token such as an HTTP method. Defaults to false.",
+              "name": "mono",
+              "required": false,
+              "type": "boolean",
+              "vocabulary": [
+                "true",
+                "false"
               ]
             }
           ],
@@ -513,34 +597,39 @@
       },
       {
         "bindable": false,
-        "default": "\"tinted\"",
-        "description": "How strongly the tone is drawn: `tinted` (default), `filled` or `outline`.",
+        "description": "How strongly the tone is drawn: `tinted` (default), `filled`, `outline`, `neutral` (the muted fill with the tone's ink) or `text` (the ink alone). Unset inside an `AppearanceRegion` at Tiny in the Application Theme, `neutral`, or `text` for the neutral tone without a `series`.",
         "name": "variant",
         "required": false,
         "type": "BadgeVariant",
         "vocabulary": [
           "tinted",
           "filled",
-          "outline"
+          "outline",
+          "neutral",
+          "text"
         ]
       },
       {
         "bindable": false,
-        "default": "\"sm\"",
-        "description": "`xs`, `sm` (default), `md` or `lg`, each relative to Density.",
+        "default": "\"2xs\"",
+        "description": "`3xs` to `2xl`, each the matching control height relative to Density; `2xs` (default) is the compact label.",
         "name": "size",
         "required": false,
         "type": "BadgeSize",
         "vocabulary": [
+          "3xs",
+          "2xs",
           "xs",
           "sm",
           "md",
-          "lg"
+          "lg",
+          "xl",
+          "2xl"
         ]
       },
       {
         "bindable": false,
-        "description": "A categorical colour, `series-1` to `series-6`, that replaces the tone's colour for a Badge naming a kind.",
+        "description": "A categorical colour, `series-1` to `series-6` or `series-highlight` (the house red, once per view), that replaces the tone's colour for a Badge naming a kind.",
         "name": "series",
         "required": false,
         "type": "BadgeSeries",
@@ -550,7 +639,20 @@
           "series-3",
           "series-4",
           "series-5",
-          "series-6"
+          "series-6",
+          "series-highlight"
+        ]
+      },
+      {
+        "bindable": false,
+        "default": "false",
+        "description": "Sets the label in the code family, for a token such as an HTTP method. Defaults to `false`.",
+        "name": "mono",
+        "required": false,
+        "type": "boolean",
+        "vocabulary": [
+          "true",
+          "false"
         ]
       },
       {

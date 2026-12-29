@@ -1,5 +1,8 @@
+import type { FieldSize } from "@reddb-io/design-system/base";
 /** Shared content and native association contract for a settings row. */
 export interface SettingsRowContract {
+    /** The size of the row, its text and the control and actions inside, relative to Density. Defaults to the size of the section around it, else to its group's. */
+    size?: FieldSize;
     /** Visible setting name, used to label the field when a control snippet is supplied. */
     label: string;
     /** Optional short identifier shown beside the setting name. */

@@ -21,14 +21,21 @@
         {
           "name": "--reddb-color-control-edge",
           "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-control-edge-subtle",
+          "sources": [
             "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-color-elevation-overlay-border",
           "sources": [
-            "kits/base/src/popover.variants.ts",
-            "kits/base/src/tooltip.variants.ts"
+            "kits/base/src/popover.spec-recipe.ts",
+            "kits/base/src/tooltip.spec-recipe.ts"
           ]
         },
         {
@@ -40,8 +47,8 @@
         {
           "name": "--reddb-color-elevation-overlay-surface",
           "sources": [
-            "kits/base/src/popover.variants.ts",
-            "kits/base/src/tooltip.variants.ts"
+            "kits/base/src/popover.spec-recipe.ts",
+            "kits/base/src/tooltip.spec-recipe.ts"
           ]
         },
         {
@@ -201,8 +208,7 @@
             "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/button.variants.ts",
             "kits/base/src/quiet-control.variants.ts",
-            "kits/base/src/tooltip.variants.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/tooltip.spec-recipe.ts"
           ]
         },
         {
@@ -256,6 +262,12 @@
           ]
         },
         {
+          "name": "--reddb-color-state-subtle",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
           "name": "--reddb-composition-tooltip-flex",
           "sources": [
             "kits/base/react/src/Tooltip.tsx",
@@ -267,6 +279,12 @@
           "sources": [
             "kits/base/react/src/Tooltip.tsx",
             "kits/base/src/Tooltip.svelte"
+          ]
+        },
+        {
+          "name": "--reddb-easing-emphasized",
+          "sources": [
+            "kits/base/src/core/flourish.ts"
           ]
         },
         {
@@ -322,6 +340,18 @@
           ]
         },
         {
+          "name": "--reddb-motion-pop",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-motion-pop-duration",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
           "name": "--reddb-motion-press-duration",
           "sources": [
             "kits/base/src/button.variants.ts",
@@ -336,16 +366,22 @@
           ]
         },
         {
+          "name": "--reddb-motion-tempo",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
           "name": "--reddb-radius-lg",
           "sources": [
-            "kits/base/src/popover.variants.ts"
+            "kits/base/src/popover.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-radius-md",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/tooltip.variants.ts"
+            "kits/base/src/tooltip.spec-recipe.ts"
           ]
         },
         {
@@ -356,42 +392,93 @@
           ]
         },
         {
-          "name": "--reddb-spatial-control-height-lg",
+          "name": "--reddb-spatial-control-height-2xl",
           "sources": [
             "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
-          "name": "--reddb-spatial-control-height-md",
+          "name": "--reddb-spatial-control-height-2xs",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/tooltip.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-3xs",
           "sources": [
             "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-lg",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/tooltip.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-md",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/tooltip.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-control-height-sm",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/tooltip.variants.ts"
+            "kits/base/src/tooltip.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-xl",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-xs",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/tooltip.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-gap-md",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/core/portal-appearance.ts",
+            "kits/base/src/tooltip.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-gap-sm",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-inset-lg",
           "sources": [
-            "kits/base/src/button.spec-recipe.ts"
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/popover.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-inset-md",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/popover.variants.ts"
+            "kits/base/src/popover.spec-recipe.ts",
+            "kits/base/src/tooltip.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-inset-sm",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/tooltip.variants.ts"
+            "kits/base/src/popover.spec-recipe.ts",
+            "kits/base/src/tooltip.spec-recipe.ts"
           ]
         },
         {
@@ -401,19 +488,41 @@
           ]
         },
         {
+          "name": "--reddb-type-body-font-size",
+          "sources": [
+            "kits/base/src/tooltip.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-body-font-weight",
+          "sources": [
+            "kits/base/src/tooltip.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-body-letter-spacing",
+          "sources": [
+            "kits/base/src/tooltip.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-body-line-height",
+          "sources": [
+            "kits/base/src/tooltip.spec-recipe.ts"
+          ]
+        },
+        {
           "name": "--reddb-type-caption-font-size",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/tooltip.variants.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/tooltip.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-font-weight",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/tooltip.variants.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/tooltip.spec-recipe.ts"
           ]
         },
         {
@@ -432,76 +541,28 @@
           "name": "--reddb-type-caption-letter-spacing",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/tooltip.variants.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/tooltip.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-line-height",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/tooltip.variants.ts",
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-font-size",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-font-weight",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-letter-spacing",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-line-height",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-font-size",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-font-weight",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-letter-spacing",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-line-height",
-          "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/tooltip.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-font-size",
           "sources": [
-            "kits/base/src/button.spec-recipe.ts"
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/tooltip.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-font-weight",
           "sources": [
-            "kits/base/src/button.spec-recipe.ts"
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/tooltip.spec-recipe.ts"
           ]
         },
         {
@@ -519,17 +580,25 @@
         {
           "name": "--reddb-type-label-letter-spacing",
           "sources": [
-            "kits/base/src/button.spec-recipe.ts"
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/tooltip.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-line-height",
           "sources": [
-            "kits/base/src/button.spec-recipe.ts"
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/tooltip.spec-recipe.ts"
           ]
         }
       ],
-      "types": []
+      "types": [
+        {
+          "declaration": "export type FieldSize = (typeof FIELD_SIZES)[number];",
+          "name": "FieldSize",
+          "source": "kits/base/src/core/control-size.ts"
+        }
+      ]
     },
     "events": [],
     "forwardsAttributesTo": [
@@ -557,6 +626,20 @@
               "name": "content",
               "required": true,
               "type": "string"
+            },
+            {
+              "default": "\"md\"",
+              "description": "Size of the hint, relative to Density: `xs`, `sm`, `md` (the default), `lg` or `xl`. The trigger keeps its own.",
+              "name": "size",
+              "required": false,
+              "type": "FieldSize",
+              "vocabulary": [
+                "xs",
+                "sm",
+                "md",
+                "lg",
+                "xl"
+              ]
             },
             {
               "description": "Content of the default named trigger.",
@@ -617,6 +700,21 @@
         "name": "content",
         "required": true,
         "type": "string"
+      },
+      {
+        "bindable": false,
+        "default": "\"md\"",
+        "description": "Size of the hint, relative to Density: `xs`, `sm`, `md` (the default), `lg` or `xl`. The trigger keeps its own.",
+        "name": "size",
+        "required": false,
+        "type": "FieldSize",
+        "vocabulary": [
+          "xs",
+          "sm",
+          "md",
+          "lg",
+          "xl"
+        ]
       },
       {
         "bindable": false,

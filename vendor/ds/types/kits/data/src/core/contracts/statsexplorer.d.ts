@@ -1,3 +1,4 @@
+import type { FieldSize } from "@reddb-io/design-system/base";
 import type { StatsMetric } from "../../stats-explorer";
 /** Portable numeric statistics supplied by the caller. */
 export interface StatsExplorerContract {
@@ -9,4 +10,6 @@ export interface StatsExplorerContract {
     context?: string;
     /** Message displayed when there are no numeric values. */
     emptyLabel?: string;
+    /** The size of the bar, the cards, the gauges and the table together, relative to Density. Defaults to `md`. */
+    size?: FieldSize;
 }

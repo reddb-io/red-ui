@@ -1,5 +1,6 @@
 import type { Snippet } from "svelte";
 import type { HTMLButtonAttributes } from "svelte/elements";
+import type { ControlSize } from "./core/control-size";
 interface Props extends Omit<HTMLButtonAttributes, "aria-pressed" | "children" | "class" | "onclick" | "type"> {
     /** Required visible and accessible control name. */
     label: string;
@@ -9,6 +10,8 @@ interface Props extends Omit<HTMLButtonAttributes, "aria-pressed" | "children" |
     defaultPressed?: boolean;
     /** Group composition can prohibit removing its sole selection. */
     allowUnpress?: boolean;
+    /** Control height and text, relative to Density: `3xs` to `2xl`. Unset, its group's size, else `md`. */
+    size?: ControlSize;
     /** Disables the button, so activation neither changes `pressed` nor reports a change. */
     disabled?: boolean;
     /** Extra classes merged onto the underlying Button, over the pressed-state styling. */

@@ -1,6 +1,9 @@
+import type { FieldSize } from "@reddb-io/design-system/base";
 type CurrentToken = "page" | "step" | "location" | "date" | "time" | "true";
 /** Portable NavItem properties shared by native adapters. */
 export interface NavItemContract {
+    /** The row's height, inset, glyph and text together, relative to Density. Defaults to `md`. */
+    size?: FieldSize;
     /** The item's text. Ignored when a `children` snippet is given. */
     label?: string;
     /** Where the item goes. Absent, the item is a <button>. */

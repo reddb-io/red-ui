@@ -52,6 +52,18 @@
       ],
       "cssVariables": [
         {
+          "name": "--reddb-chart-grow",
+          "sources": [
+            "kits/data/src/chart-layout.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-chart-room",
+          "sources": [
+            "kits/data/src/chart-layout.variants.ts"
+          ]
+        },
+        {
           "name": "--reddb-color-background",
           "sources": [
             "kits/data/react/src/TimeSeries.tsx",
@@ -75,6 +87,13 @@
         {
           "name": "--reddb-color-control-edge",
           "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-control-edge-subtle",
+          "sources": [
             "kits/base/src/button.spec-recipe.ts"
           ]
         },
@@ -94,8 +113,7 @@
           "name": "--reddb-color-elevation-overlay-surface",
           "sources": [
             "kits/data/src/chart-layout.variants.ts",
-            "kits/data/src/chart-tooltip.variants.ts",
-            "kits/data/src/internal/ChartHoverTooltip.svelte"
+            "kits/data/src/chart-tooltip.variants.ts"
           ]
         },
         {
@@ -266,13 +284,11 @@
             "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/button.variants.ts",
             "kits/base/src/quiet-control.variants.ts",
-            "kits/base/src/type-roles.ts",
-            "kits/data/react/src/TimeSeries.tsx",
-            "kits/data/src/TimeSeries.svelte",
             "kits/data/src/chart-tooltip.variants.ts",
             "kits/data/src/chart.variants.ts",
             "kits/data/src/core/chart-color.ts",
-            "kits/data/src/monitor.variants.ts"
+            "kits/data/src/monitor.variants.ts",
+            "kits/data/src/time-series.spec-recipe.ts"
           ]
         },
         {
@@ -286,14 +302,16 @@
             "kits/data/src/chart.variants.ts",
             "kits/data/src/core/chart-color.ts",
             "kits/data/src/core/timeseries-overlays.ts",
-            "kits/data/src/monitor.variants.ts"
+            "kits/data/src/monitor.variants.ts",
+            "kits/data/src/time-series.spec-recipe.ts",
+            "kits/data/src/time-series.variants.ts"
           ]
         },
         {
           "name": "--reddb-color-muted",
           "sources": [
             "kits/base/src/core/skeleton.ts",
-            "kits/base/src/skeleton.variants.ts",
+            "kits/base/src/skeleton.spec-recipe.ts",
             "kits/data/src/chart-layout.variants.ts",
             "kits/data/src/chart-tooltip.variants.ts",
             "kits/data/src/chart.ts",
@@ -389,6 +407,12 @@
           ]
         },
         {
+          "name": "--reddb-color-state-subtle",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
           "name": "--reddb-composition-accent",
           "sources": [
             "kits/data/src/chart.variants.ts"
@@ -398,6 +422,62 @@
           "name": "--reddb-composition-inset",
           "sources": [
             "kits/data/src/chart.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-composition-skeleton-2xs",
+          "sources": [
+            "kits/base/src/core/skeleton.ts"
+          ]
+        },
+        {
+          "name": "--reddb-composition-skeleton-3xs",
+          "sources": [
+            "kits/base/src/core/skeleton.ts",
+            "kits/base/src/skeleton.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-composition-skeleton-lg",
+          "sources": [
+            "kits/base/src/core/skeleton.ts"
+          ]
+        },
+        {
+          "name": "--reddb-composition-skeleton-md",
+          "sources": [
+            "kits/base/src/core/skeleton.ts",
+            "kits/base/src/skeleton.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-composition-skeleton-row",
+          "sources": [
+            "kits/base/src/core/skeleton.ts"
+          ]
+        },
+        {
+          "name": "--reddb-composition-skeleton-sm",
+          "sources": [
+            "kits/base/src/core/skeleton.ts"
+          ]
+        },
+        {
+          "name": "--reddb-composition-skeleton-table-row",
+          "sources": [
+            "kits/base/src/core/skeleton.ts"
+          ]
+        },
+        {
+          "name": "--reddb-composition-skeleton-xs",
+          "sources": [
+            "kits/base/src/core/skeleton.ts"
+          ]
+        },
+        {
+          "name": "--reddb-easing-emphasized",
+          "sources": [
+            "kits/base/src/core/flourish.ts"
           ]
         },
         {
@@ -423,7 +503,8 @@
             "kits/base/src/quiet-control.variants.ts",
             "kits/data/react/src/TimeSeries.tsx",
             "kits/data/src/TimeSeries.svelte",
-            "kits/data/src/chart-tooltip.variants.ts"
+            "kits/data/src/chart-tooltip.variants.ts",
+            "kits/data/src/time-series.spec-recipe.ts"
           ]
         },
         {
@@ -454,12 +535,6 @@
           ]
         },
         {
-          "name": "--reddb-layer-tooltip",
-          "sources": [
-            "kits/data/src/chart-tooltip.variants.ts"
-          ]
-        },
-        {
           "name": "--reddb-line-height-tight",
           "sources": [
             "kits/base/src/button.variants.ts"
@@ -467,6 +542,18 @@
         },
         {
           "name": "--reddb-motion-hover-lift",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-motion-pop",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-motion-pop-duration",
           "sources": [
             "kits/base/src/button.variants.ts"
           ]
@@ -487,29 +574,41 @@
           ]
         },
         {
+          "name": "--reddb-motion-tempo",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
           "name": "--reddb-radius-full",
           "sources": [
-            "kits/base/src/skeleton.variants.ts",
-            "kits/data/react/src/TimeSeries.tsx",
-            "kits/data/src/TimeSeries.svelte",
-            "kits/data/src/chart-tooltip.variants.ts"
+            "kits/base/src/core/skeleton.ts",
+            "kits/base/src/skeleton.spec-recipe.ts",
+            "kits/data/src/chart-tooltip.variants.ts",
+            "kits/data/src/time-series.variants.ts"
           ]
         },
         {
           "name": "--reddb-radius-lg",
           "sources": [
-            "kits/data/react/src/TimeSeries.tsx",
-            "kits/data/src/TimeSeries.svelte"
+            "kits/base/src/core/skeleton.ts",
+            "kits/data/src/time-series.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-radius-md",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/skeleton.variants.ts",
-            "kits/data/react/src/TimeSeries.tsx",
-            "kits/data/src/TimeSeries.svelte",
-            "kits/data/src/chart-tooltip.variants.ts"
+            "kits/base/src/core/skeleton.ts",
+            "kits/base/src/skeleton.spec-recipe.ts",
+            "kits/data/src/chart-tooltip.variants.ts",
+            "kits/data/src/time-series.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-radius-sm",
+          "sources": [
+            "kits/base/src/core/skeleton.ts"
           ]
         },
         {
@@ -519,10 +618,36 @@
           ]
         },
         {
+          "name": "--reddb-spatial-control-height-2xl",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/skeleton.spec-recipe.ts",
+            "kits/base/src/skeleton.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-2xs",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/core/skeleton.ts",
+            "kits/base/src/skeleton.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-3xs",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/core/skeleton.ts",
+            "kits/base/src/skeleton.spec-recipe.ts",
+            "kits/base/src/skeleton.variants.ts"
+          ]
+        },
+        {
           "name": "--reddb-spatial-control-height-lg",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/core/skeleton.ts",
+            "kits/base/src/skeleton.spec-recipe.ts",
             "kits/base/src/skeleton.variants.ts"
           ]
         },
@@ -531,37 +656,69 @@
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/core/skeleton.ts",
+            "kits/base/src/skeleton.spec-recipe.ts",
             "kits/base/src/skeleton.variants.ts",
+            "kits/data/react/src/Monitor.tsx",
             "kits/data/react/src/TimeSeries.tsx",
             "kits/data/src/TimeSeries.svelte",
             "kits/data/src/chart-layout.variants.ts",
-            "kits/data/src/monitor.variants.ts"
+            "kits/data/src/internal/Monitor.svelte",
+            "kits/data/src/monitor.variants.ts",
+            "kits/data/src/time-series.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-control-height-sm",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
-            "kits/data/react/src/TimeSeries.tsx",
-            "kits/data/src/TimeSeries.svelte"
+            "kits/base/src/core/skeleton.ts",
+            "kits/base/src/skeleton.spec-recipe.ts",
+            "kits/base/src/skeleton.variants.ts",
+            "kits/data/src/time-series.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-xl",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/skeleton.spec-recipe.ts",
+            "kits/base/src/skeleton.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-xs",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/core/skeleton.ts",
+            "kits/base/src/skeleton.spec-recipe.ts",
+            "kits/base/src/skeleton.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-gap-lg",
+          "sources": [
+            "kits/base/src/core/skeleton.ts"
           ]
         },
         {
           "name": "--reddb-spatial-gap-md",
           "sources": [
-            "kits/data/react/src/TimeSeries.tsx",
-            "kits/data/src/TimeSeries.svelte",
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/core/skeleton.ts",
             "kits/data/src/chart-tooltip.variants.ts",
-            "kits/data/src/monitor.variants.ts"
+            "kits/data/src/monitor.variants.ts",
+            "kits/data/src/time-series.variants.ts"
           ]
         },
         {
           "name": "--reddb-spatial-gap-sm",
           "sources": [
-            "kits/data/react/src/TimeSeries.tsx",
-            "kits/data/src/TimeSeries.svelte",
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/core/skeleton.ts",
             "kits/data/src/chart-tooltip.variants.ts",
-            "kits/data/src/monitor.variants.ts"
+            "kits/data/src/monitor.variants.ts",
+            "kits/data/src/time-series.spec-recipe.ts",
+            "kits/data/src/time-series.variants.ts"
           ]
         },
         {
@@ -583,6 +740,12 @@
           ]
         },
         {
+          "name": "--reddb-spatial-icon-size-xl",
+          "sources": [
+            "kits/base/src/icon.spec-recipe.ts"
+          ]
+        },
+        {
           "name": "--reddb-spatial-inset-lg",
           "sources": [
             "kits/base/src/button.spec-recipe.ts"
@@ -592,6 +755,7 @@
           "name": "--reddb-spatial-inset-md",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/core/skeleton.ts",
             "kits/data/src/monitor.variants.ts"
           ]
         },
@@ -610,40 +774,69 @@
         {
           "name": "--reddb-spatial-layout-gap-sm",
           "sources": [
-            "kits/data/react/src/TimeSeries.tsx",
-            "kits/data/src/TimeSeries.svelte"
+            "kits/base/src/core/skeleton.ts",
+            "kits/data/src/time-series.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-row-lg",
+          "sources": [
+            "kits/base/src/skeleton.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-row-md",
+          "sources": [
+            "kits/base/src/core/skeleton.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-row-sm",
+          "sources": [
+            "kits/base/src/skeleton.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-row-xs",
+          "sources": [
+            "kits/base/src/skeleton.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-table-row",
+          "sources": [
+            "kits/base/src/core/skeleton.ts"
           ]
         },
         {
           "name": "--reddb-spatial-target-min",
           "sources": [
             "kits/base/src/button.variants.ts",
-            "kits/data/react/src/TimeSeries.tsx",
-            "kits/data/src/TimeSeries.svelte"
+            "kits/data/src/time-series.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-font-size",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/type-roles.ts",
             "kits/data/react/src/TimeSeries.tsx",
             "kits/data/src/TimeSeries.svelte",
             "kits/data/src/chart-tooltip.variants.ts",
             "kits/data/src/chart.variants.ts",
-            "kits/data/src/monitor.variants.ts"
+            "kits/data/src/monitor.variants.ts",
+            "kits/data/src/time-series.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-font-weight",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/type-roles.ts",
             "kits/data/react/src/TimeSeries.tsx",
             "kits/data/src/TimeSeries.svelte",
             "kits/data/src/chart-tooltip.variants.ts",
             "kits/data/src/chart.variants.ts",
-            "kits/data/src/monitor.variants.ts"
+            "kits/data/src/monitor.variants.ts",
+            "kits/data/src/time-series.spec-recipe.ts"
           ]
         },
         {
@@ -655,79 +848,33 @@
         {
           "name": "--reddb-type-caption-glyph-size",
           "sources": [
-            "kits/base/src/button.spec-recipe.ts"
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/core/icon.ts",
+            "kits/base/src/icon.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-letter-spacing",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/type-roles.ts",
             "kits/data/react/src/TimeSeries.tsx",
             "kits/data/src/TimeSeries.svelte",
             "kits/data/src/chart-tooltip.variants.ts",
             "kits/data/src/chart.variants.ts",
-            "kits/data/src/monitor.variants.ts"
+            "kits/data/src/monitor.variants.ts",
+            "kits/data/src/time-series.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-line-height",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/type-roles.ts",
             "kits/data/react/src/TimeSeries.tsx",
             "kits/data/src/TimeSeries.svelte",
             "kits/data/src/chart-tooltip.variants.ts",
             "kits/data/src/chart.variants.ts",
-            "kits/data/src/monitor.variants.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-font-size",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-font-weight",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-letter-spacing",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-line-height",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-font-size",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-font-weight",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-letter-spacing",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-line-height",
-          "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/data/src/monitor.variants.ts",
+            "kits/data/src/time-series.spec-recipe.ts"
           ]
         },
         {
@@ -813,11 +960,6 @@
           "source": "kits/data/src/chart.ts"
         },
         {
-          "declaration": "/** Shared Density-relative plot height; `height` remains the explicit pixel override. */\nexport type ChartSize = \"sm\" | \"md\" | \"lg\";",
-          "name": "ChartSize",
-          "source": "kits/data/src/chart.ts"
-        },
-        {
           "declaration": "/** Exact continuous sample-axis bounds shared between comparison panels. */\nexport type ChartTimeRange = readonly [ChartTimestamp, ChartTimestamp];",
           "name": "ChartTimeRange",
           "source": "kits/data/src/chart.ts"
@@ -853,9 +995,14 @@
           "source": "kits/data/src/time-series.ts"
         },
         {
-          "declaration": "export interface TimeSeriesPoint {\n  x: number | Date;\n  y: number;\n}",
+          "declaration": "export interface TimeSeriesPoint {\n  x: number | Date;\n  /** The reading. A value that is not finite, such as `NaN`, is a missing sample: its time stays on the axis and the drawing leaves a gap there. */\n  y: number;\n}",
           "name": "TimeSeriesPoint",
           "source": "kits/data/src/time-series.ts"
+        },
+        {
+          "declaration": "export type TimeSeriesSize = (typeof TIME_SERIES_SIZES)[number];",
+          "name": "TimeSeriesSize",
+          "source": "kits/data/src/time-series.variants.ts"
         },
         {
           "declaration": "/** Shared temporal mark vocabulary. */\nexport type TimeSeriesVariant = \"line\" | \"area\" | \"stacked-area\" | \"bar\";",
@@ -920,7 +1067,7 @@
           "nativeAttributes": [],
           "props": [
             {
-              "description": "Bounded monitor for uniformly sampled lines with optional per-sample unit counts. Uses the supplied height, formatters and domain.",
+              "description": "Bounded monitor for uniformly sampled lines with optional per-sample unit counts. Uses the supplied size, height, formatters and domain. Without a size, a `sparkline` is `sm`, an `inspector` `md` and an `activity` `lg`.",
               "name": "monitor",
               "required": false,
               "type": "MonitorOptions"
@@ -951,7 +1098,7 @@
             },
             {
               "default": "\"auto\"",
-              "description": "`auto` follows layout: inline when roomy, otherwise overlaid during pointer/keyboard inspection. Explicit modes override placement independently. Hidden details remain in the explorer's accessible reading.",
+              "description": "Where the inspected values are written. `auto` (default) leaves the room to the drawing: the tooltip shows them under the pointer, and at the sample the keyboard chose. `inline` adds a line under the plot, `overlay` a box in its corner. `hidden` is the same as `auto`. Every mode keeps the explorer's accessible reading.",
               "name": "readout",
               "required": false,
               "type": "ChartReadout",
@@ -963,7 +1110,7 @@
               ]
             },
             {
-              "description": "Points as `{ x, y }`, or named datasets `{ id, label, data, series? }` sharing the same axes. Dataset ids preserve legend visibility across refreshes.",
+              "description": "Points as `{ x, y }`, or named datasets `{ id, label, data, series? }` sharing the same axes. A point whose `y` is not finite, such as `NaN`, is a missing sample: lines, areas and bars leave a gap there, and a reading between two gaps shows as a dot. Dataset ids preserve legend visibility across refreshes.",
               "name": "data",
               "required": true,
               "type": "readonly TimeSeriesPoint[] | readonly TimeSeriesDataset[]"
@@ -1000,8 +1147,7 @@
               ]
             },
             {
-              "default": "\"full\"",
-              "description": "`full` includes axes and a grid; `minimal` keeps only the plotted marks and removes their gutters.",
+              "description": "`full` includes axes and a grid; `minimal` keeps only the plotted marks and removes their gutters. Omitted, full, and minimal at `size=\"xs\"` without a height of its own.",
               "name": "presentation",
               "required": false,
               "type": "\"full\" | \"minimal\"",
@@ -1011,15 +1157,10 @@
               ]
             },
             {
-              "description": "Shared Density-relative plot height: three, six or ten control rows. An explicit `height` wins. Omitted, keeps the simple/interactive default.",
+              "description": "The chart's size, relative to Density: `xs` a compact tile with two rows, no axes and a tighter legend and readout, `sm` three rows, `md` six, `lg` ten and `xl` fourteen. An explicit `height` wins. Omitted, keeps the simple/interactive default rows with `md`'s legend and readout.",
               "name": "size",
               "required": false,
-              "type": "ChartSize",
-              "vocabulary": [
-                "sm",
-                "md",
-                "lg"
-              ]
+              "type": "TimeSeriesSize"
             },
             {
               "default": "[]",
@@ -1230,7 +1371,7 @@
     "props": [
       {
         "bindable": false,
-        "description": "Bounded monitor for uniformly sampled lines with optional per-sample unit counts. Uses the supplied height, formatters and domain.",
+        "description": "Bounded monitor for uniformly sampled lines with optional per-sample unit counts. Uses the supplied size, height, formatters and domain. Without a size, a `sparkline` is `sm`, an `inspector` `md` and an `activity` `lg`.",
         "name": "monitor",
         "required": false,
         "type": "MonitorOptions"
@@ -1265,7 +1406,7 @@
       {
         "bindable": false,
         "default": "\"auto\"",
-        "description": "`auto` follows layout: inline when roomy, otherwise overlaid during pointer/keyboard inspection. Explicit modes override placement independently. Hidden details remain in the explorer's accessible reading.",
+        "description": "Where the inspected values are written. `auto` (default) leaves the room to the drawing: the tooltip shows them under the pointer, and at the sample the keyboard chose. `inline` adds a line under the plot, `overlay` a box in its corner. `hidden` is the same as `auto`. Every mode keeps the explorer's accessible reading.",
         "name": "readout",
         "required": false,
         "type": "ChartReadout",
@@ -1278,7 +1419,7 @@
       },
       {
         "bindable": false,
-        "description": "Points as `{ x, y }`, or named datasets `{ id, label, data, series? }` sharing the same axes. Dataset ids preserve legend visibility across refreshes.",
+        "description": "Points as `{ x, y }`, or named datasets `{ id, label, data, series? }` sharing the same axes. A point whose `y` is not finite, such as `NaN`, is a missing sample: lines, areas and bars leave a gap there, and a reading between two gaps shows as a dot. Dataset ids preserve legend visibility across refreshes.",
         "name": "data",
         "required": true,
         "type": "readonly TimeSeriesPoint[] | readonly TimeSeriesDataset[]"
@@ -1319,8 +1460,7 @@
       },
       {
         "bindable": false,
-        "default": "\"full\"",
-        "description": "`full` includes axes and a grid; `minimal` keeps only the plotted marks and removes their gutters.",
+        "description": "`full` includes axes and a grid; `minimal` keeps only the plotted marks and removes their gutters. Omitted, full, and minimal at `size=\"xs\"` without a height of its own.",
         "name": "presentation",
         "required": false,
         "type": "\"full\" | \"minimal\"",
@@ -1331,15 +1471,10 @@
       },
       {
         "bindable": false,
-        "description": "Shared Density-relative plot height: three, six or ten control rows. An explicit `height` wins. Omitted, keeps the simple/interactive default.",
+        "description": "The chart's size, relative to Density: `xs` a compact tile with two rows, no axes and a tighter legend and readout, `sm` three rows, `md` six, `lg` ten and `xl` fourteen. An explicit `height` wins. Omitted, keeps the simple/interactive default rows with `md`'s legend and readout.",
         "name": "size",
         "required": false,
-        "type": "ChartSize",
-        "vocabulary": [
-          "sm",
-          "md",
-          "lg"
-        ]
+        "type": "TimeSeriesSize"
       },
       {
         "bindable": true,

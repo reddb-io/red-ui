@@ -1,0 +1,1 @@
+const r="reddb-sparkline-tile",e=3;function s(t){const n=t.indexOf(" \xB7 ");return n<0?[t]:[t.slice(0,n),t.slice(n+3)]}export{e as KPI_TILE_ROWS,r as SPARKLINE_TILE_CONTEXT,s as kpiDescriptionParts};

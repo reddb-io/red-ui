@@ -1,7 +1,12 @@
 import type { VizPinnedPoint, VizScaleMode } from "../viz-core";
 export interface VizSyncSnapshot {
-    /** Shared inspection X value (timestamp ms or numeric index) across linked charts. */
+    /** Shared inspection X value across the charts that read a value axis: a timestamp in ms, or the axis' own number. */
     readonly hoverX: number | null;
+    /**
+     * Shared position across the charts that only know the order of their observations, such as a
+     * Sparkline without timestamps. It never mixes with `hoverX`: one of the two is set at a time.
+     */
+    readonly hoverIndex: number | null;
     /** Optional identifier of the chart currently driving the crosshair. */
     readonly hoverSource: string | null;
     /** Shared brush-to-zoom range `[startX, endX]`, or `null` for full range. */
@@ -19,6 +24,7 @@ export interface VizSyncStore {
     getSnapshot(): VizSyncSnapshot;
     subscribe(listener: (snapshot: VizSyncSnapshot) => void): () => void;
     setHoverX(x: number | null, source?: string | null): void;
+    setHoverIndex(index: number | null, source?: string | null): void;
     setBrushRange(range: readonly [number, number] | null): void;
     setFocusedSeries(seriesId: string | null): void;
     toggleCategory(category: string | null): void;
@@ -29,4 +35,11 @@ export interface VizSyncStore {
 }
 /** Apply an absolute filter (toolbar, node or clear) without toggling a repeated selection off. */
 export declare function setVizCategory(store: VizSyncStore, category: string | null): void;
+/**
+ * The observation a chart of `count` ordered values shows for the group: the one nearest the
+ * shared time when it has `timestamps`, and otherwise the shared position.
+ */
+export declare function syncedIndex(snapshot: VizSyncSnapshot, count: number, timestamps?: readonly (number | Date)[]): number | null;
+/** Tell the group which observation is inspected: its time when the chart knows it, else its position. */
+export declare function shareIndex(store: VizSyncStore | null | undefined, index: number | null, source: string, timestamps?: readonly (number | Date)[]): void;
 export declare function createVizSyncStore(initial?: Partial<VizSyncSnapshot>): VizSyncStore;

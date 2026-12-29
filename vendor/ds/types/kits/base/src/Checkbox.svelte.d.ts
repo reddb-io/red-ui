@@ -1,5 +1,6 @@
 import type { HTMLInputAttributes } from "svelte/elements";
-interface Props extends Omit<HTMLInputAttributes, "checked" | "children" | "class" | "id" | "required" | "type"> {
+import { type ChoiceSize } from "./core/control-size";
+interface Props extends Omit<HTMLInputAttributes, "checked" | "children" | "class" | "id" | "required" | "size" | "type"> {
     /** The required visible accessible name supplied through Field. */
     label: string;
     /** Supporting text announced with the checkbox. */
@@ -8,6 +9,11 @@ interface Props extends Omit<HTMLInputAttributes, "checked" | "children" | "clas
     error?: string;
     /** Makes the requirement visible and native. */
     required?: boolean;
+    /**
+     * Size of the box, its target and its text relative to Density. Defaults to the one that sits
+     * with the enclosing group's controls, else `sm`.
+     */
+    size?: ChoiceSize;
     /** Explicit control id; otherwise Field supplies a stable generated one. */
     id?: string;
     /** Whether it is checked. Bindable: `bind:checked` follows every toggle. */

@@ -18,84 +18,31 @@
         {
           "name": "--reddb-color-foreground",
           "sources": [
-            "kits/base/src/heading.spec-recipe.ts",
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-caption-font-size",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-caption-font-weight",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-caption-letter-spacing",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-caption-line-height",
-          "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/heading.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-display-font-size",
           "sources": [
-            "kits/base/src/heading.spec-recipe.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/heading.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-display-font-weight",
           "sources": [
-            "kits/base/src/heading.spec-recipe.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/heading.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-display-letter-spacing",
           "sources": [
-            "kits/base/src/heading.spec-recipe.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/heading.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-display-line-height",
           "sources": [
-            "kits/base/src/heading.spec-recipe.ts",
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-font-size",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-font-weight",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-letter-spacing",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-line-height",
-          "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/heading.spec-recipe.ts"
           ]
         },
         {

@@ -1,25 +1,75 @@
+import { EMPTY_STATE_SPEC_SIZE_OPTIONS } from "./empty-state.spec-recipe";
 import { type VariantProps } from "./tv";
 export declare const emptyState: import("tailwind-variants").TVReturnType<{
-    size: {
-        readonly sm: {
-            readonly root: "gap-[var(--reddb-spatial-gap-md)] px-[var(--reddb-spatial-inset-md)] py-[var(--reddb-spatial-inset-lg)]";
-            readonly title: "text-label";
-            readonly description: "text-caption";
-            readonly hint: "text-caption";
+    [key: string]: {
+        [key: string]: import("tailwind-variants").ClassValue | {
+            title?: import("tailwind-variants").ClassValue;
+            root?: import("tailwind-variants").ClassValue;
+            description?: import("tailwind-variants").ClassValue;
+            actions?: import("tailwind-variants").ClassValue;
+            media?: import("tailwind-variants").ClassValue;
+            hint?: import("tailwind-variants").ClassValue;
         };
-        readonly md: {
-            readonly root: "gap-[var(--reddb-spatial-gap-lg)] px-[var(--reddb-spatial-inset-lg)] py-10";
-            readonly title: "text-heading";
-            readonly description: "text-body";
-            readonly hint: "text-caption";
+    };
+} | {
+    size: {
+        xs: import("tailwind-variants").ClassValue | {
+            title?: import("tailwind-variants").ClassValue;
+            root?: import("tailwind-variants").ClassValue;
+            description?: import("tailwind-variants").ClassValue;
+            actions?: import("tailwind-variants").ClassValue;
+            media?: import("tailwind-variants").ClassValue;
+            hint?: import("tailwind-variants").ClassValue;
+        };
+        sm: import("tailwind-variants").ClassValue | {
+            title?: import("tailwind-variants").ClassValue;
+            root?: import("tailwind-variants").ClassValue;
+            description?: import("tailwind-variants").ClassValue;
+            actions?: import("tailwind-variants").ClassValue;
+            media?: import("tailwind-variants").ClassValue;
+            hint?: import("tailwind-variants").ClassValue;
+        };
+        md: import("tailwind-variants").ClassValue | {
+            title?: import("tailwind-variants").ClassValue;
+            root?: import("tailwind-variants").ClassValue;
+            description?: import("tailwind-variants").ClassValue;
+            actions?: import("tailwind-variants").ClassValue;
+            media?: import("tailwind-variants").ClassValue;
+            hint?: import("tailwind-variants").ClassValue;
+        };
+        lg: import("tailwind-variants").ClassValue | {
+            title?: import("tailwind-variants").ClassValue;
+            root?: import("tailwind-variants").ClassValue;
+            description?: import("tailwind-variants").ClassValue;
+            actions?: import("tailwind-variants").ClassValue;
+            media?: import("tailwind-variants").ClassValue;
+            hint?: import("tailwind-variants").ClassValue;
+        };
+        xl: import("tailwind-variants").ClassValue | {
+            title?: import("tailwind-variants").ClassValue;
+            root?: import("tailwind-variants").ClassValue;
+            description?: import("tailwind-variants").ClassValue;
+            actions?: import("tailwind-variants").ClassValue;
+            media?: import("tailwind-variants").ClassValue;
+            hint?: import("tailwind-variants").ClassValue;
         };
     };
     bordered: {
-        readonly true: {
-            readonly root: "border-dashed border-muted";
+        true: import("tailwind-variants").ClassValue | {
+            title?: import("tailwind-variants").ClassValue;
+            root?: import("tailwind-variants").ClassValue;
+            description?: import("tailwind-variants").ClassValue;
+            actions?: import("tailwind-variants").ClassValue;
+            media?: import("tailwind-variants").ClassValue;
+            hint?: import("tailwind-variants").ClassValue;
         };
-        readonly false: {
-            readonly root: "border-transparent";
+        false: import("tailwind-variants").ClassValue | {
+            title?: import("tailwind-variants").ClassValue;
+            root?: import("tailwind-variants").ClassValue;
+            description?: import("tailwind-variants").ClassValue;
+            actions?: import("tailwind-variants").ClassValue;
+            media?: import("tailwind-variants").ClassValue;
+            hint?: import("tailwind-variants").ClassValue;
         };
     };
 }, {
@@ -31,25 +81,124 @@ export declare const emptyState: import("tailwind-variants").TVReturnType<{
     actions: string;
 }, undefined, {
     size: {
-        readonly sm: {
-            readonly root: "gap-[var(--reddb-spatial-gap-md)] px-[var(--reddb-spatial-inset-md)] py-[var(--reddb-spatial-inset-lg)]";
-            readonly title: "text-label";
-            readonly description: "text-caption";
-            readonly hint: "text-caption";
+        xs: {
+            root: string;
+            title: string;
+            description: string;
         };
-        readonly md: {
-            readonly root: "gap-[var(--reddb-spatial-gap-lg)] px-[var(--reddb-spatial-inset-lg)] py-10";
-            readonly title: "text-heading";
-            readonly description: "text-body";
-            readonly hint: "text-caption";
+        sm: {
+            root: string;
+            title: string;
+            description: string;
+        };
+        md: {
+            root: string;
+            title: string;
+            description: string;
+        };
+        lg: {
+            root: string;
+            title: string;
+            description: string;
+        };
+        xl: {
+            root: string;
+            title: string;
+            description: string;
         };
     };
     bordered: {
-        readonly true: {
-            readonly root: "border-dashed border-muted";
+        true: {
+            root: string;
         };
-        readonly false: {
-            readonly root: "border-transparent";
+        false: {
+            root: string;
+        };
+    };
+}, {
+    root: string;
+    media: string;
+    title: string;
+    description: string;
+    hint: string;
+    actions: string;
+}, import("tailwind-variants").TVReturnType<{
+    size: {
+        xs: {
+            root: string;
+            title: string;
+            description: string;
+        };
+        sm: {
+            root: string;
+            title: string;
+            description: string;
+        };
+        md: {
+            root: string;
+            title: string;
+            description: string;
+        };
+        lg: {
+            root: string;
+            title: string;
+            description: string;
+        };
+        xl: {
+            root: string;
+            title: string;
+            description: string;
+        };
+    };
+    bordered: {
+        true: {
+            root: string;
+        };
+        false: {
+            root: string;
+        };
+    };
+}, {
+    root: string;
+    media: string;
+    title: string;
+    description: string;
+    hint: string;
+    actions: string;
+}, undefined, {
+    size: {
+        xs: {
+            root: string;
+            title: string;
+            description: string;
+        };
+        sm: {
+            root: string;
+            title: string;
+            description: string;
+        };
+        md: {
+            root: string;
+            title: string;
+            description: string;
+        };
+        lg: {
+            root: string;
+            title: string;
+            description: string;
+        };
+        xl: {
+            root: string;
+            title: string;
+            description: string;
+        };
+    };
+    bordered: {
+        true: {
+            root: string;
+        };
+        false: {
+            root: string;
         };
     };
 }, {
@@ -61,25 +210,38 @@ export declare const emptyState: import("tailwind-variants").TVReturnType<{
     actions: string;
 }, import("tailwind-variants").TVReturnTypeLike<{
     size: {
-        readonly sm: {
-            readonly root: "gap-[var(--reddb-spatial-gap-md)] px-[var(--reddb-spatial-inset-md)] py-[var(--reddb-spatial-inset-lg)]";
-            readonly title: "text-label";
-            readonly description: "text-caption";
-            readonly hint: "text-caption";
+        xs: {
+            root: string;
+            title: string;
+            description: string;
         };
-        readonly md: {
-            readonly root: "gap-[var(--reddb-spatial-gap-lg)] px-[var(--reddb-spatial-inset-lg)] py-10";
-            readonly title: "text-heading";
-            readonly description: "text-body";
-            readonly hint: "text-caption";
+        sm: {
+            root: string;
+            title: string;
+            description: string;
+        };
+        md: {
+            root: string;
+            title: string;
+            description: string;
+        };
+        lg: {
+            root: string;
+            title: string;
+            description: string;
+        };
+        xl: {
+            root: string;
+            title: string;
+            description: string;
         };
     };
     bordered: {
-        readonly true: {
-            readonly root: "border-dashed border-muted";
+        true: {
+            root: string;
         };
-        readonly false: {
-            readonly root: "border-transparent";
+        false: {
+            root: string;
         };
     };
 }, {
@@ -89,7 +251,7 @@ export declare const emptyState: import("tailwind-variants").TVReturnType<{
     description: string;
     hint: string;
     actions: string;
-}>>;
+}>>>;
 export type EmptyStateVariants = VariantProps<typeof emptyState>;
-export type EmptyStateSize = NonNullable<EmptyStateVariants["size"]>;
+export type EmptyStateSize = (typeof EMPTY_STATE_SPEC_SIZE_OPTIONS)[number];
 export declare const EMPTY_STATE_SIZES: readonly EmptyStateSize[];

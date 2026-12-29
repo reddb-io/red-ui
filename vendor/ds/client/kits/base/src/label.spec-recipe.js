@@ -1,0 +1,1 @@
+import{tv as t}from"./tv.js";import{typeRoleMerge as e}from"./type-roles.js";const r=t({base:"text-foreground",variants:{size:{xs:"text-caption font-medium",sm:"text-label",md:"text-label",lg:"text-body font-medium",xl:"text-body font-medium"}},defaultVariants:{size:"md"}},e),s=["xs","sm","md","lg","xl"];export{s as LABEL_SPEC_SIZE_OPTIONS,r as labelSpec};

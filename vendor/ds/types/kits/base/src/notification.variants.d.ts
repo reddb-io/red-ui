@@ -1,39 +1,179 @@
 import { type VariantProps } from "./tv";
 export declare const notification: import("tailwind-variants").TVReturnType<{
-    [key: string]: {
-        [key: string]: import("tailwind-variants").ClassValue | {
-            root?: import("tailwind-variants").ClassValue;
-            announcement?: import("tailwind-variants").ClassValue;
-            dismiss?: import("tailwind-variants").ClassValue;
+    size: {
+        xs: {
+            root: string;
+        };
+        sm: {
+            root: string;
+        };
+        md: {
+            root: string;
+        };
+        lg: {
+            root: string;
+        };
+        xl: {
+            root: string;
         };
     };
-} | {
-    [x: string]: {
-        [x: string]: import("tailwind-variants").ClassValue | {
-            root?: import("tailwind-variants").ClassValue;
-            announcement?: import("tailwind-variants").ClassValue;
-            dismiss?: import("tailwind-variants").ClassValue;
+    tone: {
+        neutral: {
+            root: string;
+            description: string;
+        };
+        info: {
+            root: string;
+            description: string;
+        };
+        success: {
+            root: string;
+            description: string;
+        };
+        warning: {
+            root: string;
+            description: string;
+        };
+        danger: {
+            root: string;
+            description: string;
         };
     };
-} | {}, {
+}, undefined, undefined, {
+    size: {
+        xs: {
+            root: string;
+            title: string;
+            description: string;
+        };
+        sm: {
+            root: string;
+            title: string;
+            description: string;
+        };
+        md: {
+            root: string;
+            title: string;
+            description: string;
+        };
+        lg: {
+            root: string;
+            title: string;
+            description: string;
+        };
+        xl: {
+            root: string;
+            title: string;
+            description: string;
+        };
+    };
+}, {
     root: string;
-    announcement: string;
+    copy: string;
+    title: string;
+    description: string;
+    dismiss: string;
+}, import("tailwind-variants").TVReturnType<{
+    size: {
+        xs: {
+            root: string;
+            title: string;
+            description: string;
+        };
+        sm: {
+            root: string;
+            title: string;
+            description: string;
+        };
+        md: {
+            root: string;
+            title: string;
+            description: string;
+        };
+        lg: {
+            root: string;
+            title: string;
+            description: string;
+        };
+        xl: {
+            root: string;
+            title: string;
+            description: string;
+        };
+    };
+}, {
+    root: string;
+    copy: string;
+    title: string;
+    description: string;
     dismiss: string;
 }, undefined, {
-    [key: string]: {
-        [key: string]: import("tailwind-variants").ClassValue | {
-            root?: import("tailwind-variants").ClassValue;
-            announcement?: import("tailwind-variants").ClassValue;
-            dismiss?: import("tailwind-variants").ClassValue;
+    size: {
+        xs: {
+            root: string;
+            title: string;
+            description: string;
+        };
+        sm: {
+            root: string;
+            title: string;
+            description: string;
+        };
+        md: {
+            root: string;
+            title: string;
+            description: string;
+        };
+        lg: {
+            root: string;
+            title: string;
+            description: string;
+        };
+        xl: {
+            root: string;
+            title: string;
+            description: string;
         };
     };
-} | {}, {
+}, {
     root: string;
-    announcement: string;
+    copy: string;
+    title: string;
+    description: string;
     dismiss: string;
-}, import("tailwind-variants").TVReturnTypeLike<unknown, {
+}, import("tailwind-variants").TVReturnTypeLike<{
+    size: {
+        xs: {
+            root: string;
+            title: string;
+            description: string;
+        };
+        sm: {
+            root: string;
+            title: string;
+            description: string;
+        };
+        md: {
+            root: string;
+            title: string;
+            description: string;
+        };
+        lg: {
+            root: string;
+            title: string;
+            description: string;
+        };
+        xl: {
+            root: string;
+            title: string;
+            description: string;
+        };
+    };
+}, {
     root: string;
-    announcement: string;
+    copy: string;
+    title: string;
+    description: string;
     dismiss: string;
-}>>;
+}>>>;
 export type NotificationVariants = VariantProps<typeof notification>;

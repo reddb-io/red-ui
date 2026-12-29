@@ -1,6 +1,17 @@
 import { type ColorToken } from "@reddb-io/design-system/base/recipes";
 /** Shared, browser-safe contracts. No renderer, layout engine or component registry. */
-export type VisualizationSize = "sm" | "md" | "lg";
+export type VisualizationSize = "xs" | "sm" | "md" | "lg" | "xl";
+/** A drawing's height for each size, in md control rows of the current Density. */
+export declare const VISUALIZATION_ROWS: Readonly<Record<VisualizationSize, number>>;
+/** How large a figure draws its rows when its content decides the height. */
+export declare const VISUALIZATION_SCALE: Readonly<Record<VisualizationSize, number>>;
+/** A row that holds one line of text, for a size and one md control. */
+export declare function visualizationRow(size: VisualizationSize, unit: number): number;
+/** A caption's average character in a drawing, in pixels: the interface face and the code face. */
+export declare const CAPTION_CHARACTER = 6.6;
+export declare const CODE_CHARACTER = 7.3;
+/** The md control rows such a figure takes before it scrolls. */
+export declare const VISUALIZATION_MOST = 20;
 export type VisualizationSeries = 1 | 2 | 3 | 4 | 5 | 6;
 export interface VisualizationItem {
     /** Explicit scheme-aware color custom-property name. */

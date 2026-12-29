@@ -39,7 +39,20 @@
       ],
       "cssVariables": [
         {
+          "name": "--reddb-color-background",
+          "sources": [
+            "kits/data/src/kpi-card.variants.ts"
+          ]
+        },
+        {
           "name": "--reddb-color-control-edge",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-control-edge-subtle",
           "sources": [
             "kits/base/src/button.spec-recipe.ts"
           ]
@@ -47,14 +60,8 @@
         {
           "name": "--reddb-color-elevation-raised-surface",
           "sources": [
-            "kits/data/src/kpi-card.spec-recipe.ts"
-          ]
-        },
-        {
-          "name": "--reddb-color-elevation-sunken-surface",
-          "sources": [
-            "kits/data/react/src/KpiCard.tsx",
-            "kits/data/src/KpiCard.svelte"
+            "kits/data/src/kpi-card.spec-recipe.ts",
+            "kits/data/src/kpi-card.variants.ts"
           ]
         },
         {
@@ -68,8 +75,7 @@
           "name": "--reddb-color-feedback-danger-fill",
           "sources": [
             "kits/base/src/button.variants.ts",
-            "kits/data/react/src/KpiCard.tsx",
-            "kits/data/src/KpiCard.svelte"
+            "kits/data/src/kpi-card.variants.ts"
           ]
         },
         {
@@ -88,14 +94,14 @@
         {
           "name": "--reddb-color-feedback-danger-on-fill",
           "sources": [
-            "kits/base/src/button.variants.ts"
+            "kits/base/src/button.variants.ts",
+            "kits/data/src/kpi-card.variants.ts"
           ]
         },
         {
           "name": "--reddb-color-feedback-danger-surface",
           "sources": [
-            "kits/base/src/button.variants.ts",
-            "kits/data/src/kpi-card.variants.ts"
+            "kits/base/src/button.variants.ts"
           ]
         },
         {
@@ -114,27 +120,27 @@
         {
           "name": "--reddb-color-feedback-info-fill-active",
           "sources": [
-            "kits/base/src/button.variants.ts"
+            "kits/base/src/button.variants.ts",
+            "kits/data/src/kpi-card.variants.ts"
           ]
         },
         {
           "name": "--reddb-color-feedback-info-foreground",
           "sources": [
-            "kits/base/src/button.variants.ts",
-            "kits/data/src/kpi-card.variants.ts"
+            "kits/base/src/button.variants.ts"
           ]
         },
         {
           "name": "--reddb-color-feedback-info-on-fill",
           "sources": [
-            "kits/base/src/button.variants.ts"
+            "kits/base/src/button.variants.ts",
+            "kits/data/src/kpi-card.variants.ts"
           ]
         },
         {
           "name": "--reddb-color-feedback-info-surface",
           "sources": [
-            "kits/base/src/button.variants.ts",
-            "kits/data/src/kpi-card.variants.ts"
+            "kits/base/src/button.variants.ts"
           ]
         },
         {
@@ -148,14 +154,14 @@
           "name": "--reddb-color-feedback-success-fill",
           "sources": [
             "kits/base/src/button.variants.ts",
-            "kits/data/react/src/KpiCard.tsx",
-            "kits/data/src/KpiCard.svelte"
+            "kits/data/src/kpi-card.variants.ts"
           ]
         },
         {
           "name": "--reddb-color-feedback-success-fill-active",
           "sources": [
-            "kits/base/src/button.variants.ts"
+            "kits/base/src/button.variants.ts",
+            "kits/data/src/kpi-card.variants.ts"
           ]
         },
         {
@@ -168,14 +174,14 @@
         {
           "name": "--reddb-color-feedback-success-on-fill",
           "sources": [
-            "kits/base/src/button.variants.ts"
+            "kits/base/src/button.variants.ts",
+            "kits/data/src/kpi-card.variants.ts"
           ]
         },
         {
           "name": "--reddb-color-feedback-success-surface",
           "sources": [
-            "kits/base/src/button.variants.ts",
-            "kits/data/src/kpi-card.variants.ts"
+            "kits/base/src/button.variants.ts"
           ]
         },
         {
@@ -189,34 +195,33 @@
           "name": "--reddb-color-feedback-warning-fill",
           "sources": [
             "kits/base/src/button.variants.ts",
-            "kits/data/react/src/KpiCard.tsx",
-            "kits/data/src/KpiCard.svelte"
+            "kits/data/src/kpi-card.variants.ts"
           ]
         },
         {
           "name": "--reddb-color-feedback-warning-fill-active",
           "sources": [
-            "kits/base/src/button.variants.ts"
+            "kits/base/src/button.variants.ts",
+            "kits/data/src/kpi-card.variants.ts"
           ]
         },
         {
           "name": "--reddb-color-feedback-warning-foreground",
           "sources": [
-            "kits/base/src/button.variants.ts",
-            "kits/data/src/kpi-card.variants.ts"
+            "kits/base/src/button.variants.ts"
           ]
         },
         {
           "name": "--reddb-color-feedback-warning-on-fill",
           "sources": [
-            "kits/base/src/button.variants.ts"
+            "kits/base/src/button.variants.ts",
+            "kits/data/src/kpi-card.variants.ts"
           ]
         },
         {
           "name": "--reddb-color-feedback-warning-surface",
           "sources": [
-            "kits/base/src/button.variants.ts",
-            "kits/data/src/kpi-card.variants.ts"
+            "kits/base/src/button.variants.ts"
           ]
         },
         {
@@ -232,8 +237,8 @@
             "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/button.variants.ts",
             "kits/base/src/quiet-control.variants.ts",
-            "kits/base/src/type-roles.ts",
-            "kits/data/src/kpi-card.spec-recipe.ts"
+            "kits/data/src/kpi-card.spec-recipe.ts",
+            "kits/data/src/kpi-card.variants.ts"
           ]
         },
         {
@@ -247,19 +252,22 @@
         {
           "name": "--reddb-color-muted",
           "sources": [
-            "kits/data/src/kpi-card.spec-recipe.ts"
+            "kits/data/src/kpi-card.spec-recipe.ts",
+            "kits/data/src/kpi-card.variants.ts"
           ]
         },
         {
           "name": "--reddb-color-on-primary",
           "sources": [
-            "kits/base/src/button.spec-recipe.ts"
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/data/src/kpi-card.variants.ts"
           ]
         },
         {
           "name": "--reddb-color-primary",
           "sources": [
-            "kits/base/src/button.spec-recipe.ts"
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/data/src/kpi-card.variants.ts"
           ]
         },
         {
@@ -301,6 +309,25 @@
           ]
         },
         {
+          "name": "--reddb-color-state-subtle",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-composition-accent",
+          "sources": [
+            "kits/data/react/src/KpiCard.tsx",
+            "kits/data/src/KpiCard.svelte"
+          ]
+        },
+        {
+          "name": "--reddb-easing-emphasized",
+          "sources": [
+            "kits/base/src/core/flourish.ts"
+          ]
+        },
+        {
           "name": "--reddb-easing-spring",
           "sources": [
             "kits/base/src/button.variants.ts",
@@ -334,11 +361,36 @@
           "sources": [
             "kits/base/src/Button.svelte",
             "kits/base/src/button.variants.ts",
-            "kits/base/src/core/icon.ts"
+            "kits/base/src/core/icon.ts",
+            "kits/base/src/icon.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-kpi-label-line",
+          "sources": [
+            "kits/data/src/kpi-card.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-kpi-note-line",
+          "sources": [
+            "kits/data/src/kpi-card.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-kpi-note-size",
+          "sources": [
+            "kits/data/src/kpi-card.variants.ts"
           ]
         },
         {
           "name": "--reddb-letter-spacing-wide",
+          "sources": [
+            "kits/data/src/kpi-card.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-line-height-snug",
           "sources": [
             "kits/data/src/kpi-card.variants.ts"
           ]
@@ -358,6 +410,18 @@
           ]
         },
         {
+          "name": "--reddb-motion-pop",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-motion-pop-duration",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
           "name": "--reddb-motion-press-duration",
           "sources": [
             "kits/base/src/button.variants.ts",
@@ -374,16 +438,20 @@
         {
           "name": "--reddb-motion-slide-duration",
           "sources": [
-            "kits/data/react/src/KpiCard.tsx",
-            "kits/data/src/KpiCard.svelte",
-            "kits/data/src/kpi-card.spec-recipe.ts"
+            "kits/data/src/kpi-card.spec-recipe.ts",
+            "kits/data/src/kpi-card.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-motion-tempo",
+          "sources": [
+            "kits/base/src/button.variants.ts"
           ]
         },
         {
           "name": "--reddb-radius-full",
           "sources": [
-            "kits/data/react/src/KpiCard.tsx",
-            "kits/data/src/KpiCard.svelte"
+            "kits/data/src/kpi-card.variants.ts"
           ]
         },
         {
@@ -395,6 +463,25 @@
         },
         {
           "name": "--reddb-radius-md",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/data/src/kpi-card.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-2xl",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-2xs",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-3xs",
           "sources": [
             "kits/base/src/button.spec-recipe.ts"
           ]
@@ -418,8 +505,27 @@
           ]
         },
         {
+          "name": "--reddb-spatial-control-height-xl",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-xs",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-gap-lg",
+          "sources": [
+            "kits/data/src/kpi-card.spec-recipe.ts"
+          ]
+        },
+        {
           "name": "--reddb-spatial-gap-md",
           "sources": [
+            "kits/base/src/button.spec-recipe.ts",
             "kits/data/src/kpi-card.spec-recipe.ts",
             "kits/data/src/kpi-card.variants.ts"
           ]
@@ -427,15 +533,42 @@
         {
           "name": "--reddb-spatial-gap-sm",
           "sources": [
+            "kits/base/src/button.spec-recipe.ts",
             "kits/data/react/src/KpiCard.tsx",
             "kits/data/src/KpiCard.svelte",
+            "kits/data/src/kpi-card.spec-recipe.ts",
             "kits/data/src/kpi-card.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-icon-size-lg",
+          "sources": [
+            "kits/base/src/icon.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-icon-size-md",
+          "sources": [
+            "kits/base/src/icon.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-icon-size-sm",
+          "sources": [
+            "kits/base/src/icon.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-icon-size-xl",
+          "sources": [
+            "kits/base/src/icon.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-inset-lg",
           "sources": [
-            "kits/base/src/button.spec-recipe.ts"
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/data/src/kpi-card.spec-recipe.ts"
           ]
         },
         {
@@ -449,6 +582,7 @@
           "name": "--reddb-spatial-inset-sm",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
+            "kits/data/src/kpi-card.spec-recipe.ts",
             "kits/data/src/kpi-card.variants.ts"
           ]
         },
@@ -462,7 +596,6 @@
           "name": "--reddb-type-caption-font-size",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/type-roles.ts",
             "kits/data/src/kpi-card.spec-recipe.ts",
             "kits/data/src/kpi-card.variants.ts"
           ]
@@ -471,7 +604,6 @@
           "name": "--reddb-type-caption-font-weight",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/type-roles.ts",
             "kits/data/src/kpi-card.spec-recipe.ts",
             "kits/data/src/kpi-card.variants.ts"
           ]
@@ -485,14 +617,15 @@
         {
           "name": "--reddb-type-caption-glyph-size",
           "sources": [
-            "kits/base/src/button.spec-recipe.ts"
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/core/icon.ts",
+            "kits/base/src/icon.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-letter-spacing",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/type-roles.ts",
             "kits/data/src/kpi-card.spec-recipe.ts",
             "kits/data/src/kpi-card.variants.ts"
           ]
@@ -501,7 +634,6 @@
           "name": "--reddb-type-caption-line-height",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/type-roles.ts",
             "kits/data/src/kpi-card.spec-recipe.ts",
             "kits/data/src/kpi-card.variants.ts"
           ]
@@ -509,72 +641,56 @@
         {
           "name": "--reddb-type-display-font-size",
           "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/data/src/kpi-card.spec-recipe.ts",
+            "kits/data/src/kpi-card.variants.ts"
           ]
         },
         {
           "name": "--reddb-type-display-font-weight",
           "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/data/src/kpi-card.spec-recipe.ts",
+            "kits/data/src/kpi-card.variants.ts"
           ]
         },
         {
           "name": "--reddb-type-display-letter-spacing",
           "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/data/src/kpi-card.spec-recipe.ts",
+            "kits/data/src/kpi-card.variants.ts"
           ]
         },
         {
           "name": "--reddb-type-display-line-height",
           "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-font-size",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-font-weight",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-letter-spacing",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-line-height",
-          "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/data/src/kpi-card.spec-recipe.ts",
+            "kits/data/src/kpi-card.variants.ts"
           ]
         },
         {
           "name": "--reddb-type-heading-font-size",
           "sources": [
+            "kits/data/src/kpi-card.spec-recipe.ts",
             "kits/data/src/kpi-card.variants.ts"
           ]
         },
         {
           "name": "--reddb-type-heading-font-weight",
           "sources": [
+            "kits/data/src/kpi-card.spec-recipe.ts",
             "kits/data/src/kpi-card.variants.ts"
           ]
         },
         {
           "name": "--reddb-type-heading-letter-spacing",
           "sources": [
+            "kits/data/src/kpi-card.spec-recipe.ts",
             "kits/data/src/kpi-card.variants.ts"
           ]
         },
         {
           "name": "--reddb-type-heading-line-height",
           "sources": [
+            "kits/data/src/kpi-card.spec-recipe.ts",
             "kits/data/src/kpi-card.variants.ts"
           ]
         },
@@ -621,43 +737,52 @@
         {
           "name": "--reddb-type-title-font-size",
           "sources": [
-            "kits/data/src/kpi-card.spec-recipe.ts"
+            "kits/data/src/kpi-card.spec-recipe.ts",
+            "kits/data/src/kpi-card.variants.ts"
           ]
         },
         {
           "name": "--reddb-type-title-font-weight",
           "sources": [
-            "kits/data/src/kpi-card.spec-recipe.ts"
+            "kits/data/src/kpi-card.spec-recipe.ts",
+            "kits/data/src/kpi-card.variants.ts"
           ]
         },
         {
           "name": "--reddb-type-title-letter-spacing",
           "sources": [
-            "kits/data/src/kpi-card.spec-recipe.ts"
+            "kits/data/src/kpi-card.spec-recipe.ts",
+            "kits/data/src/kpi-card.variants.ts"
           ]
         },
         {
           "name": "--reddb-type-title-line-height",
           "sources": [
-            "kits/data/src/kpi-card.spec-recipe.ts"
+            "kits/data/src/kpi-card.spec-recipe.ts",
+            "kits/data/src/kpi-card.variants.ts"
           ]
         }
       ],
       "types": [
         {
-          "declaration": "/** The tones a KpiCard accepts: the shared vocabulary Base exports. */\nexport type KpiCardTone = Tone;",
+          "declaration": "export type KpiCardSize = (typeof KPI_CARD_SIZES)[number];",
+          "name": "KpiCardSize",
+          "source": "kits/data/src/kpi-card.variants.ts"
+        },
+        {
+          "declaration": "export type KpiCardTone = (typeof KPI_CARD_TONES)[number];",
           "name": "KpiCardTone",
+          "source": "kits/data/src/kpi-card.variants.ts"
+        },
+        {
+          "declaration": "export type KpiCardVariant = (typeof KPI_CARD_VARIANTS)[number];",
+          "name": "KpiCardVariant",
           "source": "kits/data/src/kpi-card.variants.ts"
         },
         {
           "declaration": "/** Which direction of change is good news for this metric. */\nexport type KpiPolarity = \"higher-is-better\" | \"lower-is-better\" | \"neutral\";",
           "name": "KpiPolarity",
           "source": "kits/data/src/core/kpi-card.ts"
-        },
-        {
-          "declaration": "export type Tone = (typeof TONES)[number];",
-          "name": "Tone",
-          "source": "kits/base/src/tone.ts"
         }
       ]
     },
@@ -733,7 +858,7 @@
               "type": "string"
             },
             {
-              "description": "Optional visible context below the value, such as the measured period or a short explanation. The comparison label appears alongside the delta when a delta is supplied.",
+              "description": "Optional visible context, such as the measured period or a short explanation, below the value. The comparison label appears alongside the delta when a delta is supplied. The compact layout sets it at the top end of the card, smaller, and breaks it into two lines at the first ` · `. A card narrower than 20rem sets it below the value, or leaves it to screen readers when a `sparkline` needs the room. Do not repeat the delta in it.",
               "name": "description",
               "required": false,
               "type": "string"
@@ -752,7 +877,7 @@
             },
             {
               "default": "\"neutral\"",
-              "description": "What the metric means: the shared tone vocabulary, each on its Feedback Role's surface with its paired readable foreground. Defaults to `neutral`.",
+              "description": "What the metric means: `info` (blue), `success` (green), `warning` (yellow) or `danger` (red); or how much it matters: `primary` (the Brand's accent) or `secondary` (the page's ink), which name no state. It colours the card, its edge and its chart; the value and the words stay in a readable ink. Defaults to `neutral`.",
               "name": "tone",
               "required": false,
               "type": "KpiCardTone",
@@ -761,12 +886,25 @@
                 "info",
                 "success",
                 "warning",
-                "danger"
+                "danger",
+                "primary",
+                "secondary"
+              ]
+            },
+            {
+              "default": "\"tinted\"",
+              "description": "How strongly the tone is drawn: `\"tinted\"` (default) is a quiet ground for any number of cards; `\"filled\"` is a solid one, for the card a view leads with. A `neutral` card has no colour to fill, so it stays as it is.",
+              "name": "variant",
+              "required": false,
+              "type": "KpiCardVariant",
+              "vocabulary": [
+                "tinted",
+                "filled"
               ]
             },
             {
               "default": "\"default\"",
-              "description": "Density layout mode: `\"default\"` renders the full card with comparison copy; `\"compact\"` switches to a wallboard/NOC layout with tight insets, inline delta badge, and zero wasted whitespace under `tiny` density.",
+              "description": "Density layout mode: `\"default\"` renders the full card with comparison copy; `\"compact\"` switches to a wallboard/NOC tile that belongs to its value and its trend: one line for the label, the delta on the value's line, the description beside both, and a taller trend across the card.",
               "name": "layout",
               "required": false,
               "type": "\"default\" | \"compact\"",
@@ -781,6 +919,13 @@
               "name": "progress",
               "required": false,
               "type": "number | null"
+            },
+            {
+              "default": "\"md\"",
+              "description": "`xs` to `xl`, each relative to Density: `xs` and `sm` are dense tiles on the small inset and gap (`xs` sets the figure in the heading role), `md` (default) is the card, `lg` opens to the large inset and gap, and `xl` sets that card's figure in the display role.",
+              "name": "size",
+              "required": false,
+              "type": "KpiCardSize"
             },
             {
               "description": "Optional real-time tick direction (`\"up\" | \"down\" | \"flat\"`) highlighting live updates.",
@@ -880,7 +1025,7 @@
       },
       {
         "bindable": false,
-        "description": "Optional visible context below the value, such as the measured period or a short explanation. The comparison label appears alongside the delta when a delta is supplied.",
+        "description": "Optional visible context, such as the measured period or a short explanation, below the value. The comparison label appears alongside the delta when a delta is supplied. The compact layout sets it at the top end of the card, smaller, and breaks it into two lines at the first ` · `. A card narrower than 20rem sets it below the value, or leaves it to screen readers when a `sparkline` needs the room. Do not repeat the delta in it.",
         "name": "description",
         "required": false,
         "type": "string"
@@ -901,7 +1046,7 @@
       {
         "bindable": false,
         "default": "\"neutral\"",
-        "description": "What the metric means: the shared tone vocabulary, each on its Feedback Role's surface with its paired readable foreground. Defaults to `neutral`.",
+        "description": "What the metric means: `info` (blue), `success` (green), `warning` (yellow) or `danger` (red); or how much it matters: `primary` (the Brand's accent) or `secondary` (the page's ink), which name no state. It colours the card, its edge and its chart; the value and the words stay in a readable ink. Defaults to `neutral`.",
         "name": "tone",
         "required": false,
         "type": "KpiCardTone",
@@ -910,13 +1055,27 @@
           "info",
           "success",
           "warning",
-          "danger"
+          "danger",
+          "primary",
+          "secondary"
+        ]
+      },
+      {
+        "bindable": false,
+        "default": "\"tinted\"",
+        "description": "How strongly the tone is drawn: `\"tinted\"` (default) is a quiet ground for any number of cards; `\"filled\"` is a solid one, for the card a view leads with. A `neutral` card has no colour to fill, so it stays as it is.",
+        "name": "variant",
+        "required": false,
+        "type": "KpiCardVariant",
+        "vocabulary": [
+          "tinted",
+          "filled"
         ]
       },
       {
         "bindable": false,
         "default": "\"default\"",
-        "description": "Density layout mode: `\"default\"` renders the full card with comparison copy; `\"compact\"` switches to a wallboard/NOC layout with tight insets, inline delta badge, and zero wasted whitespace under `tiny` density.",
+        "description": "Density layout mode: `\"default\"` renders the full card with comparison copy; `\"compact\"` switches to a wallboard/NOC tile that belongs to its value and its trend: one line for the label, the delta on the value's line, the description beside both, and a taller trend across the card.",
         "name": "layout",
         "required": false,
         "type": "\"default\" | \"compact\"",
@@ -932,6 +1091,14 @@
         "name": "progress",
         "required": false,
         "type": "number | null"
+      },
+      {
+        "bindable": false,
+        "default": "\"md\"",
+        "description": "`xs` to `xl`, each relative to Density: `xs` and `sm` are dense tiles on the small inset and gap (`xs` sets the figure in the heading role), `md` (default) is the card, `lg` opens to the large inset and gap, and `xl` sets that card's figure in the display role.",
+        "name": "size",
+        "required": false,
+        "type": "KpiCardSize"
       },
       {
         "bindable": false,

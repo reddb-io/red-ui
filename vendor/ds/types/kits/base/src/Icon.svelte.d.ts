@@ -8,7 +8,7 @@ import type { SVGAttributes } from "svelte/elements";
 interface Props extends Omit<SVGAttributes<SVGSVGElement>, "color" | "height" | "stroke" | "stroke-width" | "width"> {
     /** A consumer-supplied Lucide glyph, or a built-in glyph without loading the optional icon package. */
     icon: IconGlyph | BuiltinIconName;
-    /** Density-responsive DS size for a glyph alone in a control, or `text` to follow the label it sits beside. */
+    /** `xs` on the caption glyph (beside an xs Badge or tag), `sm` to `lg` on the Density icon roles for a glyph alone in a control, or `text` to follow the label it sits beside. */
     size?: IconSize;
     /**
      * Semantic Theme color; raw color values are deliberately not accepted.

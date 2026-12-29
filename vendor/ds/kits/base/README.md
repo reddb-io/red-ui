@@ -65,6 +65,41 @@ To check your integration, inspect the panel while toggling the switch.
 The attribute disappears when inheritance is active. Changing an ancestor's
 Density then updates the panel's control heights, gaps and insets.
 
+### Quiet defaults at Tiny in the Application Theme
+
+Inside a region at Tiny in the Application Theme, a control with no emphasis
+set draws its quiet form:
+
+- Tabs: `text`.
+- ToggleGroup and Input: `filled`.
+- Disclosure: `flush`.
+- Badge: a toned Badge is `neutral` (its ink on the shared muted fill), and a
+  neutral Badge is `text`.
+- Button at `xs` and below with no `variant`: `text`. An explicit `ghost` stays
+  ghost, and IconButton keeps its ghost, because its hover fill is the only
+  affordance an icon-only button has.
+
+An explicit prop always wins. Other Theme × Density cells keep their defaults.
+
+A raw `data-density="tiny"` attribute alone styles the region but does not
+switch these defaults. Components can't read the DOM while they render on the
+server, and no class may select an appearance axis. Set the region with
+`AppearanceRegion`, which writes `data-theme`/`data-density` and tells the
+components inside. A nested region resets the defaults from its own axes.
+A product that writes the attributes itself can opt in beside them:
+`setQuietDefaults({ theme, density })` in Svelte, or `<QuietDefaultsProvider
+theme density>` in React. Components read the region through
+`getQuietDefaults()` (Svelte) or `useQuietDefaults()` (React). In GPUI, an
+unset variant reads `Appearance::quiet_defaults()`, which is the region's
+Density and Theme.
+
+```svelte
+<AppearanceRegion theme="application" density="tiny">
+  <Input aria-label="Filter rows" />  <!-- filled -->
+  <Button size="xs">Copy</Button>     <!-- text -->
+</AppearanceRegion>
+```
+
 ## Request state around real components
 
 `ContentState` composes `Skeleton`, `EmptyState` and `Alert` around caller-owned
@@ -87,8 +122,9 @@ starts artificial loading timers. A KPI of zero is valid ready content.
 The Table above is the Data Kit's canonical Table. Keep its own `empty` slot
 when headers and filters should stay visible; put ContentState around it when
 the whole region should change. For a metric, keep `state="ready"` for valid
-zero values. Skeleton `shape`, `rows`, `columns` and `animated` configure the
-default loading content. A `loading` snippet replaces it with a whole dashboard.
+zero values. `size` steps the loading drawing, the empty state and the error
+together. Skeleton `shape`, `rows`, `columns` and `animated` configure the
+default loading content; with a `height` and no `rows`, its rows fill that height. A `loading` snippet replaces it with a whole dashboard.
 The optional `empty` snippet replaces the default zero state. `failure(message)`
 replaces the default error alert and can supply a real retry action. React uses
 render content for loading/empty and a message callback for failure.
@@ -134,7 +170,8 @@ component itself does not impose that policy on product refreshes.
 importing a chart engine. Existing `text`, `rectangle` and `circle` shapes retain
 their defaults. The ready-made shapes are `table`, `kpi`, `bar`, `column`, `line`,
 `area`, `combo`, `pie`, `donut`, `radial`, `candlestick`, `scatter`, `heatmap`,
-`graph`, `list`, `document` and `card`.
+`graph`, `list`, `document`, `card` and `detail`: a page about one thing, with its
+title and action, tabs, cards and facts.
 
 ```svelte
 <script>
@@ -145,16 +182,37 @@ their defaults. The ready-made shapes are `table`, `kpi`, `bar`, `column`, `line
 <Skeleton shape="kpi" label="Loading throughput" />
 <Skeleton shape="area" label="Loading traffic" />
 <Skeleton shape="donut" animated={false} label="Loading usage" />
+<Skeleton shape="detail" rows="fill" label="Loading organization" />
 ```
+
+A silhouette follows the box it gets instead of stretching over it. A text line
+keeps its thickness and stops at a natural length, so a wide page never draws a
+slab; discs, dots and strokes keep their size; and a table drops the columns that
+would become unreadable in a narrow box. It answers to its own width, not the
+window's, so the same skeleton works in a page, a pane or a card.
+
+`size` runs from `xs` to `xl` and is the size of what is loading: a list row is
+as tall as a ListRow of that size, a table row as a DataTable's, a circle is an Avatar, and a chart, a card or a page steps along the control
+heights with its lines, discs and blocks. Give the skeleton the size you give the
+component and nothing moves when the content arrives. Every size follows Density;
+`md` is the default.
+
+`rows="fill"` loads a whole page or pane. Rows repeat to the end of the space and
+fade out there, so the page never shows five rows over an empty screen, and never
+gains a scrollbar. Inside a parent with a definite height it is plain
+`height: 100%`. In a page that only scrolls it measures what is left below it once,
+before the first paint, and again when the window changes size; server HTML reserves
+eight rows until then. A table, list, document and detail repeat; charts and a card
+grow, and a KPI keeps its size. Collections take the same value as
+`loadingRows="fill"`.
 
 The same canonical imports and props apply after Sync selects React; use
 `className` in React and `class` in Svelte for local bounds. Geometry and counts
-are shared between both adapters. Bounds follow Density, while circle and
-rectangle keep their existing dimensions for compatibility. Match the final
-content's dimensions with classes to avoid layout shifts.
+are shared between both adapters. Bounds follow Density. Match the final
+content's dimensions with `size`, or with classes, to avoid layout shifts.
 
-`rows` defaults to 5 (integers 1–20), `columns` to 4 (integers 1–12). Rows apply
-to table, list and heatmap; columns to table and heatmap. Charts have fixed neutral
+`rows` defaults to 5 (integers 1–20, or `fill`), `columns` to 4 in a table and 12
+in a heatmap (integers 1–12). Counted rows apply to table, list and heatmap; columns to table and heatmap. Charts have fixed neutral
 silhouettes with no real values, legends or percentages. A radial skeleton is
 not a determinate progress indicator. The shapes need no external SVG or fonts.
 
@@ -165,7 +223,7 @@ the pulse; `prefers-reduced-motion` always stops it. Use initial-load skeletons
 only while content is pending. Preserve visible data during background/realtime
 refreshes, and replace completed loads with content, an EmptyState or an error.
 
-The native gallery at `/kit/skeleton` compares all twenty shapes, animation and
+The native gallery at `/kit/skeleton` compares all twenty-one shapes, animation and
 row/column controls under every Theme, Color Scheme and Density.
 
 ## Numeric entry and rich choices
@@ -268,6 +326,41 @@ Button and copies that exact source rather than reading normalized markup.
 Language labels and source remain caller content; page layout stays outside
 the component.
 
+`language` labels the block and highlights it. Known languages are `sql`
+(including RedDB's document, graph, vector and queue commands), `json`,
+`typescript`, `javascript`, `bash`, `rust`, `python`, `go`, `xml`, `css`, `yaml`
+and `toml`, each under its usual names too: `ts`, `tsx`, `TypeScript`, `shell`,
+`html`, `svelte`, `yml`. Highlighting happens during render, so prerendered HTML
+already has its colours, and code above 50,000 characters stays plain.
+
+- For a language the DS does not know, pass a `grammar`: `tokenize(code)` returns
+  tokens whose `kind` is `keyword`, `type`, `function`, `string`, `number` or
+  `comment`.
+- For a label that is not the language, pass both:
+  `<CodeBlock language="Policy" grammar={codeGrammar("sql")} … />`.
+- `grammar={false}` keeps the code plain.
+
+CodeBlock and CodeField include SQL and JSON. `rql`, `redql` and `sql`
+select the same grammar. A browser using source or compiled delivery downloads
+the shared highlighter and the requested language only when it needs them.
+Blocks and fields on the page share the download, even across aliases such as
+`js` and `javascript`.
+
+- A block coloured on the server keeps its colours without a request until its
+  source changes. A searchable block loads its grammar to update matches.
+- An editable field requests its language on mount. The native input remains
+  usable while colours arrive. A supplied grammar takes precedence.
+- For offline use, include the shared highlighter and the grammars needed by
+  interactive examples in the page's cache.
+
+ProseHtml, direct calls to `codeGrammar` or `resolveCodeGrammar`, and the
+single-file `bundle` format still include every language. Server-only rendering
+sends no highlighting scripts to the browser.
+
+In development the Kit warns once in the console when a `language` is unknown,
+when the DS stylesheet or the Theme a region names is not loaded, and when
+Tailwind has not generated the token colours.
+
 ```svelte
 <script lang="ts">
   import { CodeBlock, Kbd, Link } from "@reddb-io/design-system/base";
@@ -335,6 +428,11 @@ Use Snackbar for a short message with an optional action. The discreet
 presentation colors its status mark. Tonal also colors the surface and
 border. The host controls visibility and the timer, including pause on focus.
 
+`size` runs from `xs` to `xl` relative to Density: the capsule's insets, its
+mark, its text and its action, one control step below it. A message that changes
+while the capsule is up comes in as a new row does, and the mark pops once when
+the tone changes. The capsule itself keeps still.
+
 ~~~svelte
 <Snackbar message="Achievement unlocked" tone="success"
   action={{ label: "View achievement", icon: "eye", variant: "primary", onaction: open }} />
@@ -383,7 +481,9 @@ or the action label. For a built-in glyph, pass its name in `action.icon`.
 
 In GPUI, use `.leading(element)` for the prefix and
 `Snackbar::visual_action(&appearance, id, label, variant, element, cx)` for the
-circular button. `Snackbar::view_action` supplies the eye.
+circular button. `Snackbar::view_action` supplies the eye. Under another
+`.size(FieldSize::Lg)`, build the action at that size with `text_action_sized`,
+`view_action_sized` or `visual_action_sized`.
 
 Build a `base::Snackbar` with `.tone(Tone::Danger)`,
 `.presentation(SnackbarPresentation::Tonal)` and an optional native
@@ -397,6 +497,9 @@ canonical Button dismissal control. Its required title is always inside the
 live announcement, the optional detail remains caller content, and dismissal
 removes the transient surface and calls `ondismiss`. Placement, stacking, and
 the decision to create or expire a notification remain consumer arrangement.
+`size` runs from `xs` to `xl` relative to Density and sets the card's insets,
+its text, its dismissal control and how wide it gets. A title that changes while
+the card is up comes in as a new row does.
 
 EmptyState is the canonical zero-data surface inherited by every Kit. Its
 required title says what is empty; optional description, decorative media,
@@ -441,7 +544,8 @@ axis restores a valid value once enabled options are available. Loading an
 empty list leaves the saved preference and the current scope intact.
 `root` and `storage` are injectable so a
 consumer may target an appearance scope or persistence adapter without
-coupling Base to an application store.
+coupling Base to an application store. `size` (`xs` to `xl`) steps the label and
+the Select together; the native `size` attribute is `htmlSize`, as on Select.
 
 SectionHeading is the cross-audience section title. `level` selects native
 outline depth from `h2` through `h6`; `size` selects visual weight separately.
@@ -528,8 +632,16 @@ reduced-motion behavior remain intact.
 
 ## Dialog, Drawer, AlertDialog, and Tooltip
 
-Dialog also accepts `size="xl"`, using the DS wide container for expanded
-charts and detail tables. Its existing sizes remain unchanged.
+All three modals take `size`, `xs` to `xl` (default `md`), the measure they read on:
+
+| | `xs` | `sm` | `md` | `lg` | `xl` |
+| --- | --- | --- | --- | --- | --- |
+| Dialog | 20rem | 24rem | 32rem | 42rem | the wide container, for expanded charts and detail tables |
+| AlertDialog | 20rem | 24rem | 28rem | 32rem | 42rem |
+| Drawer, `left` or `right` | 20rem | 24rem | 28rem | 42rem | 56rem |
+
+A `top` or `bottom` Drawer spans the window and is as tall as its content. The rhythm inside
+follows Density, not the size. A title that changes while the modal is open arrives as a new row does.
 
 Dialog owns the complete modal lifecycle behind one Base API. Its visible
 `title` labels the native dialog, an optional `description` is associated with
@@ -543,9 +655,8 @@ while keeping these observable behaviors in the DS contract.
 caused it. Omit `triggerLabel` to render no trigger at all and open the Dialog
 from a menu item, a command or a route with `bind:open`. A click outside the
 surface dismisses it unless `dismissible={false}`; page scroll is locked while
-any modal is open; `size` (`sm`, `md`, `lg`) sets its measure; and title and
-description ids come from `$props.id()`, so they match between server and
-client.
+any modal is open; and title and description ids come from `$props.id()`, so
+they match between server and client.
 
 Drawer composes that lifecycle and anchors the same modal contract to the
 `top`, `right`, `bottom`, or `left` edge. Its edge is structural; its inset,
@@ -568,7 +679,9 @@ hover expose the same `role="tooltip"` content, blur and pointer exit close it,
 and Escape dismisses it without moving focus. To describe an element you
 already render — an icon Button, a link — pass a `child` snippet and spread
 its `props` onto that element; it then owns its accessible name and `label` is
-not needed.
+not needed. `size`, `xs` to `xl` (default `md`), steps the hint's height, inset and
+text; the trigger keeps its own. A hint that changes while it is read, "Copy" turned
+"Copied", arrives as a new row does.
 
 All four capabilities expose token-only appearance seams. Drawer additionally
 exports `DRAWER_SIDES`; AlertDialog exports its action-layout seam.
@@ -622,13 +735,14 @@ surface inside the viewport, focus enters caller-owned content, Escape and an
 outside interaction dismiss it, and focus returns to the trigger. Required
 `triggerLabel` and `contentLabel` names keep both ends of the relationship
 explicit; side and alignment are preferences that may flip to avoid a viewport
-edge.
+edge. `contentSize`, `xs` to `xl` (default `md`), steps the surface from 12rem to
+32rem wide and its inset with it; `size` remains the trigger Button's.
 
 LinkPreview keeps its trigger a native link. Keyboard focus and pointer hover
 open the same collision-aware preview, focus remains on the link, Escape closes
 the preview, and navigation still works when preview behavior is unavailable.
 Its content supplies context rather than actions, so it never introduces a
-focus trap.
+focus trap. Its `size` is a Popover's `contentSize`.
 
 The exported `popover` appearance seam contains the shared token-only anchored
 surface. `linkPreview` extends it instead of restating the surface contract.
@@ -655,8 +769,10 @@ A desktop application (Tauri, Electron) draws its own title bar: put
 `WindowControls` in the trailing actions of the `Navbar` and wire each callback
 to the host window through `onaction`. Minimize, maximize and close use thin title-bar glyphs;
 close turns to the danger fill on hover. While `maximized` is true, the middle
-button restores the window. Hide minimize or maximize for dialog windows. A page
-in the browser never shows these buttons.
+button restores the window: it stays the same button, so it keeps the focus, and
+its next glyph comes in. Hide minimize or maximize for dialog windows. `size`
+(`xs` to `xl`) is the Navbar's unless you name one. A page in the browser never
+shows these buttons.
 
 ```svelte
 <script lang="ts">
@@ -703,7 +819,11 @@ when either menu is mounted inside a nested appearance scope.
 The four wayfinding contracts keep current position in native semantics rather
 than in colour. Navbar composes Base Link and Button into brand, links, and
 actions regions; its responsive arrangement is selected in CSS, while its
-collapsed disclosure restores focus on Escape. Breadcrumbs announces exactly
+collapsed disclosure restores focus on Escape. `size` (`xs` to `xl`, relative to
+Density) sets the bar's height, type and Mark, and what stands in it without a
+size of its own (its actions, window buttons and menu button) takes it. The line
+under the current destination slides to the next one, and a menu that opens
+unfolds. Breadcrumbs announces exactly
 the caller-designated current page. Pagination gives every numeric destination
 an explicit page label and marks the current page. Steps uses an ordered trail,
 `aria-current="step"`, a visible completion check, and completion text.
@@ -795,8 +915,8 @@ List owns native unordered or ordered collection semantics while its `sm`,
 with the consumer, so native links and controls keep document focus order.
 
 ListContainer composes the canonical Card contract around caller-owned list
-content. It forwards Card's header, edge, and inset choices rather than
-creating a second surface vocabulary. GridList similarly composes List, adding
+content, on web and GPUI. It forwards Card's size, header, edge, and inset
+choices rather than creating a second surface vocabulary. GridList similarly composes List, adding
 only a one-to-four-column responsive arrangement; it never replaces the
 underlying `<ul>` semantics.
 
@@ -841,8 +961,13 @@ month controls and one exported `calendar` appearance seam.
 
 Selected dates expose `aria-selected` in addition to their visible treatment.
 Range starts, middles, and ends also have distinct geometry, while the complete
-range is announced in words. All geometry uses live Density roles; neither
-component selects Theme, Color Scheme, or Density. Callers own locale, date
+range is announced in words. `size` runs from `xs`, for a calendar in a dense
+panel, to `xl`; `md` is the default. A day, a weekday's name and an arrow are one
+square, a control step below the size, so the calendar is always seven squares
+wide. A coarse pointer keeps `xs` and `sm` squares large enough to touch. The
+month turned to comes in from its side, and the day just chosen pops once. All
+geometry uses live Density roles; neither component selects Theme, Color Scheme,
+or Density. Callers own locale, date
 constraints, selected values, page arrangement, and business content.
 
 ```svelte
@@ -852,22 +977,30 @@ constraints, selected values, page arrangement, and business content.
 
 <Calendar label="Deployment date" bind:value={deploymentDate} />
 <RangeCalendar label="Deployment window" bind:value={deploymentWindow} minDays={2} />
+<Calendar label="Due date" size="xs" bind:value={dueDate} />
 ```
 
 ## Card, Divider, and AspectRatio
 
 Card is the universal bounded surface. Its optional header, body, and footer
-share one `variant` and one `padding` selection, so their edges and insets
-cannot drift apart. The `sm` and `md` paddings name live Density roles in every
+share one `variant` and one `size` selection, so their edges and insets
+cannot drift apart. `size` runs from `xs`, for a dense panel beside a tool, to
+`xl`, for a card that leads its page; `md` is the default. It sets the insets,
+the title, the text and the rhythm, and the controls inside stand one step
+below it unless they name their own size. `padding` replaces the size's inset
+with `none`, `sm` or `md`. All of them name live Density roles in every
 section; nested scopes re-resolve them without a Card prop or attribute naming
-the active stop. Header and footer markup is omitted when its content is absent.
+the active stop. Header actions that would cut a word of the title go under it.
+Header and footer markup is omitted when its content is absent.
 The optional `busy` contract retains current content, publishes `aria-busy`,
 and adds the canonical LoadingIndicator with caller-owned waiting language.
 
 Divider renders the separator role together with its horizontal or vertical
 `aria-orientation`. It is not a keyboard stop: callers get a perceivable
 structural boundary without introducing an inert tab target. Its muted rule is
-painted by the surrounding Theme and Color Scheme.
+painted by the surrounding Theme and Color Scheme. `size` runs from `xs` to `xl`:
+it steps the label's text and the space around the rule, which stays a hairline.
+A label that changes, as a day in a conversation, comes in as a new row does.
 
 AspectRatio accepts any numeric width-to-height ratio, defaulting to 16:9. It
 sets only the structural `aspect-ratio` property and lets caller-owned media,
@@ -968,7 +1101,9 @@ platform therefore keeps related controls exposed as one named group and
 forwards the native disabled state to the group. Form is the native submission
 boundary: action, method, validation, events, `FormData`, and imperative access
 remain browser contracts. Fields, actions, business content, and page-specific
-arrangement remain caller-owned.
+arrangement remain caller-owned. `size`, `xs` to `xl` (default `md`), steps the
+space between its rows, its edit bar and the controls inside, unless a control names
+its own: `xs` and `sm` fit a panel or a dialog, `lg` and `xl` a page that holds little else.
 
 ```svelte
 <Form action="/preferences" method="post">
@@ -990,6 +1125,15 @@ contains the control id, native `required`, and the complete
 `aria-describedby`, `aria-invalid`, and `aria-errormessage` associations. Help
 and error remain associated together rather than one replacing the other.
 
+Field and Fieldset take `size`, `xs` to `xl` (default `md`): the label or
+legend, the help, the error and the rhythm step together, and the controls
+inside take the same size unless they name their own.
+
+NumberField, SearchSelect, Combobox, PhoneInput, DateField, TimeField, their range
+fields and pickers, FileInput and OneTimeCodeInput carry their own label and take the
+same `size` as Input, `3xs` to `2xl` (default `md`): the control, its insets, its text and
+the label, help and error around it step together. Without one they follow their group.
+
 Input is deliberately a native `<input>`, not a reduced facsimile. Identity,
 type, autofill, value, native `size`, constraints, validity, events, and focus
 behavior pass through. `value` is bindable, so `bind:value` works exactly as
@@ -1002,7 +1146,8 @@ Input can stand alone when another accessible naming mechanism is appropriate.
 
 Textarea extends the same native contract, including `bind:value`, to multiline entry. Its `rows`,
 `cols`, wrapping, length constraints, validity, resize behavior, events, form
-value, and focus remain the browser's. Select uses a native `<select>` for
+value, and focus remain the browser's. `size`, `xs` to `xl` (default `md`), sets its insets, its
+text and the least height, level with an Input of the same size. Select uses a native `<select>` for
 server rendering, validation, reset and submitted values. After hydration it
 opens a searchable picker. Callers still supply flat options or option and
 optgroup children, including disabled choices and multiple values. The
@@ -1070,6 +1215,11 @@ reports loading or failure, and retains selected results across searches.
 Reopening starts with the complete list, and multiple selection retains earlier
 choices across searches. `searchPlaceholder`, `emptyText`, `requiredMessage`
 and the collapsed `placeholder` are caller-owned copy seams.
+
+The list opens at the size of its field, on Select and Combobox too: a row is as
+tall as the field it opens from and takes its text and its inset, so a small
+selector in a sidebar opens small rows. The panel is at least 20rem wide, 16rem
+from a field below `md`, and never narrower than the field.
 
 Native select controls preserve form submission, required validation, disabled
 exclusion and reset even while the search popup is closed. The first invalid picker receives focus
@@ -1153,6 +1303,12 @@ group across different names.
 <Switch label="Automatic updates" name="updates" value="automatic" />
 ```
 
+All three take `size`: `xs`, `sm` (the default), `md`, `lg` or `xl`, each relative to
+Density. The box, circle or track, its target and the text beside it step
+together. Without one, a choice follows its group's controls and stays quieter
+than they are: `sm` inside `sm` and `md` groups (a default Card, a Form), `xs`
+inside smaller ones, `md` inside `lg` ones.
+
 The exported `checkbox`, `radioGroup`, and `switchControl` functions are their
 optional token-only appearance seams. Density remains a live CSS-variable
 lookup in nested scopes; none of the three controls selects Theme, Color
@@ -1164,7 +1320,9 @@ Slider composes Field around a native range input. The browser retains its
 numeric value, minimum, maximum, step, focus, arrow-key behavior, and submitted
 form value. A visible output mirrors the current value; `formatValue` gives the
 same wording to assistive technology through `aria-valuetext` when units or
-domain wording matter.
+domain wording matter. `size`, `xs` to `xl` (default `sm`), sets the row, the
+rail, the thumb and the text together; without one the Slider follows its
+group's controls, as a Checkbox does.
 
 Rating composes Fieldset and Label around one native radio name. Its visible
 filled and empty marks make the selected count distinguishable without colour,
@@ -1249,7 +1407,7 @@ InputGroup joins one row of controls, such as an address bar: a leading
 Select, the Input that takes the rest of the row and a trailing Button. Its
 required label names a native `role="group"`. Every part keeps its own native
 element, frame, focus and validation; the group provides the size (`xs`, `sm`,
-`md` by default, or `lg`) and squares the corners where neighbours meet, so
+`md` by default, `lg` or `xl`) and squares the corners where neighbours meet, so
 the row stays level with a peer control of the same size. A Button stops at
 `sm` and takes the field's height at `xs`.
 
@@ -1265,6 +1423,40 @@ React takes the same children. In GPUI, `InputGroup::new(appearance, id,
 label)` takes the parts by kind: `.addon(select_field)`, `.field(input)` and
 `.action(button)`, with `.size(..)`. The exported `inputGroup` function is its
 appearance Extension Seam, extending the shared Component Spec.
+
+## NumberTicker
+
+NumberTicker is a number inside a line of text: a query's row count, a
+response's time or size. When `value` changes, it counts from the number on
+screen to the new one on the settle spring, two settle times long and scaled
+by the Density tempo. When the value moves again mid-count, it keeps its speed.
+Calm, reduced motion, a hidden tab or an off-screen reading shows the new value
+at once. The counting digits are paint only. Assistive technology reads the
+final value, and the root `<data>` element carries the machine value.
+
+`format` writes the number:
+- `count` (the default) rounds it and groups the digits: "1,204".
+- `duration` reads milliseconds: "38 ms", "<1 ms", "1.24 s".
+- `bytes` reads a size in 1024 steps: "813 B", "1.5 KB", "12 MB".
+
+`formatTickerValue(value, format)` writes the same text outside the component.
+The number is set in tabular figures (the font's `tnum`), so every digit has
+the same width and the reading doesn't jitter while it counts. `family` picks
+the face: `code` (the default) sets the code family; `inherit` keeps the
+surrounding text's, for a sans line such as "3 ms · 813 B". It takes the text
+size and ink of the line around it.
+
+```svelte
+<Text role="code" ink="muted">
+  200 OK · <NumberTicker value={elapsedMs} format="duration" /> ·
+  <NumberTicker value={responseBytes} format="bytes" />
+</Text>
+```
+
+React takes the same props. In GPUI, it's
+`NumberTicker::new(appearance, id, value).format(NumberTickerFormat::Duration)`,
+with `.family(NumberTickerFamily::Inherit)` for the surrounding family, and `format_ticker_value` writes the text. App's StatusBar draws a reading's
+`value` with it.
 
 ## DateField and DateRangeField
 
@@ -1315,6 +1507,10 @@ Popover open; the complete ordered range closes it and publishes both bound
 form values. The RangeCalendar continues to own roving focus and range
 announcements, while Popover continues to own collision handling, Escape, and
 focus return.
+
+`size` runs from `3xs` to `2xl`, as an Input's, and reaches the field, the
+trigger and the calendar: a dense picker opens a dense calendar, and `sm` and
+`md` open the same one.
 
 ```svelte
 <DatePicker
@@ -1410,6 +1606,14 @@ of the three selects Theme, Color Scheme, or Density.
 With `followHash`, Tabs also selects the panel containing a same-page fragment,
 including nested tab sets, then focuses the exact linked target. Product links
 remain ordinary anchors rather than page-local tab-control scripts.
+
+When the selection moves, the active edge slides to the new tab on the motion
+level's settle spring, and the new panel follows it in: it starts 8px toward the
+side the edge moved, at 0.6 opacity, and settles in place. Only its paint moves
+(transform and opacity), never its layout box. Tactile settles flush; Expressive
+and Playful overshoot a little. A switch made mid-slide starts from what is
+drawn, so quick switches never stack offsets or leave a panel half-faded. Calm
+and reduced motion swap at once. GPUI draws the same motion.
 
 ## Avatar, MediaObject, and Carousel
 
@@ -1529,9 +1733,9 @@ announces a polite busy state. Rotation is gated by the platform motion
 preference. The Application Kit's former `LoadingState` duplicate has been
 retired; every consumer receives this Base contract instead.
 
-Skeleton offers twenty placeholder shapes for basic geometry, tables, metrics,
-charts and content (see Loading silhouettes above), while leaving their
-arrangement and final dimensions to the consumer. It is decorative by default;
+Skeleton offers twenty-one placeholder shapes for basic geometry, tables, metrics,
+charts, content and detail pages (see Loading silhouettes above), while leaving
+their arrangement and final dimensions to the consumer. It is decorative by default;
 a caller may give it a label when the placeholder itself owns the polite busy
 announcement. Its pulse is motion-safe and its rectangle height remains a live
 Density role.
@@ -1556,28 +1760,31 @@ Density role.
 
 ## The Logo
 
-The Brand owns the Mark; the DS owns the component that places it.
-So the Logo does four things and improvises at none of them.
+Use `layout="horizontal"` for the default RedDB logo. The `on` prop describes
+the local surface. Omit it to follow the document's light or dark colour scheme.
+On the server it defaults to light.
 
-**It selects.** `layout` is `horizontal`, `stacked` or `icon`; `on` is `light`
-or `dark` and names the **surface behind the Mark**, not the Theme — a dark
-hero on a light marketing page is `on="dark"`. Unset, `on` defaults from the
-active Color Scheme, read off `data-color-scheme`. It reacts when that root
-attribute changes, so persistent navigation swaps between the approved color
-and inverse Marks without coupling contrast to the directional Theme. With no
-document — a server render — it reads as `light`. A local surface that differs
-from the document still says so explicitly with `on`.
+| Layout | Light surface | Dark surface |
+| --- | --- | --- |
+| `horizontal` | RedDB in colour | RedDB inverse |
+| `horizontal-mono` | RedDB in black | Unavailable |
+| `horizontal-io` | RedDB.io in colour | RedDB.io inverse |
+| `horizontal-io-mono` | RedDB.io in black | RedDB.io in white |
+| `stacked` | Stacked in colour | Stacked inverse |
+| `icon` | Colour icon | Unavailable |
+| `symbol` | Black symbol | White symbol |
+| `wordmark` | Black wordmark | White wordmark |
 
-**It refuses.** When the pinned Assets release ships no Mark for the pair asked
-for — today the icon on dark — the Logo throws, naming the gap and the release.
-It never falls back to the other surface's drawing and never recolors one:
-both are licence violations, so neither has a code path. The message is the
-first draft of the Brand proposal that fixes it.
+The same props work in Svelte and React. Use
+`<Logo layout="horizontal-mono" on="light" />` on a fixed light background.
+Use `<Logo layout="horizontal-io" />` for a RedDB.io signature that follows the
+colour scheme. A request for an unpublished combination throws
+`MarkNotShippedError` with the release version and available options.
 
 **It holds the clearspace.** 25% of the symbol's height, inside the component's
 own box, with no opt-out prop. `size` is the symbol's height in CSS pixels —
 the symbol is the same drawing in every layout, so one number means the same
-thing across all three — and the rendered box is larger by the clearspace on
+thing across all layouts — and the rendered box is larger by the clearspace on
 every side. Below `MINIMUM_SYMBOL_PX` is an error, not a smaller Logo.
 
 **It links, when asked.** With an `href` it becomes a real `<a>` carrying an
@@ -1878,8 +2085,8 @@ See `/kit/secret-value` and `/examples/operations-workbench` for both flavors.
 a token-name `color`, and a custom `center` snippet/render function receiving
 `{ value, percent, determinate }`. Its original defaults and progressbar semantics
 remain intact. `RadialContent` supplies a reusable noninteractive center with
-`avatar`, `title`, `value` and `description`; allow sufficient diameter for all
-content. Countdowns supply remaining values from the application; the component
+`avatar`, `title`, `value` and `description`, and steps them together with `size`
+(`xs` to `xl`); allow sufficient diameter for all content. Countdowns supply remaining values from the application; the component
 creates no timers. Omitted values remain indeterminate and honor reduced motion.
 
 ## Interface illustrations and zero states
@@ -1976,6 +2183,9 @@ The gallery compares scene/compact compositions and downloads the selected one.
 `onrecordingchange` (`onRecordingChange` in React); only set recording after the
 application has actually started capture. `value` is a linear level from 0 to 1.
 The compact indicator is decorative inside the accessible pressed-state button.
+It comes in when recording starts, beside a glyph in danger ink. `size` takes the
+eight control sizes, `3xs` to `2xl`, and follows the ControlGroup it stands in;
+the default is `md`.
 
 `AudioMeter` displays the current level as a segmented scale or, with
 `mode="waveform"`, the host's oldest-to-newest signed samples in the range -1 to
@@ -1983,7 +2193,9 @@ The compact indicator is decorative inside the accessible pressed-state button.
 second; the component does not collect audio, request permission, or own a timer.
 Values are clamped and non-finite values become silence. These are linear values,
 not calibrated dB measurements. The meter exposes its current level without a
-live announcement for every frame.
+live announcement for every frame. `size` (`xs` to `xl`, relative to Density)
+steps its text, inset, segments and waveform together. A segment lights at once
+and fades as the level falls; at Calm and under reduced motion it goes out at once.
 
 ```svelte
 <VoiceInput {recording} value={level} onrecordingchange={requestRecordingChange} />
@@ -2015,6 +2227,12 @@ and a `surface`:
 - `Prose` styles rendered CommonMark and GFM on the Theme's type roles:
   underlined ink links, visible list markers, and a reading `measure` named by
   the DS. It renders no markdown itself.
+- `ProseHtml` is Prose for a Markdown renderer's output, passed as an `html`
+  string. It highlights the fenced code (`<pre><code class="language-sql">`) and
+  does not sanitise the string. It carries the highlighter, so keep `Prose` for
+  a document written as elements. For a build step or your own renderer,
+  `highlightCodeHtml(html)` does the same to any HTML string. These blocks have
+  no copy button; use CodeBlock where one is needed.
 - `MathExpression` frames inline or `display` mathematics for an engine the
   consumer chooses. It is responsive, and `label` names it for assistive
   technology.
@@ -2098,7 +2316,13 @@ See the [Rust example](../../native/gpui/README.md#texto-de-documentação) for 
   - timers pause while the person is reading or acting: hover, focus, or the
     window losing focus;
   - inside an open modal dialog, the region moves into the dialog so it stays
-    reachable.
+    reachable;
+  - `size` (`xs` to `xl`) sets the region's width and the toasts in it;
+  - the toasts that stay slide to their new places as one joins or leaves, and a
+    detail or a title pushed again under the same `id` comes in as a new row does.
+
+  In GPUI, keep one `ToastQueue` per window in an `Entity`, push `Toast::new(title)`
+  to it and give it to the region with `Toaster::new(&a).queue(&queue)`.
 
 ## Celebration
 
@@ -2113,7 +2337,7 @@ Use this Base Kit group for secondary commands beside a file, row or preview. Ke
 
 Hover or focus previews the commands. Activate the trigger to pin, then activate the same trigger or press Escape to dismiss. Left, Right, Home and End move in visual order and skip disabled commands. Touch uses the trigger directly. The host owns action state. Svelte supports `bind:pinned` and React accepts `pinned` with `onPinnedChange`.
 
-Use `mode="overlay"` to preserve the surrounding layout or `mode="push"` beside a shrinkable label. Align the trigger with a stable edge of the parent and leave space for all actions at the largest density. The default direction is automatic. For an explicit direction use left at the end of the row or right at the start. Both trigger glyphs and accessible labels can be customized.
+Use `mode="overlay"` to preserve the surrounding layout or `mode="push"` beside a shrinkable label. Align the trigger with a stable edge of the parent and leave space for all actions at the largest density. The default direction is automatic. For an explicit direction use left at the end of the row or right at the start. `size` takes the eight control sizes, `3xs` to `2xl`, and follows the ControlGroup or the bar it stands in; a command is never smaller than the target floor. Both trigger glyphs and accessible labels can be customized.
 
 Set `radius="square"` for straight edges or `radius="pill"` for a circular trigger that opens into one capsule. The default `radius="theme"` uses the theme radius. Only the first and last visible controls round on their outside edge. With `visibleActions`, the trigger becomes an interior button when expanded. Group dividers do not start another capsule.
 

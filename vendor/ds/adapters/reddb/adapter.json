@@ -2,6 +2,8 @@
   "name": "reddb",
   "audience": "*",
   "exports": {
+    "/cloud-resources": "./src/cloud-resources.ts",
+    "/cloud-databases": "./src/cloud-databases.ts",
     "/client": "./src/client.ts",
     "/dev-console": "./src/dev-console.ts",
     "/cluster-status": "./src/cluster-status.ts",

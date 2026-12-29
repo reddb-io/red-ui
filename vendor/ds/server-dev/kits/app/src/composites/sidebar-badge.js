@@ -1,0 +1,1 @@
+function n(e,t="neutral",i){return typeof e=="string"&&!/^\d+\+?$/.test(e)?{tone:t,variant:"filled",size:"2xs",className:i?.badge()}:{tone:t,variant:"tinted",size:"3xs",className:"min-h-0 min-w-[var(--reddb-spatial-control-height-3xs)] rounded-full border-0 text-tag font-medium numeric leading-tight"}}export{n as sidebarBadge};

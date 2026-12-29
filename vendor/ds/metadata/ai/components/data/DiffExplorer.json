@@ -16,19 +16,37 @@
       "cssVariablePatterns": [],
       "cssVariables": [
         {
+          "name": "--reddb-choice-box",
+          "sources": [
+            "kits/base/src/checkbox.variants.ts"
+          ]
+        },
+        {
           "name": "--reddb-color-background",
           "sources": [
             "kits/base/src/checkbox.variants.ts",
-            "kits/base/src/input.variants.ts",
-            "kits/data/src/diff-explorer.variants.ts"
+            "kits/base/src/input.variants.ts"
           ]
         },
         {
           "name": "--reddb-color-control-edge",
           "sources": [
+            "kits/base/src/checkbox.spec-recipe.ts",
             "kits/base/src/checkbox.variants.ts",
             "kits/base/src/input.spec-recipe.ts",
-            "kits/data/src/diff-explorer.variants.ts"
+            "kits/base/src/input.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-control-edge-subtle",
+          "sources": [
+            "kits/base/src/input.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-elevation-base-surface",
+          "sources": [
+            "kits/base/src/checkbox.spec-recipe.ts"
           ]
         },
         {
@@ -41,6 +59,7 @@
         {
           "name": "--reddb-color-feedback-danger-foreground",
           "sources": [
+            "kits/base/src/field.spec-recipe.ts",
             "kits/base/src/field.variants.ts"
           ]
         },
@@ -49,20 +68,26 @@
           "sources": [
             "kits/base/src/checkbox.variants.ts",
             "kits/base/src/input.variants.ts",
-            "kits/base/src/quiet-control.variants.ts",
-            "kits/data/src/diff-explorer.variants.ts"
+            "kits/base/src/quiet-control.variants.ts"
           ]
         },
         {
           "name": "--reddb-color-foreground",
           "sources": [
             "kits/base/src/checkbox.variants.ts",
+            "kits/base/src/field.spec-recipe.ts",
             "kits/base/src/field.variants.ts",
             "kits/base/src/input.variants.ts",
-            "kits/base/src/label.variants.ts",
+            "kits/base/src/label.spec-recipe.ts",
             "kits/base/src/quiet-control.variants.ts",
-            "kits/base/src/type-roles.ts",
-            "kits/data/src/diff-explorer.variants.ts"
+            "kits/data/src/diff-explorer.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-ink-hint",
+          "sources": [
+            "kits/base/src/field.spec-recipe.ts",
+            "kits/base/src/field.variants.ts"
           ]
         },
         {
@@ -77,6 +102,9 @@
         {
           "name": "--reddb-color-muted",
           "sources": [
+            "kits/base/src/input.spec-recipe.ts",
+            "kits/base/src/input.variants.ts",
+            "kits/data/src/diff-explorer.spec-recipe.ts",
             "kits/data/src/diff-explorer.variants.ts"
           ]
         },
@@ -124,6 +152,12 @@
           ]
         },
         {
+          "name": "--reddb-easing-emphasized",
+          "sources": [
+            "kits/base/src/core/flourish.ts"
+          ]
+        },
+        {
           "name": "--reddb-easing-spring",
           "sources": [
             "kits/base/src/checkbox.variants.ts",
@@ -151,19 +185,42 @@
         {
           "name": "--reddb-font-weight-medium",
           "sources": [
+            "kits/base/src/field.spec-recipe.ts",
+            "kits/base/src/label.spec-recipe.ts",
             "kits/base/src/quiet-control.variants.ts"
           ]
         },
         {
           "name": "--reddb-font-weight-regular",
           "sources": [
-            "kits/base/src/field.variants.ts"
+            "kits/base/src/field.spec-recipe.ts",
+            "kits/base/src/field.variants.ts",
+            "kits/data/src/diff-explorer.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-letter-spacing-normal",
+          "sources": [
+            "kits/data/src/diff-explorer.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-line-height-normal",
           "sources": [
-            "kits/base/src/input.variants.ts"
+            "kits/base/src/input.variants.ts",
+            "kits/data/src/diff-explorer.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-motion-pop",
+          "sources": [
+            "kits/base/src/checkbox.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-motion-pop-duration",
+          "sources": [
+            "kits/base/src/checkbox.variants.ts"
           ]
         },
         {
@@ -181,6 +238,24 @@
           ]
         },
         {
+          "name": "--reddb-motion-settle-duration",
+          "sources": [
+            "kits/base/src/checkbox.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-motion-slide-duration",
+          "sources": [
+            "kits/data/src/diff-explorer.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-motion-tempo",
+          "sources": [
+            "kits/base/src/checkbox.variants.ts"
+          ]
+        },
+        {
           "name": "--reddb-radius-md",
           "sources": [
             "kits/base/src/input.spec-recipe.ts"
@@ -189,207 +264,299 @@
         {
           "name": "--reddb-radius-sm",
           "sources": [
+            "kits/base/src/checkbox.spec-recipe.ts",
             "kits/base/src/checkbox.variants.ts",
             "kits/data/src/diff-explorer.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-2xl",
+          "sources": [
+            "kits/base/src/input.spec-recipe.ts",
+            "kits/base/src/input.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-2xs",
+          "sources": [
+            "kits/base/src/input.spec-recipe.ts",
+            "kits/base/src/input.variants.ts",
+            "kits/data/src/diff-explorer.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-3xs",
+          "sources": [
+            "kits/base/src/input.spec-recipe.ts",
+            "kits/base/src/input.variants.ts"
           ]
         },
         {
           "name": "--reddb-spatial-control-height-lg",
           "sources": [
+            "kits/base/src/checkbox.spec-recipe.ts",
             "kits/base/src/input.spec-recipe.ts",
-            "kits/base/src/input.variants.ts"
+            "kits/base/src/input.variants.ts",
+            "kits/data/src/diff-explorer.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-control-height-md",
           "sources": [
+            "kits/base/src/checkbox.spec-recipe.ts",
+            "kits/base/src/checkbox.variants.ts",
             "kits/base/src/input.spec-recipe.ts",
-            "kits/base/src/input.variants.ts"
+            "kits/base/src/input.variants.ts",
+            "kits/data/src/diff-explorer.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-control-height-sm",
           "sources": [
+            "kits/base/src/checkbox.spec-recipe.ts",
             "kits/base/src/checkbox.variants.ts",
             "kits/base/src/input.spec-recipe.ts",
             "kits/base/src/input.variants.ts",
-            "kits/data/react/src/DiffExplorer.tsx",
-            "kits/data/src/DiffExplorer.svelte",
-            "kits/data/src/diff-explorer.variants.ts"
+            "kits/data/src/diff-explorer.spec-recipe.ts"
           ]
         },
         {
-          "name": "--reddb-spatial-control-height-xs",
+          "name": "--reddb-spatial-control-height-xl",
           "sources": [
+            "kits/base/src/checkbox.spec-recipe.ts",
             "kits/base/src/input.spec-recipe.ts",
             "kits/base/src/input.variants.ts"
           ]
         },
         {
-          "name": "--reddb-spatial-gap-md",
+          "name": "--reddb-spatial-control-height-xs",
+          "sources": [
+            "kits/base/src/checkbox.spec-recipe.ts",
+            "kits/base/src/input.spec-recipe.ts",
+            "kits/base/src/input.variants.ts",
+            "kits/data/src/diff-explorer.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-gap-lg",
           "sources": [
             "kits/base/src/field.variants.ts",
+            "kits/data/src/diff-explorer.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-gap-md",
+          "sources": [
+            "kits/base/src/field.spec-recipe.ts",
+            "kits/base/src/field.variants.ts",
             "kits/base/src/input.spec-recipe.ts",
-            "kits/data/src/diff-explorer.variants.ts"
+            "kits/data/src/diff-explorer.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-gap-sm",
           "sources": [
+            "kits/base/src/field.spec-recipe.ts",
             "kits/base/src/field.variants.ts",
-            "kits/data/src/diff-explorer.variants.ts"
+            "kits/base/src/input.spec-recipe.ts",
+            "kits/data/src/diff-explorer.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-icon-size-lg",
+          "sources": [
+            "kits/base/src/checkbox.spec-recipe.ts",
+            "kits/base/src/checkbox.variants.ts"
           ]
         },
         {
           "name": "--reddb-spatial-icon-size-md",
           "sources": [
+            "kits/base/src/checkbox.spec-recipe.ts",
+            "kits/base/src/checkbox.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-icon-size-sm",
+          "sources": [
+            "kits/base/src/checkbox.spec-recipe.ts",
             "kits/base/src/checkbox.variants.ts"
           ]
         },
         {
           "name": "--reddb-spatial-inset-lg",
           "sources": [
-            "kits/base/src/input.spec-recipe.ts"
+            "kits/base/src/input.spec-recipe.ts",
+            "kits/data/src/diff-explorer.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-inset-md",
           "sources": [
             "kits/base/src/input.spec-recipe.ts",
-            "kits/data/src/diff-explorer.variants.ts"
+            "kits/data/src/diff-explorer.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-inset-sm",
           "sources": [
             "kits/base/src/input.spec-recipe.ts",
-            "kits/data/react/src/DiffExplorer.tsx",
-            "kits/data/src/DiffExplorer.svelte",
+            "kits/data/src/diff-explorer.spec-recipe.ts",
             "kits/data/src/diff-explorer.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spring-gentle",
+          "sources": [
+            "kits/data/src/diff-explorer.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-body-font-size",
+          "sources": [
+            "kits/base/src/field.spec-recipe.ts",
+            "kits/base/src/label.spec-recipe.ts",
+            "kits/data/src/diff-explorer.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-body-font-weight",
+          "sources": [
+            "kits/base/src/field.spec-recipe.ts",
+            "kits/base/src/label.spec-recipe.ts",
+            "kits/data/src/diff-explorer.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-body-letter-spacing",
+          "sources": [
+            "kits/base/src/field.spec-recipe.ts",
+            "kits/base/src/label.spec-recipe.ts",
+            "kits/data/src/diff-explorer.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-body-line-height",
+          "sources": [
+            "kits/base/src/field.spec-recipe.ts",
+            "kits/base/src/label.spec-recipe.ts",
+            "kits/data/src/diff-explorer.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-font-size",
           "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/field.spec-recipe.ts",
+            "kits/base/src/label.spec-recipe.ts",
+            "kits/data/src/diff-explorer.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-font-weight",
           "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/field.spec-recipe.ts",
+            "kits/base/src/label.spec-recipe.ts",
+            "kits/data/src/diff-explorer.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-letter-spacing",
           "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/field.spec-recipe.ts",
+            "kits/base/src/label.spec-recipe.ts",
+            "kits/data/src/diff-explorer.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-line-height",
           "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/field.spec-recipe.ts",
+            "kits/base/src/label.spec-recipe.ts",
+            "kits/data/src/diff-explorer.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-code-font-size",
           "sources": [
-            "kits/data/src/diff-explorer.variants.ts"
+            "kits/data/src/diff-explorer.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-code-font-weight",
           "sources": [
-            "kits/data/src/diff-explorer.variants.ts"
+            "kits/data/src/diff-explorer.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-code-letter-spacing",
           "sources": [
-            "kits/data/src/diff-explorer.variants.ts"
+            "kits/data/src/diff-explorer.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-code-line-height",
           "sources": [
-            "kits/data/src/diff-explorer.variants.ts"
+            "kits/data/src/diff-explorer.spec-recipe.ts"
           ]
         },
         {
-          "name": "--reddb-type-display-font-size",
+          "name": "--reddb-type-heading-font-size",
           "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/data/src/diff-explorer.spec-recipe.ts"
           ]
         },
         {
-          "name": "--reddb-type-display-font-weight",
+          "name": "--reddb-type-heading-font-weight",
           "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/data/src/diff-explorer.spec-recipe.ts"
           ]
         },
         {
-          "name": "--reddb-type-display-letter-spacing",
+          "name": "--reddb-type-heading-letter-spacing",
           "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/data/src/diff-explorer.spec-recipe.ts"
           ]
         },
         {
-          "name": "--reddb-type-display-line-height",
+          "name": "--reddb-type-heading-line-height",
           "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-font-size",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-font-weight",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-letter-spacing",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-line-height",
-          "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/data/src/diff-explorer.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-font-size",
           "sources": [
+            "kits/base/src/field.spec-recipe.ts",
             "kits/base/src/field.variants.ts",
-            "kits/base/src/label.variants.ts"
+            "kits/base/src/label.spec-recipe.ts",
+            "kits/data/src/diff-explorer.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-font-weight",
           "sources": [
+            "kits/base/src/field.spec-recipe.ts",
             "kits/base/src/field.variants.ts",
-            "kits/base/src/label.variants.ts"
+            "kits/base/src/label.spec-recipe.ts",
+            "kits/data/src/diff-explorer.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-letter-spacing",
           "sources": [
+            "kits/base/src/field.spec-recipe.ts",
             "kits/base/src/field.variants.ts",
-            "kits/base/src/label.variants.ts"
+            "kits/base/src/label.spec-recipe.ts",
+            "kits/data/src/diff-explorer.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-line-height",
           "sources": [
+            "kits/base/src/field.spec-recipe.ts",
             "kits/base/src/field.variants.ts",
-            "kits/base/src/label.variants.ts"
+            "kits/base/src/label.spec-recipe.ts",
+            "kits/data/src/diff-explorer.spec-recipe.ts"
           ]
         }
       ],
@@ -398,6 +565,11 @@
           "declaration": "/** A caller-supplied change to inspect. It is independent of a database or transport. */\nexport interface DiffExplorerEntry {\n  /** Stable identity, unique within the current list. */\n  id: string;\n  /** Human-readable change category, such as added or modified. */\n  change: string;\n  /** Optional item identity shown in the list and detail. */\n  entityId?: string | null;\n  /** Optional group or collection containing the item. */\n  group?: string | null;\n  /** Optional description of the change. */\n  note?: string | null;\n  /** Earlier item value. */\n  before: unknown;\n  /** Later item value. */\n  after: unknown;\n  /** Original caller-supplied record for the raw view. */\n  raw: unknown;\n}",
           "name": "DiffExplorerEntry",
           "source": "kits/data/src/diff-explorer.ts"
+        },
+        {
+          "declaration": "export type FieldSize = (typeof FIELD_SIZES)[number];",
+          "name": "FieldSize",
+          "source": "kits/base/src/core/control-size.ts"
         }
       ]
     },
@@ -435,6 +607,20 @@
               "name": "emptyLabel",
               "required": false,
               "type": "string"
+            },
+            {
+              "default": "\"md\"",
+              "description": "The size of the bars, the list, the detail and the controls together, relative to Density. Defaults to `md`.",
+              "name": "size",
+              "required": false,
+              "type": "FieldSize",
+              "vocabulary": [
+                "xs",
+                "sm",
+                "md",
+                "lg",
+                "xl"
+              ]
             },
             {
               "default": "\"\"",
@@ -499,6 +685,21 @@
         "name": "emptyLabel",
         "required": false,
         "type": "string"
+      },
+      {
+        "bindable": false,
+        "default": "\"md\"",
+        "description": "The size of the bars, the list, the detail and the controls together, relative to Density. Defaults to `md`.",
+        "name": "size",
+        "required": false,
+        "type": "FieldSize",
+        "vocabulary": [
+          "xs",
+          "sm",
+          "md",
+          "lg",
+          "xl"
+        ]
       },
       {
         "bindable": false,

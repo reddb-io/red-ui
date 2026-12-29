@@ -5,30 +5,16 @@ export interface AccordionItem {
     disabled?: boolean;
 }
 export declare const accordion: import("tailwind-variants").TVReturnType<{
-    [key: string]: {
-        [key: string]: import("tailwind-variants").ClassValue | {
-            label?: import("tailwind-variants").ClassValue;
-            root?: import("tailwind-variants").ClassValue;
-            item?: import("tailwind-variants").ClassValue;
-            header?: import("tailwind-variants").ClassValue;
-            indicator?: import("tailwind-variants").ClassValue;
-            content?: import("tailwind-variants").ClassValue;
-            trigger?: import("tailwind-variants").ClassValue;
+    size: {
+        xs: {};
+        sm: {};
+        md: {};
+        lg: {};
+        xl: {
+            trigger: string;
         };
     };
-} | {
-    [x: string]: {
-        [x: string]: import("tailwind-variants").ClassValue | {
-            label?: import("tailwind-variants").ClassValue;
-            root?: import("tailwind-variants").ClassValue;
-            item?: import("tailwind-variants").ClassValue;
-            header?: import("tailwind-variants").ClassValue;
-            indicator?: import("tailwind-variants").ClassValue;
-            content?: import("tailwind-variants").ClassValue;
-            trigger?: import("tailwind-variants").ClassValue;
-        };
-    };
-} | {}, {
+}, {
     root: string;
     item: string;
     header: string;
@@ -37,32 +23,100 @@ export declare const accordion: import("tailwind-variants").TVReturnType<{
     indicator: string;
     content: string;
 }, undefined, {
-    [key: string]: {
-        [key: string]: import("tailwind-variants").ClassValue | {
-            label?: import("tailwind-variants").ClassValue;
-            root?: import("tailwind-variants").ClassValue;
-            item?: import("tailwind-variants").ClassValue;
-            header?: import("tailwind-variants").ClassValue;
-            indicator?: import("tailwind-variants").ClassValue;
-            content?: import("tailwind-variants").ClassValue;
-            trigger?: import("tailwind-variants").ClassValue;
+    size: {
+        xs: {
+            trigger: string;
+            content: string;
+        };
+        sm: {
+            trigger: string;
+            content: string;
+        };
+        md: {};
+        lg: {
+            trigger: string;
+        };
+        xl: {
+            trigger: string;
+            content: string;
         };
     };
-} | {}, {
+}, {
     root: string;
     item: string;
-    header: string;
     trigger: string;
-    label: string;
-    indicator: string;
     content: string;
-}, import("tailwind-variants").TVReturnTypeLike<unknown, {
+}, import("tailwind-variants").TVReturnType<{
+    size: {
+        xs: {
+            trigger: string;
+            content: string;
+        };
+        sm: {
+            trigger: string;
+            content: string;
+        };
+        md: {};
+        lg: {
+            trigger: string;
+        };
+        xl: {
+            trigger: string;
+            content: string;
+        };
+    };
+}, {
     root: string;
     item: string;
-    header: string;
     trigger: string;
-    label: string;
-    indicator: string;
     content: string;
-}>>;
+}, undefined, {
+    size: {
+        xs: {
+            trigger: string;
+            content: string;
+        };
+        sm: {
+            trigger: string;
+            content: string;
+        };
+        md: {};
+        lg: {
+            trigger: string;
+        };
+        xl: {
+            trigger: string;
+            content: string;
+        };
+    };
+}, {
+    root: string;
+    item: string;
+    trigger: string;
+    content: string;
+}, import("tailwind-variants").TVReturnTypeLike<{
+    size: {
+        xs: {
+            trigger: string;
+            content: string;
+        };
+        sm: {
+            trigger: string;
+            content: string;
+        };
+        md: {};
+        lg: {
+            trigger: string;
+        };
+        xl: {
+            trigger: string;
+            content: string;
+        };
+    };
+}, {
+    root: string;
+    item: string;
+    trigger: string;
+    content: string;
+}>>>;
 export type AccordionVariants = VariantProps<typeof accordion>;

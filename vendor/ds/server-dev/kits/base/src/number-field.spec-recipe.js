@@ -1,0 +1,1 @@
+import{tv as e}from"./tv.js";const r=e({slots:{root:"grid items-center gap-[var(--reddb-spatial-gap-sm)] min-w-0",input:"min-w-0 numeric text-center",step:"px-0 shrink-0"}});export{r as numberFieldSpec};

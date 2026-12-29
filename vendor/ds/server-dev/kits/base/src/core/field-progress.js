@@ -1,0 +1,1 @@
+function r(n){return Number.isFinite(n)?Math.min(Math.max(n,0),1):0}function t(n){return`${Math.round(r(n)*100)}%`}function u(n,e){return Math.min(r(n),r(e))}export{r as fieldProgress,u as fieldShown,t as fieldValueText};

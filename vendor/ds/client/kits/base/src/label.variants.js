@@ -1,1 +1,1 @@
-import{tv as e}from"./tv.js";import{typeRoleMerge as t}from"./type-roles.js";const a=e({base:"text-label text-foreground"},t);export{a as label};
+import{labelSpec as e}from"./label.spec-recipe.js";import{tv as t}from"./tv.js";import{typeRoleMerge as r}from"./type-roles.js";const l=t({extend:e},r);export{l as label};

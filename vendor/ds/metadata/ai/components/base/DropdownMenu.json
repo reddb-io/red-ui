@@ -31,13 +31,20 @@
         {
           "name": "--reddb-color-control-edge",
           "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-control-edge-subtle",
+          "sources": [
             "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-color-elevation-overlay-border",
           "sources": [
-            "kits/base/src/popover.variants.ts"
+            "kits/base/src/popover.spec-recipe.ts"
           ]
         },
         {
@@ -49,7 +56,7 @@
         {
           "name": "--reddb-color-elevation-overlay-surface",
           "sources": [
-            "kits/base/src/popover.variants.ts"
+            "kits/base/src/popover.spec-recipe.ts"
           ]
         },
         {
@@ -209,9 +216,8 @@
             "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/button.variants.ts",
             "kits/base/src/dropdown-menu.spec-recipe.ts",
-            "kits/base/src/kbd.variants.ts",
-            "kits/base/src/quiet-control.variants.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/kbd.spec-recipe.ts",
+            "kits/base/src/quiet-control.variants.ts"
           ]
         },
         {
@@ -227,7 +233,7 @@
           "name": "--reddb-color-muted",
           "sources": [
             "kits/base/src/dropdown-menu.variants.ts",
-            "kits/base/src/kbd.variants.ts"
+            "kits/base/src/kbd.spec-recipe.ts"
           ]
         },
         {
@@ -272,6 +278,18 @@
           "sources": [
             "kits/base/src/dropdown-menu.variants.ts",
             "kits/base/src/quiet-control.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-state-subtle",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-easing-emphasized",
+          "sources": [
+            "kits/base/src/core/flourish.ts"
           ]
         },
         {
@@ -342,6 +360,18 @@
           ]
         },
         {
+          "name": "--reddb-motion-pop",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-motion-pop-duration",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
           "name": "--reddb-motion-press-duration",
           "sources": [
             "kits/base/src/button.variants.ts",
@@ -358,9 +388,15 @@
           ]
         },
         {
+          "name": "--reddb-motion-tempo",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
           "name": "--reddb-radius-lg",
           "sources": [
-            "kits/base/src/popover.variants.ts"
+            "kits/base/src/popover.spec-recipe.ts"
           ]
         },
         {
@@ -373,13 +409,33 @@
         {
           "name": "--reddb-radius-sm",
           "sources": [
-            "kits/base/src/kbd.variants.ts"
+            "kits/base/src/kbd.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-shadow-elevation-overlay",
           "sources": [
             "kits/base/src/popover.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-2xl",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-2xs",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/kbd.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-3xs",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/kbd.spec-recipe.ts"
           ]
         },
         {
@@ -395,11 +451,21 @@
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/dropdown-menu.spec-recipe.ts",
-            "kits/base/src/dropdown-menu.variants.ts"
+            "kits/base/src/dropdown-menu.variants.ts",
+            "kits/base/src/kbd.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-control-height-sm",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/dropdown-menu.spec-recipe.ts",
+            "kits/base/src/dropdown-menu.variants.ts",
+            "kits/base/src/kbd.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-xl",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/dropdown-menu.spec-recipe.ts",
@@ -409,20 +475,24 @@
         {
           "name": "--reddb-spatial-control-height-xs",
           "sources": [
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/dropdown-menu.spec-recipe.ts",
             "kits/base/src/dropdown-menu.variants.ts",
-            "kits/base/src/kbd.variants.ts"
+            "kits/base/src/kbd.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-gap-md",
           "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/core/portal-appearance.ts",
             "kits/base/src/dropdown-menu.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-gap-sm",
           "sources": [
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/kbd.variants.ts"
           ]
         },
@@ -445,10 +515,17 @@
           ]
         },
         {
+          "name": "--reddb-spatial-icon-size-xl",
+          "sources": [
+            "kits/base/src/icon.spec-recipe.ts"
+          ]
+        },
+        {
           "name": "--reddb-spatial-inset-lg",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/dropdown-menu.spec-recipe.ts"
+            "kits/base/src/dropdown-menu.spec-recipe.ts",
+            "kits/base/src/popover.spec-recipe.ts"
           ]
         },
         {
@@ -457,7 +534,7 @@
             "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/dropdown-menu.spec-recipe.ts",
             "kits/base/src/dropdown-menu.variants.ts",
-            "kits/base/src/popover.variants.ts"
+            "kits/base/src/popover.spec-recipe.ts"
           ]
         },
         {
@@ -465,7 +542,8 @@
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/dropdown-menu.spec-recipe.ts",
-            "kits/base/src/dropdown-menu.variants.ts"
+            "kits/base/src/dropdown-menu.variants.ts",
+            "kits/base/src/popover.spec-recipe.ts"
           ]
         },
         {
@@ -475,13 +553,49 @@
           ]
         },
         {
+          "name": "--reddb-type-body-font-size",
+          "sources": [
+            "kits/base/src/dropdown-menu.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-body-font-weight",
+          "sources": [
+            "kits/base/src/dropdown-menu.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-body-glyph-gap",
+          "sources": [
+            "kits/base/src/dropdown-menu.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-body-glyph-size",
+          "sources": [
+            "kits/base/src/dropdown-menu.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-body-letter-spacing",
+          "sources": [
+            "kits/base/src/dropdown-menu.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-body-line-height",
+          "sources": [
+            "kits/base/src/dropdown-menu.spec-recipe.ts"
+          ]
+        },
+        {
           "name": "--reddb-type-caption-font-size",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/dropdown-menu.spec-recipe.ts",
             "kits/base/src/dropdown-menu.variants.ts",
-            "kits/base/src/kbd.variants.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/kbd.spec-recipe.ts",
+            "kits/base/src/kbd.variants.ts"
           ]
         },
         {
@@ -490,8 +604,8 @@
             "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/dropdown-menu.spec-recipe.ts",
             "kits/base/src/dropdown-menu.variants.ts",
-            "kits/base/src/kbd.variants.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/kbd.spec-recipe.ts",
+            "kits/base/src/kbd.variants.ts"
           ]
         },
         {
@@ -505,7 +619,9 @@
           "name": "--reddb-type-caption-glyph-size",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/dropdown-menu.variants.ts"
+            "kits/base/src/core/icon.ts",
+            "kits/base/src/dropdown-menu.variants.ts",
+            "kits/base/src/icon.spec-recipe.ts"
           ]
         },
         {
@@ -514,8 +630,8 @@
             "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/dropdown-menu.spec-recipe.ts",
             "kits/base/src/dropdown-menu.variants.ts",
-            "kits/base/src/kbd.variants.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/kbd.spec-recipe.ts",
+            "kits/base/src/kbd.variants.ts"
           ]
         },
         {
@@ -524,70 +640,24 @@
             "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/dropdown-menu.spec-recipe.ts",
             "kits/base/src/dropdown-menu.variants.ts",
-            "kits/base/src/kbd.variants.ts",
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-font-size",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-font-weight",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-letter-spacing",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-line-height",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-font-size",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-font-weight",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-letter-spacing",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-line-height",
-          "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/kbd.spec-recipe.ts",
+            "kits/base/src/kbd.variants.ts"
           ]
         },
         {
           "name": "--reddb-type-label-font-size",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/dropdown-menu.spec-recipe.ts"
+            "kits/base/src/dropdown-menu.spec-recipe.ts",
+            "kits/base/src/kbd.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-font-weight",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/dropdown-menu.spec-recipe.ts"
+            "kits/base/src/dropdown-menu.spec-recipe.ts",
+            "kits/base/src/kbd.spec-recipe.ts"
           ]
         },
         {
@@ -608,14 +678,16 @@
           "name": "--reddb-type-label-letter-spacing",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/dropdown-menu.spec-recipe.ts"
+            "kits/base/src/dropdown-menu.spec-recipe.ts",
+            "kits/base/src/kbd.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-line-height",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/dropdown-menu.spec-recipe.ts"
+            "kits/base/src/dropdown-menu.spec-recipe.ts",
+            "kits/base/src/kbd.spec-recipe.ts"
           ]
         }
       ],
@@ -646,6 +718,11 @@
           "source": "kits/base/src/button.variants.ts"
         },
         {
+          "declaration": "export type ControlSize = (typeof CONTROL_SIZES)[number];",
+          "name": "ControlSize",
+          "source": "kits/base/src/core/control-size.ts"
+        },
+        {
           "declaration": "export type DropdownMenuEntry = PortableEntry<IconGlyph | BuiltinIconName>;",
           "name": "DropdownMenuEntry",
           "source": "kits/base/react/src/DropdownMenu.tsx"
@@ -669,16 +746,6 @@
           "declaration": "/** One selectable row in a DropdownMenu. */\nexport interface DropdownMenuItem<Glyph = unknown> {\n  id: string;\n  label: string;\n  /** Optional decorative glyph rendered before the label through the DS Icon contract. */\n  icon?: Glyph;\n  /** A keyboard shortcut rendered as semantic key caps after the label. */\n  shortcut?: readonly string[];\n  href?: string;\n  /** Shows the row unavailable: it is skipped by selection and dimmed. */\n  disabled?: boolean;\n  /**\n   * Makes the row a checkable option (`menuitemcheckbox`) and marks it when `true`, for a menu\n   * that picks a value or toggles a setting. Leave it unset for a plain action.\n   */\n  checked?: boolean;\n  onselect?: () => void;\n}",
           "name": "DropdownMenuItem",
           "source": "kits/base/src/core/dropdown-menu.ts"
-        },
-        {
-          "declaration": "export type DropdownMenuSize = NonNullable<DropdownMenuVariants[\"size\"]>;",
-          "name": "DropdownMenuSize",
-          "source": "kits/base/src/dropdown-menu.variants.ts"
-        },
-        {
-          "declaration": "export type DropdownMenuVariants = VariantProps<typeof dropdownMenu>;",
-          "name": "DropdownMenuVariants",
-          "source": "kits/base/src/dropdown-menu.variants.ts"
         },
         {
           "declaration": "export type IconGlyph = ForwardRefExoticComponent<IconGlyphProps>;",
@@ -774,19 +841,25 @@
               "vocabulary": [
                 "primary",
                 "secondary",
-                "ghost"
+                "soft",
+                "ghost",
+                "text"
               ]
             },
             {
-              "description": "Trigger and menu-row size on the Density scale.",
+              "description": "Size of the trigger Button, from `3xs` to `2xl`, relative to Density; `md` by default. The menu rows follow it from `xs` to `xl`.",
               "name": "size",
               "required": false,
-              "type": "DropdownMenuSize",
+              "type": "ControlSize",
               "vocabulary": [
+                "3xs",
+                "2xs",
                 "xs",
                 "sm",
                 "md",
-                "lg"
+                "lg",
+                "xl",
+                "2xl"
               ]
             },
             {
@@ -815,8 +888,7 @@
               ]
             },
             {
-              "default": "8",
-              "description": "Distance in pixels between trigger and menu.",
+              "description": "Distance in pixels between trigger and menu. Defaults to the region's `gap-md`, so it follows Density.",
               "name": "sideOffset",
               "required": false,
               "type": "number"
@@ -930,20 +1002,26 @@
         "vocabulary": [
           "primary",
           "secondary",
-          "ghost"
+          "soft",
+          "ghost",
+          "text"
         ]
       },
       {
         "bindable": false,
-        "description": "Size for the trigger Button and the menu rows, relative to Density: `xs`, `sm`, `md` (the default) or `lg`.",
+        "description": "Size of the trigger Button, from `3xs` to `2xl`, relative to Density; `md` by default. The menu rows follow it from `xs` to `xl`.",
         "name": "size",
         "required": false,
-        "type": "DropdownMenuSize",
+        "type": "ControlSize",
         "vocabulary": [
+          "3xs",
+          "2xs",
           "xs",
           "sm",
           "md",
-          "lg"
+          "lg",
+          "xl",
+          "2xl"
         ]
       },
       {
@@ -975,8 +1053,7 @@
       },
       {
         "bindable": false,
-        "default": "8",
-        "description": "Distance in pixels between the trigger and the menu. Defaults to `8`.",
+        "description": "Distance in pixels between the trigger and the menu. Defaults to the region's `gap-md`, so it follows Density.",
         "name": "sideOffset",
         "required": false,
         "type": "number"

@@ -52,6 +52,19 @@
           "sources": [
             "kits/base/src/icon.spec-recipe.ts"
           ]
+        },
+        {
+          "name": "--reddb-spatial-icon-size-xl",
+          "sources": [
+            "kits/base/src/icon.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-caption-glyph-size",
+          "sources": [
+            "kits/base/src/core/icon.ts",
+            "kits/base/src/icon.spec-recipe.ts"
+          ]
         }
       ],
       "types": [
@@ -144,19 +157,32 @@
                 "play",
                 "plug",
                 "loader",
-                "sliders-horizontal"
+                "sliders-horizontal",
+                "info",
+                "triangle-alert",
+                "circle-alert",
+                "star",
+                "star-filled",
+                "ellipsis",
+                "grip-vertical",
+                "arrow-right",
+                "arrow-up",
+                "arrow-down",
+                "table"
               ]
             },
             {
               "default": "\"md\"",
-              "description": "Density-responsive DS size for a glyph alone in a control, or `text` to follow the label it sits beside.",
+              "description": "`xs` on the caption glyph (beside an xs Badge or tag), `sm` to `lg` on the Density icon roles for a glyph alone in a control, or `text` to follow the label it sits beside.",
               "name": "size",
               "required": false,
               "type": "IconSize",
               "vocabulary": [
+                "xs",
                 "sm",
                 "md",
                 "lg",
+                "xl",
                 "text"
               ]
             },
@@ -247,20 +273,33 @@
           "play",
           "plug",
           "loader",
-          "sliders-horizontal"
+          "sliders-horizontal",
+          "info",
+          "triangle-alert",
+          "circle-alert",
+          "star",
+          "star-filled",
+          "ellipsis",
+          "grip-vertical",
+          "arrow-right",
+          "arrow-up",
+          "arrow-down",
+          "table"
         ]
       },
       {
         "bindable": false,
         "default": "\"md\"",
-        "description": "Density-responsive DS size for a glyph alone in a control, or `text` to follow the label it sits beside.",
+        "description": "`xs` on the caption glyph (beside an xs Badge or tag), `sm` to `lg` on the Density icon roles for a glyph alone in a control, or `text` to follow the label it sits beside.",
         "name": "size",
         "required": false,
         "type": "IconSize",
         "vocabulary": [
+          "xs",
           "sm",
           "md",
           "lg",
+          "xl",
           "text"
         ]
       },

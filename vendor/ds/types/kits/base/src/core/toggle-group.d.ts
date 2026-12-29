@@ -1,4 +1,4 @@
-import type { ToggleGroupOption, ToggleGroupSize } from "../toggle-group.variants";
+import type { ToggleGroupOption, ToggleGroupSize, ToggleGroupVariant } from "../toggle-group.variants";
 export interface ToggleGroupContract {
     /** Visible group name, rendered as the native legend. */
     legend: string;
@@ -21,6 +21,12 @@ export interface ToggleGroupContract {
      * level with peers of the same size.
      */
     size?: ToggleGroupSize;
+    /**
+     * The emphasis: `outline` (default), edged and split by dividers, or `filled`, the quiet
+     * muted track with no outer edge where the pressed option's fill alone marks it. Unset
+     * inside an `AppearanceRegion` at Tiny in the Application Theme, `filled`.
+     */
+    variant?: ToggleGroupVariant;
     /** What the group does when it is wider than its container: `scroll` (one line, the default) or `wrap`. */
     overflow?: "scroll" | "wrap";
     /** Extra classes merged onto the segmented row. */

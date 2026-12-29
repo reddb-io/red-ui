@@ -3,7 +3,7 @@
   "id": "base/Skeleton",
   "topics": [
     "esqueleto carregamento placeholder tabela kpi graficos barras colunas linhas area rosca radial",
-    "loading skeleton table metric card chart donut candlestick heatmap"
+    "loading skeleton table metric card chart donut candlestick heatmap detail page fill height"
   ],
   "related": [
     "base/Alert",
@@ -22,18 +22,104 @@
           "name": "--reddb-color-muted",
           "sources": [
             "kits/base/src/core/skeleton.ts",
+            "kits/base/src/skeleton.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-composition-skeleton-2xs",
+          "sources": [
+            "kits/base/src/core/skeleton.ts"
+          ]
+        },
+        {
+          "name": "--reddb-composition-skeleton-3xs",
+          "sources": [
+            "kits/base/src/core/skeleton.ts",
             "kits/base/src/skeleton.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-composition-skeleton-lg",
+          "sources": [
+            "kits/base/src/core/skeleton.ts"
+          ]
+        },
+        {
+          "name": "--reddb-composition-skeleton-md",
+          "sources": [
+            "kits/base/src/core/skeleton.ts",
+            "kits/base/src/skeleton.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-composition-skeleton-row",
+          "sources": [
+            "kits/base/src/core/skeleton.ts"
+          ]
+        },
+        {
+          "name": "--reddb-composition-skeleton-sm",
+          "sources": [
+            "kits/base/src/core/skeleton.ts"
+          ]
+        },
+        {
+          "name": "--reddb-composition-skeleton-table-row",
+          "sources": [
+            "kits/base/src/core/skeleton.ts"
+          ]
+        },
+        {
+          "name": "--reddb-composition-skeleton-xs",
+          "sources": [
+            "kits/base/src/core/skeleton.ts"
           ]
         },
         {
           "name": "--reddb-radius-full",
           "sources": [
-            "kits/base/src/skeleton.variants.ts"
+            "kits/base/src/core/skeleton.ts",
+            "kits/base/src/skeleton.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-radius-lg",
+          "sources": [
+            "kits/base/src/core/skeleton.ts"
           ]
         },
         {
           "name": "--reddb-radius-md",
           "sources": [
+            "kits/base/src/core/skeleton.ts",
+            "kits/base/src/skeleton.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-radius-sm",
+          "sources": [
+            "kits/base/src/core/skeleton.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-2xl",
+          "sources": [
+            "kits/base/src/skeleton.spec-recipe.ts",
+            "kits/base/src/skeleton.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-2xs",
+          "sources": [
+            "kits/base/src/core/skeleton.ts",
+            "kits/base/src/skeleton.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-3xs",
+          "sources": [
+            "kits/base/src/core/skeleton.ts",
+            "kits/base/src/skeleton.spec-recipe.ts",
             "kits/base/src/skeleton.variants.ts"
           ]
         },
@@ -41,6 +127,7 @@
           "name": "--reddb-spatial-control-height-lg",
           "sources": [
             "kits/base/src/core/skeleton.ts",
+            "kits/base/src/skeleton.spec-recipe.ts",
             "kits/base/src/skeleton.variants.ts"
           ]
         },
@@ -48,11 +135,105 @@
           "name": "--reddb-spatial-control-height-md",
           "sources": [
             "kits/base/src/core/skeleton.ts",
+            "kits/base/src/skeleton.spec-recipe.ts",
             "kits/base/src/skeleton.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-sm",
+          "sources": [
+            "kits/base/src/core/skeleton.ts",
+            "kits/base/src/skeleton.spec-recipe.ts",
+            "kits/base/src/skeleton.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-xl",
+          "sources": [
+            "kits/base/src/skeleton.spec-recipe.ts",
+            "kits/base/src/skeleton.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-xs",
+          "sources": [
+            "kits/base/src/core/skeleton.ts",
+            "kits/base/src/skeleton.spec-recipe.ts",
+            "kits/base/src/skeleton.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-gap-lg",
+          "sources": [
+            "kits/base/src/core/skeleton.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-gap-md",
+          "sources": [
+            "kits/base/src/core/skeleton.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-gap-sm",
+          "sources": [
+            "kits/base/src/core/skeleton.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-inset-md",
+          "sources": [
+            "kits/base/src/core/skeleton.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-layout-gap-sm",
+          "sources": [
+            "kits/base/src/core/skeleton.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-row-lg",
+          "sources": [
+            "kits/base/src/skeleton.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-row-md",
+          "sources": [
+            "kits/base/src/core/skeleton.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-row-sm",
+          "sources": [
+            "kits/base/src/skeleton.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-row-xs",
+          "sources": [
+            "kits/base/src/skeleton.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-table-row",
+          "sources": [
+            "kits/base/src/core/skeleton.ts"
           ]
         }
       ],
       "types": [
+        {
+          "declaration": "export type FieldSize = (typeof FIELD_SIZES)[number];",
+          "name": "FieldSize",
+          "source": "kits/base/src/core/control-size.ts"
+        },
+        {
+          "declaration": "/** How many rows a repeating silhouette draws, or `fill` for as many as its space holds. */\nexport type SkeletonRows = number | \"fill\";",
+          "name": "SkeletonRows",
+          "source": "kits/base/src/core/skeleton.ts"
+        },
         {
           "declaration": "export type SkeletonShape = NonNullable<SkeletonVariants[\"shape\"]>;",
           "name": "SkeletonShape",
@@ -106,7 +287,22 @@
                 "graph",
                 "list",
                 "document",
-                "card"
+                "card",
+                "detail"
+              ]
+            },
+            {
+              "default": "\"md\"",
+              "description": "The size of what is loading, relative to Density: the thickness of a line, a ListRow's or a DataTable's row, an Avatar, a chart's height. Defaults to `md`.",
+              "name": "size",
+              "required": false,
+              "type": "FieldSize",
+              "vocabulary": [
+                "xs",
+                "sm",
+                "md",
+                "lg",
+                "xl"
               ]
             },
             {
@@ -116,15 +312,13 @@
               "type": "string"
             },
             {
-              "default": "5",
-              "description": "Placeholder rows in table, list and heatmap shapes. Integer from 1 to 20; defaults to 5.",
+              "description": "Placeholder rows in table, list and heatmap shapes: an integer from 1 to 20, 5 by default. `fill` takes the space left instead: a bounded parent's height or, on a scrolling page, everything down to its end; table, list, document and detail repeat and fade out there.",
               "name": "rows",
               "required": false,
-              "type": "number"
+              "type": "SkeletonRows"
             },
             {
-              "default": "4",
-              "description": "Placeholder columns in table and heatmap shapes. Integer from 1 to 12; defaults to 4.",
+              "description": "Placeholder columns in table and heatmap shapes. Integer from 1 to 12; defaults to 4 in a table and 12 in a heatmap.",
               "name": "columns",
               "required": false,
               "type": "number"
@@ -195,7 +389,23 @@
           "graph",
           "list",
           "document",
-          "card"
+          "card",
+          "detail"
+        ]
+      },
+      {
+        "bindable": false,
+        "default": "\"md\"",
+        "description": "The size of what is loading, relative to Density: the thickness of a line, a ListRow's or a DataTable's row, an Avatar, a chart's height. Defaults to `md`.",
+        "name": "size",
+        "required": false,
+        "type": "FieldSize",
+        "vocabulary": [
+          "xs",
+          "sm",
+          "md",
+          "lg",
+          "xl"
         ]
       },
       {
@@ -207,16 +417,14 @@
       },
       {
         "bindable": false,
-        "default": "5",
-        "description": "Placeholder rows in table, list and heatmap shapes. Integer from 1 to 20; defaults to 5.",
+        "description": "Placeholder rows in table, list and heatmap shapes: an integer from 1 to 20, 5 by default. `fill` takes the space left instead: a bounded parent's height or, on a scrolling page, everything down to its end; table, list, document and detail repeat and fade out there.",
         "name": "rows",
         "required": false,
-        "type": "number"
+        "type": "SkeletonRows"
       },
       {
         "bindable": false,
-        "default": "4",
-        "description": "Placeholder columns in table and heatmap shapes. Integer from 1 to 12; defaults to 4.",
+        "description": "Placeholder columns in table and heatmap shapes. Integer from 1 to 12; defaults to 4 in a table and 12 in a heatmap.",
         "name": "columns",
         "required": false,
         "type": "number"
@@ -241,7 +449,7 @@
         "type": "string"
       }
     ],
-    "purpose": "Density-aware loading silhouettes for tables, KPIs, charts and content, with optional loading ownership and motion control.",
+    "purpose": "Loading silhouettes for tables, lists, KPIs, charts and detail pages that follow the width they get and can fill the rest of a page, with optional loading ownership and motion control.",
     "readiness": {
       "adoptionReadiness": "ready",
       "baselineDisposition": "implemented",

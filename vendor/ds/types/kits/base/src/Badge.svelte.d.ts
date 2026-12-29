@@ -7,12 +7,14 @@ interface Props extends Omit<HTMLAttributes<HTMLSpanElement>, "class"> {
     children: Snippet;
     /** What the status means. Defaults to `neutral`. */
     tone?: Tone;
-    /** How strongly the tone is drawn: `tinted` (default), `filled` or `outline`. */
+    /** How strongly the tone is drawn: `tinted` (default), `filled`, `outline`, `neutral` (the muted fill with the tone's ink) or `text` (the ink alone). Unset inside an `AppearanceRegion` at Tiny in the Application Theme, `neutral`, or `text` for the neutral tone without a `series`. */
     variant?: BadgeVariant;
-    /** `xs`, `sm` (default), `md` or `lg`, each relative to Density. */
+    /** `3xs` to `2xl`, each the matching control height relative to Density; `2xs` (default) is the compact label. */
     size?: BadgeSize;
-    /** A categorical colour, `series-1` to `series-6`, that replaces the tone's colour for a Badge naming a kind. */
+    /** A categorical colour, `series-1` to `series-6` or `series-highlight` (the house red, once per view), that replaces the tone's colour for a Badge naming a kind. */
     series?: BadgeSeries;
+    /** Sets the label in the code family, for a token such as an HTTP method. Defaults to `false`. */
+    mono?: boolean;
     /** Extra classes, merged over the canonical appearance. */
     class?: string;
 }

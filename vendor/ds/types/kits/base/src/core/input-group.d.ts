@@ -1,5 +1,5 @@
 /** The sizes of an InputGroup and its parts, each relative to Density. */
-export declare const INPUT_GROUP_SIZES: readonly ["xs", "sm", "md", "lg"];
+export declare const INPUT_GROUP_SIZES: readonly ["xs", "sm", "md", "lg", "xl"];
 export type InputGroupSize = (typeof INPUT_GROUP_SIZES)[number];
 /** The context key both adapters use to provide the nearest group. */
 export declare const INPUT_GROUP_CONTEXT: unique symbol;
@@ -7,6 +7,8 @@ export declare const INPUT_GROUP_CONTEXT: unique symbol;
 export interface InputGroupContext {
     /** The size every part takes unless it names its own. */
     readonly size: InputGroupSize;
+    /** Whether the field writes in the Code role's family unless it names its own `mono`. */
+    readonly mono: boolean;
     /** Classes for a leading Select. */
     readonly addon: string;
     /** Classes for the Input that takes the rest of the row. */

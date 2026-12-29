@@ -3,12 +3,12 @@
   "id": "base/Divider",
   "topics": [],
   "related": [
+    "base/AppearanceRegion",
     "base/AspectRatio",
     "base/BulletsSlide",
     "base/Container",
     "base/ContentMask",
-    "base/ControlGroup",
-    "base/Deck"
+    "base/ControlGroup"
   ],
   "contract": {
     "category": "Layout",
@@ -16,15 +16,120 @@
       "cssVariablePatterns": [],
       "cssVariables": [
         {
+          "name": "--reddb-color-ink-muted",
+          "sources": [
+            "kits/base/src/divider.spec-recipe.ts"
+          ]
+        },
+        {
           "name": "--reddb-color-muted",
           "sources": [
+            "kits/base/src/divider.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-easing-emphasized",
+          "sources": [
+            "kits/base/src/core/flourish.ts"
+          ]
+        },
+        {
+          "name": "--reddb-font-weight-regular",
+          "sources": [
+            "kits/base/src/divider.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-gap-lg",
+          "sources": [
+            "kits/base/src/divider.spec-recipe.ts",
+            "kits/base/src/divider.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-gap-md",
+          "sources": [
+            "kits/base/src/divider.spec-recipe.ts",
             "kits/base/src/divider.variants.ts"
           ]
         },
         {
           "name": "--reddb-spatial-gap-sm",
           "sources": [
+            "kits/base/src/divider.spec-recipe.ts",
             "kits/base/src/divider.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-body-font-size",
+          "sources": [
+            "kits/base/src/divider.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-body-font-weight",
+          "sources": [
+            "kits/base/src/divider.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-body-letter-spacing",
+          "sources": [
+            "kits/base/src/divider.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-body-line-height",
+          "sources": [
+            "kits/base/src/divider.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-caption-font-size",
+          "sources": [
+            "kits/base/src/divider.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-caption-font-weight",
+          "sources": [
+            "kits/base/src/divider.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-caption-letter-spacing",
+          "sources": [
+            "kits/base/src/divider.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-caption-line-height",
+          "sources": [
+            "kits/base/src/divider.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-label-font-size",
+          "sources": [
+            "kits/base/src/divider.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-label-font-weight",
+          "sources": [
+            "kits/base/src/divider.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-label-letter-spacing",
+          "sources": [
+            "kits/base/src/divider.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-label-line-height",
+          "sources": [
+            "kits/base/src/divider.spec-recipe.ts"
           ]
         }
       ],
@@ -33,6 +138,11 @@
           "declaration": "export type DividerOrientation = (typeof DIVIDER_ORIENTATIONS)[number];",
           "name": "DividerOrientation",
           "source": "kits/base/src/divider.variants.ts"
+        },
+        {
+          "declaration": "export type FieldSize = (typeof FIELD_SIZES)[number];",
+          "name": "FieldSize",
+          "source": "kits/base/src/core/control-size.ts"
         }
       ]
     },
@@ -56,10 +166,26 @@
               "description": "Visual and semantic orientation.",
               "name": "orientation",
               "required": false,
-              "type": "DividerOrientation",
+              "type": "DividerOrientation"
+            },
+            {
+              "description": "Caption drawn between two rules and announced as the separator's name. Horizontal only: a vertical rule draws no label.",
+              "name": "label",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "default": "\"md\"",
+              "description": "The size of the label and of the space around the rule, relative to Density; the rule stays a hairline. Defaults to `md`.",
+              "name": "size",
+              "required": false,
+              "type": "FieldSize",
               "vocabulary": [
-                "horizontal",
-                "vertical"
+                "xs",
+                "sm",
+                "md",
+                "lg",
+                "xl"
               ]
             }
           ],
@@ -96,10 +222,28 @@
         "description": "Direction of both the separator semantics and its painted rule.",
         "name": "orientation",
         "required": false,
-        "type": "DividerOrientation",
+        "type": "DividerOrientation"
+      },
+      {
+        "bindable": false,
+        "description": "Caption drawn between two rules and announced as the separator's name. Horizontal only: a vertical rule draws no label.",
+        "name": "label",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "bindable": false,
+        "default": "\"md\"",
+        "description": "The size of the label and of the space around the rule, relative to Density; the rule stays a hairline. Defaults to `md`.",
+        "name": "size",
+        "required": false,
+        "type": "FieldSize",
         "vocabulary": [
-          "horizontal",
-          "vertical"
+          "xs",
+          "sm",
+          "md",
+          "lg",
+          "xl"
         ]
       },
       {

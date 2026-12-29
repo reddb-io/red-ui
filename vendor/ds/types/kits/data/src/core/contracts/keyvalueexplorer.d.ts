@@ -1,3 +1,4 @@
+import type { FieldSize } from "@reddb-io/design-system/base";
 import type { KvEntry } from "../../key-value-explorer";
 /** Portable key/value inspection contract. */
 export interface KeyValueExplorerContract {
@@ -9,4 +10,6 @@ export interface KeyValueExplorerContract {
     context?: string;
     /** Message when the dataset has no entries. */
     emptyLabel?: string;
+    /** The size of the bars, the list, the detail and the controls together, relative to Density. Defaults to `md`. */
+    size?: FieldSize;
 }

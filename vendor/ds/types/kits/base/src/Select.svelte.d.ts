@@ -4,7 +4,7 @@ import type { SearchOptions } from "./core/choice-search";
 import type { SearchSelectContract } from "./core/contracts/searchselect";
 import type { Snippet } from "svelte";
 import type { HTMLSelectAttributes } from "svelte/elements";
-import { type SelectSize } from "./select.variants";
+import { type SelectEmphasis, type SelectSize } from "./select.variants";
 interface Props extends Omit<HTMLSelectAttributes, "children" | "class" | "value" | "size" | "placeholder">, Pick<SearchSelectContract, "searchPlaceholder" | "emptyText"> {
     /** Hint for the empty trigger. Null uses the empty option label or the default hint. */
     placeholder?: string | null;
@@ -24,6 +24,8 @@ interface Props extends Omit<HTMLSelectAttributes, "children" | "class" | "value
     onvaluechange?: (value: string) => void;
     /** `xs`, `sm`, `md` (default) or `lg`, each relative to Density; `sm` to `lg` match Button's `size`. */
     size?: SelectSize | null;
+    /** `default` or `strong`: `strong` sets the chosen value in bold, for a value that is the row's subject (an HTTP method, a status). */
+    emphasis?: SelectEmphasis;
     /** The native `size` attribute: the number of visible rows. */
     htmlSize?: number;
     /** Extra classes, merged over the canonical appearance. */

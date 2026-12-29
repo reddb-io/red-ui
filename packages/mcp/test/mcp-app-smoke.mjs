@@ -10,8 +10,9 @@ const packageDir = dirname(here);
 
 // Point the server at the fake `red` binary so the local-file path spawns a
 // stand-in HTTP server instead of needing a real reddb build.
-const fakeRed = join(here, "fake-red.mjs");
-chmodSync(fakeRed, 0o755);
+const windows = process.platform === "win32";
+const fakeRed = windows ? process.execPath : join(here, "fake-red.mjs");
+if (!windows) chmodSync(fakeRed, 0o755);
 
 // Stand-in embeddable bundle so local mode can serve the UI over http://localhost
 // (#51) without building the full @reddb-io/ui bundle in this test.
@@ -24,6 +25,7 @@ writeFileSync(
 const client = new Client({ name: "red-ui-mcp-app-smoke", version: "0.0.0" });
 const transport = new StdioClientTransport({
   command: process.execPath,
+  cwd: here,
   args: [join(packageDir, "dist/index.js"), "--stdio"],
   env: {
     ...process.env,

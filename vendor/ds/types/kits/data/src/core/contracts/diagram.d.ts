@@ -14,7 +14,7 @@ export interface DiagramContract {
     width?: number;
     /** Explicit drawing height in pixels; omitted, follows Density and size. */
     height?: number;
-    /** Density-relative drawing height, shared across the visualization family. */
+    /** The diagram's scale, relative to Density: `"xs"` three quarters, `"sm"` seven eighths, `"md"` one, `"lg"` an eighth more and `"xl"` a quarter more. An explicit `height` wins. Defaults to `"md"`. */
     size?: VisualizationSize;
     /** Selected item id, bindable and retained across data refreshes. */
     selected?: string;

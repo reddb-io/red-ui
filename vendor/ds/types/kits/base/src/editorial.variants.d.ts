@@ -61,21 +61,80 @@ export declare const blockquote: import("tailwind-variants").TVReturnType<{
     quote: string;
     credit: string;
 }, undefined, {
-    tone: {
-        neutral: {
+    size: {
+        xs: {
+            root: string;
             quote: string;
+            credit: string;
         };
-        info: {
+        sm: {
+            root: string;
             quote: string;
+            credit: string;
         };
-        success: {
+        md: {};
+        lg: {
             quote: string;
+            credit: string;
         };
-        warning: {
+        xl: {
+            root: string;
             quote: string;
+            credit: string;
         };
-        danger: {
+    };
+}, {
+    root: string;
+    quote: string;
+    credit: string;
+}, import("tailwind-variants").TVReturnType<{
+    size: {
+        xs: {
+            root: string;
             quote: string;
+            credit: string;
+        };
+        sm: {
+            root: string;
+            quote: string;
+            credit: string;
+        };
+        md: {};
+        lg: {
+            quote: string;
+            credit: string;
+        };
+        xl: {
+            root: string;
+            quote: string;
+            credit: string;
+        };
+    };
+}, {
+    root: string;
+    quote: string;
+    credit: string;
+}, undefined, {
+    size: {
+        xs: {
+            root: string;
+            quote: string;
+            credit: string;
+        };
+        sm: {
+            root: string;
+            quote: string;
+            credit: string;
+        };
+        md: {};
+        lg: {
+            quote: string;
+            credit: string;
+        };
+        xl: {
+            root: string;
+            quote: string;
+            credit: string;
         };
     };
 }, {
@@ -83,73 +142,91 @@ export declare const blockquote: import("tailwind-variants").TVReturnType<{
     quote: string;
     credit: string;
 }, import("tailwind-variants").TVReturnTypeLike<{
-    tone: {
-        neutral: {
+    size: {
+        xs: {
+            root: string;
             quote: string;
+            credit: string;
         };
-        info: {
+        sm: {
+            root: string;
             quote: string;
+            credit: string;
         };
-        success: {
+        md: {};
+        lg: {
             quote: string;
+            credit: string;
         };
-        warning: {
+        xl: {
+            root: string;
             quote: string;
-        };
-        danger: {
-            quote: string;
+            credit: string;
         };
     };
 }, {
     root: string;
     quote: string;
     credit: string;
-}>>;
-export declare const calloutHeading: import("tailwind-variants").TVReturnType<{
-    tone: {
-        neutral: string;
-        info: string;
-        success: string;
-        warning: string;
-        danger: string;
-    };
-}, undefined, "flex min-w-0 items-center gap-[var(--reddb-spatial-gap-md)] font-bold wrap-break-word", {
-    tone: {
-        neutral: string;
-        info: string;
-        success: string;
-        warning: string;
-        danger: string;
-    };
-}, undefined, import("tailwind-variants").TVReturnTypeLike<{
-    tone: {
-        neutral: string;
-        info: string;
-        success: string;
-        warning: string;
-        danger: string;
-    };
-}, undefined>>;
+}>>>;
 export declare const callout: import("tailwind-variants").TVReturnType<{
+    size: {
+        xs: {
+            mark: string;
+            trigger: string;
+        };
+        sm: {
+            mark: string;
+            trigger: string;
+        };
+        md: {
+            mark: string;
+            trigger: string;
+        };
+        lg: {
+            mark: string;
+            trigger: string;
+        };
+        xl: {
+            mark: string;
+            trigger: string;
+        };
+    };
+    collapsible: {
+        true: {};
+        false: {
+            mark: string;
+        };
+    };
     tone: {
         neutral: {
             root: string;
+            title: string;
+            mark: string;
             trigger: string;
         };
         info: {
             root: string;
+            title: string;
+            mark: string;
             trigger: string;
         };
         success: {
             root: string;
+            title: string;
+            mark: string;
             trigger: string;
         };
         warning: {
             root: string;
+            title: string;
+            mark: string;
             trigger: string;
         };
         danger: {
             root: string;
+            title: string;
+            mark: string;
             trigger: string;
         };
     };
@@ -163,82 +240,123 @@ export declare const callout: import("tailwind-variants").TVReturnType<{
     };
 }, {
     root: string;
+    row: string;
+    title: string;
+    mark: string;
     content: string;
     disclosure: string;
     trigger: string;
     panel: string;
 }, undefined, {
-    tone: {
-        neutral: {
+    size: {
+        xs: {
             root: string;
-            trigger: string;
+            row: string;
+            title: string;
+            content: string;
         };
-        info: {
+        sm: {
             root: string;
-            trigger: string;
+            title: string;
         };
-        success: {
+        md: {};
+        lg: {
             root: string;
-            trigger: string;
+            content: string;
         };
-        warning: {
+        xl: {
             root: string;
-            trigger: string;
+            title: string;
+            content: string;
         };
-        danger: {
-            root: string;
-            trigger: string;
-        };
-    };
-    rule: {
-        true: {
-            root: string;
-        };
-    };
-    filled: {
-        true: {};
     };
 }, {
     root: string;
+    row: string;
+    title: string;
     content: string;
-    disclosure: string;
-    trigger: string;
-    panel: string;
+}, import("tailwind-variants").TVReturnType<{
+    size: {
+        xs: {
+            root: string;
+            row: string;
+            title: string;
+            content: string;
+        };
+        sm: {
+            root: string;
+            title: string;
+        };
+        md: {};
+        lg: {
+            root: string;
+            content: string;
+        };
+        xl: {
+            root: string;
+            title: string;
+            content: string;
+        };
+    };
+}, {
+    root: string;
+    row: string;
+    title: string;
+    content: string;
+}, undefined, {
+    size: {
+        xs: {
+            root: string;
+            row: string;
+            title: string;
+            content: string;
+        };
+        sm: {
+            root: string;
+            title: string;
+        };
+        md: {};
+        lg: {
+            root: string;
+            content: string;
+        };
+        xl: {
+            root: string;
+            title: string;
+            content: string;
+        };
+    };
+}, {
+    root: string;
+    row: string;
+    title: string;
+    content: string;
 }, import("tailwind-variants").TVReturnTypeLike<{
-    tone: {
-        neutral: {
+    size: {
+        xs: {
             root: string;
-            trigger: string;
+            row: string;
+            title: string;
+            content: string;
         };
-        info: {
+        sm: {
             root: string;
-            trigger: string;
+            title: string;
         };
-        success: {
+        md: {};
+        lg: {
             root: string;
-            trigger: string;
+            content: string;
         };
-        warning: {
+        xl: {
             root: string;
-            trigger: string;
+            title: string;
+            content: string;
         };
-        danger: {
-            root: string;
-            trigger: string;
-        };
-    };
-    rule: {
-        true: {
-            root: string;
-        };
-    };
-    filled: {
-        true: {};
     };
 }, {
     root: string;
+    row: string;
+    title: string;
     content: string;
-    disclosure: string;
-    trigger: string;
-    panel: string;
-}>>;
+}>>>;

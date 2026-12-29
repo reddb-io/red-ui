@@ -45,6 +45,8 @@ export declare function timeSeriesReadings(datasets: readonly ResolvedTimeSeries
     value: string;
     detail: string | undefined;
 }[];
+/** The previous period beside a sample, with the first series' change against it. */
+export declare function comparisonReading(datasets: readonly ResolvedTimeSeries[], comparison: readonly TimeSeriesPoint[] | undefined, sample: number | Date | undefined, format: (value: number) => string): ReturnType<typeof timeSeriesReadings>;
 export declare function timeSeriesAnnouncement(label: string, readings: ReturnType<typeof timeSeriesReadings>): string;
 export declare function findComparisonValue(points: readonly TimeSeriesPoint[] | undefined, targetX: number): number | undefined;
 export type { VizEventAnnotation, VizReferenceLine, VizThresholdBand };

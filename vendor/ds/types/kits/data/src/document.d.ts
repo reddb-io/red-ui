@@ -39,6 +39,8 @@ export declare function documentRaw(document: DocumentValue): string;
 export declare function presentDocument(document: DocumentValue, index: number): DocumentPresentation;
 /** Filter documents without changing their original indexes or caller-owned values. */
 export declare function filterDocuments(documents: readonly DocumentValue[], query: string, present?: DocumentPresenter): readonly DocumentItem[];
+/** A key for each document that stays with it as the list changes: its id, and its place too where another has the same one. */
+export declare function documentKeys(documents: readonly DocumentValue[], present?: DocumentPresenter): readonly string[];
 /** Master-detail presentation modes shared by native renderers. */
 export type DocumentMode = "body" | "fields" | "raw";
 /** Resolve selection within filtered results without changing the caller's selection. */

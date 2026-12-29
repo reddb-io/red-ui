@@ -1,3 +1,4 @@
+import type { FieldSize } from "@reddb-io/design-system/base";
 import type { DocumentMode, DocumentPresenter, DocumentValue } from "../../document";
 /** Portable DocumentViewer properties shared by native adapters. */
 export interface DocumentViewerContract {
@@ -15,4 +16,6 @@ export interface DocumentViewerContract {
     selected?: number | string | null;
     /** Controlled detail mode. */
     mode?: DocumentMode;
+    /** The size of the bars, the list, the document and the controls together, relative to Density. Defaults to `md`. */
+    size?: FieldSize;
 }

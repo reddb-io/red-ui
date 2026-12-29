@@ -1,3 +1,4 @@
+import type { FieldSize } from "@reddb-io/design-system/base";
 import type { GraphData, GraphNode, GraphQueryRequest } from "../../graph-explorer";
 /** Portable graph exploration. The host owns navigation, queries and authorization. */
 export interface GraphExplorerContract {
@@ -21,4 +22,6 @@ export interface GraphExplorerContract {
     onquery?: (request: GraphQueryRequest, signal: AbortSignal) => Promise<GraphData>;
     /** Optional host navigation destination for the selected node. */
     nodehref?: (node: GraphNode) => string | undefined;
+    /** The size of the bars, the detail and the tables together, relative to Density. Defaults to `md`. */
+    size?: FieldSize;
 }

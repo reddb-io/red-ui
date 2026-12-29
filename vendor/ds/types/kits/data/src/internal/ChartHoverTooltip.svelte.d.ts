@@ -1,4 +1,4 @@
-import { type ChartTooltipPayload } from "../core/chart-tooltip";
+import type { ChartTooltipPayload } from "../core/chart-tooltip";
 interface Props {
     payload: ChartTooltipPayload | null;
 }

@@ -133,6 +133,19 @@ visible while locked; locking this local Vault keeps the active connection.
 Offline startup restores the workspace, while database requests require the
 server to be reachable. Reload and network recovery never replay SQL.
 
+## ASK
+
+Open `/ask` to ask about the connected database. The workspace shows the
+current stage and tool name when the server streams progress. Choose an
+effort level to adjust the planner's step limit. Budget sets a USD limit per
+turn, including follow-ups. Leave it empty for server defaults or enter
+`0` to prevent new paid calls. Estimated spending appears with the answer.
+
+Stop cancels the request. A provider call already in progress may still be
+billed. Default turns also work with earlier JSON servers. Explicit effort
+or budget requires `POST /ai/ask/stream`. If the server lacks that endpoint,
+the client reports the incompatibility without retrying the question.
+
 ## Embeddable Lib
 
 The Embeddable Lib ships from the existing `@reddb-io/ui` package as
@@ -316,7 +329,7 @@ portable workspace state, commands and persistence belong to App, with RedDB
 operations in the adapter and product orchestration in the workspace host.
 
 The Core vendors `reddb-io/design-system` through its official `ds-sync`
-producer. `design-system.manifest.json` pins **v2026.10.67**, selects the native
+producer. `design-system.manifest.json` pins **v2026.12.167**, selects the native
 Svelte flavor and the Data Kit (which inherits App and Base). The generated
 `vendor/ds/design-system.receipt.json` records the revision and file hashes.
 

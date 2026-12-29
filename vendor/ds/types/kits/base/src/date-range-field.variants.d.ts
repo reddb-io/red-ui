@@ -1,47 +1,35 @@
 import { type VariantProps } from "./tv";
 export declare const dateRangeField: import("tailwind-variants").TVReturnType<{
-    [key: string]: {
-        [key: string]: import("tailwind-variants").ClassValue | {
-            root?: import("tailwind-variants").ClassValue;
-            help?: import("tailwind-variants").ClassValue;
-            error?: import("tailwind-variants").ClassValue;
-            frame?: import("tailwind-variants").ClassValue;
-            fields?: import("tailwind-variants").ClassValue;
-        };
-    };
-} | {
-    [x: string]: {
-        [x: string]: import("tailwind-variants").ClassValue | {
-            root?: import("tailwind-variants").ClassValue;
-            help?: import("tailwind-variants").ClassValue;
-            error?: import("tailwind-variants").ClassValue;
-            frame?: import("tailwind-variants").ClassValue;
-            fields?: import("tailwind-variants").ClassValue;
-        };
-    };
-} | {}, {
+    size: Record<import("./input.variants").InputSize, {
+        root: string;
+        help: string;
+        error: string;
+    }>;
+}, {
     root: string;
     frame: string;
     fields: string;
     help: string;
     error: string;
 }, undefined, {
-    [key: string]: {
-        [key: string]: import("tailwind-variants").ClassValue | {
-            root?: import("tailwind-variants").ClassValue;
-            help?: import("tailwind-variants").ClassValue;
-            error?: import("tailwind-variants").ClassValue;
-            frame?: import("tailwind-variants").ClassValue;
-            fields?: import("tailwind-variants").ClassValue;
-        };
-    };
-} | {}, {
+    size: Record<import("./input.variants").InputSize, {
+        root: string;
+        help: string;
+        error: string;
+    }>;
+}, {
     root: string;
     frame: string;
     fields: string;
     help: string;
     error: string;
-}, import("tailwind-variants").TVReturnTypeLike<unknown, {
+}, import("tailwind-variants").TVReturnTypeLike<{
+    size: Record<import("./input.variants").InputSize, {
+        root: string;
+        help: string;
+        error: string;
+    }>;
+}, {
     root: string;
     frame: string;
     fields: string;

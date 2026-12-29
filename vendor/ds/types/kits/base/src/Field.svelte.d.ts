@@ -1,4 +1,4 @@
-import type { Snippet } from "svelte";
+import { type Snippet } from "svelte";
 import { type FieldControlProps } from "./field.variants";
 import { type FieldContractProps } from "./core/field";
 interface Props extends FieldContractProps {

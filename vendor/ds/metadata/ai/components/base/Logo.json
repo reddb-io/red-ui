@@ -81,7 +81,10 @@
                 "stacked",
                 "icon",
                 "symbol",
-                "wordmark"
+                "wordmark",
+                "horizontal-mono",
+                "horizontal-io",
+                "horizontal-io-mono"
               ]
             },
             {
@@ -176,7 +179,10 @@
           "stacked",
           "icon",
           "symbol",
-          "wordmark"
+          "wordmark",
+          "horizontal-mono",
+          "horizontal-io",
+          "horizontal-io-mono"
         ]
       },
       {

@@ -1,6 +1,7 @@
 import type { CollectionStateContract } from "@reddb-io/design-system/base";
 import type { TableRow, TableColumn, TableChange, TableRowKey } from "../../table";
 import type { TableQueryRequest } from "../../table-explorer";
+import type { TableExplorerSize } from "../../table-explorer.variants";
 /** Generic result grid, filtering and caller-owned query projection; its state follows the shared collection contract. */
 export interface TableExplorerContract extends CollectionStateContract {
     /** Accessible result name. */
@@ -31,4 +32,6 @@ export interface TableExplorerContract extends CollectionStateContract {
     describequery?: (request: TableQueryRequest) => string;
     /** Optional description of the source row identity. */
     identityLabel?: string;
+    /** The table's row size, which also sets the toolbar and footer inset: `xs`, `sm`, `md` (default) or `lg`. */
+    size?: TableExplorerSize;
 }

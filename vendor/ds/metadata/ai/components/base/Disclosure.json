@@ -31,6 +31,13 @@
         {
           "name": "--reddb-color-control-edge",
           "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-control-edge-subtle",
+          "sources": [
             "kits/base/src/button.spec-recipe.ts"
           ]
         },
@@ -190,15 +197,15 @@
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/button.variants.ts",
-            "kits/base/src/disclosure.variants.ts",
-            "kits/base/src/quiet-control.variants.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/disclosure.spec-recipe.ts",
+            "kits/base/src/quiet-control.variants.ts"
           ]
         },
         {
           "name": "--reddb-color-ink-muted",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/disclosure.spec-recipe.ts",
             "kits/base/src/disclosure.variants.ts",
             "kits/base/src/quiet-control.variants.ts"
           ]
@@ -206,6 +213,7 @@
         {
           "name": "--reddb-color-muted",
           "sources": [
+            "kits/base/src/disclosure.spec-recipe.ts",
             "kits/base/src/disclosure.variants.ts"
           ]
         },
@@ -253,9 +261,15 @@
           ]
         },
         {
+          "name": "--reddb-color-state-subtle",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
           "name": "--reddb-easing-emphasized",
           "sources": [
-            "kits/base/src/disclosure.variants.ts"
+            "kits/base/src/core/flourish.ts"
           ]
         },
         {
@@ -293,11 +307,24 @@
         {
           "name": "--reddb-line-height-tight",
           "sources": [
-            "kits/base/src/button.variants.ts"
+            "kits/base/src/button.variants.ts",
+            "kits/base/src/disclosure.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-motion-hover-lift",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-motion-pop",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-motion-pop-duration",
           "sources": [
             "kits/base/src/button.variants.ts"
           ]
@@ -318,32 +345,87 @@
           ]
         },
         {
-          "name": "--reddb-motion-slide-duration",
+          "name": "--reddb-motion-tempo",
           "sources": [
-            "kits/base/src/disclosure.variants.ts"
+            "kits/base/src/button.variants.ts"
           ]
         },
         {
           "name": "--reddb-radius-md",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/disclosure.variants.ts"
+            "kits/base/src/disclosure.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-radius-none",
+          "sources": [
+            "kits/base/src/disclosure.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-2xl",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-2xs",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/disclosure.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-3xs",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-control-height-lg",
           "sources": [
-            "kits/base/src/button.spec-recipe.ts"
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/disclosure.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-control-height-md",
           "sources": [
-            "kits/base/src/button.spec-recipe.ts"
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/disclosure.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-control-height-sm",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/disclosure.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-xl",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-xs",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/disclosure.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-gap-md",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/core/portal-appearance.ts",
+            "kits/base/src/disclosure.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-gap-sm",
           "sources": [
             "kits/base/src/button.spec-recipe.ts"
           ]
@@ -367,22 +449,48 @@
           ]
         },
         {
+          "name": "--reddb-spatial-icon-size-xl",
+          "sources": [
+            "kits/base/src/icon.spec-recipe.ts"
+          ]
+        },
+        {
           "name": "--reddb-spatial-inset-lg",
           "sources": [
-            "kits/base/src/button.spec-recipe.ts"
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/disclosure.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-inset-md",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/disclosure.variants.ts"
+            "kits/base/src/disclosure.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-inset-sm",
           "sources": [
-            "kits/base/src/button.spec-recipe.ts"
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/disclosure.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-row-md",
+          "sources": [
+            "kits/base/src/disclosure.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-row-sm",
+          "sources": [
+            "kits/base/src/disclosure.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-row-xs",
+          "sources": [
+            "kits/base/src/disclosure.spec-recipe.ts"
           ]
         },
         {
@@ -395,14 +503,14 @@
           "name": "--reddb-type-caption-font-size",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/disclosure.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-font-weight",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/disclosure.spec-recipe.ts"
           ]
         },
         {
@@ -414,81 +522,91 @@
         {
           "name": "--reddb-type-caption-glyph-size",
           "sources": [
-            "kits/base/src/button.spec-recipe.ts"
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/core/icon.ts",
+            "kits/base/src/icon.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-letter-spacing",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/disclosure.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-line-height",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-font-size",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-font-weight",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-letter-spacing",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-line-height",
-          "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/disclosure.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-eyebrow-font-size",
           "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/disclosure.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-eyebrow-font-weight",
           "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/disclosure.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-eyebrow-letter-spacing",
           "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/disclosure.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-eyebrow-line-height",
           "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/disclosure.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-heading-font-size",
+          "sources": [
+            "kits/base/src/disclosure.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-heading-font-weight",
+          "sources": [
+            "kits/base/src/disclosure.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-heading-glyph-size",
+          "sources": [
+            "kits/base/src/heading-glyph.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-heading-letter-spacing",
+          "sources": [
+            "kits/base/src/disclosure.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-heading-line-height",
+          "sources": [
+            "kits/base/src/disclosure.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-font-size",
           "sources": [
-            "kits/base/src/button.spec-recipe.ts"
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/disclosure.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-font-weight",
           "sources": [
-            "kits/base/src/button.spec-recipe.ts"
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/disclosure.spec-recipe.ts"
           ]
         },
         {
@@ -506,17 +624,25 @@
         {
           "name": "--reddb-type-label-letter-spacing",
           "sources": [
-            "kits/base/src/button.spec-recipe.ts"
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/disclosure.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-line-height",
           "sources": [
-            "kits/base/src/button.spec-recipe.ts"
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/disclosure.spec-recipe.ts"
           ]
         }
       ],
-      "types": []
+      "types": [
+        {
+          "declaration": "export type FieldSize = (typeof FIELD_SIZES)[number];",
+          "name": "FieldSize",
+          "source": "kits/base/src/core/control-size.ts"
+        }
+      ]
     },
     "events": [
       {
@@ -553,6 +679,20 @@
               ]
             },
             {
+              "default": "\"md\"",
+              "description": "The size of the header and the panel together, relative to Density. Defaults to `md`, under a header as tall as an `sm` control. A `flush` header keeps its eyebrow and steps on the rows.",
+              "name": "size",
+              "required": false,
+              "type": "FieldSize",
+              "vocabulary": [
+                "xs",
+                "sm",
+                "md",
+                "lg",
+                "xl"
+              ]
+            },
+            {
               "default": "false",
               "description": "Disables the trigger, so the region cannot be toggled.",
               "name": "disabled",
@@ -561,6 +701,16 @@
               "vocabulary": [
                 "true",
                 "false"
+              ]
+            },
+            {
+              "description": "How the region is drawn: `framed` (default), a bordered panel under a control-height header, or the quiet `flush`, with no frame and no inset and a row-height header whose title is an eyebrow. Unset inside an `AppearanceRegion` at Tiny in the Application Theme, `flush`.",
+              "name": "variant",
+              "required": false,
+              "type": "\"framed\" | \"flush\"",
+              "vocabulary": [
+                "framed",
+                "flush"
               ]
             },
             {
@@ -642,6 +792,21 @@
       },
       {
         "bindable": false,
+        "default": "\"md\"",
+        "description": "The size of the header and the panel together, relative to Density. Defaults to `md`, under a header as tall as an `sm` control. A `flush` header keeps its eyebrow and steps on the rows.",
+        "name": "size",
+        "required": false,
+        "type": "FieldSize",
+        "vocabulary": [
+          "xs",
+          "sm",
+          "md",
+          "lg",
+          "xl"
+        ]
+      },
+      {
+        "bindable": false,
         "default": "false",
         "description": "Disables the trigger, so the region cannot be toggled.",
         "name": "disabled",
@@ -650,6 +815,17 @@
         "vocabulary": [
           "true",
           "false"
+        ]
+      },
+      {
+        "bindable": false,
+        "description": "How the region is drawn: `framed` (default), a bordered panel under a control-height header, or the quiet `flush`, with no frame and no inset and a row-height header whose title is an eyebrow. Unset inside an `AppearanceRegion` at Tiny in the Application Theme, `flush`.",
+        "name": "variant",
+        "required": false,
+        "type": "\"framed\" | \"flush\"",
+        "vocabulary": [
+          "framed",
+          "flush"
         ]
       },
       {

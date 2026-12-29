@@ -1,63 +1,192 @@
 import { type VariantProps } from "./tv";
 export declare const timeline: import("tailwind-variants").TVReturnType<{
-    [key: string]: {
-        [key: string]: import("tailwind-variants").ClassValue | {
-            title?: import("tailwind-variants").ClassValue;
-            root?: import("tailwind-variants").ClassValue;
-            item?: import("tailwind-variants").ClassValue;
-            content?: import("tailwind-variants").ClassValue;
-            description?: import("tailwind-variants").ClassValue;
-            marker?: import("tailwind-variants").ClassValue;
-            time?: import("tailwind-variants").ClassValue;
+    size: {
+        xs: {
+            line: string;
+        };
+        sm: {
+            line: string;
+        };
+        md: {
+            line: string;
+        };
+        lg: {
+            line: string;
+        };
+        xl: {
+            line: string;
         };
     };
-} | {
-    [x: string]: {
-        [x: string]: import("tailwind-variants").ClassValue | {
-            title?: import("tailwind-variants").ClassValue;
-            root?: import("tailwind-variants").ClassValue;
-            item?: import("tailwind-variants").ClassValue;
-            content?: import("tailwind-variants").ClassValue;
-            description?: import("tailwind-variants").ClassValue;
-            marker?: import("tailwind-variants").ClassValue;
-            time?: import("tailwind-variants").ClassValue;
-        };
-    };
-} | {}, {
+}, {
     root: string;
     item: string;
+    rail: string;
+    marker: string;
+    line: string;
+    description: string;
+}, undefined, {
+    size: {
+        xs: {
+            root: string;
+            rail: string;
+            marker: string;
+            time: string;
+            title: string;
+            description: string;
+        };
+        sm: {
+            rail: string;
+            marker: string;
+            time: string;
+            title: string;
+            description: string;
+        };
+        md: {};
+        lg: {
+            root: string;
+            item: string;
+            marker: string;
+        };
+        xl: {
+            root: string;
+            item: string;
+            rail: string;
+            marker: string;
+            time: string;
+            title: string;
+        };
+    };
+}, {
+    root: string;
+    item: string;
+    rail: string;
+    marker: string;
+    content: string;
+    time: string;
+    title: string;
+    description: string;
+}, import("tailwind-variants").TVReturnType<{
+    size: {
+        xs: {
+            root: string;
+            rail: string;
+            marker: string;
+            time: string;
+            title: string;
+            description: string;
+        };
+        sm: {
+            rail: string;
+            marker: string;
+            time: string;
+            title: string;
+            description: string;
+        };
+        md: {};
+        lg: {
+            root: string;
+            item: string;
+            marker: string;
+        };
+        xl: {
+            root: string;
+            item: string;
+            rail: string;
+            marker: string;
+            time: string;
+            title: string;
+        };
+    };
+}, {
+    root: string;
+    item: string;
+    rail: string;
     marker: string;
     content: string;
     time: string;
     title: string;
     description: string;
 }, undefined, {
-    [key: string]: {
-        [key: string]: import("tailwind-variants").ClassValue | {
-            title?: import("tailwind-variants").ClassValue;
-            root?: import("tailwind-variants").ClassValue;
-            item?: import("tailwind-variants").ClassValue;
-            content?: import("tailwind-variants").ClassValue;
-            description?: import("tailwind-variants").ClassValue;
-            marker?: import("tailwind-variants").ClassValue;
-            time?: import("tailwind-variants").ClassValue;
+    size: {
+        xs: {
+            root: string;
+            rail: string;
+            marker: string;
+            time: string;
+            title: string;
+            description: string;
+        };
+        sm: {
+            rail: string;
+            marker: string;
+            time: string;
+            title: string;
+            description: string;
+        };
+        md: {};
+        lg: {
+            root: string;
+            item: string;
+            marker: string;
+        };
+        xl: {
+            root: string;
+            item: string;
+            rail: string;
+            marker: string;
+            time: string;
+            title: string;
         };
     };
-} | {}, {
+}, {
     root: string;
     item: string;
+    rail: string;
     marker: string;
     content: string;
     time: string;
     title: string;
     description: string;
-}, import("tailwind-variants").TVReturnTypeLike<unknown, {
+}, import("tailwind-variants").TVReturnTypeLike<{
+    size: {
+        xs: {
+            root: string;
+            rail: string;
+            marker: string;
+            time: string;
+            title: string;
+            description: string;
+        };
+        sm: {
+            rail: string;
+            marker: string;
+            time: string;
+            title: string;
+            description: string;
+        };
+        md: {};
+        lg: {
+            root: string;
+            item: string;
+            marker: string;
+        };
+        xl: {
+            root: string;
+            item: string;
+            rail: string;
+            marker: string;
+            time: string;
+            title: string;
+        };
+    };
+}, {
     root: string;
     item: string;
+    rail: string;
     marker: string;
     content: string;
     time: string;
     title: string;
     description: string;
-}>>;
+}>>>;
 export type TimelineVariants = VariantProps<typeof timeline>;

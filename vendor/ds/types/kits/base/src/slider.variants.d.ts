@@ -1,39 +1,179 @@
 import { type VariantProps } from "./tv";
 export declare const slider: import("tailwind-variants").TVReturnType<{
-    [key: string]: {
-        [key: string]: import("tailwind-variants").ClassValue | {
-            root?: import("tailwind-variants").ClassValue;
-            control?: import("tailwind-variants").ClassValue;
-            output?: import("tailwind-variants").ClassValue;
+    size: {
+        xs: {
+            track: string;
+        };
+        sm: {
+            track: string;
+        };
+        md: {
+            track: string;
+        };
+        lg: {
+            track: string;
+        };
+        xl: {
+            track: string;
         };
     };
-} | {
-    [x: string]: {
-        [x: string]: import("tailwind-variants").ClassValue | {
-            root?: import("tailwind-variants").ClassValue;
-            control?: import("tailwind-variants").ClassValue;
-            output?: import("tailwind-variants").ClassValue;
-        };
-    };
-} | {}, {
+}, {
     root: string;
+    track: string;
     control: string;
+    rail: string;
+    fill: string;
+    thumb: string;
+    bubble: string;
+    anchor: string;
+    pill: string;
+}, undefined, {
+    size: {
+        xs: {
+            control: string;
+            rail: string;
+            thumb: string;
+            output: string;
+        };
+        sm: {
+            control: string;
+            rail: string;
+            thumb: string;
+        };
+        md: {
+            control: string;
+            rail: string;
+            thumb: string;
+        };
+        lg: {
+            control: string;
+            rail: string;
+            thumb: string;
+            output: string;
+        };
+        xl: {
+            control: string;
+            rail: string;
+            thumb: string;
+            output: string;
+        };
+    };
+}, {
+    control: string;
+    rail: string;
+    fill: string;
+    thumb: string;
+    output: string;
+}, import("tailwind-variants").TVReturnType<{
+    size: {
+        xs: {
+            control: string;
+            rail: string;
+            thumb: string;
+            output: string;
+        };
+        sm: {
+            control: string;
+            rail: string;
+            thumb: string;
+        };
+        md: {
+            control: string;
+            rail: string;
+            thumb: string;
+        };
+        lg: {
+            control: string;
+            rail: string;
+            thumb: string;
+            output: string;
+        };
+        xl: {
+            control: string;
+            rail: string;
+            thumb: string;
+            output: string;
+        };
+    };
+}, {
+    control: string;
+    rail: string;
+    fill: string;
+    thumb: string;
     output: string;
 }, undefined, {
-    [key: string]: {
-        [key: string]: import("tailwind-variants").ClassValue | {
-            root?: import("tailwind-variants").ClassValue;
-            control?: import("tailwind-variants").ClassValue;
-            output?: import("tailwind-variants").ClassValue;
+    size: {
+        xs: {
+            control: string;
+            rail: string;
+            thumb: string;
+            output: string;
+        };
+        sm: {
+            control: string;
+            rail: string;
+            thumb: string;
+        };
+        md: {
+            control: string;
+            rail: string;
+            thumb: string;
+        };
+        lg: {
+            control: string;
+            rail: string;
+            thumb: string;
+            output: string;
+        };
+        xl: {
+            control: string;
+            rail: string;
+            thumb: string;
+            output: string;
         };
     };
-} | {}, {
-    root: string;
+}, {
     control: string;
+    rail: string;
+    fill: string;
+    thumb: string;
     output: string;
-}, import("tailwind-variants").TVReturnTypeLike<unknown, {
-    root: string;
+}, import("tailwind-variants").TVReturnTypeLike<{
+    size: {
+        xs: {
+            control: string;
+            rail: string;
+            thumb: string;
+            output: string;
+        };
+        sm: {
+            control: string;
+            rail: string;
+            thumb: string;
+        };
+        md: {
+            control: string;
+            rail: string;
+            thumb: string;
+        };
+        lg: {
+            control: string;
+            rail: string;
+            thumb: string;
+            output: string;
+        };
+        xl: {
+            control: string;
+            rail: string;
+            thumb: string;
+            output: string;
+        };
+    };
+}, {
     control: string;
+    rail: string;
+    fill: string;
+    thumb: string;
     output: string;
-}>>;
+}>>>;
 export type SliderVariants = VariantProps<typeof slider>;

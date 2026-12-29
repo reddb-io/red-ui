@@ -1,14 +1,39 @@
+import { type AvatarSpecVariants } from "./avatar.spec-recipe";
 import { type VariantProps } from "./tv";
 export declare const avatar: import("tailwind-variants").TVReturnType<{
+    [key: string]: {
+        [key: string]: import("tailwind-variants").ClassValue | {
+            root?: import("tailwind-variants").ClassValue;
+            fallback?: import("tailwind-variants").ClassValue;
+            image?: import("tailwind-variants").ClassValue;
+        };
+    };
+} | {
     size: {
-        readonly sm: {
-            readonly root: "size-[var(--reddb-spatial-control-height-sm)] text-caption";
+        xs: import("tailwind-variants").ClassValue | {
+            root?: import("tailwind-variants").ClassValue;
+            fallback?: import("tailwind-variants").ClassValue;
+            image?: import("tailwind-variants").ClassValue;
         };
-        readonly md: {
-            readonly root: "size-[var(--reddb-spatial-control-height-md)] text-label";
+        sm: import("tailwind-variants").ClassValue | {
+            root?: import("tailwind-variants").ClassValue;
+            fallback?: import("tailwind-variants").ClassValue;
+            image?: import("tailwind-variants").ClassValue;
         };
-        readonly lg: {
-            readonly root: "size-[var(--reddb-spatial-control-height-lg)] text-body";
+        md: import("tailwind-variants").ClassValue | {
+            root?: import("tailwind-variants").ClassValue;
+            fallback?: import("tailwind-variants").ClassValue;
+            image?: import("tailwind-variants").ClassValue;
+        };
+        lg: import("tailwind-variants").ClassValue | {
+            root?: import("tailwind-variants").ClassValue;
+            fallback?: import("tailwind-variants").ClassValue;
+            image?: import("tailwind-variants").ClassValue;
+        };
+        xl: import("tailwind-variants").ClassValue | {
+            root?: import("tailwind-variants").ClassValue;
+            fallback?: import("tailwind-variants").ClassValue;
+            image?: import("tailwind-variants").ClassValue;
         };
     };
 }, {
@@ -17,37 +42,89 @@ export declare const avatar: import("tailwind-variants").TVReturnType<{
     fallback: string;
 }, undefined, {
     size: {
-        readonly sm: {
-            readonly root: "size-[var(--reddb-spatial-control-height-sm)] text-caption";
+        xs: {
+            root: string;
         };
-        readonly md: {
-            readonly root: "size-[var(--reddb-spatial-control-height-md)] text-label";
+        sm: {
+            root: string;
         };
-        readonly lg: {
-            readonly root: "size-[var(--reddb-spatial-control-height-lg)] text-body";
+        md: {
+            root: string;
+        };
+        lg: {
+            root: string;
+        };
+        xl: {
+            root: string;
         };
     };
 }, {
     root: string;
-    image: string;
+    fallback: string;
+}, import("tailwind-variants").TVReturnType<{
+    size: {
+        xs: {
+            root: string;
+        };
+        sm: {
+            root: string;
+        };
+        md: {
+            root: string;
+        };
+        lg: {
+            root: string;
+        };
+        xl: {
+            root: string;
+        };
+    };
+}, {
+    root: string;
+    fallback: string;
+}, undefined, {
+    size: {
+        xs: {
+            root: string;
+        };
+        sm: {
+            root: string;
+        };
+        md: {
+            root: string;
+        };
+        lg: {
+            root: string;
+        };
+        xl: {
+            root: string;
+        };
+    };
+}, {
+    root: string;
     fallback: string;
 }, import("tailwind-variants").TVReturnTypeLike<{
     size: {
-        readonly sm: {
-            readonly root: "size-[var(--reddb-spatial-control-height-sm)] text-caption";
+        xs: {
+            root: string;
         };
-        readonly md: {
-            readonly root: "size-[var(--reddb-spatial-control-height-md)] text-label";
+        sm: {
+            root: string;
         };
-        readonly lg: {
-            readonly root: "size-[var(--reddb-spatial-control-height-lg)] text-body";
+        md: {
+            root: string;
+        };
+        lg: {
+            root: string;
+        };
+        xl: {
+            root: string;
         };
     };
 }, {
     root: string;
-    image: string;
     fallback: string;
-}>>;
+}>>>;
 export type AvatarVariants = VariantProps<typeof avatar>;
-export type AvatarSize = NonNullable<AvatarVariants["size"]>;
-export declare const AVATAR_SIZES: readonly AvatarSize[];
+export type AvatarSize = NonNullable<AvatarSpecVariants["size"]>;
+export declare const AVATAR_SIZES: readonly ["xs", "sm", "md", "lg", "xl"];

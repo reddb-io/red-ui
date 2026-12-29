@@ -1,4 +1,5 @@
 export type { TimelineItem } from "./core/timeline";
+import type { FieldSize } from "./core/control-size";
 import type { TimelineItem } from "./core/timeline";
 import type { HTMLAttributes } from "svelte/elements";
 interface Props extends Omit<HTMLAttributes<HTMLOListElement>, "class"> {
@@ -9,6 +10,8 @@ interface Props extends Omit<HTMLAttributes<HTMLOListElement>, "class"> {
     items: readonly TimelineItem[];
     /** Accessible name of the list; defaults to `Timeline`. */
     label?: string;
+    /** The size of the markers, the text and the space between entries, relative to Density. Defaults to `md`. */
+    size?: FieldSize;
     /** Extra classes, merged over the root slot's own. */
     class?: string;
 }

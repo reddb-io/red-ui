@@ -15,7 +15,7 @@ import type {
 } from "./permission-contract";
 import type { ClusterStatus, ReplicationStatus } from "./cluster-status";
 import type { MetricDescriptor, PromResponse } from "./analytics";
-import type { AskResponse, AskOptions } from "./ask";
+import { readAskResponse, validAskBudget, type AskResponse, type AskOptions } from "./ask";
 import {
   devConsole,
   sanitizeHeaders,
@@ -399,6 +399,10 @@ function headerRecord(
 }
 
 export class RedClient {
+  get supportsAskControls(): boolean {
+    return this.ask === RedClient.prototype.ask;
+  }
+
   readonly baseUrl: string;
   private readonly headers: HeadersInit | undefined;
   private readonly fetcher: typeof fetch;
@@ -435,7 +439,11 @@ export class RedClient {
     });
   }
 
-  private async json<T>(path: string, init?: RequestInit): Promise<T> {
+  private async json<T>(
+    path: string,
+    init?: RequestInit,
+    decode?: (response: Response) => Promise<T>
+  ): Promise<T> {
     const url = `${this.baseUrl}${path}`;
     const headers: Record<string, string> = {
       "Content-Type": "application/json",
@@ -492,10 +500,20 @@ export class RedClient {
         requestHeaders,
         error: message,
       });
-      throw new Error(message);
+      throw Object.assign(new Error(message), { status: res.status });
     }
 
-    const data = (await res.json()) as T;
+    let data: T;
+    try {
+      data = decode ? await decode(res) : await res.json();
+    } catch (error) {
+      this.console.record({
+        kind: "http", verb, target: path, startedAt, durationMs: elapsed(),
+        ok: false, status: res.status, payload, requestHeaders,
+        responseHeaders: sanitizeHeaders(res.headers), error: errorText(error),
+      });
+      throw error;
+    }
     const rowCount = extractRowCount(data);
     this.console.record({
       // A response carrying a row count is a query round-trip; everything else
@@ -970,10 +988,28 @@ export class RedClient {
    * status (surfaced by `json()`).
    */
   async ask(question: string, opts: AskOptions = {}): Promise<AskResponse> {
-    return this.json<AskResponse>("/ai/ask", {
-      method: "POST",
-      body: JSON.stringify({ question, ...opts }),
-    });
+    const { signal, onProgress, ...turn } = opts;
+    if (turn.budget_usd !== undefined && !validAskBudget(turn.budget_usd)) {
+      throw new Error("Use a non-negative USD amount with up to six decimal places.");
+    }
+    const controlled = turn.effort !== undefined || turn.budget_usd !== undefined;
+    try {
+      return await this.json<AskResponse>(
+        controlled ? "/ai/ask/stream" : "/ai/ask",
+        {
+          method: "POST",
+          ...(signal ? { signal } : {}),
+          ...(onProgress || controlled ? { headers: { Accept: "text/event-stream" } } : {}),
+          body: JSON.stringify({ question, ...turn }),
+        },
+        (response) => readAskResponse(response, onProgress)
+      );
+    } catch (error) {
+      if (controlled && error instanceof Error && "status" in error && error.status === 404) {
+        throw new Error("This server does not support ASK effort and budget. Update RedDB to use these controls.");
+      }
+      throw error;
+    }
   }
 
   async users(): Promise<AuthUser[]> {

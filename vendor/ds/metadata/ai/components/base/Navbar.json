@@ -31,6 +31,13 @@
         {
           "name": "--reddb-color-control-edge",
           "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-control-edge-subtle",
+          "sources": [
             "kits/base/src/button.spec-recipe.ts"
           ]
         },
@@ -192,17 +199,17 @@
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/button.variants.ts",
-            "kits/base/src/link.variants.ts",
+            "kits/base/src/link.spec-recipe.ts",
+            "kits/base/src/navbar.spec-recipe.ts",
             "kits/base/src/navbar.variants.ts",
-            "kits/base/src/quiet-control.variants.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/quiet-control.variants.ts"
           ]
         },
         {
           "name": "--reddb-color-ink-muted",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/navbar.variants.ts",
+            "kits/base/src/navbar.spec-recipe.ts",
             "kits/base/src/quiet-control.variants.ts"
           ]
         },
@@ -263,6 +270,18 @@
           ]
         },
         {
+          "name": "--reddb-color-state-subtle",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-easing-emphasized",
+          "sources": [
+            "kits/base/src/core/flourish.ts"
+          ]
+        },
+        {
           "name": "--reddb-easing-spring",
           "sources": [
             "kits/base/src/button.variants.ts",
@@ -281,6 +300,7 @@
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/button.variants.ts",
+            "kits/base/src/navbar.spec-recipe.ts",
             "kits/base/src/navbar.variants.ts",
             "kits/base/src/quiet-control.variants.ts"
           ]
@@ -302,14 +322,38 @@
           ]
         },
         {
+          "name": "--reddb-letter-spacing-normal",
+          "sources": [
+            "kits/base/src/navbar.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-line-height-normal",
+          "sources": [
+            "kits/base/src/navbar.spec-recipe.ts"
+          ]
+        },
+        {
           "name": "--reddb-line-height-tight",
           "sources": [
             "kits/base/src/button.variants.ts",
-            "kits/base/src/navbar.variants.ts"
+            "kits/base/src/navbar.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-motion-hover-lift",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-motion-pop",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-motion-pop-duration",
           "sources": [
             "kits/base/src/button.variants.ts"
           ]
@@ -328,6 +372,12 @@
             "kits/base/src/button.variants.ts",
             "kits/base/src/navbar.variants.ts",
             "kits/base/src/quiet-control.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-motion-tempo",
+          "sources": [
+            "kits/base/src/button.variants.ts"
           ]
         },
         {
@@ -350,43 +400,80 @@
           ]
         },
         {
+          "name": "--reddb-spatial-control-height-2xl",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/navbar.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-2xs",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-3xs",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
           "name": "--reddb-spatial-control-height-lg",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/navbar.variants.ts"
+            "kits/base/src/navbar.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-control-height-md",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/navbar.variants.ts"
+            "kits/base/src/navbar.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-control-height-sm",
           "sources": [
-            "kits/base/src/button.spec-recipe.ts"
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/navbar.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-xl",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/navbar.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-xs",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/navbar.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-gap-lg",
           "sources": [
-            "kits/base/src/navbar.variants.ts"
+            "kits/base/src/navbar.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-gap-md",
           "sources": [
-            "kits/base/src/navbar.variants.ts"
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/core/portal-appearance.ts",
+            "kits/base/src/navbar.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-gap-sm",
           "sources": [
+            "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/link.variants.ts",
             "kits/base/src/logo.variants.ts",
-            "kits/base/src/navbar.variants.ts"
+            "kits/base/src/navbar.spec-recipe.ts"
           ]
         },
         {
@@ -408,22 +495,30 @@
           ]
         },
         {
+          "name": "--reddb-spatial-icon-size-xl",
+          "sources": [
+            "kits/base/src/icon.spec-recipe.ts"
+          ]
+        },
+        {
           "name": "--reddb-spatial-inset-lg",
           "sources": [
-            "kits/base/src/button.spec-recipe.ts"
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/navbar.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-inset-md",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/navbar.variants.ts"
+            "kits/base/src/navbar.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-inset-sm",
           "sources": [
-            "kits/base/src/button.spec-recipe.ts"
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/navbar.spec-recipe.ts"
           ]
         },
         {
@@ -437,24 +532,28 @@
         {
           "name": "--reddb-type-body-font-size",
           "sources": [
+            "kits/base/src/navbar.spec-recipe.ts",
             "kits/base/src/navbar.variants.ts"
           ]
         },
         {
           "name": "--reddb-type-body-font-weight",
           "sources": [
+            "kits/base/src/navbar.spec-recipe.ts",
             "kits/base/src/navbar.variants.ts"
           ]
         },
         {
           "name": "--reddb-type-body-letter-spacing",
           "sources": [
+            "kits/base/src/navbar.spec-recipe.ts",
             "kits/base/src/navbar.variants.ts"
           ]
         },
         {
           "name": "--reddb-type-body-line-height",
           "sources": [
+            "kits/base/src/navbar.spec-recipe.ts",
             "kits/base/src/navbar.variants.ts"
           ]
         },
@@ -462,14 +561,14 @@
           "name": "--reddb-type-caption-font-size",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/navbar.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-font-weight",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/navbar.spec-recipe.ts"
           ]
         },
         {
@@ -481,81 +580,61 @@
         {
           "name": "--reddb-type-caption-glyph-size",
           "sources": [
-            "kits/base/src/button.spec-recipe.ts"
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/core/icon.ts",
+            "kits/base/src/icon.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-letter-spacing",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/navbar.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-line-height",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/navbar.spec-recipe.ts"
           ]
         },
         {
-          "name": "--reddb-type-display-font-size",
+          "name": "--reddb-type-heading-font-size",
           "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/navbar.spec-recipe.ts"
           ]
         },
         {
-          "name": "--reddb-type-display-font-weight",
+          "name": "--reddb-type-heading-font-weight",
           "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/navbar.spec-recipe.ts"
           ]
         },
         {
-          "name": "--reddb-type-display-letter-spacing",
+          "name": "--reddb-type-heading-letter-spacing",
           "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/navbar.spec-recipe.ts"
           ]
         },
         {
-          "name": "--reddb-type-display-line-height",
+          "name": "--reddb-type-heading-line-height",
           "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-font-size",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-font-weight",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-letter-spacing",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-line-height",
-          "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/navbar.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-font-size",
           "sources": [
-            "kits/base/src/button.spec-recipe.ts"
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/navbar.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-font-weight",
           "sources": [
-            "kits/base/src/button.spec-recipe.ts"
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/navbar.spec-recipe.ts"
           ]
         },
         {
@@ -573,17 +652,24 @@
         {
           "name": "--reddb-type-label-letter-spacing",
           "sources": [
-            "kits/base/src/button.spec-recipe.ts"
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/navbar.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-line-height",
           "sources": [
-            "kits/base/src/button.spec-recipe.ts"
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/navbar.spec-recipe.ts"
           ]
         }
       ],
       "types": [
+        {
+          "declaration": "export type FieldSize = (typeof FIELD_SIZES)[number];",
+          "name": "FieldSize",
+          "source": "kits/base/src/core/control-size.ts"
+        },
         {
           "declaration": "export type LogoSurface = (typeof LOGO_SURFACES)[number];",
           "name": "LogoSurface",
@@ -636,6 +722,12 @@
               "type": "boolean | NavbarLogo"
             },
             {
+              "description": "The product this bar names, such as `Red Request`. With the Logo shown the identity becomes the compact brand: the RedDB symbol, then this name, never the RedDB wordmark beside a product name. Without the Logo it is the name alone.",
+              "name": "product",
+              "required": false,
+              "type": "string"
+            },
+            {
               "default": "[]",
               "description": "The destinations, in order; shown in the rail and repeated in the compact menu panel. Each entry with an `href` renders a link, one without renders a ghost Button that calls its `onselect`.",
               "name": "links",
@@ -674,6 +766,20 @@
               "vocabulary": [
                 "true",
                 "false"
+              ]
+            },
+            {
+              "default": "\"md\"",
+              "description": "The bar's size: `xs`, `sm`, `md`, `lg` or `xl`, relative to Density. Its actions, window buttons and menu button take it too, unless they name their own. Defaults to `md`.",
+              "name": "size",
+              "required": false,
+              "type": "FieldSize",
+              "vocabulary": [
+                "xs",
+                "sm",
+                "md",
+                "lg",
+                "xl"
               ]
             },
             {
@@ -758,6 +864,13 @@
       },
       {
         "bindable": false,
+        "description": "The product this bar names, such as `Red Request`. With the Logo shown the identity becomes the compact brand: the RedDB symbol, then this name, never the RedDB wordmark beside a product name. Without the Logo it is the name alone.",
+        "name": "product",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "bindable": false,
         "default": "[]",
         "description": "The destinations, in order; shown in the rail and repeated in the compact menu panel. Each entry with an `href` renders a link, one without renders a ghost Button that calls its `onselect`.",
         "name": "links",
@@ -799,6 +912,21 @@
         "vocabulary": [
           "true",
           "false"
+        ]
+      },
+      {
+        "bindable": false,
+        "default": "\"md\"",
+        "description": "The bar's size: `xs`, `sm`, `md`, `lg` or `xl`, relative to Density. Its actions, window buttons and menu button take it too, unless they name their own. Defaults to `md`.",
+        "name": "size",
+        "required": false,
+        "type": "FieldSize",
+        "vocabulary": [
+          "xs",
+          "sm",
+          "md",
+          "lg",
+          "xl"
         ]
       },
       {

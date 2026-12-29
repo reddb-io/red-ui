@@ -8,7 +8,7 @@ interface Props extends Omit<HTMLAttributes<HTMLDivElement>, "class" | "title"> 
     description?: string;
     /** A literal command, path, or key that would fill it. */
     hint?: string;
-    /** Defaults to `md`. */
+    /** The size of the title, the copy, the inset and the space between parts, relative to Density. Defaults to `md`. */
     size?: EmptyStateSize;
     /** Draw the dashed outline around the region. Defaults to true. */
     bordered?: boolean;

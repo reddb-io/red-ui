@@ -31,14 +31,21 @@
         {
           "name": "--reddb-color-control-edge",
           "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-control-edge-subtle",
+          "sources": [
             "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-color-elevation-overlay-border",
           "sources": [
-            "kits/base/src/dialog.variants.ts",
-            "kits/base/src/popover.variants.ts"
+            "kits/base/src/dialog.spec-recipe.ts",
+            "kits/base/src/popover.spec-recipe.ts"
           ]
         },
         {
@@ -50,8 +57,8 @@
         {
           "name": "--reddb-color-elevation-overlay-surface",
           "sources": [
-            "kits/base/src/dialog.variants.ts",
-            "kits/base/src/popover.variants.ts"
+            "kits/base/src/dialog.spec-recipe.ts",
+            "kits/base/src/popover.spec-recipe.ts"
           ]
         },
         {
@@ -76,6 +83,7 @@
           "name": "--reddb-color-feedback-danger-foreground",
           "sources": [
             "kits/base/src/button.variants.ts",
+            "kits/base/src/field.spec-recipe.ts",
             "kits/base/src/field.variants.ts"
           ]
         },
@@ -209,23 +217,32 @@
         {
           "name": "--reddb-color-foreground",
           "sources": [
+            "kits/app/src/composites/command-palette.spec-recipe.ts",
             "kits/app/src/composites/command-palette.variants.ts",
             "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/button.variants.ts",
-            "kits/base/src/dialog.variants.ts",
+            "kits/base/src/dialog.spec-recipe.ts",
+            "kits/base/src/field.spec-recipe.ts",
             "kits/base/src/field.variants.ts",
-            "kits/base/src/kbd.variants.ts",
-            "kits/base/src/label.variants.ts",
-            "kits/base/src/quiet-control.variants.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/kbd.spec-recipe.ts",
+            "kits/base/src/label.spec-recipe.ts",
+            "kits/base/src/quiet-control.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-ink-hint",
+          "sources": [
+            "kits/base/src/field.spec-recipe.ts",
+            "kits/base/src/field.variants.ts"
           ]
         },
         {
           "name": "--reddb-color-ink-muted",
           "sources": [
-            "kits/app/src/composites/command-palette.variants.ts",
+            "kits/app/src/composites/command-palette.spec-recipe.ts",
             "kits/base/src/Dialog.svelte",
             "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/dialog.spec-recipe.ts",
             "kits/base/src/field.variants.ts",
             "kits/base/src/kbd.variants.ts",
             "kits/base/src/quiet-control.variants.ts"
@@ -234,7 +251,7 @@
         {
           "name": "--reddb-color-muted",
           "sources": [
-            "kits/base/src/kbd.variants.ts"
+            "kits/base/src/kbd.spec-recipe.ts"
           ]
         },
         {
@@ -287,9 +304,21 @@
           ]
         },
         {
+          "name": "--reddb-color-state-subtle",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
           "name": "--reddb-container-wide",
           "sources": [
             "kits/base/src/dialog.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-easing-emphasized",
+          "sources": [
+            "kits/base/src/core/flourish.ts"
           ]
         },
         {
@@ -304,12 +333,16 @@
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/button.variants.ts",
+            "kits/base/src/field.spec-recipe.ts",
+            "kits/base/src/label.spec-recipe.ts",
             "kits/base/src/quiet-control.variants.ts"
           ]
         },
         {
           "name": "--reddb-font-weight-regular",
           "sources": [
+            "kits/app/src/composites/command-palette.spec-recipe.ts",
+            "kits/base/src/field.spec-recipe.ts",
             "kits/base/src/field.variants.ts"
           ]
         },
@@ -354,6 +387,18 @@
           ]
         },
         {
+          "name": "--reddb-motion-pop",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-motion-pop-duration",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
           "name": "--reddb-motion-press-duration",
           "sources": [
             "kits/base/src/button.variants.ts",
@@ -368,22 +413,29 @@
           ]
         },
         {
+          "name": "--reddb-motion-tempo",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
           "name": "--reddb-radius-lg",
           "sources": [
-            "kits/base/src/dialog.variants.ts",
-            "kits/base/src/popover.variants.ts"
+            "kits/base/src/dialog.spec-recipe.ts",
+            "kits/base/src/popover.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-radius-md",
           "sources": [
+            "kits/app/src/composites/command-palette.spec-recipe.ts",
             "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-radius-sm",
           "sources": [
-            "kits/base/src/kbd.variants.ts"
+            "kits/base/src/kbd.spec-recipe.ts"
           ]
         },
         {
@@ -394,48 +446,92 @@
           ]
         },
         {
+          "name": "--reddb-spatial-control-height-2xl",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-2xs",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/kbd.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-3xs",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/kbd.spec-recipe.ts"
+          ]
+        },
+        {
           "name": "--reddb-spatial-control-height-lg",
           "sources": [
+            "kits/app/src/composites/command-palette.spec-recipe.ts",
             "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-control-height-md",
           "sources": [
+            "kits/app/src/composites/command-palette.spec-recipe.ts",
             "kits/base/src/Dialog.svelte",
-            "kits/base/src/button.spec-recipe.ts"
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/kbd.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-control-height-sm",
           "sources": [
+            "kits/app/src/composites/command-palette.spec-recipe.ts",
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/dialog.variants.ts"
+            "kits/base/src/dialog.variants.ts",
+            "kits/base/src/kbd.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-xl",
+          "sources": [
+            "kits/app/src/composites/command-palette.spec-recipe.ts",
+            "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-control-height-xs",
           "sources": [
-            "kits/base/src/kbd.variants.ts"
+            "kits/app/src/composites/command-palette.spec-recipe.ts",
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/kbd.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-gap-lg",
           "sources": [
-            "kits/base/src/Dialog.svelte"
+            "kits/base/src/dialog.spec-recipe.ts",
+            "kits/base/src/field.variants.ts"
           ]
         },
         {
           "name": "--reddb-spatial-gap-md",
           "sources": [
+            "kits/app/src/composites/command-palette.spec-recipe.ts",
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/core/portal-appearance.ts",
+            "kits/base/src/dialog.spec-recipe.ts",
+            "kits/base/src/field.spec-recipe.ts",
             "kits/base/src/field.variants.ts"
           ]
         },
         {
           "name": "--reddb-spatial-gap-sm",
           "sources": [
+            "kits/app/src/composites/command-palette.spec-recipe.ts",
             "kits/app/src/composites/command-palette.variants.ts",
             "kits/base/src/Dialog.svelte",
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/dialog.spec-recipe.ts",
+            "kits/base/src/field.spec-recipe.ts",
             "kits/base/src/field.variants.ts",
             "kits/base/src/kbd.variants.ts"
           ]
@@ -459,26 +555,36 @@
           ]
         },
         {
+          "name": "--reddb-spatial-icon-size-xl",
+          "sources": [
+            "kits/base/src/icon.spec-recipe.ts"
+          ]
+        },
+        {
           "name": "--reddb-spatial-inset-lg",
           "sources": [
+            "kits/app/src/composites/command-palette.spec-recipe.ts",
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/dialog.variants.ts"
+            "kits/base/src/dialog.spec-recipe.ts",
+            "kits/base/src/popover.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-inset-md",
           "sources": [
+            "kits/app/src/composites/command-palette.spec-recipe.ts",
             "kits/app/src/composites/command-palette.variants.ts",
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/popover.variants.ts"
+            "kits/base/src/popover.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-inset-sm",
           "sources": [
-            "kits/app/src/composites/command-palette.variants.ts",
+            "kits/app/src/composites/command-palette.spec-recipe.ts",
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/dialog.variants.ts"
+            "kits/base/src/dialog.variants.ts",
+            "kits/base/src/popover.spec-recipe.ts"
           ]
         },
         {
@@ -488,21 +594,61 @@
           ]
         },
         {
+          "name": "--reddb-type-body-font-size",
+          "sources": [
+            "kits/app/src/composites/command-palette.spec-recipe.ts",
+            "kits/base/src/dialog.spec-recipe.ts",
+            "kits/base/src/field.spec-recipe.ts",
+            "kits/base/src/label.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-body-font-weight",
+          "sources": [
+            "kits/app/src/composites/command-palette.spec-recipe.ts",
+            "kits/base/src/dialog.spec-recipe.ts",
+            "kits/base/src/field.spec-recipe.ts",
+            "kits/base/src/label.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-body-letter-spacing",
+          "sources": [
+            "kits/app/src/composites/command-palette.spec-recipe.ts",
+            "kits/base/src/dialog.spec-recipe.ts",
+            "kits/base/src/field.spec-recipe.ts",
+            "kits/base/src/label.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-body-line-height",
+          "sources": [
+            "kits/app/src/composites/command-palette.spec-recipe.ts",
+            "kits/base/src/dialog.spec-recipe.ts",
+            "kits/base/src/field.spec-recipe.ts",
+            "kits/base/src/label.spec-recipe.ts"
+          ]
+        },
+        {
           "name": "--reddb-type-caption-font-size",
           "sources": [
-            "kits/app/src/composites/command-palette.variants.ts",
+            "kits/app/src/composites/command-palette.spec-recipe.ts",
             "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/field.spec-recipe.ts",
+            "kits/base/src/kbd.spec-recipe.ts",
             "kits/base/src/kbd.variants.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/label.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-font-weight",
           "sources": [
-            "kits/app/src/composites/command-palette.variants.ts",
+            "kits/app/src/composites/command-palette.spec-recipe.ts",
             "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/field.spec-recipe.ts",
+            "kits/base/src/kbd.spec-recipe.ts",
             "kits/base/src/kbd.variants.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/label.spec-recipe.ts"
           ]
         },
         {
@@ -514,113 +660,77 @@
         {
           "name": "--reddb-type-caption-glyph-size",
           "sources": [
-            "kits/base/src/button.spec-recipe.ts"
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/core/icon.ts",
+            "kits/base/src/icon.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-letter-spacing",
           "sources": [
-            "kits/app/src/composites/command-palette.variants.ts",
+            "kits/app/src/composites/command-palette.spec-recipe.ts",
             "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/field.spec-recipe.ts",
+            "kits/base/src/kbd.spec-recipe.ts",
             "kits/base/src/kbd.variants.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/label.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-line-height",
           "sources": [
-            "kits/app/src/composites/command-palette.variants.ts",
+            "kits/app/src/composites/command-palette.spec-recipe.ts",
             "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/field.spec-recipe.ts",
+            "kits/base/src/kbd.spec-recipe.ts",
             "kits/base/src/kbd.variants.ts",
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-font-size",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-font-weight",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-letter-spacing",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-line-height",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-font-size",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-font-weight",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-letter-spacing",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-line-height",
-          "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/label.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-heading-font-size",
           "sources": [
-            "kits/base/src/Dialog.svelte"
+            "kits/base/src/dialog.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-heading-font-weight",
           "sources": [
-            "kits/base/src/Dialog.svelte"
+            "kits/base/src/dialog.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-heading-letter-spacing",
           "sources": [
-            "kits/base/src/Dialog.svelte"
+            "kits/base/src/dialog.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-heading-line-height",
           "sources": [
-            "kits/base/src/Dialog.svelte"
+            "kits/base/src/dialog.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-font-size",
           "sources": [
+            "kits/app/src/composites/command-palette.spec-recipe.ts",
             "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/field.spec-recipe.ts",
             "kits/base/src/field.variants.ts",
-            "kits/base/src/label.variants.ts"
+            "kits/base/src/kbd.spec-recipe.ts",
+            "kits/base/src/label.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-font-weight",
           "sources": [
+            "kits/app/src/composites/command-palette.spec-recipe.ts",
             "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/field.spec-recipe.ts",
             "kits/base/src/field.variants.ts",
-            "kits/base/src/label.variants.ts"
+            "kits/base/src/kbd.spec-recipe.ts",
+            "kits/base/src/label.spec-recipe.ts"
           ]
         },
         {
@@ -638,17 +748,23 @@
         {
           "name": "--reddb-type-label-letter-spacing",
           "sources": [
+            "kits/app/src/composites/command-palette.spec-recipe.ts",
             "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/field.spec-recipe.ts",
             "kits/base/src/field.variants.ts",
-            "kits/base/src/label.variants.ts"
+            "kits/base/src/kbd.spec-recipe.ts",
+            "kits/base/src/label.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-line-height",
           "sources": [
+            "kits/app/src/composites/command-palette.spec-recipe.ts",
             "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/field.spec-recipe.ts",
             "kits/base/src/field.variants.ts",
-            "kits/base/src/label.variants.ts"
+            "kits/base/src/kbd.spec-recipe.ts",
+            "kits/base/src/label.spec-recipe.ts"
           ]
         }
       ],
@@ -662,6 +778,16 @@
           "declaration": "/** One caller-owned command offered by the global command search. */\nexport interface CommandPaletteCommand {\n  /** Stable identity returned when the command is selected. */\n  id: string;\n  /** Visible, searchable command name. */\n  label: string;\n  /** Visible category heading; ties retain their order within each category. */\n  group?: string;\n  /** Supporting, searchable explanation or destination. */\n  description?: string;\n  /** Visual shortcut reference; registration remains caller-owned. */\n  shortcut?: readonly string[];\n  /** Additional search terms, never rendered as labels. */\n  keywords?: readonly string[];\n  /** Removes only this command from interaction and selection. */\n  disabled?: boolean;\n  /** Caller-owned business action. */\n  onselect?: () => void;\n}",
           "name": "CommandPaletteCommand",
           "source": "kits/app/src/composites/command-palette.behavior.ts"
+        },
+        {
+          "declaration": "/** A command row's size, relative to Density: `md` is the default. */\nexport type CommandPaletteSize = NonNullable<CommandPaletteVariants[\"size\"]>;",
+          "name": "CommandPaletteSize",
+          "source": "kits/app/src/composites/command-palette.variants.ts"
+        },
+        {
+          "declaration": "export type CommandPaletteVariants = VariantProps<typeof commandPalette>;",
+          "name": "CommandPaletteVariants",
+          "source": "kits/app/src/composites/command-palette.variants.ts"
         }
       ]
     },
@@ -742,6 +868,13 @@
               "name": "searchCommands",
               "required": false,
               "type": "CollectionSearch<CommandPaletteCommand>"
+            },
+            {
+              "default": "\"md\"",
+              "description": "Command row size, relative to Density: `xs` for a dense tool strip, then `sm`, `md` (default) and `lg`. The heading's inset follows the row's.",
+              "name": "size",
+              "required": false,
+              "type": "CommandPaletteSize"
             },
             {
               "default": "false",
@@ -885,6 +1018,14 @@
         "name": "searchCommands",
         "required": false,
         "type": "CollectionSearch<CommandPaletteCommand>"
+      },
+      {
+        "bindable": false,
+        "default": "\"md\"",
+        "description": "Command row size, relative to Density: `xs` for a dense tool strip, then `sm`, `md` (default) and `lg`. The heading's inset follows the row's.",
+        "name": "size",
+        "required": false,
+        "type": "CommandPaletteSize"
       },
       {
         "bindable": true,

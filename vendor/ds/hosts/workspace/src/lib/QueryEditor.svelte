@@ -176,7 +176,7 @@
             </DSButton>
           </div>
           <div class="mt-3 max-h-24 overflow-hidden rounded bg-background px-2 py-1.5 text-caption text-ink-muted">
-            <CodeBlock code={qs.sql.trim()} />
+            <CodeBlock code={qs.sql.trim()} language="SQL" />
           </div>
         </div>
       </div>

@@ -1,4 +1,5 @@
 export type { PaginationPage } from "./core/pagination";
+import { type ControlSize } from "./core/control-size";
 import { type PaginationPage } from "./core/pagination";
 interface Props {
     /**
@@ -25,6 +26,8 @@ interface Props {
     pageCount?: number;
     /** Polite live text after the controls announcing the position, such as `Page 2 of 9`. */
     status?: string;
+    /** The size of every page and step, relative to Density. Defaults to the group's, or `sm`. */
+    size?: ControlSize;
     /** Extra classes, merged over the root slot's own. */
     class?: string;
 }

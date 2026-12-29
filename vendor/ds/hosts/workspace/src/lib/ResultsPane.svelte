@@ -530,7 +530,7 @@
           <div class="h-full min-h-0 p-[var(--reddb-spatial-inset-md)]" aria-busy="true" aria-label={`Loading ${tab.label} results`}>
             <Skeleton
               shape={tab.capability === 'graph' ? 'graph' : tab.capability === 'queue' ? 'list' : tab.capability === 'document' ? 'document' : 'table'}
-              rows={14} columns={6} class="h-full"
+              rows="fill" columns={6}
             />
           </div>
         {:else}

@@ -6,46 +6,133 @@ import { type VariantProps } from "./tv";
  */
 export declare const choiceBox: string;
 export declare const checkbox: import("tailwind-variants").TVReturnType<{
-    [key: string]: {
-        [key: string]: import("tailwind-variants").ClassValue | {
-            root?: import("tailwind-variants").ClassValue;
-            control?: import("tailwind-variants").ClassValue;
-            box?: import("tailwind-variants").ClassValue;
-            mark?: import("tailwind-variants").ClassValue;
+    size: {
+        xs: {
+            root: string;
+        };
+        sm: {
+            root: string;
+        };
+        md: {
+            root: string;
+        };
+        lg: {
+            root: string;
+            mark: string;
+        };
+        xl: {
+            root: string;
+            mark: string;
         };
     };
-} | {
-    [x: string]: {
-        [x: string]: import("tailwind-variants").ClassValue | {
-            root?: import("tailwind-variants").ClassValue;
-            control?: import("tailwind-variants").ClassValue;
-            box?: import("tailwind-variants").ClassValue;
-            mark?: import("tailwind-variants").ClassValue;
-        };
-    };
-} | {}, {
+}, {
     root: string;
     control: string;
     box: string;
     mark: string;
 }, undefined, {
-    [key: string]: {
-        [key: string]: import("tailwind-variants").ClassValue | {
-            root?: import("tailwind-variants").ClassValue;
-            control?: import("tailwind-variants").ClassValue;
-            box?: import("tailwind-variants").ClassValue;
-            mark?: import("tailwind-variants").ClassValue;
+    size: {
+        xs: {
+            root: string;
+            box: string;
+        };
+        sm: {
+            root: string;
+            box: string;
+        };
+        md: {
+            root: string;
+            box: string;
+        };
+        lg: {
+            root: string;
+            box: string;
+        };
+        xl: {
+            root: string;
+            box: string;
         };
     };
-} | {}, {
+}, {
     root: string;
-    control: string;
     box: string;
-    mark: string;
-}, import("tailwind-variants").TVReturnTypeLike<unknown, {
+}, import("tailwind-variants").TVReturnType<{
+    size: {
+        xs: {
+            root: string;
+            box: string;
+        };
+        sm: {
+            root: string;
+            box: string;
+        };
+        md: {
+            root: string;
+            box: string;
+        };
+        lg: {
+            root: string;
+            box: string;
+        };
+        xl: {
+            root: string;
+            box: string;
+        };
+    };
+}, {
     root: string;
-    control: string;
     box: string;
-    mark: string;
-}>>;
+}, undefined, {
+    size: {
+        xs: {
+            root: string;
+            box: string;
+        };
+        sm: {
+            root: string;
+            box: string;
+        };
+        md: {
+            root: string;
+            box: string;
+        };
+        lg: {
+            root: string;
+            box: string;
+        };
+        xl: {
+            root: string;
+            box: string;
+        };
+    };
+}, {
+    root: string;
+    box: string;
+}, import("tailwind-variants").TVReturnTypeLike<{
+    size: {
+        xs: {
+            root: string;
+            box: string;
+        };
+        sm: {
+            root: string;
+            box: string;
+        };
+        md: {
+            root: string;
+            box: string;
+        };
+        lg: {
+            root: string;
+            box: string;
+        };
+        xl: {
+            root: string;
+            box: string;
+        };
+    };
+}, {
+    root: string;
+    box: string;
+}>>>;
 export type CheckboxVariants = VariantProps<typeof checkbox>;

@@ -34,19 +34,26 @@
         {
           "name": "--reddb-color-control-edge",
           "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-control-edge-subtle",
+          "sources": [
             "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-color-elevation-overlay-border",
           "sources": [
-            "kits/base/src/dialog.variants.ts"
+            "kits/base/src/dialog.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-color-elevation-overlay-surface",
           "sources": [
-            "kits/base/src/dialog.variants.ts"
+            "kits/base/src/dialog.spec-recipe.ts"
           ]
         },
         {
@@ -205,9 +212,8 @@
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/button.variants.ts",
-            "kits/base/src/dialog.variants.ts",
-            "kits/base/src/quiet-control.variants.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/dialog.spec-recipe.ts",
+            "kits/base/src/quiet-control.variants.ts"
           ]
         },
         {
@@ -216,6 +222,7 @@
             "kits/base/react/src/Dialog.tsx",
             "kits/base/src/Dialog.svelte",
             "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/dialog.spec-recipe.ts",
             "kits/base/src/quiet-control.variants.ts"
           ]
         },
@@ -269,9 +276,21 @@
           ]
         },
         {
+          "name": "--reddb-color-state-subtle",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
           "name": "--reddb-container-wide",
           "sources": [
             "kits/base/src/dialog.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-easing-emphasized",
+          "sources": [
+            "kits/base/src/core/flourish.ts"
           ]
         },
         {
@@ -316,6 +335,18 @@
           ]
         },
         {
+          "name": "--reddb-motion-pop",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-motion-pop-duration",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
           "name": "--reddb-motion-press-duration",
           "sources": [
             "kits/base/src/button.variants.ts",
@@ -330,9 +361,15 @@
           ]
         },
         {
+          "name": "--reddb-motion-tempo",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
           "name": "--reddb-radius-lg",
           "sources": [
-            "kits/base/src/dialog.variants.ts"
+            "kits/base/src/dialog.spec-recipe.ts"
           ]
         },
         {
@@ -345,6 +382,24 @@
           "name": "--reddb-shadow-elevation-overlay",
           "sources": [
             "kits/base/src/dialog.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-2xl",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-2xs",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-3xs",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
@@ -369,17 +424,38 @@
           ]
         },
         {
+          "name": "--reddb-spatial-control-height-xl",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-xs",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
           "name": "--reddb-spatial-gap-lg",
           "sources": [
-            "kits/base/react/src/Dialog.tsx",
-            "kits/base/src/Dialog.svelte"
+            "kits/base/src/dialog.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-gap-md",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/core/portal-appearance.ts",
+            "kits/base/src/dialog.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-gap-sm",
           "sources": [
             "kits/base/react/src/Dialog.tsx",
-            "kits/base/src/Dialog.svelte"
+            "kits/base/src/Dialog.svelte",
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/dialog.spec-recipe.ts"
           ]
         },
         {
@@ -401,10 +477,16 @@
           ]
         },
         {
+          "name": "--reddb-spatial-icon-size-xl",
+          "sources": [
+            "kits/base/src/icon.spec-recipe.ts"
+          ]
+        },
+        {
           "name": "--reddb-spatial-inset-lg",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/dialog.variants.ts"
+            "kits/base/src/dialog.spec-recipe.ts"
           ]
         },
         {
@@ -427,17 +509,39 @@
           ]
         },
         {
+          "name": "--reddb-type-body-font-size",
+          "sources": [
+            "kits/base/src/dialog.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-body-font-weight",
+          "sources": [
+            "kits/base/src/dialog.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-body-letter-spacing",
+          "sources": [
+            "kits/base/src/dialog.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-body-line-height",
+          "sources": [
+            "kits/base/src/dialog.spec-recipe.ts"
+          ]
+        },
+        {
           "name": "--reddb-type-caption-font-size",
           "sources": [
-            "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-font-weight",
           "sources": [
-            "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
@@ -449,97 +553,45 @@
         {
           "name": "--reddb-type-caption-glyph-size",
           "sources": [
-            "kits/base/src/button.spec-recipe.ts"
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/core/icon.ts",
+            "kits/base/src/icon.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-letter-spacing",
           "sources": [
-            "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-line-height",
           "sources": [
-            "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-font-size",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-font-weight",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-letter-spacing",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-line-height",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-font-size",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-font-weight",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-letter-spacing",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-line-height",
-          "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-heading-font-size",
           "sources": [
-            "kits/base/react/src/Dialog.tsx",
-            "kits/base/src/Dialog.svelte"
+            "kits/base/src/dialog.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-heading-font-weight",
           "sources": [
-            "kits/base/react/src/Dialog.tsx",
-            "kits/base/src/Dialog.svelte"
+            "kits/base/src/dialog.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-heading-letter-spacing",
           "sources": [
-            "kits/base/react/src/Dialog.tsx",
-            "kits/base/src/Dialog.svelte"
+            "kits/base/src/dialog.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-heading-line-height",
           "sources": [
-            "kits/base/react/src/Dialog.tsx",
-            "kits/base/src/Dialog.svelte"
+            "kits/base/src/dialog.spec-recipe.ts"
           ]
         },
         {
@@ -678,16 +730,23 @@
             },
             {
               "default": "\"md\"",
-              "description": "Maximum inline size of the surface. Defaults to `md`.",
+              "description": "Maximum width of the surface, from `xs` (20rem) to `xl` (the page's widest layout). Defaults to `md`.",
               "name": "size",
               "required": false,
               "type": "DialogSize",
               "vocabulary": [
+                "xs",
                 "sm",
                 "md",
                 "lg",
                 "xl"
               ]
+            },
+            {
+              "description": "ID of the element the surface opens out of: a table row, a chart tile. On opening it morphs from that element on the settle spring; at calm or under reduced motion it enters as it always does.",
+              "name": "morphFrom",
+              "required": false,
+              "type": "string"
             },
             {
               "description": "Replaces the visible title and standard close control; receives the canonical close operation.",
@@ -825,16 +884,24 @@
       {
         "bindable": false,
         "default": "\"md\"",
-        "description": "Maximum inline size of the surface. Defaults to `md`.",
+        "description": "Maximum width of the surface, from `xs` (20rem) to `xl` (the page's widest layout). Defaults to `md`.",
         "name": "size",
         "required": false,
         "type": "DialogSize",
         "vocabulary": [
+          "xs",
           "sm",
           "md",
           "lg",
           "xl"
         ]
+      },
+      {
+        "bindable": false,
+        "description": "ID of the element the surface opens out of: a table row, a chart tile. On opening it morphs from that element on the settle spring; at calm or under reduced motion it enters as it always does.",
+        "name": "morphFrom",
+        "required": false,
+        "type": "string"
       },
       {
         "bindable": false,

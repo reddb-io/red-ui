@@ -28,6 +28,18 @@
           "sources": [
             "kits/base/src/core/icon.ts"
           ]
+        },
+        {
+          "name": "--reddb-type-${role}-glyph-gap",
+          "sources": [
+            "kits/base/src/alert.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-${role}-glyph-size",
+          "sources": [
+            "kits/base/src/alert.variants.ts"
+          ]
         }
       ],
       "cssVariables": [
@@ -39,6 +51,13 @@
         },
         {
           "name": "--reddb-color-control-edge",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-control-edge-subtle",
           "sources": [
             "kits/base/src/button.spec-recipe.ts"
           ]
@@ -213,17 +232,16 @@
             "kits/base/src/alert.variants.ts",
             "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/button.variants.ts",
-            "kits/base/src/empty-state.variants.ts",
+            "kits/base/src/empty-state.spec-recipe.ts",
             "kits/base/src/quiet-control.variants.ts",
-            "kits/base/src/scroll-area.variants.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/scroll-area.variants.ts"
           ]
         },
         {
           "name": "--reddb-color-ink-muted",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/empty-state.variants.ts",
+            "kits/base/src/empty-state.spec-recipe.ts",
             "kits/base/src/quiet-control.variants.ts"
           ]
         },
@@ -232,9 +250,9 @@
           "sources": [
             "kits/base/src/alert.variants.ts",
             "kits/base/src/core/skeleton.ts",
-            "kits/base/src/empty-state.variants.ts",
+            "kits/base/src/empty-state.spec-recipe.ts",
             "kits/base/src/scroll-area.variants.ts",
-            "kits/base/src/skeleton.variants.ts"
+            "kits/base/src/skeleton.spec-recipe.ts"
           ]
         },
         {
@@ -281,6 +299,68 @@
           ]
         },
         {
+          "name": "--reddb-color-state-subtle",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-composition-skeleton-2xs",
+          "sources": [
+            "kits/base/src/core/skeleton.ts"
+          ]
+        },
+        {
+          "name": "--reddb-composition-skeleton-3xs",
+          "sources": [
+            "kits/base/src/core/skeleton.ts",
+            "kits/base/src/skeleton.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-composition-skeleton-lg",
+          "sources": [
+            "kits/base/src/core/skeleton.ts"
+          ]
+        },
+        {
+          "name": "--reddb-composition-skeleton-md",
+          "sources": [
+            "kits/base/src/core/skeleton.ts",
+            "kits/base/src/skeleton.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-composition-skeleton-row",
+          "sources": [
+            "kits/base/src/core/skeleton.ts"
+          ]
+        },
+        {
+          "name": "--reddb-composition-skeleton-sm",
+          "sources": [
+            "kits/base/src/core/skeleton.ts"
+          ]
+        },
+        {
+          "name": "--reddb-composition-skeleton-table-row",
+          "sources": [
+            "kits/base/src/core/skeleton.ts"
+          ]
+        },
+        {
+          "name": "--reddb-composition-skeleton-xs",
+          "sources": [
+            "kits/base/src/core/skeleton.ts"
+          ]
+        },
+        {
+          "name": "--reddb-easing-emphasized",
+          "sources": [
+            "kits/base/src/core/flourish.ts"
+          ]
+        },
+        {
           "name": "--reddb-easing-spring",
           "sources": [
             "kits/base/src/button.variants.ts",
@@ -294,8 +374,14 @@
             "kits/base/src/Alert.svelte",
             "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/button.variants.ts",
-            "kits/base/src/empty-state.variants.ts",
+            "kits/base/src/empty-state.spec-recipe.ts",
             "kits/base/src/quiet-control.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-font-weight-regular",
+          "sources": [
+            "kits/base/src/alert.spec-recipe.ts"
           ]
         },
         {
@@ -316,12 +402,23 @@
         {
           "name": "--reddb-line-height-tight",
           "sources": [
-            "kits/base/src/button.variants.ts",
-            "kits/base/src/empty-state.variants.ts"
+            "kits/base/src/button.variants.ts"
           ]
         },
         {
           "name": "--reddb-motion-hover-lift",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-motion-pop",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-motion-pop-duration",
           "sources": [
             "kits/base/src/button.variants.ts"
           ]
@@ -341,24 +438,64 @@
           ]
         },
         {
+          "name": "--reddb-motion-tempo",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
           "name": "--reddb-radius-full",
           "sources": [
-            "kits/base/src/skeleton.variants.ts"
+            "kits/base/src/core/skeleton.ts",
+            "kits/base/src/skeleton.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-radius-lg",
           "sources": [
-            "kits/base/src/empty-state.variants.ts"
+            "kits/base/src/core/skeleton.ts",
+            "kits/base/src/empty-state.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-radius-md",
           "sources": [
-            "kits/base/src/alert.variants.ts",
+            "kits/base/src/alert.spec-recipe.ts",
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/empty-state.variants.ts",
+            "kits/base/src/core/skeleton.ts",
+            "kits/base/src/empty-state.spec-recipe.ts",
             "kits/base/src/scroll-area.variants.ts",
+            "kits/base/src/skeleton.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-radius-sm",
+          "sources": [
+            "kits/base/src/core/skeleton.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-2xl",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/skeleton.spec-recipe.ts",
+            "kits/base/src/skeleton.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-2xs",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/core/skeleton.ts",
+            "kits/base/src/skeleton.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-3xs",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/core/skeleton.ts",
+            "kits/base/src/skeleton.spec-recipe.ts",
             "kits/base/src/skeleton.variants.ts"
           ]
         },
@@ -367,6 +504,7 @@
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/core/skeleton.ts",
+            "kits/base/src/skeleton.spec-recipe.ts",
             "kits/base/src/skeleton.variants.ts"
           ]
         },
@@ -375,25 +513,50 @@
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/core/skeleton.ts",
+            "kits/base/src/skeleton.spec-recipe.ts",
             "kits/base/src/skeleton.variants.ts"
           ]
         },
         {
           "name": "--reddb-spatial-control-height-sm",
           "sources": [
-            "kits/base/src/button.spec-recipe.ts"
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/core/skeleton.ts",
+            "kits/base/src/skeleton.spec-recipe.ts",
+            "kits/base/src/skeleton.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-xl",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/skeleton.spec-recipe.ts",
+            "kits/base/src/skeleton.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-xs",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/core/skeleton.ts",
+            "kits/base/src/skeleton.spec-recipe.ts",
+            "kits/base/src/skeleton.variants.ts"
           ]
         },
         {
           "name": "--reddb-spatial-gap-lg",
           "sources": [
-            "kits/base/src/empty-state.variants.ts"
+            "kits/base/src/core/skeleton.ts",
+            "kits/base/src/empty-state.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-gap-md",
           "sources": [
-            "kits/base/src/empty-state.variants.ts"
+            "kits/base/src/alert.spec-recipe.ts",
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/core/skeleton.ts",
+            "kits/base/src/empty-state.spec-recipe.ts"
           ]
         },
         {
@@ -402,30 +565,80 @@
             "kits/base/react/src/Alert.tsx",
             "kits/base/react/src/ContentState.tsx",
             "kits/base/src/Alert.svelte",
-            "kits/base/src/ContentState.svelte"
+            "kits/base/src/ContentState.svelte",
+            "kits/base/src/alert.spec-recipe.ts",
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/core/skeleton.ts",
+            "kits/base/src/empty-state.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-inset-lg",
           "sources": [
+            "kits/base/src/alert.spec-recipe.ts",
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/empty-state.variants.ts"
+            "kits/base/src/empty-state.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-inset-md",
           "sources": [
-            "kits/base/src/alert.variants.ts",
+            "kits/base/src/alert.spec-recipe.ts",
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/empty-state.variants.ts"
+            "kits/base/src/core/skeleton.ts",
+            "kits/base/src/empty-state.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-inset-sm",
           "sources": [
-            "kits/base/src/alert.variants.ts",
+            "kits/base/src/alert.spec-recipe.ts",
             "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/empty-state.spec-recipe.ts",
             "kits/base/src/scroll-area.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-layout-gap-sm",
+          "sources": [
+            "kits/base/src/core/skeleton.ts",
+            "kits/base/src/empty-state.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-row-lg",
+          "sources": [
+            "kits/base/src/skeleton.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-row-md",
+          "sources": [
+            "kits/base/src/core/skeleton.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-row-sm",
+          "sources": [
+            "kits/base/src/skeleton.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-row-xs",
+          "sources": [
+            "kits/base/src/skeleton.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-section-gap",
+          "sources": [
+            "kits/base/src/empty-state.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-table-row",
+          "sources": [
+            "kits/base/src/core/skeleton.ts"
           ]
         },
         {
@@ -437,57 +650,45 @@
         {
           "name": "--reddb-type-body-font-size",
           "sources": [
-            "kits/base/src/alert.variants.ts",
-            "kits/base/src/empty-state.variants.ts"
+            "kits/base/src/alert.spec-recipe.ts",
+            "kits/base/src/empty-state.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-body-font-weight",
           "sources": [
-            "kits/base/src/alert.variants.ts",
-            "kits/base/src/empty-state.variants.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-body-glyph-gap",
-          "sources": [
-            "kits/base/src/alert.variants.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-body-glyph-size",
-          "sources": [
-            "kits/base/src/alert.variants.ts"
+            "kits/base/src/alert.spec-recipe.ts",
+            "kits/base/src/empty-state.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-body-letter-spacing",
           "sources": [
-            "kits/base/src/alert.variants.ts",
-            "kits/base/src/empty-state.variants.ts"
+            "kits/base/src/alert.spec-recipe.ts",
+            "kits/base/src/empty-state.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-body-line-height",
           "sources": [
-            "kits/base/src/alert.variants.ts",
-            "kits/base/src/empty-state.variants.ts"
+            "kits/base/src/alert.spec-recipe.ts",
+            "kits/base/src/empty-state.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-font-size",
           "sources": [
+            "kits/base/src/alert.spec-recipe.ts",
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/empty-state.variants.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/empty-state.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-font-weight",
           "sources": [
+            "kits/base/src/alert.spec-recipe.ts",
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/empty-state.variants.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/empty-state.spec-recipe.ts"
           ]
         },
         {
@@ -499,109 +700,68 @@
         {
           "name": "--reddb-type-caption-glyph-size",
           "sources": [
-            "kits/base/src/button.spec-recipe.ts"
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/core/icon.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-letter-spacing",
           "sources": [
+            "kits/base/src/alert.spec-recipe.ts",
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/empty-state.variants.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/empty-state.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-line-height",
           "sources": [
+            "kits/base/src/alert.spec-recipe.ts",
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/empty-state.variants.ts",
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-font-size",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-font-weight",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-letter-spacing",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-line-height",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-font-size",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-font-weight",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-letter-spacing",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-line-height",
-          "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/empty-state.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-heading-font-size",
           "sources": [
-            "kits/base/src/empty-state.variants.ts"
+            "kits/base/src/alert.spec-recipe.ts",
+            "kits/base/src/empty-state.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-heading-font-weight",
           "sources": [
-            "kits/base/src/empty-state.variants.ts"
+            "kits/base/src/alert.spec-recipe.ts",
+            "kits/base/src/empty-state.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-heading-letter-spacing",
           "sources": [
-            "kits/base/src/empty-state.variants.ts"
+            "kits/base/src/alert.spec-recipe.ts",
+            "kits/base/src/empty-state.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-heading-line-height",
           "sources": [
-            "kits/base/src/empty-state.variants.ts"
+            "kits/base/src/alert.spec-recipe.ts",
+            "kits/base/src/empty-state.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-font-size",
           "sources": [
+            "kits/base/src/alert.spec-recipe.ts",
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/empty-state.variants.ts"
+            "kits/base/src/empty-state.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-font-weight",
           "sources": [
+            "kits/base/src/alert.spec-recipe.ts",
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/empty-state.variants.ts"
+            "kits/base/src/empty-state.spec-recipe.ts"
           ]
         },
         {
@@ -619,15 +779,41 @@
         {
           "name": "--reddb-type-label-letter-spacing",
           "sources": [
+            "kits/base/src/alert.spec-recipe.ts",
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/empty-state.variants.ts"
+            "kits/base/src/empty-state.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-line-height",
           "sources": [
+            "kits/base/src/alert.spec-recipe.ts",
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/empty-state.variants.ts"
+            "kits/base/src/empty-state.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-title-font-size",
+          "sources": [
+            "kits/base/src/empty-state.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-title-font-weight",
+          "sources": [
+            "kits/base/src/empty-state.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-title-letter-spacing",
+          "sources": [
+            "kits/base/src/empty-state.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-title-line-height",
+          "sources": [
+            "kits/base/src/empty-state.spec-recipe.ts"
           ]
         }
       ],
@@ -636,6 +822,16 @@
           "declaration": "export type ContentLoadState = (typeof CONTENT_STATES)[number];",
           "name": "ContentLoadState",
           "source": "kits/base/src/core/contracts/contentstate.ts"
+        },
+        {
+          "declaration": "export type FieldSize = (typeof FIELD_SIZES)[number];",
+          "name": "FieldSize",
+          "source": "kits/base/src/core/control-size.ts"
+        },
+        {
+          "declaration": "/** How many rows a repeating silhouette draws, or `fill` for as many as its space holds. */\nexport type SkeletonRows = number | \"fill\";",
+          "name": "SkeletonRows",
+          "source": "kits/base/src/core/skeleton.ts"
         },
         {
           "declaration": "export type SkeletonShape = NonNullable<SkeletonVariants[\"shape\"]>;",
@@ -715,19 +911,32 @@
                 "graph",
                 "list",
                 "document",
-                "card"
+                "card",
+                "detail"
               ]
             },
             {
-              "default": "5",
-              "description": "Placeholder rows in table, list and heatmap shapes. Integer from 1 to 20; defaults to 5.",
-              "name": "rows",
+              "default": "\"md\"",
+              "description": "The size of the default skeleton, empty state, error alert and retry action, relative to Density. Defaults to `md`.",
+              "name": "size",
               "required": false,
-              "type": "number"
+              "type": "FieldSize",
+              "vocabulary": [
+                "xs",
+                "sm",
+                "md",
+                "lg",
+                "xl"
+              ]
             },
             {
-              "default": "4",
-              "description": "Placeholder columns in table and heatmap shapes. Integer from 1 to 12; defaults to 4.",
+              "description": "Placeholder rows in table, list and heatmap shapes: an integer from 1 to 20, 5 by default. `fill` takes the space left instead: a bounded parent's height or, on a scrolling page, everything down to its end; table, list, document and detail repeat and fade out there.",
+              "name": "rows",
+              "required": false,
+              "type": "SkeletonRows"
+            },
+            {
+              "description": "Placeholder columns in table and heatmap shapes. Integer from 1 to 12; defaults to 4 in a table and 12 in a heatmap.",
               "name": "columns",
               "required": false,
               "type": "number"
@@ -885,21 +1094,35 @@
           "graph",
           "list",
           "document",
-          "card"
+          "card",
+          "detail"
         ]
       },
       {
         "bindable": false,
-        "default": "5",
-        "description": "Placeholder rows in table, list and heatmap shapes. Integer from 1 to 20; defaults to 5.",
-        "name": "rows",
+        "default": "\"md\"",
+        "description": "The size of the default skeleton, empty state, error alert and retry action, relative to Density. Defaults to `md`.",
+        "name": "size",
         "required": false,
-        "type": "number"
+        "type": "FieldSize",
+        "vocabulary": [
+          "xs",
+          "sm",
+          "md",
+          "lg",
+          "xl"
+        ]
       },
       {
         "bindable": false,
-        "default": "4",
-        "description": "Placeholder columns in table and heatmap shapes. Integer from 1 to 12; defaults to 4.",
+        "description": "Placeholder rows in table, list and heatmap shapes: an integer from 1 to 20, 5 by default. `fill` takes the space left instead: a bounded parent's height or, on a scrolling page, everything down to its end; table, list, document and detail repeat and fade out there.",
+        "name": "rows",
+        "required": false,
+        "type": "SkeletonRows"
+      },
+      {
+        "bindable": false,
+        "description": "Placeholder columns in table and heatmap shapes. Integer from 1 to 12; defaults to 4 in a table and 12 in a heatmap.",
         "name": "columns",
         "required": false,
         "type": "number"

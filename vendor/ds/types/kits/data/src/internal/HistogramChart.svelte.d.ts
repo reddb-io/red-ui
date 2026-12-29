@@ -25,6 +25,8 @@ interface Props {
     }) => number[];
     /** How many bin labels fit across the plot. */
     binTicks: number;
+    /** Whether the axes and the grid are drawn. */
+    axes: boolean;
 }
 declare const HistogramChart: import("svelte").Component<Props, {}, "">;
 type HistogramChart = ReturnType<typeof HistogramChart>;

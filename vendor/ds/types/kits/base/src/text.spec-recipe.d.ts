@@ -9,6 +9,7 @@ export declare const textSpec: import("tailwind-variants").TVReturnType<{
     ink: {
         default: "text-foreground";
         muted: "text-ink-muted";
+        hint: "text-ink-hint";
     };
 }, undefined, "", {
     role: {
@@ -20,6 +21,7 @@ export declare const textSpec: import("tailwind-variants").TVReturnType<{
     ink: {
         default: "text-foreground";
         muted: "text-ink-muted";
+        hint: "text-ink-hint";
     };
 }, undefined, import("tailwind-variants").TVReturnTypeLike<{
     role: {
@@ -31,8 +33,9 @@ export declare const textSpec: import("tailwind-variants").TVReturnType<{
     ink: {
         default: "text-foreground";
         muted: "text-ink-muted";
+        hint: "text-ink-hint";
     };
 }, undefined>>;
 export type TextSpecVariants = VariantProps<typeof textSpec>;
 export declare const TEXT_SPEC_ROLE_OPTIONS: readonly ["body", "label", "code", "caption"];
-export declare const TEXT_SPEC_INK_OPTIONS: readonly ["default", "muted"];
+export declare const TEXT_SPEC_INK_OPTIONS: readonly ["default", "muted", "hint"];

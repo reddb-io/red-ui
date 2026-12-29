@@ -1,0 +1,1 @@
+import{tv as e}from"./tv.js";import{typeRoleMerge as r}from"./type-roles.js";const t=e({base:"gap-[var(--reddb-spatial-gap-lg)] p-[var(--reddb-spatial-inset-lg)] rounded-lg bg-elevation-overlay-surface border border-elevation-overlay-border text-foreground text-body"},r);export{t as alertDialogSpec};

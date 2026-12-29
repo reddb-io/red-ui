@@ -1,4 +1,4 @@
-export { default as ListRow } from "./primitives/ListRow.svelte";
+export { default as ListRow } from "./composites/ListRow.svelte";
 export { default as NavItem } from "./primitives/NavItem.svelte";
 export { default as Pill } from "./primitives/Pill.svelte";
 export { default as SplitView } from "./primitives/SplitView.svelte";
@@ -16,16 +16,16 @@ export { default as Toolbar } from "./composites/Toolbar.svelte";
  * on disk by `test/taxonomy.test.ts`, so it cannot quietly fall behind. The
  * showcase renders one route per entry.
  */
-export declare const PRIMITIVES: readonly ["ListRow", "NavItem", "NodeBadge", "Pill", "SplitView", "StatusBar"];
+export declare const PRIMITIVES: readonly ["NavItem", "NodeBadge", "Pill", "SplitView"];
 export type PrimitiveName = (typeof PRIMITIVES)[number];
 /**
  * Every Composite this Kit ships, by component name — the same catalogue in
  * the Taxonomy's other half, kept for the same reason.
  */
-export declare const COMPOSITES: readonly ["ApplicationWorkspace", "ApprovalPrompt", "OutcomeScreen", "PromptComposer", "ToolActivity", "UsageMeter", "WorkspaceTabs", "ChangeReview", "ErrorBoundary", "ShortcutHelp", "EntityInspector", "EntityJourney", "SettingsSection", "SettingsOverview", "FilterPanel", "InspectorPanel", "SettingsRow", "TaskCard", "TelemetryRow", "PropertyPanel", "PhaseSummary", "PlaybackControls", "ActionPanel", "ActivityFeed", "ApplicationShell", "BottomNavigation", "CardHeading", "CategoryFilter", "CategoryPreview", "ChatMessage", "CheckoutForm", "CommandPalette", "ConfigPicker", "ContextMenu", "Diff", "Filter", "Incentive", "Menubar", "MultiColumnLayout", "OrderHistory", "OrderSummary", "PageFrame", "PageHeading", "Review", "ProductFeature", "ProductList", "ProductOverview", "ProductQuickview", "SidebarLayout", "SidebarNavigation", "SidebarPanel", "SidebarRail", "ShoppingCart", "SpeedDial", "StoreNavigation", "TaskList", "Toolbar"];
+export declare const COMPOSITES: readonly ["ListRow", "StatusBar", "ApplicationWorkspace", "ApprovalPrompt", "OutcomeScreen", "PromptComposer", "ToolActivity", "UsageMeter", "WorkspaceTabs", "ChangeReview", "ErrorBoundary", "ShortcutHelp", "EntityInspector", "EntityJourney", "SettingsSection", "SettingsOverview", "FilterPanel", "InspectorPanel", "SettingsRow", "TaskCard", "TelemetryRow", "PropertyPanel", "PhaseSummary", "PlaybackControls", "ActionPanel", "ActivityFeed", "ApplicationShell", "BottomNavigation", "CardHeading", "CategoryFilter", "CategoryPreview", "ChatMessage", "CheckoutForm", "CommandPalette", "CloudDatabasePicker", "CloudResourcePicker", "ConfigPicker", "ContextMenu", "Diff", "Filter", "Incentive", "Menubar", "MultiColumnLayout", "OrderHistory", "OrderSummary", "PageFrame", "PageHeading", "Review", "ProductFeature", "ProductList", "ProductOverview", "ProductQuickview", "SidebarLayout", "SidebarNavigation", "SidebarPanel", "SidebarRail", "ShoppingCart", "SpeedDial", "StoreNavigation", "TaskList", "Toolbar"];
 export type CompositeName = (typeof COMPOSITES)[number];
 /** Every component the Kit ships, of either kind. */
-export declare const COMPONENTS: readonly ["ListRow", "NavItem", "NodeBadge", "Pill", "SplitView", "StatusBar", "ApplicationWorkspace", "ApprovalPrompt", "OutcomeScreen", "PromptComposer", "ToolActivity", "UsageMeter", "WorkspaceTabs", "ChangeReview", "ErrorBoundary", "ShortcutHelp", "EntityInspector", "EntityJourney", "SettingsSection", "SettingsOverview", "FilterPanel", "InspectorPanel", "SettingsRow", "TaskCard", "TelemetryRow", "PropertyPanel", "PhaseSummary", "PlaybackControls", "ActionPanel", "ActivityFeed", "ApplicationShell", "BottomNavigation", "CardHeading", "CategoryFilter", "CategoryPreview", "ChatMessage", "CheckoutForm", "CommandPalette", "ConfigPicker", "ContextMenu", "Diff", "Filter", "Incentive", "Menubar", "MultiColumnLayout", "OrderHistory", "OrderSummary", "PageFrame", "PageHeading", "Review", "ProductFeature", "ProductList", "ProductOverview", "ProductQuickview", "SidebarLayout", "SidebarNavigation", "SidebarPanel", "SidebarRail", "ShoppingCart", "SpeedDial", "StoreNavigation", "TaskList", "Toolbar"];
+export declare const COMPONENTS: readonly ["NavItem", "NodeBadge", "Pill", "SplitView", "ListRow", "StatusBar", "ApplicationWorkspace", "ApprovalPrompt", "OutcomeScreen", "PromptComposer", "ToolActivity", "UsageMeter", "WorkspaceTabs", "ChangeReview", "ErrorBoundary", "ShortcutHelp", "EntityInspector", "EntityJourney", "SettingsSection", "SettingsOverview", "FilterPanel", "InspectorPanel", "SettingsRow", "TaskCard", "TelemetryRow", "PropertyPanel", "PhaseSummary", "PlaybackControls", "ActionPanel", "ActivityFeed", "ApplicationShell", "BottomNavigation", "CardHeading", "CategoryFilter", "CategoryPreview", "ChatMessage", "CheckoutForm", "CommandPalette", "CloudDatabasePicker", "CloudResourcePicker", "ConfigPicker", "ContextMenu", "Diff", "Filter", "Incentive", "Menubar", "MultiColumnLayout", "OrderHistory", "OrderSummary", "PageFrame", "PageHeading", "Review", "ProductFeature", "ProductList", "ProductOverview", "ProductQuickview", "SidebarLayout", "SidebarNavigation", "SidebarPanel", "SidebarRail", "ShoppingCart", "SpeedDial", "StoreNavigation", "TaskList", "Toolbar"];
 export type ComponentName = PrimitiveName | CompositeName;
 /**
  * The purpose of every application component, carried by this Kit's own
@@ -71,6 +71,8 @@ export declare const COMPONENT_PURPOSES: {
     readonly UsageMeter: "Data display";
     readonly CheckoutForm: "Data input";
     readonly CommandPalette: "Navigation";
+    readonly CloudDatabasePicker: "Data input";
+    readonly CloudResourcePicker: "Data input";
     readonly ConfigPicker: "Data input";
     readonly ContextMenu: "Actions";
     readonly Diff: "Data display";

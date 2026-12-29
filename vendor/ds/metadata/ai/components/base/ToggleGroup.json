@@ -32,7 +32,15 @@
           "name": "--reddb-color-control-edge",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/button.variants.ts",
+            "kits/base/src/toggle-group.spec-recipe.ts",
             "kits/base/src/toggle-group.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-control-edge-subtle",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
           ]
         },
         {
@@ -58,6 +66,7 @@
           "name": "--reddb-color-feedback-danger-foreground",
           "sources": [
             "kits/base/src/button.variants.ts",
+            "kits/base/src/field.spec-recipe.ts",
             "kits/base/src/field.variants.ts"
           ]
         },
@@ -193,11 +202,19 @@
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/button.variants.ts",
+            "kits/base/src/field.spec-recipe.ts",
             "kits/base/src/field.variants.ts",
+            "kits/base/src/fieldset.spec-recipe.ts",
             "kits/base/src/fieldset.variants.ts",
             "kits/base/src/quiet-control.variants.ts",
-            "kits/base/src/toggle-button.variants.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/toggle-button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-ink-hint",
+          "sources": [
+            "kits/base/src/field.spec-recipe.ts",
+            "kits/base/src/field.variants.ts"
           ]
         },
         {
@@ -207,6 +224,13 @@
             "kits/base/src/field.variants.ts",
             "kits/base/src/fieldset.variants.ts",
             "kits/base/src/quiet-control.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-color-muted",
+          "sources": [
+            "kits/base/src/toggle-group.spec-recipe.ts",
+            "kits/base/src/toggle-group.variants.ts"
           ]
         },
         {
@@ -254,6 +278,18 @@
           ]
         },
         {
+          "name": "--reddb-color-state-subtle",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-easing-emphasized",
+          "sources": [
+            "kits/base/src/core/flourish.ts"
+          ]
+        },
+        {
           "name": "--reddb-easing-spring",
           "sources": [
             "kits/base/src/button.variants.ts",
@@ -266,6 +302,8 @@
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
             "kits/base/src/button.variants.ts",
+            "kits/base/src/field.spec-recipe.ts",
+            "kits/base/src/fieldset.spec-recipe.ts",
             "kits/base/src/quiet-control.variants.ts",
             "kits/base/src/toggle-button.variants.ts",
             "kits/base/src/toggle-group.variants.ts"
@@ -274,6 +312,7 @@
         {
           "name": "--reddb-font-weight-regular",
           "sources": [
+            "kits/base/src/field.spec-recipe.ts",
             "kits/base/src/field.variants.ts"
           ]
         },
@@ -306,6 +345,18 @@
           ]
         },
         {
+          "name": "--reddb-motion-pop",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-motion-pop-duration",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
           "name": "--reddb-motion-press-duration",
           "sources": [
             "kits/base/src/button.variants.ts",
@@ -322,9 +373,16 @@
           ]
         },
         {
+          "name": "--reddb-motion-tempo",
+          "sources": [
+            "kits/base/src/button.variants.ts"
+          ]
+        },
+        {
           "name": "--reddb-radius-md",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/toggle-group.spec-recipe.ts",
             "kits/base/src/toggle-group.variants.ts"
           ]
         },
@@ -335,9 +393,34 @@
           ]
         },
         {
+          "name": "--reddb-spatial-control-height-2xl",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/toggle-group.spec-recipe.ts",
+            "kits/base/src/toggle-group.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-2xs",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/toggle-group.spec-recipe.ts",
+            "kits/base/src/toggle-group.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-3xs",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/toggle-group.spec-recipe.ts",
+            "kits/base/src/toggle-group.variants.ts"
+          ]
+        },
+        {
           "name": "--reddb-spatial-control-height-lg",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/toggle-group.spec-recipe.ts",
             "kits/base/src/toggle-group.variants.ts"
           ]
         },
@@ -345,6 +428,7 @@
           "name": "--reddb-spatial-control-height-md",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/toggle-group.spec-recipe.ts",
             "kits/base/src/toggle-group.variants.ts"
           ]
         },
@@ -352,19 +436,52 @@
           "name": "--reddb-spatial-control-height-sm",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/toggle-group.spec-recipe.ts",
             "kits/base/src/toggle-group.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-xl",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/toggle-group.spec-recipe.ts",
+            "kits/base/src/toggle-group.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-control-height-xs",
+          "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/toggle-group.spec-recipe.ts",
+            "kits/base/src/toggle-group.variants.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-gap-lg",
+          "sources": [
+            "kits/base/src/field.variants.ts",
+            "kits/base/src/fieldset.spec-recipe.ts",
+            "kits/base/src/fieldset.variants.ts"
           ]
         },
         {
           "name": "--reddb-spatial-gap-md",
           "sources": [
-            "kits/base/src/field.variants.ts"
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/field.spec-recipe.ts",
+            "kits/base/src/field.variants.ts",
+            "kits/base/src/fieldset.spec-recipe.ts",
+            "kits/base/src/fieldset.variants.ts",
+            "kits/base/src/toggle-group.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-gap-sm",
           "sources": [
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/field.spec-recipe.ts",
             "kits/base/src/field.variants.ts",
+            "kits/base/src/toggle-group.spec-recipe.ts",
             "kits/base/src/toggle-group.variants.ts"
           ]
         },
@@ -372,26 +489,34 @@
           "name": "--reddb-spatial-inset-lg",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/toggle-group.variants.ts"
+            "kits/base/src/toggle-group.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-inset-md",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/toggle-group.variants.ts"
+            "kits/base/src/toggle-group.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-spatial-inset-sm",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/toggle-group.variants.ts"
+            "kits/base/src/toggle-group.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-spatial-layout-gap-md",
+          "sources": [
+            "kits/base/src/fieldset.spec-recipe.ts",
+            "kits/base/src/fieldset.variants.ts"
           ]
         },
         {
           "name": "--reddb-spatial-layout-gap-sm",
           "sources": [
+            "kits/base/src/fieldset.spec-recipe.ts",
             "kits/base/src/fieldset.variants.ts"
           ]
         },
@@ -403,19 +528,49 @@
           ]
         },
         {
+          "name": "--reddb-type-body-font-size",
+          "sources": [
+            "kits/base/src/field.spec-recipe.ts",
+            "kits/base/src/fieldset.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-body-font-weight",
+          "sources": [
+            "kits/base/src/field.spec-recipe.ts",
+            "kits/base/src/fieldset.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-body-letter-spacing",
+          "sources": [
+            "kits/base/src/field.spec-recipe.ts",
+            "kits/base/src/fieldset.spec-recipe.ts"
+          ]
+        },
+        {
+          "name": "--reddb-type-body-line-height",
+          "sources": [
+            "kits/base/src/field.spec-recipe.ts",
+            "kits/base/src/fieldset.spec-recipe.ts"
+          ]
+        },
+        {
           "name": "--reddb-type-caption-font-size",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/toggle-group.variants.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/field.spec-recipe.ts",
+            "kits/base/src/fieldset.spec-recipe.ts",
+            "kits/base/src/toggle-group.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-font-weight",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/toggle-group.variants.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/field.spec-recipe.ts",
+            "kits/base/src/fieldset.spec-recipe.ts",
+            "kits/base/src/toggle-group.spec-recipe.ts"
           ]
         },
         {
@@ -427,89 +582,48 @@
         {
           "name": "--reddb-type-caption-glyph-size",
           "sources": [
-            "kits/base/src/button.spec-recipe.ts"
+            "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/core/icon.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-letter-spacing",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/toggle-group.variants.ts",
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/field.spec-recipe.ts",
+            "kits/base/src/fieldset.spec-recipe.ts",
+            "kits/base/src/toggle-group.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-caption-line-height",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
-            "kits/base/src/toggle-group.variants.ts",
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-font-size",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-font-weight",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-letter-spacing",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-display-line-height",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-font-size",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-font-weight",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-letter-spacing",
-          "sources": [
-            "kits/base/src/type-roles.ts"
-          ]
-        },
-        {
-          "name": "--reddb-type-eyebrow-line-height",
-          "sources": [
-            "kits/base/src/type-roles.ts"
+            "kits/base/src/field.spec-recipe.ts",
+            "kits/base/src/fieldset.spec-recipe.ts",
+            "kits/base/src/toggle-group.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-font-size",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/field.spec-recipe.ts",
             "kits/base/src/field.variants.ts",
+            "kits/base/src/fieldset.spec-recipe.ts",
             "kits/base/src/fieldset.variants.ts",
-            "kits/base/src/toggle-group.variants.ts"
+            "kits/base/src/toggle-group.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-font-weight",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/field.spec-recipe.ts",
             "kits/base/src/field.variants.ts",
+            "kits/base/src/fieldset.spec-recipe.ts",
             "kits/base/src/fieldset.variants.ts",
-            "kits/base/src/toggle-group.variants.ts"
+            "kits/base/src/toggle-group.spec-recipe.ts"
           ]
         },
         {
@@ -528,18 +642,22 @@
           "name": "--reddb-type-label-letter-spacing",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/field.spec-recipe.ts",
             "kits/base/src/field.variants.ts",
+            "kits/base/src/fieldset.spec-recipe.ts",
             "kits/base/src/fieldset.variants.ts",
-            "kits/base/src/toggle-group.variants.ts"
+            "kits/base/src/toggle-group.spec-recipe.ts"
           ]
         },
         {
           "name": "--reddb-type-label-line-height",
           "sources": [
             "kits/base/src/button.spec-recipe.ts",
+            "kits/base/src/field.spec-recipe.ts",
             "kits/base/src/field.variants.ts",
+            "kits/base/src/fieldset.spec-recipe.ts",
             "kits/base/src/fieldset.variants.ts",
-            "kits/base/src/toggle-group.variants.ts"
+            "kits/base/src/toggle-group.spec-recipe.ts"
           ]
         }
       ],
@@ -552,6 +670,11 @@
         {
           "declaration": "/** A ToggleGroup's height step: Button's and the fields' `sm | md | lg`. */\nexport type ToggleGroupSize = NonNullable<ToggleGroupVariants[\"size\"]>;",
           "name": "ToggleGroupSize",
+          "source": "kits/base/src/toggle-group.variants.ts"
+        },
+        {
+          "declaration": "/** A ToggleGroup's emphasis: `outline` (default) or the quiet `filled`. */\nexport type ToggleGroupVariant = NonNullable<ToggleGroupVariants[\"variant\"]>;",
+          "name": "ToggleGroupVariant",
           "source": "kits/base/src/toggle-group.variants.ts"
         },
         {
@@ -642,9 +765,24 @@
               "required": false,
               "type": "ToggleGroupSize",
               "vocabulary": [
+                "3xs",
+                "2xs",
+                "xs",
                 "sm",
                 "md",
-                "lg"
+                "lg",
+                "xl",
+                "2xl"
+              ]
+            },
+            {
+              "description": "The emphasis: `outline` (default), edged and split by dividers, or `filled`, the quiet muted track with no outer edge where the pressed option's fill alone marks it. Unset inside an `AppearanceRegion` at Tiny in the Application Theme, `filled`.",
+              "name": "variant",
+              "required": false,
+              "type": "ToggleGroupVariant",
+              "vocabulary": [
+                "outline",
+                "filled"
               ]
             },
             {
@@ -784,9 +922,25 @@
         "required": false,
         "type": "ToggleGroupSize",
         "vocabulary": [
+          "3xs",
+          "2xs",
+          "xs",
           "sm",
           "md",
-          "lg"
+          "lg",
+          "xl",
+          "2xl"
+        ]
+      },
+      {
+        "bindable": false,
+        "description": "The emphasis: `outline` (default), edged and split by dividers, or `filled`, the quiet muted track with no outer edge where the pressed option's fill alone marks it. Unset inside an `AppearanceRegion` at Tiny in the Application Theme, `filled`.",
+        "name": "variant",
+        "required": false,
+        "type": "ToggleGroupVariant",
+        "vocabulary": [
+          "outline",
+          "filled"
         ]
       },
       {
