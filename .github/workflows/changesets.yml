@@ -15,7 +15,7 @@ name: Changesets
 # npm. `changeset publish` skips versions already on the registry, so the extra
 # runs are no-ops.
 #
-# Auth: GITHUB_TOKEN (contents:write to push the bump) + NPM_TOKEN (registry).
+# Auth: GITHUB_TOKEN (contents:write to push the bump) + GCP WIF org-npm-publish-stg (registry).
 # Runs github-hosted because npm provenance only verifies there. The bot's own
 # bump commit is skipped by the actor guard, so it never loops.
 #
@@ -35,10 +35,10 @@ jobs:
   release:
     name: Version + publish (PR-less)
     runs-on: ubuntu-latest
-    if: (github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/main') && !endsWith(github.actor, '[bot]')
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && !endsWith(github.actor, '[bot]')
     permissions:
       contents: write
-      id-token: write # npm provenance
+      id-token: write # GCP WIF + npm provenance
     steps:
       - uses: actions/checkout@v4
         with:
@@ -53,18 +53,16 @@ jobs:
           registry-url: https://registry.npmjs.org
 
       - name: Install
-        run: pnpm install --frozen-lockfile
+        run: pnpm install --frozen-lockfile --ignore-scripts
 
       - name: Configure git identity
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email 'github-actions[bot]@users.noreply.github.com'
 
-      - name: Version + publish if changesets are pending
+      - name: Version packages if changesets are pending
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-          NPM_CONFIG_PROVENANCE: true
         run: |
           set -euo pipefail
           # `release:version` = changeset version (+ sync-desktop-version.mjs).
@@ -76,9 +74,26 @@ jobs:
           else
             echo "No pending changesets — nothing to version."
           fi
+
+      - name: Authenticate npm publish WIF
+        id: npm-wif
+        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3
+        with:
+          project_id: reddb-io-staging
+          workload_identity_provider: projects/551212850730/locations/global/workloadIdentityPools/org-npm-publish-stg/providers/publish
+          create_credentials_file: false
+          export_environment_variables: false
+
+      - name: Publish to npm
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GOOGLE_AUTH_TOKEN: ${{ steps.npm-wif.outputs.auth_token }}
+          NPM_CONFIG_PROVENANCE: true
+        run: |
+          set -euo pipefail
           # Publish unconditionally. `changeset publish` is idempotent (it skips
           # versions already on the registry), and running it even when nothing
           # was versioned here is what lets npm catch up after a bump that
           # landed through a PR instead of through this workflow — otherwise
           # that version is simply never published.
-          pnpm release:publish
+          node .github/scripts/org-wif-secret.mjs exec-npm-provenance -- pnpm release:publish
